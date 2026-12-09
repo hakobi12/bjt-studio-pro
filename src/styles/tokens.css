@@ -1,0 +1,103 @@
+/* ==========================================================================
+   BJT Studio Pro — Washi Editorial Design Tokens (和紙・藍・朱)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #F9F8F6;
+  --bg-subtle: #F2EFE9;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFDF9;
+  --ink: #1C1917;
+  --ink-2: #44403C;
+  --muted: #78716C;
+  --indigo: #1E3A5F;
+  --indigo-soft: rgba(30, 58, 95, 0.08);
+  --indigo-border: rgba(30, 58, 95, 0.22);
+  --vermilion: #B83822;
+  --vermilion-soft: rgba(184, 56, 34, 0.09);
+  --matcha: #2F6F4E;
+  --matcha-soft: rgba(47, 111, 78, 0.1);
+  --gold: #B47B17;
+  --gold-soft: rgba(180, 123, 23, 0.11);
+  --border: #E5E0D5;
+  --border-strong: #D2C9B8;
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 6px 20px rgba(28, 25, 23, 0.06);
+  --shadow-lg: 0 14px 36px rgba(28, 25, 23, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg: #141311;
+  --bg-subtle: #1A1916;
+  --surface: #1F1D1A;
+  --surface-elevated: #26231F;
+  --ink: #F3EFE6;
+  --ink-2: #D6D0C4;
+  --muted: #A8A29E;
+  --indigo: #6FA3DC;
+  --indigo-soft: rgba(111, 163, 220, 0.13);
+  --indigo-border: rgba(111, 163, 220, 0.3);
+  --vermilion: #E0634B;
+  --vermilion-soft: rgba(224, 99, 75, 0.15);
+  --matcha: #5BB382;
+  --matcha-soft: rgba(91, 179, 130, 0.14);
+  --gold: #DFAB47;
+  --gold-soft: rgba(223, 171, 71, 0.15);
+  --border: #2E2B26;
+  --border-strong: #423D36;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+:root {
+  --font-serif: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-scale: 1;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --topbar-h: 58px;
+  --sidebar-w: 268px;
+  --audio-dock-h: 64px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: auto;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--indigo);
+  text-decoration: none;
+}

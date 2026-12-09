@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BJT Studio Pro — J1–J1+ (530–800)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menu-btn" aria-label="Mở menu"></button>
+      <div class="brand" id="brand-home">
+        <div class="hanko">J1+</div>
+        <div class="brand-text">
+          <span class="brand-title">BJT Studio Pro</span>
+          <span class="brand-sub">15 Đầu sách • 530–800</span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm" id="omni-open-btn" title="Tra cứu xuyên 15 sách">Tìm (Ctrl+K)</button>
+      <button class="btn btn-sm" id="font-scale-btn" title="Cỡ chữ tiếng Nhật">A 100%</button>
+      <button class="btn btn-icon" id="theme-toggle-btn" title="Đổi giao diện Sáng / Tối"></button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="stage-wrap">
+      <div class="stage" id="stage"></div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
