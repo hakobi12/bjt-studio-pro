@@ -2,9 +2,14 @@
 import { ICONS } from '../core/icons.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { launchReflexDrill } from '../core/reflexDrill.js';
+import { reflowJapanese } from '../core/formatJp.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function fmt(s) {
+  return esc(reflowJapanese(s));
 }
 
 export function renderKeigo(container, data) {
@@ -45,7 +50,7 @@ export function renderKeigo(container, data) {
                 <button class="accordion-header">
                   <span style="display:flex;align-items:flex-start;gap:10px">
                     <span class="pill pill-indigo" style="flex-shrink:0">Q${q.question_no}</span>
-                    <span style="font-family:var(--font-jp);line-height:1.6">${esc(q.question)}</span>
+                    <span style="font-family:var(--font-jp);line-height:1.6">${fmt(q.question)}</span>
                   </span>
                   <span style="flex-shrink:0;transform:${isOpen ? 'rotate(180deg)' : 'none'};transition:transform 0.15s">${ICONS.chevron}</span>
                 </button>
@@ -53,7 +58,7 @@ export function renderKeigo(container, data) {
                   <div style="display:flex;justify-content:flex-end;margin:10px 0 6px">
                     <button class="btn btn-sm btn-ghost" data-speak-qa="${q.question_no}">${ICONS.audio} Đọc câu hỏi</button>
                   </div>
-                  <div class="jp-text">${esc(q.explanation)}</div>
+                  <div class="jp-text">${fmt(q.explanation)}</div>
                 </div>
               </div>
             `;
@@ -64,14 +69,14 @@ export function renderKeigo(container, data) {
       ${tab === 'system' ? `
         <div class="card">
           <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:20px">第2章 敬語の仕組み (5 loại Kính ngữ)</h2>
-          <div class="jp-text">${esc(data.keigo.chapter2_5_types_system)}</div>
+          <div class="jp-text">${fmt(data.keigo.chapter2_5_types_system)}</div>
         </div>
       ` : ''}
 
       ${tab === 'philosophy' ? `
         <div class="card">
           <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:20px">第1章 敬語についての考え方</h2>
-          <div class="jp-text">${esc(data.keigo.chapter1_philosophy)}</div>
+          <div class="jp-text">${fmt(data.keigo.chapter1_philosophy)}</div>
         </div>
       ` : ''}
     `;

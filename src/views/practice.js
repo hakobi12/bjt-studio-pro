@@ -3,6 +3,7 @@ import { ICONS } from '../core/icons.js';
 import { loadQuizById } from '../core/dataLoader.js';
 import { store, renderSkeleton, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
+import { reflowJapanese } from '../core/formatJp.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -128,15 +129,15 @@ export function renderPractice(container, data, params = {}) {
                 </div>
               ` : ''}
 
-              ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(cur.passage)}</div>` : ''}
-              <div class="jp-prompt" style="margin-bottom:14px">${esc(cur.question)}</div>
+              ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(reflowJapanese(cur.passage))}</div>` : ''}
+              <div class="jp-prompt" style="margin-bottom:14px">${esc(reflowJapanese(cur.question))}</div>
 
               ${isCardBank ? `
                 ${!cardRevealed
                   ? `<button class="btn btn-primary" id="ph-reveal-card">Hiện đáp án & phân tích chi tiết</button>`
                   : `<div class="explanation-box">
-                      ${cur.key_takeaway ? `<div style="font-weight:700;color:var(--matcha);margin-bottom:6px">${esc(cur.key_takeaway)}</div>` : ''}
-                      <div class="jp-text">${esc(cur.explanation || '')}</div>
+                      ${cur.key_takeaway ? `<div style="font-weight:700;color:var(--matcha);margin-bottom:6px">${esc(reflowJapanese(cur.key_takeaway))}</div>` : ''}
+                      <div class="jp-text">${esc(reflowJapanese(cur.explanation || ''))}</div>
                     </div>`
                 }
               ` : `

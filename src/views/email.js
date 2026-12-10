@@ -2,10 +2,13 @@
 import { ICONS } from '../core/icons.js';
 import { showToast } from '../core/store.js';
 import { launchReflexDrill } from '../core/reflexDrill.js';
+import { reflowJapanese } from '../core/formatJp.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+
+function fmt(s) { return esc(reflowJapanese(s)); }
 
 export function renderEmail(container, data) {
   let tab = 'idioms'; // idioms | chapters
@@ -48,7 +51,7 @@ export function renderEmail(container, data) {
                 </div>
                 <button class="btn btn-sm" data-copy="${g.id}">${ICONS.copy} Copy</button>
               </div>
-              <div class="jp-prompt">${esc(g.expressions)}</div>
+              <div class="jp-prompt">${fmt(g.expressions)}</div>
             </div>
           `).join('') || `<div class="empty-state">Không tìm thấy mẫu câu phù hợp.</div>`}
         </div>
@@ -63,7 +66,7 @@ export function renderEmail(container, data) {
         ${curChap ? `
           <div class="card">
             <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:20px">${esc(curChap.title)}</h2>
-            <div class="jp-text">${esc(curChap.content)}</div>
+            <div class="jp-text">${fmt(curChap.content)}</div>
           </div>
         ` : ''}
       `}

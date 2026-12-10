@@ -243,14 +243,16 @@
   border-color: var(--ocher-border);
 }
 
-/* Japanese Editorial Reading Typography (68ch Measure + Serif) */
+/* Japanese Editorial Reading Typography (Smooth Prose Flow + Serif) */
 .jp-text {
   font-family: var(--font-jp);
   font-size: calc(15.5px * var(--font-scale));
   line-height: 1.95;
+  letter-spacing: 0.015em;
   color: var(--ink);
   white-space: pre-line;
-  max-width: 68ch;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .jp-prompt {
@@ -262,8 +264,9 @@
   font-family: var(--font-jp);
   font-size: calc(16px * var(--font-scale));
   line-height: 1.9;
-  max-width: 68ch;
+  letter-spacing: 0.015em;
   white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 /* Dokkai Independent Split-Pane Layout */

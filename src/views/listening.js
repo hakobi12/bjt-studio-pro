@@ -2,6 +2,7 @@
 import { ICONS } from '../core/icons.js';
 import { loadBookByEntry } from '../core/dataLoader.js';
 import { renderSkeleton, showToast } from '../core/store.js';
+import { reflowJapanese } from '../core/formatJp.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -205,7 +206,7 @@ export function renderListening(container, data, params = {}) {
         </div>
       `;
     }
-    let html = esc(rawText);
+    let html = esc(reflowJapanese(rawText));
     if (searchScript) {
       const re = new RegExp(`(${searchScript.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
       html = html.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');

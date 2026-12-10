@@ -4,6 +4,7 @@ import { loadBookByEntry } from '../core/dataLoader.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { store, renderSkeleton, showToast } from '../core/store.js';
 import { attachSelectionPopover } from '../core/selectionPopover.js';
+import { reflowJapanese } from '../core/formatJp.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,7 +42,7 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
     const entry = readerBooks.find(b => b.id === selectedId);
     const sections = getSections(loadedBook);
     const cur = sections[activeSec] || sections[0];
-    let bodyHtml = cur ? esc(cur.content) : '';
+    let bodyHtml = cur ? esc(reflowJapanese(cur.content)) : '';
     if (search && cur) {
       const re = new RegExp(`(${search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
       bodyHtml = bodyHtml.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');
