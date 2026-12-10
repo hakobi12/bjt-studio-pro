@@ -24,9 +24,22 @@ export function renderListening(container, data, params = {}) {
   let audioEl = null;
 
   function getAudioUrl(relPath) {
-    const base = (localStorage.getItem(AUDIO_BASE_KEY) || '').trim().replace(/\/+$/, '');
-    if (!base) return relPath;
-    return `${base}/${relPath.replace(/^\/+/, '')}`;
+    if (!relPath) return '';
+    const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+    const customBase = (localStorage.getItem(AUDIO_BASE_KEY) || '').trim().replace(/\/+$/, '');
+    const defaultOnlineBase = 'https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main';
+    const encodePath = (p) => p.split('/').map(seg => encodeURIComponent(seg)).join('/');
+
+    if (customBase) {
+      const stripped = relPath.replace(/^\/?audio\//, '');
+      return `${customBase}/${encodePath(stripped)}`;
+    }
+    if (isLocal) {
+      return encodePath(relPath);
+    }
+    // Online (Vercel / GitHub Pages): stream directly from hakobi12/bjt-audio-cdn
+    const stripped = relPath.replace(/^\/?audio\//, '');
+    return `${defaultOnlineBase}/${encodePath(stripped)}`;
   }
 
   async function selectBook(id) {
