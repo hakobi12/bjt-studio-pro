@@ -1,5 +1,5 @@
-// BJT Studio Pro — Offline-First Service Worker (Stale-While-Revalidate for Shell & JSON + Selective Audio Cache)
-const SHELL_CACHE = 'bjt-shell-v3';
+// BJT Studio Pro — Service Worker (Network-First for App Shell & JSON + Cache-First for Selective Audio)
+const SHELL_CACHE = 'bjt-shell-v5';
 const AUDIO_CACHE = 'bjt-audio-v1';
 
 const APP_SHELL = [
@@ -34,8 +34,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Audio tracks: check selective bjt-audio-v1 cache first, fallback to network
-  if (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.m4a') || url.hostname.includes('bjt-audio-cdn')) {
+  // Audio tracks & CDN images: check selective cache first, fallback to network
+  if (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.m4a') || url.pathname.endsWith('.webp') || url.hostname.includes('bjt-audio-cdn')) {
     event.respondWith(
       caches.open(AUDIO_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
@@ -45,19 +45,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin App Shell, JS modules, CSS, and 15 JSON datasets: Stale-While-Revalidate
+  // Same-origin App Shell, JS, CSS, JSON: Network-First so new deploys appear immediately, fallback to cache offline
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.open(SHELL_CACHE).then(async (cache) => {
-        const cached = await cache.match(req);
-        const netPromise = fetch(req)
-          .then((res) => {
-            if (res && res.status === 200) cache.put(req, res.clone());
-            return res;
-          })
-          .catch(() => cached);
-        return cached || netPromise;
-      })
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            caches.open(SHELL_CACHE).then((cache) => cache.put(req, res.clone()));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
   }
 });
