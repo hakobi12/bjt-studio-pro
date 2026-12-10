@@ -14,6 +14,7 @@ import { renderMistakes } from './views/mistakes.js';
 import { renderReferences } from './views/references.js';
 import { renderListening } from './views/listening.js';
 import { renderLibrary } from './views/library.js';
+import { renderPractice } from './views/practice.js';
 
 let appData = null;
 let activeRoute = 'dashboard';
@@ -22,6 +23,7 @@ let omni = null;
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Hôm nay (J1+)', icon: 'dashboard', group: 'core' },
+  { id: 'practice', label: 'Kho Bài Tập (Tất cả sách)', icon: 'check', group: 'core' },
   { id: 'references', label: 'Tham khảo 15 sách', icon: 'dokkai', group: 'core' },
   { id: 'dokkai', label: 'Đọc hiểu Quyển Vàng', icon: 'dokkai', group: 'study' },
   { id: 'listening', label: 'Listening Studio', icon: 'audio', group: 'study' },
@@ -138,10 +140,11 @@ export function navigate(route, params = {}) {
   renderSidebar();
 
   const stage = document.getElementById('stage');
-  stage.className = ['exam', 'phone', 'listening', 'library', 'references', 'dokkai'].includes(route) ? 'stage wide' : 'stage';
+  stage.className = ['exam', 'phone', 'listening', 'library', 'references', 'dokkai', 'practice'].includes(route) ? 'stage wide' : 'stage';
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   switch (route) {
+    case 'practice': renderPractice(stage, appData, params); break;
     case 'references': renderReferences(stage, appData, navigate); break;
     case 'dokkai': activeCleanup = renderDokkai(stage, appData, (q) => omni?.open(q)); break;
     case 'listening': activeCleanup = renderListening(stage, appData, params); break;
