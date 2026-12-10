@@ -87,10 +87,10 @@ export function renderReferences(container, data, navigate) {
               <div style="font-size:13.5px;color:var(--ink-2)">${esc(b.stats || '')}</div>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)">
-              <span style="font-size:12px;color:${b.status === 'needs_reocr' ? 'var(--gold)' : 'var(--matcha)'};font-weight:600">
-                ${b.status === 'needs_reocr' ? 'Cần re-OCR từ ảnh scan' : 'Đã số hóa 100%'}
+              <span style="font-size:12px;color:var(--muted)">
+                ${b.audio_tracks > 0 ? `Kèm ${b.audio_tracks} track audio` : esc(b.level)}
               </span>
-              <span style="font-size:13px;font-weight:600;color:var(--indigo)">Mở học ngay →</span>
+              <span style="font-size:13px;font-weight:600;color:var(--indigo)">Mở sách →</span>
             </div>
           </article>
         `).join('')}

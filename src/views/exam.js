@@ -219,6 +219,30 @@ export function renderExam(container, data, params = {}) {
           </label>
         </div>
 
+        <div class="card" style="margin-bottom:18px;border-left:3px solid var(--indigo)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <h3 style="margin:0;font-family:var(--font-serif);font-size:17px">Tự chọn số câu làm bài (từ 3 câu bất kỳ)</h3>
+            <span class="pill pill-indigo">Linh hoạt theo thời gian rảnh</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+            <select id="custom-source" class="search-input" style="max-width:290px">
+              <option value="combined_80">Tổng hợp đa kỹ năng (Part 1 + 2 + 3)</option>
+              <option value="04_dokkai">Sách 04: Đọc hiểu Quyển Vàng (90 câu)</option>
+              <option value="11_practice">Sách 11: BJT 体験テスト kèm Audio (83 câu)</option>
+              <option value="09_mock">Sách 09: BJT 公式模擬テスト Đọc hiểu (34 câu)</option>
+              <option value="01_phone">Sách 01: 35 Units 電話応対 (163 câu)</option>
+            </select>
+            <div style="display:flex;align-items:center;gap:6px">
+              <label for="custom-count" style="font-size:13px;font-weight:600">Số câu:</label>
+              <input id="custom-count" type="number" min="3" max="163" value="10" class="search-input tabular" style="width:78px;flex:0 0 78px">
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+              ${[3, 5, 10, 15, 30, 80].map(n => `<button class="btn btn-sm" data-preset-n="${n}">${n} câu</button>`).join('')}
+            </div>
+            <button class="btn btn-primary" id="start-custom">${ICONS.exam} Bắt đầu ngay</button>
+          </div>
+        </div>
+
         <div class="grid-2" style="margin-bottom:16px">
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
@@ -267,6 +291,18 @@ export function renderExam(container, data, params = {}) {
       `;
 
       container.querySelector('#cbt-mode-toggle').addEventListener('change', e => { cbtRealMode = e.target.checked; });
+      container.querySelectorAll('[data-preset-n]').forEach(b => {
+        b.addEventListener('click', () => {
+          const inp = container.querySelector('#custom-count');
+          if (inp) inp.value = b.dataset.presetN;
+        });
+      });
+      container.querySelector('#start-custom').addEventListener('click', () => {
+        const src = container.querySelector('#custom-source').value;
+        const cnt = Math.max(3, Number(container.querySelector('#custom-count').value) || 10);
+        const mins = Math.max(5, Math.round(cnt * 1.5));
+        startExam(src, cnt, mins, `Tự chọn (${cnt} câu / ${mins}p)`);
+      });
       container.querySelector('#start-combined').addEventListener('click', () => startExam('combined_80', 80, 120, 'BJT Full CBT (80 câu / 120p)'));
       container.querySelector('#start-11').addEventListener('click', () => startExam('11_practice', 83, 120, 'BJT 体験テスト (Sách 11)'));
       container.querySelector('#start-sprint').addEventListener('click', () => startExam('04_dokkai', 15, 20, 'Daily Dokkai Sprint (15 câu / 20p)'));

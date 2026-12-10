@@ -1,0 +1,7 @@
+{
+  "name": "bjt-studio-pro",
+  "private": true,
+  "dependencies": {
+    "msedge-tts": "^1.2.10"
+  }
+}

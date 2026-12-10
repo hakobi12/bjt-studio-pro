@@ -34,6 +34,7 @@ export function renderPractice(container, data, params = {}) {
   let items = [];
   let bankMeta = null;
   let partFilter = 'all';
+  let limitCount = 0; // 0 = all, or custom >= 3
   let activeIdx = 0;
   let cardRevealed = false;
 
@@ -65,7 +66,8 @@ export function renderPractice(container, data, params = {}) {
   function draw() {
     const st = store.getState();
     const parts = [...new Set(items.map(x => x.part).filter(Boolean))];
-    const filtered = partFilter === 'all' ? items : items.filter(x => x.part === partFilter);
+    const baseFiltered = partFilter === 'all' ? items : items.filter(x => x.part === partFilter);
+    const filtered = limitCount >= 3 ? baseFiltered.slice(0, limitCount) : baseFiltered;
     if (activeIdx >= filtered.length) activeIdx = Math.max(0, filtered.length - 1);
     const cur = filtered[activeIdx];
     const isCardBank = cur && !Array.isArray(cur.options);
@@ -88,14 +90,21 @@ export function renderPractice(container, data, params = {}) {
         `).join('')}
       </div>
 
-      ${parts.length > 1 ? `
-        <div class="toolbar">
-          <select class="search-input" id="ph-part-filter" style="max-width:380px">
+      <div class="toolbar">
+        ${parts.length > 1 ? `
+          <select class="search-input" id="ph-part-filter" style="max-width:340px">
             <option value="all">Tất cả các phần (${items.length} mục)</option>
             ${parts.map(p => `<option value="${esc(p)}" ${partFilter === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
           </select>
+        ` : ''}
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span style="font-size:12.5px;color:var(--muted);font-weight:600">Số câu:</span>
+          ${[0, 3, 5, 10, 20].map(n => `
+            <button class="btn btn-sm ${limitCount === n ? 'btn-primary' : ''}" data-limit="${n}">${n === 0 ? 'Tất cả' : `${n} câu`}</button>
+          `).join('')}
+          <input id="ph-custom-limit" type="number" min="3" max="${Math.max(3, baseFiltered.length)}" placeholder="Khác…" value="${limitCount >= 3 && ![3,5,10,20].includes(limitCount) ? limitCount : ''}" class="search-input tabular" style="width:76px;flex:0 0 76px;padding:5px 8px;font-size:12.5px">
         </div>
-      ` : ''}
+      </div>
 
       ${!cur
         ? `<div class="empty-state">
@@ -201,6 +210,14 @@ export function renderPractice(container, data, params = {}) {
 
     container.querySelectorAll('[data-bank]').forEach(b => b.addEventListener('click', () => loadBank(b.dataset.bank)));
     container.querySelector('#ph-part-filter')?.addEventListener('change', e => { partFilter = e.target.value; activeIdx = 0; cardRevealed = false; draw(); });
+    container.querySelectorAll('[data-limit]').forEach(b => b.addEventListener('click', () => { limitCount = Number(b.dataset.limit); activeIdx = 0; cardRevealed = false; draw(); }));
+    container.querySelector('#ph-custom-limit')?.addEventListener('change', e => {
+      const v = Number(e.target.value);
+      limitCount = v >= 3 ? v : 0;
+      activeIdx = 0;
+      cardRevealed = false;
+      draw();
+    });
     container.querySelector('#ph-switch-11')?.addEventListener('click', () => loadBank('11_practice_quiz'));
     container.querySelector('#ph-prev')?.addEventListener('click', () => { if (activeIdx > 0) { activeIdx--; cardRevealed = false; draw(); } });
     container.querySelector('#ph-next')?.addEventListener('click', () => { if (activeIdx < filtered.length - 1) { activeIdx++; cardRevealed = false; draw(); } });

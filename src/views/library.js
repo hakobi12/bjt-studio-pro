@@ -42,7 +42,8 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
     const entry = readerBooks.find(b => b.id === selectedId);
     const sections = getSections(loadedBook);
     const cur = sections[activeSec] || sections[0];
-    let bodyHtml = cur ? esc(reflowJapanese(cur.content)) : '';
+    const cleanText = cur ? reflowJapanese(cur.content.replace(/\[p\.\d+\]\n?/g, '\n')) : '';
+    let bodyHtml = esc(cleanText);
     if (search && cur) {
       const re = new RegExp(`(${search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
       bodyHtml = bodyHtml.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');

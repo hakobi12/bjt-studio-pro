@@ -22,17 +22,12 @@ let activeCleanup = null;
 let omni = null;
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Hôm nay (J1+)', icon: 'dashboard', group: 'core' },
-  { id: 'practice', label: 'Kho Bài Tập (Tất cả sách)', icon: 'check', group: 'core' },
-  { id: 'references', label: 'Tham khảo 15 sách', icon: 'dokkai', group: 'core' },
-  { id: 'dokkai', label: 'Đọc hiểu Quyển Vàng', icon: 'dokkai', group: 'study' },
-  { id: 'listening', label: 'Listening Studio', icon: 'audio', group: 'study' },
-  { id: 'phone', label: 'Điện thoại 35 Units', icon: 'phone', group: 'study' },
-  { id: 'email', label: 'Business Email', icon: 'mail', group: 'study' },
-  { id: 'keigo', label: '敬語の指針 (Kính ngữ)', icon: 'keigo', group: 'study' },
-  { id: 'library', label: 'Smart Reader', icon: 'dokkai', group: 'study' },
-  { id: 'exam', label: 'Thi thử BJT (80 câu)', icon: 'exam', group: 'practice' },
-  { id: 'mistakes', label: 'Mistake Bank & Anki', icon: 'mistake', group: 'practice' }
+  { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', group: 'study' },
+  { id: 'practice', label: 'Luyện Bài Tập', icon: 'check', group: 'study' },
+  { id: 'listening', label: 'Luyện Nghe', icon: 'audio', group: 'study' },
+  { id: 'exam', label: 'Thi Thử CBT', icon: 'exam', group: 'study' },
+  { id: 'mistakes', label: 'Ôn Sai (SRS)', icon: 'mistake', group: 'study' },
+  { id: 'references', label: 'Thư viện 15 Sách', icon: 'dokkai', group: 'library' }
 ];
 
 function applyPreferences() {
@@ -65,12 +60,17 @@ function renderSidebar() {
     return '';
   };
 
+  const isNavActive = (id) => {
+    if (id === 'references') return ['references', 'dokkai', 'phone', 'email', 'keigo', 'library'].includes(activeRoute);
+    return activeRoute === id;
+  };
+
   const renderGroup = (title, group) => `
     <div>
       <div class="nav-group-label">${title}</div>
       <div class="nav-list">
         ${NAV_ITEMS.filter(n => n.group === group).map(n => `
-          <button class="nav-item ${activeRoute === n.id ? 'active' : ''}" data-route="${n.id}" title="${n.label}">
+          <button class="nav-item ${isNavActive(n.id) ? 'active' : ''}" data-route="${n.id}" title="${n.label}">
             <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
             ${badgeFor(n.id)}
           </button>
@@ -81,9 +81,8 @@ function renderSidebar() {
 
   const sb = document.getElementById('sidebar');
   sb.innerHTML = `
-    ${renderGroup('Tổng quan', 'core')}
-    ${renderGroup('Học liệu 15 đầu sách', 'study')}
-    ${renderGroup('Thi thử & Ôn sai', 'practice')}
+    ${renderGroup('Luyện thi BJT', 'study')}
+    ${renderGroup('Tài liệu', 'library')}
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border)">
       <div class="nav-group-label">Sao lưu tiến độ</div>
       <div class="nav-list">
