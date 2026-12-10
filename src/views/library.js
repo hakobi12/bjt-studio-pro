@@ -1,8 +1,8 @@
-// Smart Book Reader — Reads all extended digitized BJT Books (05–15)
+// Smart Book Reader — Washi Editorial 2.0 with Skeleton Loading & 68ch Measure
 import { ICONS } from '../core/icons.js';
 import { loadBookByEntry } from '../core/dataLoader.js';
 import { speakJapanese } from '../core/audioPlayer.js';
-import { store, showToast } from '../core/store.js';
+import { store, renderSkeleton, showToast } from '../core/store.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,7 +22,7 @@ export function renderLibrary(container, data, params = {}) {
   async function openBook(id) {
     selectedId = id;
     activeSec = 0;
-    container.innerHTML = `<div class="empty-state">Đang tải nội dung sách...</div>`;
+    container.innerHTML = renderSkeleton(3);
     const entry = readerBooks.find(b => b.id === id);
     loadedBook = await loadBookByEntry(entry);
     draw();
@@ -39,66 +39,66 @@ export function renderLibrary(container, data, params = {}) {
     const entry = readerBooks.find(b => b.id === selectedId);
     const sections = getSections(loadedBook);
     const cur = sections[activeSec] || sections[0];
-    let bodyHtml = cur ? esc(cur.content) : 'Chưa có nội dung.';
+    let bodyHtml = cur ? esc(cur.content) : '';
     if (search && cur) {
       const re = new RegExp(`(${search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-      bodyHtml = bodyHtml.replace(re, '<mark style="background:var(--gold-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');
+      bodyHtml = bodyHtml.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');
     }
 
     container.innerHTML = `
       <div class="page-header">
         <div>
           <h1 class="page-title">Thư viện Đọc sách Thông minh (Smart Reader)</h1>
-          <p class="page-desc">Đọc, tra cứu, nghe TTS & bookmark toàn bộ 11 cuốn Kính ngữ, Tác phong, Sổ tay & Mẫu câu 500.</p>
+          <p class="page-desc">Đọc chuẩn khổ chữ 68ch, tra cứu highlight, nghe TTS & bookmark toàn bộ 11 sách mở rộng.</p>
         </div>
       </div>
 
       <div class="toolbar">
-        <select class="search-input" id="lib-book-select" style="max-width:420px;font-weight:600">
+        <select class="search-input" id="lib-book-select" style="max-width:440px;font-weight:600">
           ${readerBooks.map(b => `<option value="${esc(b.id)}" ${b.id === selectedId ? 'selected' : ''}>${esc(b.title)} (${esc(b.level)})</option>`).join('')}
         </select>
         <input class="search-input" id="lib-search" type="search" placeholder="Tìm trong chương đang mở..." value="${esc(search)}">
       </div>
 
-      <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start" class="lib-split">
-        <div class="card" style="padding:10px;max-height:66vh;overflow-y:auto">
-          <div class="stat-label" style="padding:6px 8px">Mục lục (${sections.length} phần)</div>
-          ${sections.map((s, i) => `
-            <button class="nav-item ${i === activeSec ? 'active' : ''}" data-sec="${i}" style="padding:8px 10px;font-size:13px">
-              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.title)}</span>
-              ${s.page_range ? `<span class="nav-badge">p.${s.page_range[0]}</span>` : ''}
-            </button>
-          `).join('')}
-        </div>
-
-        <div class="card">
-          ${cur ? `
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)">
-              <div>
-                <div style="display:flex;gap:6px;margin-bottom:6px">
-                  <span class="pill pill-indigo">${esc(entry?.pillar || '')}</span>
-                  ${cur.page_range ? `<span class="pill">Trang ${cur.page_range[0]}–${cur.page_range[1]}</span>` : ''}
-                </div>
-                <h2 style="margin:0;font-family:var(--font-serif);font-size:19px">${esc(cur.title)}</h2>
-              </div>
-              <div style="display:flex;gap:6px">
-                <button class="btn btn-sm" id="lib-tts-btn">${ICONS.audio} Đọc TTS</button>
-                <button class="btn btn-sm" id="lib-bm-btn">${ICONS.bookmark} Lưu Bookmark</button>
-              </div>
+      ${!sections.length
+        ? `<div class="empty-state">
+            <div>${loadedBook?.reocr_reason ? esc(loadedBook.reocr_reason) : 'Cuốn sách này chưa có nội dung text.'}</div>
+            <button class="btn btn-primary btn-sm" id="lib-switch-first">Mở sách khác (敬語トレーニング)</button>
+          </div>`
+        : `<div class="split-pane" style="grid-template-columns:270px minmax(0,1fr)">
+            <div class="card split-pane-col" style="padding:10px">
+              <div class="stat-label" style="padding:6px 8px">Mục lục (${sections.length} phần)</div>
+              ${sections.map((s, i) => `
+                <button class="nav-item ${i === activeSec ? 'active' : ''}" data-sec="${i}" style="padding:8px 10px;font-size:13px">
+                  <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.title)}</span>
+                  ${s.page_range ? `<span class="nav-badge">p.${s.page_range[0]}</span>` : ''}
+                </button>
+              `).join('')}
             </div>
-            <div class="jp-text">${bodyHtml}</div>
-          ` : `<div class="empty-state">Không có nội dung.</div>`}
-        </div>
-      </div>
-    `;
 
-    if (window.innerWidth <= 860) {
-      const sp = container.querySelector('.lib-split');
-      if (sp) sp.style.gridTemplateColumns = '1fr';
-    }
+            <div class="card split-pane-col">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+                <div>
+                  <div style="display:flex;gap:6px;margin-bottom:6px">
+                    <span class="pill pill-indigo">${esc(entry?.pillar || '')}</span>
+                    ${cur.page_range ? `<span class="pill">Trang ${cur.page_range[0]}–${cur.page_range[1]}</span>` : ''}
+                  </div>
+                  <h2 style="margin:0;font-family:var(--font-serif);font-size:19px">${esc(cur.title)}</h2>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-sm" id="lib-tts-btn">${ICONS.audio} Đọc TTS</button>
+                  <button class="btn btn-sm" id="lib-bm-btn">${ICONS.bookmark} Lưu Bookmark</button>
+                </div>
+              </div>
+              <div class="jp-text">${bodyHtml}</div>
+            </div>
+          </div>`
+      }
+    `;
 
     container.querySelector('#lib-book-select').addEventListener('change', e => openBook(e.target.value));
     container.querySelector('#lib-search').addEventListener('input', e => { search = e.target.value; draw(); });
+    container.querySelector('#lib-switch-first')?.addEventListener('click', () => openBook(readerBooks[0].id));
     container.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => { activeSec = Number(b.dataset.sec); draw(); }));
 
     container.querySelector('#lib-tts-btn')?.addEventListener('click', () => {
@@ -115,7 +115,7 @@ export function renderLibrary(container, data, params = {}) {
         back: cur.content.slice(0, 400),
         source: entry?.title
       });
-      showToast('Đã lưu mục này vào Bookmarks');
+      showToast('Đã lưu mục này vào Bookmarks.');
     });
   }
 

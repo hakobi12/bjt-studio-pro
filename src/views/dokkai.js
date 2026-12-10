@@ -1,4 +1,4 @@
-// Dokkai Practice View — BJT 読解 実力養成問題集 (Quyển Vàng)
+// Dokkai Practice View — Washi Editorial 2.0 Independent Split-Pane Layout
 import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
@@ -9,8 +9,9 @@ function esc(s) {
 
 export function renderDokkai(container, data) {
   let activeSection = 'all';
-  let filterMode = 'all'; // all | unanswered | wrong
+  let filterMode = 'all'; // all | unanswered | wrong | flagged
   let search = '';
+  let activeIdx = 0;
 
   function draw() {
     const st = store.getState();
@@ -20,6 +21,7 @@ export function renderDokkai(container, data) {
       const ans = st.dokkaiAnswers[q.qKey];
       if (filterMode === 'unanswered' && ans) return false;
       if (filterMode === 'wrong' && (!ans || ans.correct)) return false;
+      if (filterMode === 'flagged' && !st.flaggedQuestions?.[q.qKey]) return false;
       if (search) {
         const hay = `${q.question} ${q.passage || ''} ${(q.options || []).join(' ')} ${q.explanation || ''}`.toLowerCase();
         if (!hay.includes(search.toLowerCase())) return false;
@@ -27,13 +29,20 @@ export function renderDokkai(container, data) {
       return true;
     });
 
+    if (activeIdx >= filtered.length) activeIdx = Math.max(0, filtered.length - 1);
+    const q = filtered[activeIdx];
+    const saved = q ? st.dokkaiAnswers[q.qKey] : null;
+    const isBm = q ? Boolean(st.bookmarks[q.qKey]) : false;
+    const isFlagged = q ? Boolean(st.flaggedQuestions?.[q.qKey]) : false;
+    const noteVal = q ? (st.notes?.[q.qKey] || '') : '';
+
     container.innerHTML = `
       <div class="page-header">
         <div>
           <h1 class="page-title">${esc(data.dokkai.book_title)}</h1>
-          <p class="page-desc">Tự động lưu câu sai vào Mistake Bank để ôn tập & xuất Anki.</p>
+          <p class="page-desc">Chế độ Split-Pane cuộn độc lập — trái: văn bản đọc hiểu & danh sách câu, phải: trắc nghiệm & giải thích.</p>
         </div>
-        <button class="btn btn-sm" id="dokkai-reset-btn">Làm lại từ đầu</button>
+        <button class="btn btn-sm" id="dokkai-reset-btn">Làm lại đáp án</button>
       </div>
 
       <div class="tab-bar">
@@ -47,66 +56,110 @@ export function renderDokkai(container, data) {
 
       <div class="toolbar">
         <input class="search-input" id="dokkai-search" type="search" placeholder="Tìm câu hỏi, ngữ pháp, giải thích..." value="${esc(search)}">
-        <select class="search-input" id="dokkai-filter" style="flex:0 0 180px">
+        <select class="search-input" id="dokkai-filter" style="flex:0 0 185px">
           <option value="all" ${filterMode === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
           <option value="unanswered" ${filterMode === 'unanswered' ? 'selected' : ''}>Chưa làm</option>
           <option value="wrong" ${filterMode === 'wrong' ? 'selected' : ''}>Làm sai</option>
+          <option value="flagged" ${filterMode === 'flagged' ? 'selected' : ''}>Đã gắn cờ phân vân</option>
         </select>
       </div>
 
-      ${filtered.length === 0
-        ? `<div class="empty-state">Không tìm thấy câu hỏi phù hợp.</div>`
-        : `<div style="display:flex;flex-direction:column;gap:16px">
-            ${filtered.map(q => {
-              const saved = st.dokkaiAnswers[q.qKey];
-              const isBm = Boolean(st.bookmarks[q.qKey]);
-              return `
-                <article class="card" data-qkey="${esc(q.qKey)}">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-                    <div style="display:flex;gap:8px;align-items:center">
-                      <span class="pill pill-indigo">Câu ${q.id}</span>
-                      <span class="pill">${esc(q.section)}</span>
-                      ${q.needs_manual_review ? `<span class="pill pill-vermilion">Cần kiểm tra OCR</span>` : ''}
-                    </div>
-                    <div style="display:flex;gap:6px">
-                      <button class="btn btn-sm btn-ghost" data-speak="${esc(q.qKey)}" title="Nghe câu hỏi">${ICONS.audio} Nghe</button>
-                      <button class="btn btn-sm btn-ghost" data-bm="${esc(q.qKey)}" title="Đánh dấu" style="${isBm ? 'color:var(--gold)' : ''}">
-                        ${isBm ? ICONS.bookmarkFilled : ICONS.bookmark}
+      ${!q
+        ? `<div class="empty-state">
+            <div>Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại.</div>
+            <button class="btn btn-primary btn-sm" id="dokkai-clear-filter">Đặt lại bộ lọc</button>
+          </div>`
+        : `<div class="split-pane">
+            <!-- LEFT PANE: Reading Passage / Document + Question Navigator -->
+            <div class="split-pane-col">
+              <div class="card" style="margin-bottom:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                    <span class="pill pill-indigo">Câu ${q.id}</span>
+                    <span class="pill">${esc(q.section)}</span>
+                    ${q.doc_type ? `<span class="pill pill-ocher">${esc(q.doc_type)}</span>` : ''}
+                  </div>
+                  <span class="tabular" style="font-size:12px;color:var(--muted)">${activeIdx + 1} / ${filtered.length}</span>
+                </div>
+
+                ${q.passage
+                  ? `<div class="stat-label" style="margin-bottom:8px">Văn bản / Tài liệu thương mại</div>
+                     <div class="jp-prompt">${esc(q.passage)}</div>`
+                  : `<div class="stat-label" style="margin-bottom:8px">Câu hỏi</div>
+                     <div class="jp-prompt">${esc(q.question)}</div>`
+                }
+              </div>
+
+              <div class="card">
+                <div class="stat-label" style="margin-bottom:10px">Điều hướng nhanh (${filtered.length} câu)</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  ${filtered.map((item, idx) => {
+                    const a = st.dokkaiAnswers[item.qKey];
+                    const fl = st.flaggedQuestions?.[item.qKey];
+                    let style = '';
+                    if (idx === activeIdx) style = 'border-color:var(--indigo);background:var(--indigo-soft);color:var(--indigo)';
+                    else if (fl) style = 'border-color:var(--ocher);background:var(--ocher-soft);color:var(--ocher)';
+                    else if (a?.correct) style = 'border-color:var(--matcha);background:var(--matcha-soft);color:var(--matcha)';
+                    else if (a && !a.correct) style = 'border-color:var(--vermilion);background:var(--vermilion-soft);color:var(--vermilion)';
+                    return `<button class="palette-dot" style="width:36px;${style}" data-jump="${idx}">${item.id}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT PANE: Interactive Question, Options, Explanation & Personal Note -->
+            <div class="split-pane-col">
+              <article class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+                  <div style="display:flex;gap:6px">
+                    <button class="btn btn-sm" id="dokkai-prev" ${activeIdx <= 0 ? 'disabled' : ''}>← Trước</button>
+                    <button class="btn btn-sm btn-primary" id="dokkai-next" ${activeIdx >= filtered.length - 1 ? 'disabled' : ''}>Tiếp →</button>
+                  </div>
+                  <div style="display:flex;gap:6px">
+                    <button class="btn btn-sm btn-ghost" id="dokkai-speak" title="Nghe câu hỏi">${ICONS.audio} Nghe</button>
+                    <button class="btn btn-sm ${isFlagged ? 'btn-ocher' : 'btn-ghost'}" id="dokkai-flag" title="Gắn cờ phân vân">
+                      ${ICONS.flag} ${isFlagged ? 'Phân vân' : 'Gắn cờ'}
+                    </button>
+                    <button class="btn btn-sm btn-ghost" id="dokkai-bm" title="Đánh dấu" style="${isBm ? 'color:var(--ocher)' : ''}">
+                      ${isBm ? ICONS.bookmarkFilled : ICONS.bookmark}
+                    </button>
+                  </div>
+                </div>
+
+                ${q.passage ? `<div class="jp-text" style="font-weight:600;margin-bottom:12px">${esc(q.question)}</div>` : ''}
+
+                <div class="option-list">
+                  ${(q.options || []).map((opt, idx) => {
+                    const optNum = idx + 1;
+                    let cls = '';
+                    if (saved) {
+                      if (optNum === Number(q.answer)) cls = 'correct';
+                      else if (optNum === Number(saved.selected)) cls = 'wrong';
+                    }
+                    return `
+                      <button class="option-btn ${cls}" data-choose="${optNum}" ${saved ? 'disabled' : ''}>
+                        <span class="option-num">${optNum}</span>
+                        <span>${esc(opt)}</span>
                       </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${saved ? `
+                  <div class="explanation-box">
+                    <div style="font-weight:700;margin-bottom:4px;color:${saved.correct ? 'var(--matcha)' : 'var(--vermilion)'}">
+                      ${saved.correct ? 'Chính xác' : `Chưa đúng — Đáp án đúng: ${q.answer}. ${esc(q.answer_text || q.options[q.answer - 1])}`}
                     </div>
+                    <div>${esc(q.explanation || 'Chưa có giải thích.')}</div>
                   </div>
+                ` : ''}
 
-                  ${q.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(q.passage)}</div>` : ''}
-                  <div class="jp-prompt">${esc(q.question)}</div>
-
-                  <div class="option-list">
-                    ${(q.options || []).map((opt, idx) => {
-                      const optNum = idx + 1;
-                      let cls = '';
-                      if (saved) {
-                        if (optNum === Number(q.answer)) cls = 'correct';
-                        else if (optNum === Number(saved.selected)) cls = 'wrong';
-                      }
-                      return `
-                        <button class="option-btn ${cls}" data-choose="${optNum}" ${saved ? 'disabled' : ''}>
-                          <span class="option-num">${optNum}</span>
-                          <span>${esc(opt)}</span>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-
-                  ${saved ? `
-                    <div class="explanation-box">
-                      <div style="font-weight:700;margin-bottom:4px;color:${saved.correct ? 'var(--matcha)' : 'var(--vermilion)'}">
-                        ${saved.correct ? 'Chính xác' : `Chưa đúng — Đáp án đúng: ${q.answer}. ${esc(q.answer_text || q.options[q.answer - 1])}`}
-                      </div>
-                      <div>${esc(q.explanation || 'Chưa có giải thích.')}</div>
-                    </div>
-                  ` : ''}
-                </article>
-              `;
-            }).join('')}
+                <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
+                  <label class="stat-label" for="dokkai-note" style="display:block;margin-bottom:6px">Ghi chú cá nhân (tự động sao lưu trong Backup JSON)</label>
+                  <textarea id="dokkai-note" rows="2" class="search-input" style="width:100%;resize:vertical" placeholder="Ghi nhớ sắc thái kính ngữ hoặc từ vựng dễ nhầm...">${esc(noteVal)}</textarea>
+                </div>
+              </article>
+            </div>
           </div>`
       }
     `;
@@ -118,53 +171,75 @@ export function renderDokkai(container, data) {
       }
     });
 
+    container.querySelector('#dokkai-clear-filter')?.addEventListener('click', () => {
+      activeSection = 'all';
+      filterMode = 'all';
+      search = '';
+      activeIdx = 0;
+      draw();
+    });
+
     container.querySelectorAll('[data-sec]').forEach(btn => {
-      btn.addEventListener('click', () => { activeSection = btn.dataset.sec; draw(); });
+      btn.addEventListener('click', () => { activeSection = btn.dataset.sec; activeIdx = 0; draw(); });
     });
 
     container.querySelector('#dokkai-search').addEventListener('input', e => {
       search = e.target.value;
+      activeIdx = 0;
       draw();
     });
 
     container.querySelector('#dokkai-filter').addEventListener('change', e => {
       filterMode = e.target.value;
+      activeIdx = 0;
       draw();
     });
 
-    container.querySelectorAll('[data-qkey]').forEach(card => {
-      const qKey = card.dataset.qkey;
-      const qObj = allQs.find(x => x.qKey === qKey);
-      if (!qObj) return;
+    container.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => { activeIdx = Number(btn.dataset.jump); draw(); });
+    });
 
-      card.querySelectorAll('[data-choose]').forEach(btn => {
+    if (q) {
+      container.querySelector('#dokkai-prev')?.addEventListener('click', () => { if (activeIdx > 0) { activeIdx--; draw(); } });
+      container.querySelector('#dokkai-next')?.addEventListener('click', () => { if (activeIdx < filtered.length - 1) { activeIdx++; draw(); } });
+
+      container.querySelectorAll('[data-choose]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const isCorrect = store.recordDokkaiAnswer(qKey, Number(btn.dataset.choose), qObj);
-          if (!isCorrect) showToast('Đã lưu vào Mistake Bank để ôn lại!');
+          const isCorrect = store.recordDokkaiAnswer(q.qKey, Number(btn.dataset.choose), q);
+          if (!isCorrect) showToast('Đã lưu vào Mistake Bank để ôn lại.');
           draw();
         });
       });
 
-      card.querySelector('[data-speak]').addEventListener('click', e => {
-        e.stopPropagation();
-        const completed = (qObj.question || '').replace(/＿+/g, qObj.answer_text || '');
-        speakJapanese(completed, `Dokkai Q${qObj.id}`);
+      container.querySelector('#dokkai-speak')?.addEventListener('click', () => {
+        const completed = (q.question || '').replace(/＿+/g, q.answer_text || '');
+        speakJapanese(completed, `Dokkai Q${q.id}`);
       });
 
-      card.querySelector('[data-bm]').addEventListener('click', e => {
-        e.stopPropagation();
-        const saved = store.toggleBookmark({
-          id: qKey,
-          type: 'dokkai',
-          title: `Dokkai Q${qObj.id}`,
-          front: qObj.question,
-          back: `${qObj.answer_text} — ${qObj.explanation}`,
-          source: qObj.source
-        });
-        showToast(saved ? 'Đã lưu Bookmark' : 'Đã bỏ Bookmark');
+      container.querySelector('#dokkai-flag')?.addEventListener('click', () => {
+        const fl = store.toggleFlagQuestion(q.qKey);
+        showToast(fl ? 'Đã gắn cờ phân vân (Ocher).' : 'Đã bỏ gắn cờ.');
         draw();
       });
-    });
+
+      container.querySelector('#dokkai-bm')?.addEventListener('click', () => {
+        const bm = store.toggleBookmark({
+          id: q.qKey,
+          type: 'dokkai',
+          title: `Dokkai Q${q.id}`,
+          front: q.question,
+          back: `${q.answer_text} — ${q.explanation}`,
+          source: q.source
+        });
+        showToast(bm ? 'Đã lưu Bookmark.' : 'Đã bỏ Bookmark.');
+        draw();
+      });
+
+      container.querySelector('#dokkai-note')?.addEventListener('change', e => {
+        store.setNote(q.qKey, e.target.value);
+        showToast('Đã lưu ghi chú.');
+      });
+    }
   }
 
   draw();

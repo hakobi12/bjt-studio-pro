@@ -1,5 +1,6 @@
 /* ==========================================================================
-   BJT Studio Pro — Washi Editorial Design Tokens (和紙・藍・朱)
+   BJT Studio Pro — Washi Editorial 2.0 Design Tokens (和紙・藍・朱・抹茶・黄土)
+   8pt Spacing Grid • 1px Hairline Surface Hierarchy • Tabular Numerals
    ========================================================================== */
 
 :root,
@@ -11,57 +12,84 @@
   --ink: #1C1917;
   --ink-2: #44403C;
   --muted: #78716C;
+
+  /* Brand & Semantic Exam Palette */
   --indigo: #1E3A5F;
-  --indigo-soft: rgba(30, 58, 95, 0.08);
-  --indigo-border: rgba(30, 58, 95, 0.22);
+  --indigo-soft: rgba(30, 58, 95, 0.07);
+  --indigo-border: rgba(30, 58, 95, 0.24);
   --vermilion: #B83822;
-  --vermilion-soft: rgba(184, 56, 34, 0.09);
-  --matcha: #2F6F4E;
-  --matcha-soft: rgba(47, 111, 78, 0.1);
-  --gold: #B47B17;
-  --gold-soft: rgba(180, 123, 23, 0.11);
+  --vermilion-soft: rgba(184, 56, 34, 0.08);
+  --vermilion-border: rgba(184, 56, 34, 0.28);
+  --matcha: #2D6A4F;
+  --matcha-soft: rgba(45, 106, 79, 0.09);
+  --matcha-border: rgba(45, 106, 79, 0.28);
+  --ocher: #B07D2B;
+  --ocher-soft: rgba(176, 125, 43, 0.11);
+  --ocher-border: rgba(176, 125, 43, 0.32);
+  --gold: var(--ocher);
+  --gold-soft: var(--ocher-soft);
+
+  /* 1px Hairline Surface Borders (No generic drop shadows) */
   --border: #E5E0D5;
-  --border-strong: #D2C9B8;
-  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
-  --shadow-md: 0 6px 20px rgba(28, 25, 23, 0.06);
-  --shadow-lg: 0 14px 36px rgba(28, 25, 23, 0.1);
+  --border-strong: #CFC6B4;
+  --skeleton-base: #ECE7DD;
+  --skeleton-shine: #F7F4EE;
 }
 
 [data-theme="dark"] {
   --bg: #141311;
-  --bg-subtle: #1A1916;
+  --bg-subtle: #1B1916;
   --surface: #1F1D1A;
   --surface-elevated: #26231F;
   --ink: #F3EFE6;
   --ink-2: #D6D0C4;
   --muted: #A8A29E;
-  --indigo: #6FA3DC;
-  --indigo-soft: rgba(111, 163, 220, 0.13);
-  --indigo-border: rgba(111, 163, 220, 0.3);
+
+  --indigo: #73A5DC;
+  --indigo-soft: rgba(115, 165, 220, 0.12);
+  --indigo-border: rgba(115, 165, 220, 0.32);
   --vermilion: #E0634B;
-  --vermilion-soft: rgba(224, 99, 75, 0.15);
-  --matcha: #5BB382;
-  --matcha-soft: rgba(91, 179, 130, 0.14);
-  --gold: #DFAB47;
-  --gold-soft: rgba(223, 171, 71, 0.15);
+  --vermilion-soft: rgba(224, 99, 75, 0.14);
+  --vermilion-border: rgba(224, 99, 75, 0.34);
+  --matcha: #52B788;
+  --matcha-soft: rgba(82, 183, 136, 0.14);
+  --matcha-border: rgba(82, 183, 136, 0.34);
+  --ocher: #D9A441;
+  --ocher-soft: rgba(217, 164, 65, 0.15);
+  --ocher-border: rgba(217, 164, 65, 0.36);
+  --gold: var(--ocher);
+  --gold-soft: var(--ocher-soft);
+
   --border: #2E2B26;
-  --border-strong: #423D36;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.32);
-  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --border-strong: #433E36;
+  --skeleton-base: #25221E;
+  --skeleton-shine: #2F2B26;
 }
 
 :root {
+  /* Typography */
   --font-serif: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
-  --font-sans: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
-  --font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-sans: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --font-jp: 'Shippori Mincho', 'Noto Serif JP', 'Noto Sans JP', serif;
+  --font-jp-ui: 'Noto Sans JP', 'Inter', sans-serif;
   --font-scale: 1;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --topbar-h: 58px;
-  --sidebar-w: 268px;
-  --audio-dock-h: 64px;
+
+  /* 8pt Spacing Grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 32px;
+  --sp-6: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --topbar-h: 56px;
+  --sidebar-w: 256px;
+  --sidebar-collapsed-w: 64px;
+  --bottom-nav-h: 60px;
 }
 
 *, *::before, *::after {
@@ -80,7 +108,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -100,4 +128,8 @@ button {
 a {
   color: var(--indigo);
   text-decoration: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }

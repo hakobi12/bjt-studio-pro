@@ -1,6 +1,6 @@
-// BJT Studio Pro — Main Application Bootstrap & Modular Router (All 15 Books + 334 Audio + Ctrl+K Search)
+// BJT Studio Pro — Washi Editorial 2.0 Router (Focus Mode + 4-Tab Mobile + Backup)
 import { ICONS } from './core/icons.js';
-import { store } from './core/store.js';
+import { store, renderSkeleton, showToast } from './core/store.js';
 import { loadAllDatasets } from './core/dataLoader.js';
 import { stopAudio } from './core/audioPlayer.js';
 import { initOmniSearch } from './core/omniSearch.js';
@@ -21,14 +21,14 @@ let activeCleanup = null;
 let omni = null;
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Tổng quan J1+', icon: 'dashboard', group: 'core' },
-  { id: 'references', label: 'Tham khảo 15 đầu sách', icon: 'dokkai', group: 'core' },
+  { id: 'dashboard', label: 'Hôm nay (J1+)', icon: 'dashboard', group: 'core' },
+  { id: 'references', label: 'Tham khảo 15 sách', icon: 'dokkai', group: 'core' },
   { id: 'dokkai', label: 'Đọc hiểu Quyển Vàng', icon: 'dokkai', group: 'study' },
-  { id: 'listening', label: 'Listening Studio (334)', icon: 'audio', group: 'study' },
+  { id: 'listening', label: 'Listening Studio', icon: 'audio', group: 'study' },
   { id: 'phone', label: 'Điện thoại 35 Units', icon: 'phone', group: 'study' },
   { id: 'email', label: 'Business Email', icon: 'mail', group: 'study' },
   { id: 'keigo', label: '敬語の指針 (Kính ngữ)', icon: 'keigo', group: 'study' },
-  { id: 'library', label: 'Smart Reader (11 sách)', icon: 'dokkai', group: 'study' },
+  { id: 'library', label: 'Smart Reader', icon: 'dokkai', group: 'study' },
   { id: 'exam', label: 'Thi thử BJT (80 câu)', icon: 'exam', group: 'practice' },
   { id: 'mistakes', label: 'Mistake Bank & Anki', icon: 'mistake', group: 'practice' }
 ];
@@ -37,8 +37,11 @@ function applyPreferences() {
   const st = store.getState();
   document.documentElement.setAttribute('data-theme', st.theme || 'light');
   document.documentElement.style.setProperty('--font-scale', String(st.fontScale || 1));
+  document.body.classList.toggle('sidebar-collapsed', Boolean(st.sidebarCollapsed));
   const themeBtn = document.getElementById('theme-toggle-btn');
   if (themeBtn) themeBtn.innerHTML = st.theme === 'dark' ? ICONS.sun : ICONS.moon;
+  const fv = document.getElementById('font-scale-val');
+  if (fv) fv.textContent = `${Math.round((st.fontScale || 1) * 100)}%`;
 }
 
 function closeDrawer() {
@@ -65,8 +68,8 @@ function renderSidebar() {
       <div class="nav-group-label">${title}</div>
       <div class="nav-list">
         ${NAV_ITEMS.filter(n => n.group === group).map(n => `
-          <button class="nav-item ${activeRoute === n.id ? 'active' : ''}" data-route="${n.id}">
-            <span class="nav-item-main">${ICONS[n.icon]} <span>${n.label}</span></span>
+          <button class="nav-item ${activeRoute === n.id ? 'active' : ''}" data-route="${n.id}" title="${n.label}">
+            <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
             ${badgeFor(n.id)}
           </button>
         `).join('')}
@@ -76,9 +79,20 @@ function renderSidebar() {
 
   const sb = document.getElementById('sidebar');
   sb.innerHTML = `
-    ${renderGroup('Trung tâm & Thư mục', 'core')}
+    ${renderGroup('Tổng quan', 'core')}
     ${renderGroup('Học liệu 15 đầu sách', 'study')}
-    ${renderGroup('Thực chiến & Ôn sai', 'practice')}
+    ${renderGroup('Thi thử & Ôn sai', 'practice')}
+    <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border)">
+      <div class="nav-group-label">Sao lưu tiến độ</div>
+      <div class="nav-list">
+        <button class="nav-item" id="sb-export-backup" title="Xuất Backup JSON">
+          <span class="nav-item-main">${ICONS.download} <span class="nav-label">Export Backup</span></span>
+        </button>
+        <button class="nav-item" id="sb-import-backup" title="Nhập Backup JSON">
+          <span class="nav-item-main">${ICONS.upload} <span class="nav-label">Import Backup</span></span>
+        </button>
+      </div>
+    </div>
   `;
 
   sb.querySelectorAll('[data-route]').forEach(btn => {
@@ -88,18 +102,29 @@ function renderSidebar() {
     });
   });
 
-  const mobileIds = ['dashboard', 'dokkai', 'listening', 'exam', 'references'];
+  sb.querySelector('#sb-export-backup')?.addEventListener('click', () => {
+    store.exportBackupJson();
+    closeDrawer();
+  });
+  sb.querySelector('#sb-import-backup')?.addEventListener('click', () => {
+    document.getElementById('backup-import-input')?.click();
+    closeDrawer();
+  });
+
+  // Mobile 4-Tab Bottom Navigation (< 768px): Hôm nay / Luyện nghe / Đọc & Kính ngữ / Thi thử
+  const mobileTabs = [
+    { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', match: ['dashboard', 'references', 'mistakes'] },
+    { id: 'listening', label: 'Luyện nghe', icon: 'audio', match: ['listening'] },
+    { id: 'dokkai', label: 'Đọc & Kính ngữ', icon: 'dokkai', match: ['dokkai', 'keigo', 'phone', 'email', 'library'] },
+    { id: 'exam', label: 'Thi thử', icon: 'exam', match: ['exam'] }
+  ];
   const bn = document.getElementById('bottom-nav');
-  bn.innerHTML = mobileIds.map(id => {
-    const item = NAV_ITEMS.find(x => x.id === id);
-    const shortLabel = id === 'dashboard' ? 'Home' : id === 'dokkai' ? 'Đọc hiểu' : id === 'listening' ? 'Nghe' : id === 'exam' ? 'Thi thử' : '15 Sách';
-    return `
-      <button class="bottom-nav-btn ${activeRoute === id ? 'active' : ''}" data-route="${id}">
-        ${ICONS[item.icon]}
-        <span>${shortLabel}</span>
-      </button>
-    `;
-  }).join('');
+  bn.innerHTML = mobileTabs.map(t => `
+    <button class="bottom-nav-btn ${t.match.includes(activeRoute) ? 'active' : ''}" data-route="${t.id}">
+      ${ICONS[t.icon]}
+      <span>${t.label}</span>
+    </button>
+  `).join('');
   bn.querySelectorAll('[data-route]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.route)));
 }
 
@@ -113,19 +138,19 @@ export function navigate(route, params = {}) {
   renderSidebar();
 
   const stage = document.getElementById('stage');
-  stage.className = ['exam', 'phone', 'listening', 'library', 'references'].includes(route) ? 'stage wide' : 'stage';
+  stage.className = ['exam', 'phone', 'listening', 'library', 'references', 'dokkai'].includes(route) ? 'stage wide' : 'stage';
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   switch (route) {
     case 'references': renderReferences(stage, appData, navigate); break;
     case 'dokkai': renderDokkai(stage, appData); break;
-    case 'listening': renderListening(stage, appData, params); break;
+    case 'listening': activeCleanup = renderListening(stage, appData, params); break;
     case 'library': renderLibrary(stage, appData, params); break;
     case 'phone': renderPhone(stage, appData); break;
     case 'email': renderEmail(stage, appData); break;
     case 'keigo': renderKeigo(stage, appData); break;
     case 'exam': activeCleanup = renderExam(stage, appData); break;
-    case 'mistakes': renderMistakes(stage, appData); break;
+    case 'mistakes': renderMistakes(stage, appData, navigate); break;
     default: renderDashboard(stage, appData, navigate, () => omni?.open()); break;
   }
 }
@@ -134,9 +159,15 @@ async function init() {
   applyPreferences();
 
   document.getElementById('menu-btn').innerHTML = ICONS.menu;
+  document.getElementById('sidebar-collapse-btn').innerHTML = ICONS.sidebar;
+  document.getElementById('omni-open-btn').innerHTML = `${ICONS.search} <span class="hide-mobile">Tìm (Ctrl+K)</span>`;
+
   document.getElementById('menu-btn').addEventListener('click', () => {
     document.getElementById('sidebar').classList.toggle('open');
     document.getElementById('sidebar-backdrop').classList.toggle('open');
+  });
+  document.getElementById('sidebar-collapse-btn').addEventListener('click', () => {
+    store.toggleSidebarCollapsed();
   });
   document.getElementById('sidebar-backdrop').addEventListener('click', closeDrawer);
   document.getElementById('brand-home').addEventListener('click', () => navigate('dashboard'));
@@ -147,18 +178,34 @@ async function init() {
     applyPreferences();
   });
 
-  document.getElementById('font-scale-btn').addEventListener('click', () => {
-    const scales = [1, 1.12, 1.25];
-    const cur = store.getState().fontScale || 1;
-    const next = scales[(scales.indexOf(cur) + 1) % scales.length];
-    store.setFontScale(next);
-    document.getElementById('font-scale-btn').textContent = `A ${Math.round(next * 100)}%`;
+  document.getElementById('font-dec-btn').addEventListener('click', () => {
+    store.setFontScale((store.getState().fontScale || 1) - 0.08);
+    applyPreferences();
+  });
+  document.getElementById('font-inc-btn').addEventListener('click', () => {
+    store.setFontScale((store.getState().fontScale || 1) + 0.08);
+    applyPreferences();
+  });
+
+  document.getElementById('backup-import-input').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const text = await file.text();
+    const res = store.importBackupJson(text);
+    if (!res.ok) {
+      showToast(`Lỗi Import: ${res.error}`);
+      return;
+    }
+    applyPreferences();
+    showToast(`Đã khôi phục: ${res.summary}`);
+    navigate(activeRoute);
   });
 
   store.subscribe(() => renderSidebar());
 
   const stage = document.getElementById('stage');
-  stage.innerHTML = `<div class="empty-state">Đang tải kho dữ liệu 15 đầu sách BJT...</div>`;
+  stage.innerHTML = renderSkeleton(4);
   appData = await loadAllDatasets();
   omni = initOmniSearch(appData.manifest, navigate);
   document.getElementById('omni-open-btn')?.addEventListener('click', () => omni.open());
