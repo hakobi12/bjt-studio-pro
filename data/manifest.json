@@ -84,7 +84,7 @@
       "category": "keigo",
       "pillar": "Kính ngữ tốc độ cao",
       "level": "J2–J1",
-      "stats": "197 trang • 4 Phần theo tần suất sử dụng",
+      "stats": "191 trang (đã lọc 6 trang rác) • 4 Phần theo tần suất",
       "audio_tracks": 0,
       "status": "complete"
     },
@@ -96,7 +96,7 @@
       "category": "phone_manner",
       "pillar": "Kiểm định đối ứng điện thoại",
       "level": "J1–J1+",
-      "stats": "26 trang (Text-layer chuẩn)",
+      "stats": "26 trang • 6 Phần theo mục lục (Text-layer sạch)",
       "audio_tracks": 0,
       "status": "complete"
     },
@@ -147,7 +147,7 @@
       "category": "mock_listening",
       "pillar": "Giao tiếp thương mại 30 giờ & Audio",
       "level": "J2–J1",
-      "stats": "181 trang • 57 Audio tracks",
+      "stats": "181 trang • 12 Phần (8 Bài + Script + Từ vựng) • 57 Audio tracks",
       "audio_dir": "audio/12_business_jp_30hours",
       "audio_tracks": 57,
       "status": "complete"
@@ -172,7 +172,7 @@
       "category": "advanced",
       "pillar": "500 Mẫu câu biểu đạt cao cấp (N1–J1+)",
       "level": "J1–J1+",
-      "stats": "238 trang • 500 Mẫu câu",
+      "stats": "238 trang • 33 Phần (30 Nhóm văn phạm + Đáp án)",
       "audio_tracks": 0,
       "status": "complete"
     },
@@ -184,9 +184,9 @@
       "category": "advanced",
       "pillar": "Hội thoại & Văn hóa doanh nghiệp nâng cao",
       "level": "J2–J1+",
-      "stats": "155 trang (Text-layer chuẩn)",
+      "stats": "155 trang • Cần re-OCR từ ảnh scan (đã lọc watermark)",
       "audio_tracks": 0,
-      "status": "complete"
+      "status": "needs_reocr"
     }
   ]
 }

@@ -1,6 +1,7 @@
 /audio/
 /tmp_downloads/
-/scripts/
+/scripts/*
+!/scripts/validate-data.mjs
 /serve.py
 *.py
 *.ps1
