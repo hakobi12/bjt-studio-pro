@@ -1,19 +1,79 @@
-// Persistent Application Store (localStorage) + 1-Click JSON Backup Export/Import
+// Persistent Application Store + SM-2 SRS + Activity Telemetry + 1-Click JSON Backup
 const STORAGE_KEY = 'bjt_studio_pro_v1';
 const BACKUP_SCHEMA = 'bjt_studio_backup_v2';
+const DAY_MS = 86400000;
 
 const defaultState = {
   theme: 'light',
   fontScale: 1,
   sidebarCollapsed: false,
-  dokkaiAnswers: {},       // { [qKey]: { selected, correct, timestamp } }
+  examDate: '',            // 'YYYY-MM-DD'
+  targetScore: 600,        // 530 (J1) - 800 (J1+)
+  dokkaiAnswers: {},       // { [qKey]: { selected, correct, timestamp, pillar } }
   flaggedQuestions: {},    // { [qKey]: true }
-  mistakeBank: {},         // { [qKey]: { ... } }
-  bookmarks: {},           // { [id]: { ... } }
+  mistakeBank: {},         // { [qKey]: { ..., nextReviewAt, interval, easeFactor, reps } }
+  bookmarks: {},           // { [id]: { ..., nextReviewAt, interval, easeFactor, reps } }
   masteredUnits: [],       // [1, 2, ...]
-  examHistory: [],         // [{ date, mode, total, correct, estimatedScore, level, durationSec }]
-  notes: {}                // { [itemId]: "personal note" }
+  examHistory: [],         // [{ date, mode, total, correct, estimatedScore, level, durationSec, pillarBreakdown }]
+  notes: {},               // { [itemId]: "personal note" }
+  activityLog: {},         // { 'YYYY-MM-DD': count }
+  pillarStats: {
+    choukai: { correct: 0, total: 0 },
+    choudokkai: { correct: 0, total: 0 },
+    dokkai: { correct: 0, total: 0 },
+    keigo: { correct: 0, total: 0 },
+    phone_mail: { correct: 0, total: 0 }
+  }
 };
+
+function todayKey(d = new Date()) {
+  return d.toISOString().slice(0, 10);
+}
+
+export function ensureSrsFields(item) {
+  if (!item) return item;
+  return {
+    ...item,
+    nextReviewAt: typeof item.nextReviewAt === 'number' ? item.nextReviewAt : Date.now(),
+    interval: typeof item.interval === 'number' ? item.interval : 0,
+    easeFactor: typeof item.easeFactor === 'number' ? item.easeFactor : 2.5,
+    reps: typeof item.reps === 'number' ? item.reps : 0
+  };
+}
+
+// SM-2 algorithm: quality 1 (Again), 2 (Hard), 3 (Good), 4 (Easy)
+function computeSm2(item, quality) {
+  const s = ensureSrsFields(item);
+  let { interval, easeFactor, reps } = s;
+  if (quality === 1) {
+    reps = 0;
+    interval = 0;
+    easeFactor = Math.max(1.3, easeFactor - 0.2);
+    return { ...s, reps, interval, easeFactor, nextReviewAt: Date.now() + 10 * 60 * 1000 }; // 10 min
+  }
+  if (reps === 0) {
+    interval = quality === 2 ? 1 : quality === 3 ? 1 : 3;
+  } else if (reps === 1) {
+    interval = quality === 2 ? 3 : quality === 3 ? 6 : 8;
+  } else {
+    const mult = quality === 2 ? 1.2 : quality === 3 ? easeFactor : easeFactor * 1.3;
+    interval = Math.max(1, Math.round(interval * mult));
+  }
+  reps += 1;
+  const qMap = { 2: 3, 3: 4, 4: 5 };
+  const q5 = qMap[quality] || 4;
+  easeFactor = Math.max(1.3, Math.round((easeFactor + (0.1 - (5 - q5) * (0.08 + (5 - q5) * 0.02))) * 100) / 100);
+  return { ...s, reps, interval, easeFactor, nextReviewAt: Date.now() + interval * DAY_MS };
+}
+
+function mapPillarKey(pillar = '') {
+  const p = String(pillar).toLowerCase();
+  if (p.includes('聴解') || p.includes('part 1') || p.includes('nghe hiểu')) return 'choukai';
+  if (p.includes('聴読解') || p.includes('part 2') || p.includes('nghe-đọc')) return 'choudokkai';
+  if (p.includes('敬語') || p.includes('kính ngữ') || p.includes('マナー')) return 'keigo';
+  if (p.includes('電話') || p.includes('điện thoại') || p.includes('mail') || p.includes('email')) return 'phone_mail';
+  return 'dokkai';
+}
 
 let state = loadState();
 const listeners = new Set();
@@ -22,7 +82,20 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(defaultState);
-    return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    const merged = {
+      ...structuredClone(defaultState),
+      ...parsed,
+      pillarStats: { ...structuredClone(defaultState.pillarStats), ...(parsed.pillarStats || {}) }
+    };
+    // Backwards-compatible SRS upgrade for legacy localStorage items
+    for (const k of Object.keys(merged.mistakeBank || {})) {
+      merged.mistakeBank[k] = ensureSrsFields(merged.mistakeBank[k]);
+    }
+    for (const k of Object.keys(merged.bookmarks || {})) {
+      merged.bookmarks[k] = ensureSrsFields(merged.bookmarks[k]);
+    }
+    return merged;
   } catch {
     return structuredClone(defaultState);
   }
@@ -42,6 +115,18 @@ export const store = {
   subscribe: (fn) => {
     listeners.add(fn);
     return () => listeners.delete(fn);
+  },
+
+  logActivity(count = 1) {
+    const k = todayKey();
+    state.activityLog[k] = (state.activityLog[k] || 0) + count;
+    saveState();
+  },
+
+  setGoal({ examDate, targetScore }) {
+    if (examDate !== undefined) state.examDate = examDate;
+    if (targetScore !== undefined) state.targetScore = Math.max(400, Math.min(800, Number(targetScore) || 600));
+    saveState();
   },
 
   setTheme(theme) {
@@ -78,28 +163,65 @@ export const store = {
     saveState();
   },
 
+  recordPillarAttempt(pillarLabel, isCorrect) {
+    const pk = mapPillarKey(pillarLabel);
+    if (!state.pillarStats[pk]) state.pillarStats[pk] = { correct: 0, total: 0 };
+    state.pillarStats[pk].total += 1;
+    if (isCorrect) state.pillarStats[pk].correct += 1;
+    state.activityLog[todayKey()] = (state.activityLog[todayKey()] || 0) + 1;
+  },
+
   recordDokkaiAnswer(qKey, selected, questionObj) {
     const isCorrect = Number(selected) === Number(questionObj.answer);
     state.dokkaiAnswers[qKey] = { selected, correct: isCorrect, timestamp: Date.now() };
+    this.recordPillarAttempt(questionObj.pillar || questionObj.section || 'dokkai', isCorrect);
 
     if (!isCorrect) {
       const existing = state.mistakeBank[qKey];
-      state.mistakeBank[qKey] = {
+      state.mistakeBank[qKey] = ensureSrsFields({
+        ...(existing || {}),
         qKey,
-        source: questionObj.source || 'BJT 読解 (Quyển Vàng)',
-        section: questionObj.section || 'Section 1',
+        source: questionObj.source || questionObj.book_id || 'BJT 読解 (Quyển Vàng)',
+        section: questionObj.section || questionObj.part || 'Section 1',
+        pillar: questionObj.pillar || 'Đọc hiểu (Part 3)',
         question: questionObj.question,
         passage: questionObj.passage || '',
         options: questionObj.options,
         answer: questionObj.answer,
-        answer_text: questionObj.answer_text || questionObj.options[(questionObj.answer || 1) - 1],
+        answer_text: questionObj.answer_text || (questionObj.options || [])[(questionObj.answer || 1) - 1] || '',
         explanation: questionObj.explanation || '',
         wrongCount: (existing?.wrongCount || 0) + 1,
-        lastWrongAt: Date.now()
-      };
+        lastWrongAt: Date.now(),
+        nextReviewAt: Date.now(),
+        reps: 0,
+        interval: 0
+      });
     }
     saveState();
     return isCorrect;
+  },
+
+  reviewSrsItem(bucket, key, quality) {
+    const map = bucket === 'bookmarks' ? state.bookmarks : state.mistakeBank;
+    if (!map[key]) return null;
+    map[key] = computeSm2(map[key], quality);
+    state.activityLog[todayKey()] = (state.activityLog[todayKey()] || 0) + 1;
+    saveState();
+    return map[key];
+  },
+
+  getDueSrsItems() {
+    const now = Date.now();
+    const due = [];
+    for (const [key, item] of Object.entries(state.mistakeBank || {})) {
+      const s = ensureSrsFields(item);
+      if (s.nextReviewAt <= now) due.push({ bucket: 'mistakeBank', key, ...s });
+    }
+    for (const [key, item] of Object.entries(state.bookmarks || {})) {
+      const s = ensureSrsFields(item);
+      if (s.nextReviewAt <= now) due.push({ bucket: 'bookmarks', key, ...s });
+    }
+    return due.sort((a, b) => a.nextReviewAt - b.nextReviewAt);
   },
 
   removeMistake(qKey) {
@@ -118,7 +240,7 @@ export const store = {
       saveState();
       return false;
     }
-    state.bookmarks[item.id] = { ...item, savedAt: Date.now() };
+    state.bookmarks[item.id] = ensureSrsFields({ ...item, savedAt: Date.now(), nextReviewAt: Date.now() });
     saveState();
     return true;
   },
@@ -127,12 +249,14 @@ export const store = {
     const idx = state.masteredUnits.indexOf(unitNo);
     if (idx >= 0) state.masteredUnits.splice(idx, 1);
     else state.masteredUnits.push(unitNo);
+    state.activityLog[todayKey()] = (state.activityLog[todayKey()] || 0) + 1;
     saveState();
   },
 
   addExamResult(result) {
     state.examHistory.unshift({ ...result, date: Date.now() });
     if (state.examHistory.length > 50) state.examHistory.pop();
+    state.activityLog[todayKey()] = (state.activityLog[todayKey()] || 0) + Math.max(5, Math.round((result.total || 10) / 2));
     saveState();
   },
 
@@ -141,7 +265,6 @@ export const store = {
     saveState();
   },
 
-  // 1-Click Export Backup JSON
   exportBackupJson() {
     const payload = {
       schema: BACKUP_SCHEMA,
@@ -152,7 +275,7 @@ export const store = {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `bjt_studio_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `bjt_studio_backup_${todayKey()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -160,7 +283,6 @@ export const store = {
     showToast('Đã xuất file Backup JSON thành công.');
   },
 
-  // 1-Click Import Backup JSON with strict schema validation
   importBackupJson(rawText) {
     let parsed;
     try {
@@ -187,10 +309,13 @@ export const store = {
     state = {
       ...structuredClone(defaultState),
       ...candidate,
+      pillarStats: { ...structuredClone(defaultState.pillarStats), ...(candidate.pillarStats || {}) },
       theme: candidate.theme === 'dark' ? 'dark' : 'light',
       fontScale: typeof candidate.fontScale === 'number' ? Math.max(0.85, Math.min(1.3, candidate.fontScale)) : 1,
       sidebarCollapsed: Boolean(candidate.sidebarCollapsed)
     };
+    for (const k of Object.keys(state.mistakeBank || {})) state.mistakeBank[k] = ensureSrsFields(state.mistakeBank[k]);
+    for (const k of Object.keys(state.bookmarks || {})) state.bookmarks[k] = ensureSrsFields(state.bookmarks[k]);
     document.documentElement.setAttribute('data-theme', state.theme);
     document.documentElement.style.setProperty('--font-scale', String(state.fontScale));
     document.body.classList.toggle('sidebar-collapsed', state.sidebarCollapsed);

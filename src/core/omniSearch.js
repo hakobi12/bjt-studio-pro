@@ -1,5 +1,6 @@
-// Global Omni-Search Modal (Ctrl+K) across all 15 BJT JSON Books
+// Global Omni-Search & Command Palette (Ctrl+K) — Supports 15-book search AND '>' quick commands
 import { loadAllBooksForSearch } from './dataLoader.js';
+import { store, showToast } from './store.js';
 import { ICONS } from './icons.js';
 
 function esc(s) {
@@ -12,9 +13,7 @@ function makeSnippet(text, query) {
   if (idx < 0) return str.slice(0, 140);
   const start = Math.max(0, idx - 45);
   const end = Math.min(str.length, idx + query.length + 85);
-  const prefix = start > 0 ? '…' : '';
-  const suffix = end < str.length ? '…' : '';
-  return prefix + str.slice(start, end).replace(/\n/g, ' ') + suffix;
+  return (start > 0 ? '…' : '') + str.slice(start, end).replace(/\n/g, ' ') + (end < str.length ? '…' : '');
 }
 
 let cachedCorpus = null;
@@ -24,64 +23,57 @@ function buildCorpus(loaded) {
   for (const { entry, data } of loaded) {
     const bookTitle = entry.title;
     if (entry.id === '01_phone' && Array.isArray(data.units)) {
-      data.units.forEach(u => {
-        items.push({
-          bookId: entry.id, bookTitle, route: 'phone',
-          label: `Unit ${u.unit}: ${u.title}`,
-          text: `${u.key_sentence}\n${(u.points || []).join(' ')}\n${u.scripts_roleplay_and_notes || ''}\n${u.vocabulary || ''}`
-        });
-      });
+      data.units.forEach(u => items.push({
+        bookId: entry.id, bookTitle, route: 'phone', label: `Unit ${u.unit}: ${u.title}`,
+        text: `${u.key_sentence}\n${(u.points || []).join(' ')}\n${u.scripts_roleplay_and_notes || ''}\n${u.vocabulary || ''}`
+      }));
     } else if (entry.id === '02_email') {
-      (data.idiom_groups_11 || []).forEach(g => {
-        items.push({ bookId: entry.id, bookTitle, route: 'email', label: `Email mẫu câu #${g.id}: ${g.title}`, text: g.expressions });
-      });
-      (data.chapters || []).forEach(c => {
-        items.push({ bookId: entry.id, bookTitle, route: 'email', label: c.title, text: c.content });
-      });
+      (data.idiom_groups_11 || []).forEach(g => items.push({ bookId: entry.id, bookTitle, route: 'email', label: `Email #${g.id}: ${g.title}`, text: g.expressions }));
+      (data.chapters || []).forEach(c => items.push({ bookId: entry.id, bookTitle, route: 'email', label: c.title, text: c.content }));
     } else if (entry.id === '03_keigo_guide') {
-      (data.chapter3_qas || []).forEach(q => {
-        items.push({ bookId: entry.id, bookTitle, route: 'keigo', label: `敬語 Q${q.question_no}`, text: `${q.question}\n${q.explanation}` });
-      });
+      (data.chapter3_qas || []).forEach(q => items.push({ bookId: entry.id, bookTitle, route: 'keigo', label: `敬語 Q${q.question_no}`, text: `${q.question}\n${q.explanation}` }));
       items.push({ bookId: entry.id, bookTitle, route: 'keigo', label: '5 loại Kính ngữ (Chương 2)', text: data.chapter2_5_types_system });
     } else if (entry.id === '04_dokkai_yellow' && Array.isArray(data.sections)) {
-      data.sections.forEach(sec => {
-        (sec.questions || []).forEach(q => {
-          items.push({
-            bookId: entry.id, bookTitle, route: 'dokkai',
-            label: `${sec.name} — Câu ${q.id}`,
-            text: `${q.passage || ''}\n${q.question}\n${(q.options || []).join(' ')}\n${q.explanation || ''}`
-          });
-        });
-      });
+      data.sections.forEach(sec => (sec.questions || []).forEach(q => items.push({
+        bookId: entry.id, bookTitle, route: 'dokkai', label: `${sec.name} — Câu ${q.id}`,
+        text: `${q.passage || ''}\n${q.question}\n${(q.options || []).join(' ')}\n${q.explanation || ''}`
+      })));
     } else if (Array.isArray(data.sections)) {
-      data.sections.forEach(sec => {
-        items.push({ bookId: entry.id, bookTitle, route: 'library', secId: sec.section_id, label: sec.title, text: sec.content });
-      });
+      data.sections.forEach(sec => items.push({ bookId: entry.id, bookTitle, route: 'library', secId: sec.section_id, label: sec.title, text: sec.content }));
     } else if (Array.isArray(data.documents)) {
-      data.documents.forEach(doc => {
-        (doc.sections || []).forEach(sec => {
-          items.push({ bookId: entry.id, bookTitle, route: 'listening', secId: sec.section_id, label: `${doc.filename} — ${sec.title}`, text: sec.content });
-        });
-      });
+      data.documents.forEach(doc => (doc.sections || []).forEach(sec => items.push({
+        bookId: entry.id, bookTitle, route: 'listening', secId: sec.section_id, label: `${doc.filename} — ${sec.title}`, text: sec.content
+      })));
     }
   }
   return items;
 }
 
 export function initOmniSearch(manifest, navigate) {
+  const COMMANDS = [
+    { cmd: '> exam', desc: 'Mở phòng Thi thử CBT Pearson VUE', run: () => navigate('exam') },
+    { cmd: '> sprint', desc: 'Bắt đầu ngay Daily Dokkai Sprint 15 câu / 20p', run: () => navigate('exam', { autoSprint: true }) },
+    { cmd: '> srs', desc: 'Vào hàng đợi ôn tập SRS SM-2 hôm nay', run: () => navigate('mistakes', { tab: 'srs' }) },
+    { cmd: '> listening', desc: 'Mở Listening & Shadowing Studio (334 Audio)', run: () => navigate('listening') },
+    { cmd: '> dokkai', desc: 'Mở Đọc hiểu Split-Pane Quyển Vàng', run: () => navigate('dokkai') },
+    { cmd: '> refs', desc: 'Xem Thư mục 15 đầu sách tham khảo', run: () => navigate('references') },
+    { cmd: '> dark', desc: 'Bật giao diện Tối (Charcoal Ink)', run: () => { store.setTheme('dark'); showToast('Đã chuyển Dark Mode.'); } },
+    { cmd: '> light', desc: 'Bật giao diện Sáng (Washi Paper)', run: () => { store.setTheme('light'); showToast('Đã chuyển Light Mode.'); } },
+    { cmd: '> focus', desc: 'Thu gọn / Mở rộng Sidebar (Focus Mode)', run: () => store.toggleSidebarCollapsed() },
+    { cmd: '> backup', desc: 'Xuất file Backup JSON tiến độ học', run: () => store.exportBackupJson() }
+  ];
+
   const modal = document.createElement('div');
   modal.id = 'omni-modal';
-  modal.style.cssText = 'display:none;position:fixed;inset:0;z-index:80;background:rgba(20,19,17,0.55);backdrop-filter:blur(4px);padding:64px 16px 24px;overflow-y:auto;';
+  modal.style.cssText = 'display:none;position:fixed;inset:0;z-index:80;background:rgba(20,19,17,0.55);padding:64px 16px 24px;overflow-y:auto;';
   modal.innerHTML = `
-    <div style="max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden">
-      <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)">
-        <span style="color:var(--indigo)">${ICONS.dokkai}</span>
-        <input id="omni-input" type="search" placeholder="Tìm xuyên 15 đầu sách BJT (vd: させていただく, ご査収, どころじゃない, 保留)..." style="flex:1;border:none;background:transparent;font-size:15px;outline:none">
+    <div style="max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border)">
+        <span style="color:var(--indigo);display:grid;place-items:center">${ICONS.search}</span>
+        <input id="omni-input" type="search" placeholder="Tìm xuyên 15 sách hoặc gõ '>' chạy lệnh (> exam, > srs, > dark, > backup)..." style="flex:1;border:none;background:transparent;font-size:14.5px;outline:none">
         <button class="btn btn-sm btn-ghost" id="omni-close">ESC</button>
       </div>
-      <div id="omni-results" style="max-height:62vh;overflow-y:auto;padding:12px 16px">
-        <div style="padding:24px;text-align:center;color:var(--muted);font-size:13.5px">Nhập từ khóa tiếng Nhật hoặc tiếng Việt để tra cứu đồng thời toàn bộ 15 cuốn sách BJT.</div>
-      </div>
+      <div id="omni-results" style="max-height:62vh;overflow-y:auto;padding:12px 16px"></div>
     </div>
   `;
   document.body.appendChild(modal);
@@ -89,37 +81,33 @@ export function initOmniSearch(manifest, navigate) {
   const input = modal.querySelector('#omni-input');
   const resultsEl = modal.querySelector('#omni-results');
 
-  async function open() {
-    modal.style.display = 'block';
-    input.focus();
-    if (!cachedCorpus) {
-      resultsEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted)">Đang nạp chỉ mục 15 cuốn sách (~2.9 MB)...</div>`;
-      const loaded = await loadAllBooksForSearch(manifest);
-      cachedCorpus = buildCorpus(loaded);
-      resultsEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted)">Đã sẵn sàng tra cứu <b>${cachedCorpus.length}</b> mục từ 15 đầu sách BJT.</div>`;
-    }
-  }
-
-  function close() {
-    modal.style.display = 'none';
-  }
-
-  modal.addEventListener('click', e => { if (e.target === modal) close(); });
-  modal.querySelector('#omni-close').addEventListener('click', close);
-
-  document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      open();
-    } else if (e.key === 'Escape' && modal.style.display === 'block') {
-      close();
-    }
-  });
-
-  input.addEventListener('input', () => {
+  function renderResults() {
     const q = input.value.trim();
+    if (q.startsWith('>')) {
+      const qLow = q.toLowerCase();
+      const matched = COMMANDS.filter(c => c.cmd.includes(qLow) || c.desc.toLowerCase().includes(qLow.slice(1).trim()));
+      resultsEl.innerHTML = `
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Lệnh nhanh (Command Palette)</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${matched.map((c, i) => `
+            <button class="card card-hover" data-cmd="${i}" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;text-align:left">
+              <strong style="color:var(--indigo);font-family:monospace">${esc(c.cmd)}</strong>
+              <span style="font-size:13px;color:var(--ink-2)">${esc(c.desc)}</span>
+            </button>
+          `).join('') || `<div style="padding:18px;text-align:center;color:var(--muted)">Không có lệnh khớp.</div>`}
+        </div>
+      `;
+      resultsEl.querySelectorAll('[data-cmd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          close();
+          matched[Number(btn.dataset.cmd)]?.run();
+        });
+      });
+      return;
+    }
+
     if (!cachedCorpus || q.length < 2) {
-      resultsEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted)">Nhập ít nhất 2 ký tự để tìm kiếm...</div>`;
+      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">Nhập từ khóa tiếng Nhật (≥ 2 ký tự) để tìm xuyên 15 sách, hoặc gõ <code>&gt;</code> để mở lệnh nhanh.</div>`;
       return;
     }
     const qLow = q.toLowerCase();
@@ -131,19 +119,19 @@ export function initOmniSearch(manifest, navigate) {
       }
     }
     if (!hits.length) {
-      resultsEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted)">Không tìm thấy kết quả nào cho "${esc(q)}".</div>`;
+      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)">Không tìm thấy kết quả cho "${esc(q)}".</div>`;
       return;
     }
     resultsEl.innerHTML = `
       <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Tìm thấy ${hits.length}${hits.length === 40 ? '+' : ''} kết quả</div>
       <div style="display:flex;flex-direction:column;gap:8px">
         ${hits.map((h, i) => `
-          <button class="card card-hover" data-hit="${i}" style="text-align:left;padding:12px 14px">
+          <button class="card card-hover" data-hit="${i}" style="text-align:left;padding:10px 14px">
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px">
               <span class="pill pill-indigo">${esc(h.bookTitle)}</span>
-              <span style="font-size:12px;color:var(--muted)">${esc(h.label)}</span>
+              <span style="font-size:11.5px;color:var(--muted)">${esc(h.label)}</span>
             </div>
-            <div style="font-family:var(--font-jp);font-size:13.5px;color:var(--ink-2);line-height:1.6">${esc(makeSnippet(h.text, q))}</div>
+            <div style="font-family:var(--font-jp-ui);font-size:13px;color:var(--ink-2);line-height:1.6">${esc(makeSnippet(h.text, q))}</div>
           </button>
         `).join('')}
       </div>
@@ -155,6 +143,39 @@ export function initOmniSearch(manifest, navigate) {
         navigate(h.route, { bookId: h.bookId, search: q });
       });
     });
+  }
+
+  async function open(prefill = '') {
+    modal.style.display = 'block';
+    input.value = prefill;
+    input.focus();
+    if (!cachedCorpus && !prefill.startsWith('>')) {
+      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)">Đang nạp chỉ mục 15 đầu sách...</div>`;
+      const loaded = await loadAllBooksForSearch(manifest);
+      cachedCorpus = buildCorpus(loaded);
+    }
+    renderResults();
+  }
+
+  function close() { modal.style.display = 'none'; }
+
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  modal.querySelector('#omni-close').addEventListener('click', close);
+  input.addEventListener('input', renderResults);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && input.value.trim().startsWith('>')) {
+      const first = resultsEl.querySelector('[data-cmd]');
+      if (first) first.click();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      open();
+    } else if (e.key === 'Escape' && modal.style.display === 'block') {
+      close();
+    }
   });
 
   return { open, close };

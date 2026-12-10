@@ -143,15 +143,15 @@ export function navigate(route, params = {}) {
 
   switch (route) {
     case 'references': renderReferences(stage, appData, navigate); break;
-    case 'dokkai': renderDokkai(stage, appData); break;
+    case 'dokkai': activeCleanup = renderDokkai(stage, appData, (q) => omni?.open(q)); break;
     case 'listening': activeCleanup = renderListening(stage, appData, params); break;
-    case 'library': renderLibrary(stage, appData, params); break;
+    case 'library': activeCleanup = renderLibrary(stage, appData, params, (q) => omni?.open(q)); break;
     case 'phone': renderPhone(stage, appData); break;
     case 'email': renderEmail(stage, appData); break;
     case 'keigo': renderKeigo(stage, appData); break;
-    case 'exam': activeCleanup = renderExam(stage, appData); break;
-    case 'mistakes': renderMistakes(stage, appData, navigate); break;
-    default: renderDashboard(stage, appData, navigate, () => omni?.open()); break;
+    case 'exam': activeCleanup = renderExam(stage, appData, params); break;
+    case 'mistakes': activeCleanup = renderMistakes(stage, appData, navigate, params); break;
+    default: renderDashboard(stage, appData, navigate, (q) => omni?.open(q || '')); break;
   }
 }
 
@@ -209,6 +209,9 @@ async function init() {
   appData = await loadAllDatasets();
   omni = initOmniSearch(appData.manifest, navigate);
   document.getElementById('omni-open-btn')?.addEventListener('click', () => omni.open());
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
   navigate('dashboard');
 }
 

@@ -1,6 +1,7 @@
 // Keigo Guide View — 敬語の指針 (文化審議会答申: 5 Categories + 36 Q&As)
 import { ICONS } from '../core/icons.js';
 import { speakJapanese } from '../core/audioPlayer.js';
+import { launchReflexDrill } from '../core/reflexDrill.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -23,6 +24,7 @@ export function renderKeigo(container, data) {
           <h1 class="page-title">敬語の指針 (文化審議会答申)</h1>
           <p class="page-desc">Tài liệu chuẩn Quốc gia Nhật Bản về 5 loại Kính ngữ & 36 câu hỏi Q&A xử lý tình huống BJT.</p>
         </div>
+        <button class="btn btn-sm btn-vermilion" id="keigo-reflex-btn">${ICONS.exam} Reflex Drill 60s</button>
       </div>
 
       <div class="tab-bar">
@@ -74,6 +76,7 @@ export function renderKeigo(container, data) {
       ` : ''}
     `;
 
+    container.querySelector('#keigo-reflex-btn')?.addEventListener('click', () => launchReflexDrill(data.manifest, '01_phone_quiz'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
     container.querySelector('#keigo-search')?.addEventListener('input', e => { search = e.target.value; draw(); });
 

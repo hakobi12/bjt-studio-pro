@@ -1,6 +1,7 @@
 // Business Email View — 5 Chapters + 11 Idiomatic Expression Groups
 import { ICONS } from '../core/icons.js';
 import { showToast } from '../core/store.js';
+import { launchReflexDrill } from '../core/reflexDrill.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,6 +26,7 @@ export function renderEmail(container, data) {
           <h1 class="page-title">ビジネスメールの書き方講座</h1>
           <p class="page-desc">5 chương cấu trúc email thương mại & 11 nhóm mẫu câu chuẩn thực chiến (慣用表現集).</p>
         </div>
+        <button class="btn btn-sm btn-vermilion" id="email-reflex-btn">${ICONS.exam} Reflex Drill 60s</button>
       </div>
 
       <div class="tab-bar">
@@ -67,6 +69,7 @@ export function renderEmail(container, data) {
       `}
     `;
 
+    container.querySelector('#email-reflex-btn')?.addEventListener('click', () => launchReflexDrill(data.manifest, '01_phone_quiz'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
     container.querySelector('#email-search')?.addEventListener('input', e => { search = e.target.value; draw(); });
     container.querySelectorAll('[data-chap]').forEach(b => b.addEventListener('click', () => { activeChapter = Number(b.dataset.chap); draw(); }));

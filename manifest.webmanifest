@@ -1,0 +1,17 @@
+{
+  "name": "BJT Studio Pro — J1–J1+ (530–800)",
+  "short_name": "BJT Studio",
+  "description": "Hệ thống luyện thi BJT J1–J1+ với 15 đầu sách, 334 track audio, CBT Pearson VUE & SRS SM-2.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F9F8F6",
+  "theme_color": "#1E3A5F",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23F9F8F6'/%3E%3Crect x='24' y='24' width='144' height='144' rx='24' fill='none' stroke='%23B83822' stroke-width='10'/%3E%3Ctext x='96' y='112' text-anchor='middle' font-family='serif' font-weight='700' font-size='64' fill='%23B83822'%3EJ1+%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

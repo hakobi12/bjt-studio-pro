@@ -3,6 +3,7 @@ import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { exportPhoneKeySentencesToAnki } from '../core/ankiExport.js';
+import { launchReflexDrill } from '../core/reflexDrill.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -36,7 +37,10 @@ export function renderPhone(container, data) {
           <h1 class="page-title">電話応対 基礎編 (35 Units)</h1>
           <p class="page-desc">Luyện phản xạ đối ứng điện thoại doanh nghiệp chuẩn BJT — kèm phát âm tiếng Nhật.</p>
         </div>
-        <button class="btn btn-sm" id="phone-anki-btn">${ICONS.download} Xuất 35 Units Anki</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm btn-vermilion" id="phone-reflex-btn">${ICONS.exam} Reflex Drill 60s</button>
+          <button class="btn btn-sm" id="phone-anki-btn">${ICONS.download} Xuất 35 Units Anki</button>
+        </div>
       </div>
 
       <div class="tab-bar">
@@ -137,6 +141,7 @@ export function renderPhone(container, data) {
       if (sp) sp.style.gridTemplateColumns = '1fr';
     }
 
+    container.querySelector('#phone-reflex-btn').addEventListener('click', () => launchReflexDrill(data.manifest, '01_phone_quiz'));
     container.querySelector('#phone-anki-btn').addEventListener('click', () => exportPhoneKeySentencesToAnki(units));
     container.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.cat; draw(); }));
     container.querySelector('#phone-search').addEventListener('input', e => { search = e.target.value; draw(); });

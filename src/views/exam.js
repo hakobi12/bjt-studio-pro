@@ -1,6 +1,7 @@
-// BJT Timed Mock Exam Engine (80Q / 120min Standard OR 30Q / 45min Sprint OR 15Q Drill)
+// Pearson VUE CBT Mock Exam Engine — Multi-Book Bank + CBT Real Mode + Strike-through + Time Telemetry
 import { ICONS } from '../core/icons.js';
-import { store, showToast } from '../core/store.js';
+import { loadQuizById } from '../core/dataLoader.js';
+import { store, renderSkeleton, showToast } from '../core/store.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,9 +17,9 @@ function estimateBjtLevel(score) {
 }
 
 function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
 function shuffle(arr) {
@@ -30,15 +31,36 @@ function shuffle(arr) {
   return a;
 }
 
-export function renderExam(container, data) {
+function resolveAudioUrl(relPath) {
+  if (!relPath) return '';
+  const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+  const encodePath = p => p.split('/').map(seg => encodeURIComponent(seg)).join('/');
+  if (isLocal) return encodePath(relPath);
+  const stripped = relPath.replace(/^\/?audio\//, '');
+  return `https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/${encodePath(stripped)}`;
+}
+
+function stageForQuestion(q) {
+  const p = String(q.pillar || q.part || '').toLowerCase();
+  if (p.includes('part 1') || p.includes('聴解') || p.includes('nghe hiểu')) return '第1部 聴解';
+  if (p.includes('part 2') || p.includes('聴読解') || p.includes('nghe-đọc')) return '第2部 聴読解';
+  return '第3部 読解';
+}
+
+export function renderExam(container, data, params = {}) {
   let phase = 'setup'; // setup | running | result
+  let cbtRealMode = true;
   let examQs = [];
   let answers = {};
   let flags = new Set();
+  let struck = {}; // { [qIdx]: Set([optNum]) }
+  let audioPlayedOnce = new Set();
+  let timeSpent = {}; // { [qIdx]: seconds }
   let currentIndex = 0;
   let remainingSec = 0;
   let totalSec = 0;
   let modeLabel = '';
+  let drawerOpen = false;
   let timerId = null;
 
   function stopTimer() {
@@ -48,38 +70,87 @@ export function renderExam(container, data) {
     }
   }
 
-  function startExam(count, minutes, label) {
-    const pool = data.dokkai.allQuestions || [];
+  function onKey(e) {
+    if (phase !== 'running') return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    const q = examQs[currentIndex];
+    if (!q) return;
+    if (e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      if (flags.has(currentIndex)) flags.delete(currentIndex); else flags.add(currentIndex);
+      draw();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (currentIndex < examQs.length - 1) { currentIndex++; draw(); }
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (currentIndex > 0) { currentIndex--; draw(); }
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
+      const n = Number(e.key);
+      if (n <= (q.options || []).length) {
+        answers[currentIndex] = n;
+        draw();
+      }
+    }
+  }
+
+  document.addEventListener('keydown', onKey);
+
+  async function buildPool(sourceId) {
+    const dokkaiPool = (data.dokkai.allQuestions || []).map(q => ({
+      ...q,
+      pillar: q.pillar || 'Đọc hiểu (Part 3)',
+      part: q.section || '読解'
+    }));
+    if (sourceId === '04_dokkai') return dokkaiPool;
+    if (sourceId === '11_practice') {
+      const q11 = await loadQuizById(data.manifest, '11_practice_quiz');
+      return (q11?.questions || []).map(q => ({ ...q, qKey: q.id }));
+    }
+    if (sourceId === '01_phone') {
+      const q01 = await loadQuizById(data.manifest, '01_phone_quiz');
+      return (q01?.questions || []).map(q => ({ ...q, qKey: q.id }));
+    }
+    // Combined 80Q multi-skill bank (Part 1 + Part 2 + Part 3)
+    const q11 = await loadQuizById(data.manifest, '11_practice_quiz');
+    const p11 = (q11?.questions || []).map(q => ({ ...q, qKey: q.id }));
+    const p1 = p11.filter(q => stageForQuestion(q) === '第1部 聴解');
+    const p2 = p11.filter(q => stageForQuestion(q) === '第2部 聴読解');
+    const p3 = [...dokkaiPool, ...p11.filter(q => stageForQuestion(q) === '第3部 読解')];
+    return [...p1.slice(0, 25), ...p2.slice(0, 15), ...shuffle(p3).slice(0, 40)];
+  }
+
+  async function startExam(sourceId, count, minutes, label) {
+    container.innerHTML = renderSkeleton(3);
+    const pool = await buildPool(sourceId);
     if (!pool.length) {
-      showToast('Chưa có câu hỏi để tạo đề thi.');
+      showToast('Nguồn đề này chưa có câu hỏi khả dụng.');
+      phase = 'setup';
+      draw();
       return;
     }
-    const picked = [];
-    while (picked.length < count) {
-      const batch = shuffle(pool);
-      for (const q of batch) {
-        if (picked.length >= count) break;
-        picked.push(q);
-      }
-      if (pool.length >= count) break;
-    }
-    examQs = picked;
+    examQs = sourceId === 'combined_80' ? pool.slice(0, count) : shuffle(pool).slice(0, Math.min(count, pool.length));
     answers = {};
     flags = new Set();
+    struck = {};
+    audioPlayedOnce = new Set();
+    timeSpent = {};
     currentIndex = 0;
     totalSec = minutes * 60;
     remainingSec = totalSec;
-    modeLabel = label;
+    modeLabel = label + (cbtRealMode ? ' [CBT Real]' : '');
+    drawerOpen = false;
     phase = 'running';
 
     stopTimer();
     timerId = setInterval(() => {
       remainingSec--;
+      timeSpent[currentIndex] = (timeSpent[currentIndex] || 0) + 1;
       const el = document.getElementById('exam-timer-val');
-      if (el) el.textContent = formatTime(Math.max(0, remainingSec));
-      if (remainingSec <= 0) {
-        submitExam();
-      }
+      if (el) el.textContent = formatTime(remainingSec);
+      const qEl = document.getElementById('exam-qtime-val');
+      if (qEl) qEl.textContent = `${timeSpent[currentIndex]}s`;
+      if (remainingSec <= 0) submitExam();
     }, 1000);
     draw();
   }
@@ -87,14 +158,28 @@ export function renderExam(container, data) {
   function submitExam() {
     stopTimer();
     let correct = 0;
+    const pillarStats = {};
+    const slowDokkai = [];
+
     examQs.forEach((q, idx) => {
       const chosen = answers[idx];
-      if (Number(chosen) === Number(q.answer)) {
+      const ok = Number(chosen) === Number(q.answer);
+      const pil = q.pillar || 'Đọc hiểu (Part 3)';
+      if (!pillarStats[pil]) pillarStats[pil] = { correct: 0, total: 0 };
+      pillarStats[pil].total++;
+      if (ok) {
         correct++;
+        pillarStats[pil].correct++;
+        store.recordPillarAttempt(pil, true);
       } else {
-        store.recordDokkaiAnswer(q.qKey, chosen || 0, q);
+        store.recordDokkaiAnswer(q.qKey || q.id, chosen || 0, q);
+      }
+      const spent = timeSpent[idx] || 0;
+      if (stageForQuestion(q) === '第3部 読解' && spent > 90) {
+        slowDokkai.push({ idx: idx + 1, spent, question: q.question });
       }
     });
+
     const ratio = examQs.length ? correct / examQs.length : 0;
     const estimatedScore = Math.round(ratio * 800);
     const level = estimateBjtLevel(estimatedScore);
@@ -104,56 +189,80 @@ export function renderExam(container, data) {
       correct,
       estimatedScore,
       level,
-      durationSec: totalSec - remainingSec
+      durationSec: totalSec - remainingSec,
+      pillarBreakdown: pillarStats,
+      slowDokkaiCount: slowDokkai.length
     });
     phase = 'result';
-    draw();
+    draw(pillarStats, slowDokkai);
   }
 
-  function draw() {
+  function draw(pillarBreakdown = null, slowDokkai = []) {
     if (phase === 'setup') {
-      const poolSize = data.dokkai.allQuestions.length;
       container.innerHTML = `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Thi thử BJT Bấm Giờ</h1>
-            <p class="page-desc">Mô phỏng áp lực thời gian chuẩn BJT (0–800 điểm, J1 = 530+, J1+ = 600+). Câu sai tự động lưu vào Mistake Bank.</p>
+            <h1 class="page-title">Thi thử CBT Pearson VUE</h1>
+            <p class="page-desc">Mô phỏng phòng thi thật: 3 chặng (聴解 / 聴読解 / 読解), khóa nghe 1 lần, chuột phải gạch trừ đáp án, phím F gắn cờ & đo thời gian từng câu.</p>
+          </div>
+          <label class="card" style="padding:8px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600">
+            <input type="checkbox" id="cbt-mode-toggle" ${cbtRealMode ? 'checked' : ''}>
+            <span>CBT Real Mode (Khóa nghe lại Audio)</span>
+          </label>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="pill pill-vermilion">Chuẩn BJT Full</span>
+              <span class="pill">Part 1 + 2 + 3</span>
+            </div>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Đề Tổng hợp 80 câu / 120 phút</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Ghép chuẩn 3 chặng từ sách 11 (Nghe + Nghe-Đọc có Audio) & sách 04 Quyển Vàng (Đọc hiểu).</p>
+            <button class="btn btn-vermilion" style="width:100%" id="start-combined">${ICONS.exam} Bắt đầu 80 câu (120p)</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="pill pill-indigo">Sách 11 • Đề kèm Audio</span>
+              <span class="pill pill-matcha">83 câu xác thực</span>
+            </div>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">BJT 体験テストと解説 (CD-1 & CD-2)</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Đề thi thử đầy đủ gồm 35 câu Nghe (Part 1), 13 câu Nghe-Đọc (Part 2) & 35 câu Đọc hiểu (Part 3).</p>
+            <button class="btn btn-primary" style="width:100%" id="start-11">${ICONS.audio} Thi thử sách 11 (83 câu)</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="pill pill-indigo">Sách 04 • Đọc hiểu</span>
+              <span class="pill">90 câu S1–S3</span>
+            </div>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Daily Dokkai Sprint (15 câu / 20p)</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Chạy nước rút tốc độ 80 giây/câu — cảnh báo các câu vượt quá 90 giây.</p>
+            <button class="btn" style="width:100%" id="start-sprint">${ICONS.dokkai} Daily Sprint 15 câu (20p)</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <span class="pill pill-ocher">Sách 01 • Điện thoại</span>
+              <span class="pill">166 câu A–C</span>
+            </div>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">35 Units 電話応対 Drill (30 câu / 20p)</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Kiểm tra phản xạ đối ứng điện thoại doanh nghiệp từ 166 câu hỏi sạch.</p>
+            <button class="btn" style="width:100%" id="start-01">${ICONS.phone} Làm Drill 30 câu (20p)</button>
           </div>
         </div>
 
-        <div class="grid-3">
-          <div class="card">
-            <span class="pill pill-vermilion" style="margin-bottom:10px">Chuẩn BJT Full</span>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">80 câu / 120 phút</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin:0 0 16px">
-              Đúng cấu trúc thời lượng thi thật. Hiện ngân hàng có ${poolSize} câu (sẽ tự động mở rộng khi nạp thêm Section 2, 3 & bộ đề).
-            </p>
-            <button class="btn btn-vermilion" style="width:100%" id="start-80">${ICONS.exam} Bắt đầu 80 câu</button>
-          </div>
-
-          <div class="card">
-            <span class="pill pill-indigo" style="margin-bottom:10px">Dokkai Sprint</span>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">30 câu / 45 phút</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin:0 0 16px">
-              Luyện tốc độ 1.5 phút/câu cho toàn bộ Section 1 (Ngữ pháp — Từ vựng kinh doanh).
-            </p>
-            <button class="btn btn-primary" style="width:100%" id="start-30">${ICONS.exam} Bắt đầu 30 câu</button>
-          </div>
-
-          <div class="card">
-            <span class="pill pill-matcha" style="margin-bottom:10px">Quick Drill</span>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">15 câu / 20 phút</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin:0 0 16px">
-              Khởi động nhanh mỗi ngày, giữ nhịp phản xạ ngữ cảnh thương mại Nhật Bản.
-            </p>
-            <button class="btn" style="width:100%" id="start-15">${ICONS.exam} Bắt đầu 15 câu</button>
-          </div>
+        <div class="card" style="font-size:12.5px;color:var(--muted)">
+          <b>Ghi chú kho đề:</b> Sách <code>09_bjt_official_mock</code> (71 audio) & <code>10_bjt_choukai_yellow</code> (127 audio) đang chờ Vision OCR biểu đồ/lựa chọn nên chưa đưa vào chế độ trắc nghiệm CBT (có thể luyện nghe trực tiếp tại <b>Listening Studio</b>).
         </div>
       `;
 
-      container.querySelector('#start-80').addEventListener('click', () => startExam(80, 120, 'BJT Full (80 câu / 120p)'));
-      container.querySelector('#start-30').addEventListener('click', () => startExam(Math.min(30, poolSize), 45, 'Dokkai Sprint (30 câu / 45p)'));
-      container.querySelector('#start-15').addEventListener('click', () => startExam(Math.min(15, poolSize), 20, 'Quick Drill (15 câu / 20p)'));
+      container.querySelector('#cbt-mode-toggle').addEventListener('change', e => { cbtRealMode = e.target.checked; });
+      container.querySelector('#start-combined').addEventListener('click', () => startExam('combined_80', 80, 120, 'BJT Full CBT (80 câu / 120p)'));
+      container.querySelector('#start-11').addEventListener('click', () => startExam('11_practice', 83, 120, 'BJT 体験テスト (Sách 11)'));
+      container.querySelector('#start-sprint').addEventListener('click', () => startExam('04_dokkai', 15, 20, 'Daily Dokkai Sprint (15 câu / 20p)'));
+      container.querySelector('#start-01').addEventListener('click', () => startExam('01_phone', 30, 20, '電話応対 Drill (30 câu / 20p)'));
       return;
     }
 
@@ -161,144 +270,211 @@ export function renderExam(container, data) {
       const q = examQs[currentIndex];
       const answeredCount = Object.keys(answers).length;
       const isFlagged = flags.has(currentIndex);
+      const qStruck = struck[currentIndex] || new Set();
+      const stageLabel = stageForQuestion(q);
+      const audioLocked = cbtRealMode && audioPlayedOnce.has(currentIndex);
 
       container.innerHTML = `
         <div class="page-header" style="margin-bottom:16px">
           <div>
-            <h1 class="page-title" style="font-size:20px">${esc(modeLabel)}</h1>
-            <p class="page-desc">Đã trả lời ${answeredCount}/${examQs.length} câu</p>
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap">
+              <span class="pill pill-indigo">${stageLabel}</span>
+              <span class="pill">Đã làm ${answeredCount}/${examQs.length}</span>
+              <span class="pill tabular">Câu này: <span id="exam-qtime-val">${timeSpent[currentIndex] || 0}s</span></span>
+            </div>
+            <h1 class="page-title" style="font-size:19px">${esc(modeLabel)}</h1>
           </div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="pill pill-vermilion" style="font-size:15px;padding:6px 12px;font-variant-numeric:tabular-nums">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill pill-vermilion tabular" style="font-size:14.5px;padding:5px 11px">
               ${ICONS.exam} <span id="exam-timer-val">${formatTime(remainingSec)}</span>
             </span>
-            <button class="btn btn-vermilion" id="exam-submit-btn">Nộp bài</button>
+            <button class="btn btn-sm" id="exam-drawer-btn">Bảng câu (${answeredCount}/${examQs.length})</button>
+            <button class="btn btn-sm btn-vermilion" id="exam-submit-btn">Nộp bài</button>
           </div>
         </div>
 
-        <div class="exam-layout">
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;gap:6px;align-items:center">
               <span class="pill pill-indigo">Câu ${currentIndex + 1} / ${examQs.length}</span>
-              <button class="btn btn-sm ${isFlagged ? 'btn-vermilion' : ''}" id="exam-flag-btn">
-                ${ICONS.flag} ${isFlagged ? 'Đã gắn cờ' : 'Xem lại sau'}
-              </button>
+              <span style="font-size:12px;color:var(--muted)">Phím 1–4 chọn • Chuột phải gạch trừ • Phím F gắn cờ</span>
             </div>
-
-            ${q.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(q.passage)}</div>` : ''}
-            <div class="jp-prompt">${esc(q.question)}</div>
-
-            <div class="option-list">
-              ${(q.options || []).map((opt, idx) => {
-                const optNum = idx + 1;
-                const sel = answers[currentIndex] === optNum;
-                return `
-                  <button class="option-btn ${sel ? 'selected' : ''}" data-opt="${optNum}">
-                    <span class="option-num">${optNum}</span>
-                    <span>${esc(opt)}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-
-            <div style="display:flex;justify-content:space-between;margin-top:20px">
-              <button class="btn" id="exam-prev" ${currentIndex === 0 ? 'disabled' : ''}>← Câu trước</button>
-              <button class="btn btn-primary" id="exam-next">
-                ${currentIndex === examQs.length - 1 ? 'Nộp bài' : 'Câu tiếp →'}
-              </button>
-            </div>
+            <button class="btn btn-sm ${isFlagged ? 'btn-ocher' : ''}" id="exam-flag-btn">
+              ${ICONS.flag} ${isFlagged ? 'Đã gắn cờ (F)' : 'Gắn cờ (F)'}
+            </button>
           </div>
 
-          <div class="card" style="padding:14px">
-            <div class="stat-label" style="margin-bottom:10px">Danh sách câu hỏi</div>
-            <div class="palette-grid">
-              ${examQs.map((_, idx) => {
-                const cls = [
-                  idx === currentIndex ? 'current' : '',
-                  answers[idx] ? 'answered' : '',
-                  flags.has(idx) ? 'flagged' : ''
-                ].join(' ');
-                return `<button class="palette-dot ${cls}" data-jump="${idx}">${idx + 1}</button>`;
-              }).join('')}
+          ${q.audio_track ? `
+            <div style="margin-bottom:14px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-subtle);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span class="pill pill-indigo">${ICONS.audio} Audio câu ${currentIndex + 1}</span>
+              ${audioLocked
+                ? `<span style="font-size:13px;color:var(--vermilion);font-weight:600">CBT Real Mode: Audio đã phát 1 lần (đã khóa nghe lại).</span>`
+                : `<audio id="cbt-audio" controls style="flex:1;min-width:220px;height:34px" src="${esc(resolveAudioUrl(q.audio_track))}"></audio>`
+              }
             </div>
+          ` : ''}
+
+          ${q.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(q.passage)}</div>` : ''}
+          <div class="jp-prompt">${esc(q.question)}</div>
+
+          <div class="option-list">
+            ${(q.options || []).map((opt, idx) => {
+              const optNum = idx + 1;
+              const sel = answers[currentIndex] === optNum;
+              const isStruck = qStruck.has(optNum);
+              return `
+                <button class="option-btn ${sel ? 'selected' : ''}" data-opt="${optNum}" style="${isStruck ? 'text-decoration:line-through;opacity:0.45' : ''}">
+                  <span class="option-num">${optNum}</span>
+                  <span>${esc(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:20px">
+            <button class="btn" id="exam-prev" ${currentIndex === 0 ? 'disabled' : ''}>← Câu trước</button>
+            <button class="btn btn-primary" id="exam-next">
+              ${currentIndex === examQs.length - 1 ? 'Nộp bài' : 'Câu tiếp →'}
+            </button>
           </div>
         </div>
+
+        ${drawerOpen ? `
+          <div id="exam-drawer-backdrop" style="position:fixed;inset:0;z-index:60;background:rgba(20,19,17,0.45);display:flex;justify-content:flex-end">
+            <div style="width:320px;max-width:90vw;background:var(--surface);height:100%;padding:20px;overflow-y:auto;border-left:1px solid var(--border-strong)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+                <strong style="font-family:var(--font-serif)">Điều hướng câu hỏi</strong>
+                <button class="btn btn-sm" id="exam-drawer-close">Đóng</button>
+              </div>
+              <div class="palette-grid">
+                ${examQs.map((_, idx) => {
+                  const cls = [idx === currentIndex ? 'current' : '', answers[idx] ? 'answered' : '', flags.has(idx) ? 'flagged' : ''].join(' ');
+                  return `<button class="palette-dot ${cls}" data-jump="${idx}">${idx + 1}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        ` : ''}
       `;
 
+      const cbtAudio = container.querySelector('#cbt-audio');
+      if (cbtAudio && cbtRealMode) {
+        cbtAudio.addEventListener('ended', () => {
+          audioPlayedOnce.add(currentIndex);
+          draw();
+        });
+      }
+
       container.querySelectorAll('[data-opt]').forEach(btn => {
+        const n = Number(btn.dataset.opt);
         btn.addEventListener('click', () => {
-          answers[currentIndex] = Number(btn.dataset.opt);
+          answers[currentIndex] = n;
+          draw();
+        });
+        btn.addEventListener('contextmenu', e => {
+          e.preventDefault();
+          if (!struck[currentIndex]) struck[currentIndex] = new Set();
+          if (struck[currentIndex].has(n)) struck[currentIndex].delete(n);
+          else struck[currentIndex].add(n);
           draw();
         });
       });
 
       container.querySelector('#exam-flag-btn').addEventListener('click', () => {
-        if (flags.has(currentIndex)) flags.delete(currentIndex);
-        else flags.add(currentIndex);
+        if (flags.has(currentIndex)) flags.delete(currentIndex); else flags.add(currentIndex);
         draw();
       });
-
-      container.querySelector('#exam-prev').addEventListener('click', () => {
-        if (currentIndex > 0) { currentIndex--; draw(); }
-      });
-
+      container.querySelector('#exam-drawer-btn').addEventListener('click', () => { drawerOpen = true; draw(); });
+      container.querySelector('#exam-drawer-close')?.addEventListener('click', () => { drawerOpen = false; draw(); });
+      container.querySelector('#exam-drawer-backdrop')?.addEventListener('click', e => { if (e.target.id === 'exam-drawer-backdrop') { drawerOpen = false; draw(); } });
+      container.querySelector('#exam-prev').addEventListener('click', () => { if (currentIndex > 0) { currentIndex--; draw(); } });
       container.querySelector('#exam-next').addEventListener('click', () => {
         if (currentIndex < examQs.length - 1) { currentIndex++; draw(); }
-        else if (confirm('Bạn muốn nộp bài ngay bây giờ?')) submitExam();
+        else if (confirm('Nộp bài ngay bây giờ?')) submitExam();
       });
-
       container.querySelector('#exam-submit-btn').addEventListener('click', () => {
         if (confirm(`Nộp bài ngay? (Đã làm ${answeredCount}/${examQs.length} câu)`)) submitExam();
       });
-
       container.querySelectorAll('[data-jump]').forEach(b => {
-        b.addEventListener('click', () => { currentIndex = Number(b.dataset.jump); draw(); });
+        b.addEventListener('click', () => { currentIndex = Number(b.dataset.jump); drawerOpen = false; draw(); });
       });
       return;
     }
 
-    // Result Phase
+    // Result Phase with Pillar Breakdown & >90s Dokkai Time Telemetry
     const latest = store.getState().examHistory[0];
+    const pb = pillarBreakdown || latest?.pillarBreakdown || {};
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">Kết quả: ${esc(modeLabel)}</h1>
-          <p class="page-desc">Các câu làm sai đã được tự động thêm vào Mistake Bank.</p>
+          <h1 class="page-title">Phân tích Kết quả CBT: ${esc(modeLabel)}</h1>
+          <p class="page-desc">Tất cả câu sai đã được tự động đẩy vào hàng đợi SRS SM-2.</p>
         </div>
         <button class="btn btn-primary" id="exam-again">Làm đề khác</button>
       </div>
 
-      <div class="grid-3" style="margin-bottom:20px">
+      <div class="grid-4" style="margin-bottom:18px">
         <div class="stat-card">
           <div class="stat-label">Điểm ước tính BJT</div>
           <div class="stat-value">${latest?.estimatedScore || 0} / 800</div>
-          <div class="stat-sub">Mục tiêu J1: 530+ • J1+: 600+</div>
+          <div class="stat-sub">J1: 530+ • J1+: 600+</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Xếp hạng ước tính</div>
+          <div class="stat-label">Band điểm</div>
           <div class="stat-value" style="color:var(--matcha)">${latest?.level || '—'}</div>
-          <div class="stat-sub">Số câu đúng: ${latest?.correct || 0}/${latest?.total || 0}</div>
+          <div class="stat-sub">Đúng ${latest?.correct || 0}/${latest?.total || 0} câu</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Thời gian làm bài</div>
           <div class="stat-value">${formatTime(latest?.durationSec || 0)}</div>
-          <div class="stat-sub">Trung bình ${Math.round((latest?.durationSec || 0) / Math.max(examQs.length, 1))}s / câu</div>
+          <div class="stat-sub">TB ${Math.round((latest?.durationSec || 0) / Math.max(examQs.length, 1))}s / câu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cảnh báo Dokkai > 90s</div>
+          <div class="stat-value" style="color:${slowDokkai.length ? 'var(--ocher)' : 'var(--matcha)'}">${slowDokkai.length}</div>
+          <div class="stat-sub">Câu cần tăng tốc độ đọc</div>
         </div>
       </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <div class="stat-label" style="margin-bottom:10px">Tỷ lệ chính xác theo từng kỹ năng</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${Object.entries(pb).map(([pil, stat]) => {
+            const pct = stat.total ? Math.round((stat.correct / stat.total) * 100) : 0;
+            return `
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+                  <strong>${esc(pil)}</strong>
+                  <span class="tabular">${stat.correct}/${stat.total} (${pct}%)</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      ${slowDokkai.length ? `
+        <div class="card" style="margin-bottom:18px;border-left:3px solid var(--ocher)">
+          <div class="stat-label" style="color:var(--ocher);margin-bottom:6px">Các câu Đọc hiểu tốn > 90 giây</div>
+          ${slowDokkai.map(s => `<div style="font-size:13px;margin-bottom:4px"><b>Câu ${s.idx} (${s.spent}s):</b> ${esc(s.question.slice(0, 90))}…</div>`).join('')}
+        </div>
+      ` : ''}
 
       <div style="display:flex;flex-direction:column;gap:12px">
         ${examQs.map((q, idx) => {
           const chosen = answers[idx];
           const ok = Number(chosen) === Number(q.answer);
+          const spent = timeSpent[idx] || 0;
           return `
-            <div class="card" style="border-left:4px solid ${ok ? 'var(--matcha)' : 'var(--vermilion)'}">
-              <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <div class="card" style="border-left:3px solid ${ok ? 'var(--matcha)' : 'var(--vermilion)'}">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
                 <span class="pill ${ok ? 'pill-matcha' : 'pill-vermilion'}">Câu ${idx + 1} • ${ok ? 'Đúng' : 'Sai'}</span>
-                <span style="font-size:13px;color:var(--muted)">Chọn: ${chosen || 'Bỏ trống'} | Đáp án: ${q.answer}</span>
+                <span class="tabular" style="font-size:12.5px;color:var(--muted)">Thời gian: ${spent}s | Chọn: ${chosen || '—'} | Đáp án: ${q.answer}</span>
               </div>
               <div class="jp-text" style="font-weight:600;margin-bottom:8px">${esc(q.question)}</div>
               <div class="explanation-box">
-                <b>Đáp án ${q.answer}: ${esc(q.answer_text || q.options[q.answer - 1])}</b><br>
+                <b>Đáp án ${q.answer}: ${esc(q.answer_text || (q.options || [])[q.answer - 1])}</b><br>
                 ${esc(q.explanation || '')}
               </div>
             </div>
@@ -307,12 +483,17 @@ export function renderExam(container, data) {
       </div>
     `;
 
-    container.querySelector('#exam-again').addEventListener('click', () => {
-      phase = 'setup';
-      draw();
-    });
+    container.querySelector('#exam-again').addEventListener('click', () => { phase = 'setup'; draw(); });
   }
 
-  draw();
-  return () => stopTimer();
+  if (params.autoSprint) {
+    startExam('04_dokkai', 15, 20, 'Daily Dokkai Sprint (15 câu / 20p)');
+  } else {
+    draw();
+  }
+
+  return () => {
+    stopTimer();
+    document.removeEventListener('keydown', onKey);
+  };
 }

@@ -2,12 +2,14 @@
 import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
+import { attachSelectionPopover } from '../core/selectionPopover.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-export function renderDokkai(container, data) {
+export function renderDokkai(container, data, openOmniSearch) {
+  const detachPop = attachSelectionPopover(container, openOmniSearch, 'Dokkai Quyển Vàng');
   let activeSection = 'all';
   let filterMode = 'all'; // all | unanswered | wrong | flagged
   let search = '';
@@ -243,4 +245,5 @@ export function renderDokkai(container, data) {
   }
 
   draw();
+  return () => detachPop();
 }

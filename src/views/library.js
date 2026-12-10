@@ -3,12 +3,14 @@ import { ICONS } from '../core/icons.js';
 import { loadBookByEntry } from '../core/dataLoader.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { store, renderSkeleton, showToast } from '../core/store.js';
+import { attachSelectionPopover } from '../core/selectionPopover.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-export function renderLibrary(container, data, params = {}) {
+export function renderLibrary(container, data, params = {}, openOmniSearch) {
+  const detachPop = attachSelectionPopover(container, openOmniSearch, 'Smart Reader');
   const readerBooks = (data.manifest?.datasets || []).filter(b =>
     !['01_phone', '02_email', '03_keigo_guide', '04_dokkai_yellow'].includes(b.id)
   );
@@ -120,4 +122,5 @@ export function renderLibrary(container, data, params = {}) {
   }
 
   openBook(selectedId);
+  return () => detachPop();
 }
