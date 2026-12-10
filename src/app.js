@@ -22,12 +22,12 @@ let activeCleanup = null;
 let omni = null;
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', group: 'study' },
-  { id: 'practice', label: 'Luyện Bài Tập', icon: 'check', group: 'study' },
-  { id: 'listening', label: 'Luyện Nghe', icon: 'audio', group: 'study' },
-  { id: 'exam', label: 'Thi Thử CBT', icon: 'exam', group: 'study' },
-  { id: 'mistakes', label: 'Ôn Sai (SRS)', icon: 'mistake', group: 'study' },
-  { id: 'references', label: 'Thư viện 15 Sách', icon: 'dokkai', group: 'library' }
+  { id: 'dashboard', label: 'ホーム', icon: 'dashboard', group: 'study' },
+  { id: 'practice', label: '問題演習', icon: 'check', group: 'study' },
+  { id: 'listening', label: '聴解・シャドーイング', icon: 'audio', group: 'study' },
+  { id: 'exam', label: '模擬試験 (CBT)', icon: 'exam', group: 'study' },
+  { id: 'mistakes', label: '弱点復習', icon: 'mistake', group: 'study' },
+  { id: 'references', label: '参考書籍 (15冊)', icon: 'dokkai', group: 'library' }
 ];
 
 function applyPreferences() {
@@ -81,16 +81,16 @@ function renderSidebar() {
 
   const sb = document.getElementById('sidebar');
   sb.innerHTML = `
-    ${renderGroup('Luyện thi BJT', 'study')}
-    ${renderGroup('Tài liệu', 'library')}
+    ${renderGroup('BJT学習', 'study')}
+    ${renderGroup('教材ライブラリ', 'library')}
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border)">
-      <div class="nav-group-label">Sao lưu tiến độ</div>
+      <div class="nav-group-label">データ管理</div>
       <div class="nav-list">
-        <button class="nav-item" id="sb-export-backup" title="Xuất Backup JSON">
-          <span class="nav-item-main">${ICONS.download} <span class="nav-label">Export Backup</span></span>
+        <button class="nav-item" id="sb-export-backup" title="バックアップ出力 (JSON)">
+          <span class="nav-item-main">${ICONS.download} <span class="nav-label">バックアップ出力</span></span>
         </button>
-        <button class="nav-item" id="sb-import-backup" title="Nhập Backup JSON">
-          <span class="nav-item-main">${ICONS.upload} <span class="nav-label">Import Backup</span></span>
+        <button class="nav-item" id="sb-import-backup" title="バックアップ読込 (JSON)">
+          <span class="nav-item-main">${ICONS.upload} <span class="nav-label">バックアップ読込</span></span>
         </button>
       </div>
     </div>
@@ -112,12 +112,12 @@ function renderSidebar() {
     closeDrawer();
   });
 
-  // Mobile 4-Tab Bottom Navigation (< 768px): Hôm nay / Luyện nghe / Đọc & Kính ngữ / Thi thử
+  // Mobile 4-Tab Bottom Navigation (< 768px)
   const mobileTabs = [
-    { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', match: ['dashboard', 'references', 'mistakes'] },
-    { id: 'listening', label: 'Luyện nghe', icon: 'audio', match: ['listening'] },
-    { id: 'dokkai', label: 'Đọc & Kính ngữ', icon: 'dokkai', match: ['dokkai', 'keigo', 'phone', 'email', 'library'] },
-    { id: 'exam', label: 'Thi thử', icon: 'exam', match: ['exam'] }
+    { id: 'dashboard', label: 'ホーム', icon: 'dashboard', match: ['dashboard', 'references', 'mistakes'] },
+    { id: 'listening', label: '聴解', icon: 'audio', match: ['listening'] },
+    { id: 'practice', label: '問題演習', icon: 'check', match: ['practice', 'dokkai', 'keigo', 'phone', 'email', 'library'] },
+    { id: 'exam', label: '模擬試験', icon: 'exam', match: ['exam'] }
   ];
   const bn = document.getElementById('bottom-nav');
   bn.innerHTML = mobileTabs.map(t => `
@@ -162,7 +162,7 @@ async function init() {
 
   document.getElementById('menu-btn').innerHTML = ICONS.menu;
   document.getElementById('sidebar-collapse-btn').innerHTML = ICONS.sidebar;
-  document.getElementById('omni-open-btn').innerHTML = `${ICONS.search} <span class="hide-mobile">Tìm (Ctrl+K)</span>`;
+  document.getElementById('omni-open-btn').innerHTML = `${ICONS.search} <span class="hide-mobile">検索 (Ctrl+K)</span>`;
 
   document.getElementById('menu-btn').addEventListener('click', () => {
     document.getElementById('sidebar').classList.toggle('open');

@@ -56,19 +56,19 @@ export function renderMistakes(container, _data, navigate, params = {}) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">Mistake Bank & SRS SM-2</h1>
-          <p class="page-desc">Lặp lại ngắt quãng SM-2 chuẩn Anki (phím Space lật đáp án, 1–4 chấm mức độ nhớ) & xuất CSV.</p>
+          <h1 class="page-title">弱点復習・ブックマーク</h1>
+          <p class="page-desc">間違えた問題を自動で復習出題（Spaceで解答表示、1〜4キーで記憶度を記録）• Anki用CSV出力対応。</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" id="mb-export-mistakes">${ICONS.download} Xuất Mistake (.csv)</button>
-          <button class="btn" id="mb-export-bm">${ICONS.download} Xuất Bookmarks (.csv)</button>
+          <button class="btn btn-primary" id="mb-export-mistakes">${ICONS.download} 弱点問題CSV</button>
+          <button class="btn" id="mb-export-bm">${ICONS.download} ブックマークCSV</button>
         </div>
       </div>
 
       <div class="tab-bar">
-        <button class="tab-btn ${tab === 'srs' ? 'active' : ''}" data-tab="srs">Đến hạn hôm nay (${due.length})</button>
-        <button class="tab-btn ${tab === 'mistakes' ? 'active' : ''}" data-tab="mistakes">Tất cả câu sai (${mistakes.length})</button>
-        <button class="tab-btn ${tab === 'bookmarks' ? 'active' : ''}" data-tab="bookmarks">Bookmarks (${bookmarks.length})</button>
+        <button class="tab-btn ${tab === 'srs' ? 'active' : ''}" data-tab="srs">本日の復習 (${due.length})</button>
+        <button class="tab-btn ${tab === 'mistakes' ? 'active' : ''}" data-tab="mistakes">間違えた問題一覧 (${mistakes.length})</button>
+        <button class="tab-btn ${tab === 'bookmarks' ? 'active' : ''}" data-tab="bookmarks">ブックマーク (${bookmarks.length})</button>
       </div>
 
       ${tab === 'srs' ? `

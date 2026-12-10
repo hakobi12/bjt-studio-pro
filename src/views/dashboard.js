@@ -112,29 +112,31 @@ export function renderDashboard(container, data, navigate, openSearch) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-title">Bàn làm việc buổi sáng — Lộ trình J1–J1+</h1>
-        <p class="page-desc">${totalBooks} đầu sách chuẩn BJT • ${totalAudio} track audio • 339 câu MCQ & 53 thẻ Kính ngữ.</p>
+        <h1 class="page-title">学習ダッシュボード — J1・J1+対策</h1>
+        <p class="page-desc">全${totalBooks}冊の教材 • 音声${totalAudio}トラック • 演習問題400問（目標：530〜800点）</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="dash-omni-btn">${ICONS.search} Lệnh / Tra cứu (Ctrl+K)</button>
-        <button class="btn btn-primary" id="dash-start-exam">${ICONS.exam} Thi thử CBT</button>
+        <button class="btn" id="dash-omni-btn">${ICONS.search} 横断検索 (Ctrl+K)</button>
+        <button class="btn btn-primary" id="dash-start-exam">${ICONS.exam} 模擬試験 (CBT)</button>
       </div>
     </div>
 
     <!-- 3 Morning Desk Core Blocks -->
     <div class="grid-3" style="margin-bottom:20px">
-      <!-- (a) SRS Due Today -->
+      <!-- (a) Review Queue Today -->
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-left:3px solid ${dueSrs.length ? 'var(--vermilion)' : 'var(--matcha)'}">
         <div>
-          <div class="stat-label">Hàng đợi SRS SM-2 hôm nay</div>
-          <div class="stat-value" style="font-size:32px;color:${dueSrs.length ? 'var(--vermilion)' : 'var(--matcha)'}">${dueSrs.length} <span style="font-size:14px;font-weight:500;color:var(--muted)">thẻ đến hạn</span></div>
+          <div class="stat-label">本日の復習問題</div>
+          <div class="stat-value" style="font-size:32px;color:${dueSrs.length ? 'var(--vermilion)' : 'var(--matcha)'}">${dueSrs.length} <span style="font-size:14px;font-weight:500;color:var(--muted)">問</span></div>
           <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">
-            ${dueSrs.length ? 'Ôn ngay bằng phím 1–4 để khóa chặt các bẫy kính ngữ & đọc hiểu vừa sai.' : 'Đã dọn sạch hàng đợi SRS hôm nay! Hãy làm thêm Daily Sprint.'}
+            ${dueSrs.length
+              ? '間違えた問題やブックマークを、忘れやすいタイミングで再出題します。'
+              : '本日の復習は完了しています。新しい問題演習やスピード演習を進めましょう。'}
           </p>
         </div>
         <div style="display:flex;gap:8px">
-          <button class="btn btn-vermilion" style="flex:1" id="dash-open-srs">${ICONS.mistake} Ôn SRS ngay</button>
-          <button class="btn" id="dash-export-anki" title="Xuất Anki CSV">${ICONS.download}</button>
+          <button class="btn btn-vermilion" style="flex:1" id="dash-open-srs">${ICONS.mistake} 復習を始める</button>
+          <button class="btn" id="dash-export-anki" title="Anki CSV出力">${ICONS.download}</button>
         </div>
       </div>
 
@@ -142,29 +144,29 @@ export function renderDashboard(container, data, navigate, openSearch) {
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-            <span class="stat-label">Ngày thi & Chuỗi 90 ngày</span>
-            <span class="pill pill-matcha">Streak ${heatmap.streak} ngày</span>
+            <span class="stat-label">試験日・90日学習記録</span>
+            <span class="pill pill-matcha">連続 ${heatmap.streak}日</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
             <input type="date" id="dash-exam-date" class="search-input" value="${esc(st.examDate || '')}" style="flex:1;min-width:120px;padding:5px 8px;font-size:12.5px">
-            <input type="number" id="dash-target-score" class="search-input tabular" min="400" max="800" step="10" value="${st.targetScore || 600}" style="width:76px;flex:0 0 76px;padding:5px 8px;font-size:12.5px" title="Điểm mục tiêu">
+            <input type="number" id="dash-target-score" class="search-input tabular" min="400" max="800" step="10" value="${st.targetScore || 600}" style="width:76px;flex:0 0 76px;padding:5px 8px;font-size:12.5px" title="目標スコア">
           </div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:8px" class="tabular">
-            ${daysLeft !== null ? `Còn <b>${daysLeft} ngày</b> tới kỳ thi • Mục tiêu <b>${st.targetScore || 600}/800</b>` : `Chọn ngày thi để đếm ngược • Mục tiêu <b>${st.targetScore || 600}/800</b>`}
+            ${daysLeft !== null ? `試験まであと <b>${daysLeft}日</b> • 目標 <b>${st.targetScore || 600}/800点</b>` : `試験日を設定してください • 目標 <b>${st.targetScore || 600}/800点</b>`}
           </div>
           ${heatmap.svg}
         </div>
-        <button class="btn btn-primary" style="width:100%" id="dash-daily-sprint">${ICONS.exam} Daily Sprint 15 câu (20 phút)</button>
+        <button class="btn btn-primary" style="width:100%" id="dash-daily-sprint">${ICONS.exam} 15問スピード演習 (20分)</button>
       </div>
 
       <!-- (c) 5-Pillar BJT Radar + Band Estimate -->
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="stat-label">Radar 5 Trụ Cột BJT</span>
-          <span class="pill pill-indigo">Ước tính ${radar.estBand} (~${radar.estScore}đ)</span>
+          <span class="stat-label">5分野スキル分析</span>
+          <span class="pill pill-indigo">予測 ${radar.estBand} (約${radar.estScore}点)</span>
         </div>
         ${radar.svg}
-        <div style="text-align:center;font-size:12px;color:var(--muted)">Cập nhật tự động qua mỗi phiên luyện Đọc, Nghe & CBT.</div>
+        <div style="text-align:center;font-size:12px;color:var(--muted)">演習・模擬試験の結果に応じて自動更新されます。</div>
       </div>
     </div>
 
