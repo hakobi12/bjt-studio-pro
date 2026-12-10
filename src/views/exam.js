@@ -111,12 +111,20 @@ export function renderExam(container, data, params = {}) {
       const q01 = await loadQuizById(data.manifest, '01_phone_quiz');
       return (q01?.questions || []).map(q => ({ ...q, qKey: q.id }));
     }
-    // Combined 80Q multi-skill bank (Part 1 + Part 2 + Part 3)
-    const q11 = await loadQuizById(data.manifest, '11_practice_quiz');
+    // Combined 80Q multi-skill bank (Part 1 + Part 2 + Part 3 including Book 04, 09, 11)
+    if (sourceId === '09_mock') {
+      const q09 = await loadQuizById(data.manifest, '09_mock_quiz');
+      return (q09?.questions || []).map(q => ({ ...q, qKey: q.id }));
+    }
+    const [q11, q09] = await Promise.all([
+      loadQuizById(data.manifest, '11_practice_quiz'),
+      loadQuizById(data.manifest, '09_mock_quiz')
+    ]);
     const p11 = (q11?.questions || []).map(q => ({ ...q, qKey: q.id }));
+    const p09 = (q09?.questions || []).map(q => ({ ...q, qKey: q.id }));
     const p1 = p11.filter(q => stageForQuestion(q) === '第1部 聴解');
     const p2 = p11.filter(q => stageForQuestion(q) === '第2部 聴読解');
-    const p3 = [...dokkaiPool, ...p11.filter(q => stageForQuestion(q) === '第3部 読解')];
+    const p3 = [...dokkaiPool, ...p09, ...p11.filter(q => stageForQuestion(q) === '第3部 読解')];
     return [...p1.slice(0, 25), ...p2.slice(0, 15), ...shuffle(p3).slice(0, 40)];
   }
 
@@ -311,6 +319,12 @@ export function renderExam(container, data, params = {}) {
                 ? `<span style="font-size:13px;color:var(--vermilion);font-weight:600">CBT Real Mode: Audio đã phát 1 lần (đã khóa nghe lại).</span>`
                 : `<audio id="cbt-audio" controls style="flex:1;min-width:220px;height:34px" src="${esc(resolveAudioUrl(q.audio_track))}"></audio>`
               }
+            </div>
+          ` : ''}
+
+          ${q.image_url ? `
+            <div style="margin-bottom:14px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;padding:8px;text-align:center">
+              <img src="${esc(resolveAudioUrl(q.image_url))}" alt="Hình minh họa / Biểu đồ đề thi" style="max-width:100%;max-height:400px;object-fit:contain">
             </div>
           ` : ''}
 

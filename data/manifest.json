@@ -184,9 +184,9 @@
       "category": "advanced",
       "pillar": "Hội thoại & Văn hóa doanh nghiệp nâng cao",
       "level": "J2–J1+",
-      "stats": "155 trang • Cần re-OCR từ ảnh scan (đã lọc watermark)",
+      "stats": "152 trang • 8 Phần (Re-OCR ảnh sạch)",
       "audio_tracks": 0,
-      "status": "needs_reocr"
+      "status": "complete"
     }
   ],
   "quizzes": [
@@ -224,11 +224,11 @@
       "id": "09_mock_quiz",
       "book_id": "09_bjt_official_mock",
       "file": "data/quizzes/09_mock_quiz.json",
-      "title": "BJT公式模擬テスト＆ガイド — Audio Bank",
+      "title": "BJT公式模擬テスト＆ガイド — Đọc hiểu (34 câu Vision)",
       "type": "mcq",
       "pillar": "Đề thi thử chính thức & Audio",
-      "total_items": 0,
-      "status": "needs_vision_ocr_for_mcq"
+      "total_items": 34,
+      "status": "complete"
     },
     {
       "id": "10_choukai_quiz",
