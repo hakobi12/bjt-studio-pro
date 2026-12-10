@@ -1,80 +1,96 @@
 /* ==========================================================================
-   BJT Studio Pro — Washi Editorial 2.0 Design Tokens (和紙・藍・朱・抹茶・黄土)
-   8pt Spacing Grid • 1px Hairline Surface Hierarchy • Tabular Numerals
+   BJT Studio Pro — Washi Editorial 2.5 Pro Design System
+   Warm Rice Paper • Deep Indigo Hero • Subtle Tactile Elevation • 8pt Grid
    ========================================================================== */
 
 :root,
 [data-theme="light"] {
-  --bg: #F9F8F6;
-  --bg-subtle: #F2EFE9;
+  --bg: #F7F5F0;
+  --bg-sidebar: #F2EFE8;
+  --bg-subtle: #EFECE4;
   --surface: #FFFFFF;
   --surface-elevated: #FFFDF9;
-  --ink: #1C1917;
+  --ink: #1A1816;
   --ink-2: #44403C;
-  --muted: #78716C;
+  --muted: #756E66;
 
-  /* Brand & Semantic Exam Palette */
   --indigo: #1E3A5F;
-  --indigo-soft: rgba(30, 58, 95, 0.07);
+  --indigo-deep: #152A47;
+  --indigo-soft: rgba(30, 58, 95, 0.08);
   --indigo-border: rgba(30, 58, 95, 0.24);
+
   --vermilion: #B83822;
-  --vermilion-soft: rgba(184, 56, 34, 0.08);
+  --vermilion-soft: rgba(184, 56, 34, 0.09);
   --vermilion-border: rgba(184, 56, 34, 0.28);
+
   --matcha: #2D6A4F;
-  --matcha-soft: rgba(45, 106, 79, 0.09);
+  --matcha-soft: rgba(45, 106, 79, 0.1);
   --matcha-border: rgba(45, 106, 79, 0.28);
+
   --ocher: #B07D2B;
-  --ocher-soft: rgba(176, 125, 43, 0.11);
-  --ocher-border: rgba(176, 125, 43, 0.32);
+  --ocher-soft: rgba(176, 125, 43, 0.12);
+  --ocher-border: rgba(176, 125, 43, 0.34);
   --gold: var(--ocher);
   --gold-soft: var(--ocher-soft);
 
-  /* 1px Hairline Surface Borders (No generic drop shadows) */
-  --border: #E5E0D5;
-  --border-strong: #CFC6B4;
-  --skeleton-base: #ECE7DD;
-  --skeleton-shine: #F7F4EE;
+  --border: #E4DEC9;
+  --border-strong: #CEC5B0;
+  --skeleton-base: #EAE4D8;
+  --skeleton-shine: #F7F4EC;
+
+  --shadow-card: 0 1px 2px rgba(26, 24, 22, 0.04), 0 4px 12px rgba(26, 24, 22, 0.03);
+  --shadow-hover: 0 4px 16px rgba(30, 58, 95, 0.09), 0 1px 3px rgba(26, 24, 22, 0.05);
+  --shadow-hero: 0 10px 28px rgba(21, 42, 71, 0.18);
+  --topbar-bg: rgba(255, 253, 249, 0.88);
 }
 
 [data-theme="dark"] {
-  --bg: #141311;
-  --bg-subtle: #1B1916;
-  --surface: #1F1D1A;
-  --surface-elevated: #26231F;
-  --ink: #F3EFE6;
+  --bg: #121110;
+  --bg-sidebar: #171614;
+  --bg-subtle: #1D1B18;
+  --surface: #1B1917;
+  --surface-elevated: #23201D;
+  --ink: #F4F0E8;
   --ink-2: #D6D0C4;
-  --muted: #A8A29E;
+  --muted: #9E978F;
 
-  --indigo: #73A5DC;
-  --indigo-soft: rgba(115, 165, 220, 0.12);
-  --indigo-border: rgba(115, 165, 220, 0.32);
-  --vermilion: #E0634B;
-  --vermilion-soft: rgba(224, 99, 75, 0.14);
-  --vermilion-border: rgba(224, 99, 75, 0.34);
-  --matcha: #52B788;
-  --matcha-soft: rgba(82, 183, 136, 0.14);
-  --matcha-border: rgba(82, 183, 136, 0.34);
-  --ocher: #D9A441;
-  --ocher-soft: rgba(217, 164, 65, 0.15);
-  --ocher-border: rgba(217, 164, 65, 0.36);
+  --indigo: #78A9E2;
+  --indigo-deep: #162B47;
+  --indigo-soft: rgba(120, 169, 226, 0.13);
+  --indigo-border: rgba(120, 169, 226, 0.32);
+
+  --vermilion: #E56A53;
+  --vermilion-soft: rgba(229, 106, 83, 0.15);
+  --vermilion-border: rgba(229, 106, 83, 0.34);
+
+  --matcha: #57BD8F;
+  --matcha-soft: rgba(87, 189, 143, 0.14);
+  --matcha-border: rgba(87, 189, 143, 0.34);
+
+  --ocher: #E0AE4E;
+  --ocher-soft: rgba(224, 174, 78, 0.15);
+  --ocher-border: rgba(224, 174, 78, 0.36);
   --gold: var(--ocher);
   --gold-soft: var(--ocher-soft);
 
-  --border: #2E2B26;
-  --border-strong: #433E36;
-  --skeleton-base: #25221E;
-  --skeleton-shine: #2F2B26;
+  --border: #2C2924;
+  --border-strong: #413C35;
+  --skeleton-base: #23201C;
+  --skeleton-shine: #2D2924;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.42);
+  --shadow-hero: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --topbar-bg: rgba(23, 22, 20, 0.88);
 }
 
 :root {
-  /* Typography */
   --font-serif: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
   --font-sans: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
   --font-jp: 'Shippori Mincho', 'Noto Serif JP', 'Noto Sans JP', serif;
   --font-jp-ui: 'Noto Sans JP', 'Inter', sans-serif;
   --font-scale: 1;
 
-  /* 8pt Spacing Grid */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 16px;
@@ -82,12 +98,12 @@
   --sp-5: 32px;
   --sp-6: 48px;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 
-  --topbar-h: 56px;
-  --sidebar-w: 256px;
+  --topbar-h: 58px;
+  --sidebar-w: 244px;
   --sidebar-collapsed-w: 64px;
   --bottom-nav-h: 60px;
 }
@@ -112,6 +128,22 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* Refined Slim Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
 
 button, input, select, textarea {

@@ -118,22 +118,147 @@
   font-size: 12px;
 }
 
-/* Hairline Surface Cards & Grids (Zero Blurry Shadows) */
+/* Tactile Editorial Cards & Grids */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: var(--sp-3);
+  box-shadow: var(--shadow-card);
 }
 
 .card-hover {
-  transition: border-color 0.14s ease, background 0.14s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
   cursor: pointer;
 }
 
 .card-hover:hover {
   border-color: var(--indigo);
-  background: var(--surface-elevated);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+/* Signature Deep-Indigo Editorial Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #1E3A5F 0%, #142843 60%, #1B3354 100%);
+  color: #F8F6F1;
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4) var(--sp-4);
+  margin-bottom: var(--sp-4);
+  box-shadow: var(--shadow-hero);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.hero-banner::after {
+  content: 'J1+';
+  position: absolute;
+  right: 24px;
+  bottom: -24px;
+  font-family: var(--font-serif);
+  font-size: 132px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #D9C498;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(248, 246, 241, 0.8);
+  max-width: 56ch;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-btn-light {
+  background: #FFFFFF;
+  color: #152A47;
+  border: 1px solid #FFFFFF;
+}
+
+.hero-btn-light:hover {
+  background: #F4F0E8;
+}
+
+.hero-btn-outline {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Numbered 4-Step Study Path Cards */
+.step-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.step-card:hover {
+  border-color: var(--indigo);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  border: 1px solid var(--indigo-border);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .grid-2 {
