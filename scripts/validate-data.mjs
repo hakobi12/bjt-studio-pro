@@ -73,6 +73,18 @@ if (manifest && Array.isArray(manifest.datasets)) {
       manifestByFile.set(path.basename(fullPath), ds);
     }
   }
+  if (Array.isArray(manifest.quizzes)) {
+    for (const qz of manifest.quizzes) {
+      if (!qz.id || !qz.file) {
+        errors.push(`[MANIFEST] Quiz entry missing id or file: ${JSON.stringify(qz)}`);
+        continue;
+      }
+      const qFull = path.join(ROOT, qz.file);
+      if (!fs.existsSync(qFull)) {
+        errors.push(`[MANIFEST] Missing quiz file referenced in manifest: ${qz.file}`);
+      }
+    }
+  }
 }
 
 // 3. Deep-validate all JSON files in data/
@@ -107,6 +119,12 @@ function scanObject(obj, fileLabel, isBjtExamFile) {
           const minOpts = isBjtExamFile ? 4 : 3;
           if (q.options.length < minOpts || q.options.length > 4) {
             errors.push(`[OPTIONS_COUNT] ${qTag}: expected ${minOpts}..4 options, got ${q.options.length}`);
+          }
+          if (q.audio_track) {
+            checkedAudioTracks++;
+            if (!AUDIO_PATH_RE.test(q.audio_track)) {
+              errors.push(`[AUDIO_FORMAT] ${qTag}: invalid audio_track "${q.audio_track}"`);
+            }
           }
           const ans = Number(q.answer);
           if (!Number.isInteger(ans) || ans < 1 || ans > q.options.length) {

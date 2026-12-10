@@ -2,6 +2,7 @@
 /tmp_downloads/
 /scripts/*
 !/scripts/validate-data.mjs
+!/scripts/build_quizzes.py
 /serve.py
 *.py
 *.ps1

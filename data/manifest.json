@@ -188,5 +188,67 @@
       "audio_tracks": 0,
       "status": "needs_reocr"
     }
+  ],
+  "quizzes": [
+    {
+      "id": "01_phone_quiz",
+      "book_id": "01_phone",
+      "file": "data/quizzes/01_phone_quiz.json",
+      "title": "電話応対 基礎編 — 35 Units 演習クイズ",
+      "type": "mcq",
+      "pillar": "Tác phong & Điện thoại",
+      "total_items": 166,
+      "status": "complete"
+    },
+    {
+      "id": "03_keigo_qa_quiz",
+      "book_id": "03_keigo_guide",
+      "file": "data/quizzes/03_keigo_qa_quiz.json",
+      "title": "敬語の指針 — 36 Tình huống Q&A Kính ngữ",
+      "type": "cards",
+      "pillar": "Kính ngữ chuẩn Quốc gia",
+      "total_items": 36,
+      "status": "complete"
+    },
+    {
+      "id": "05_06_keigo_manner_quiz",
+      "book_id": "05_keigo_training",
+      "file": "data/quizzes/05_06_keigo_manner_quiz.json",
+      "title": "敬語トレーニング & ビジネスマナー — Drill Cards",
+      "type": "cards",
+      "pillar": "Kính ngữ & Tác phong",
+      "total_items": 17,
+      "status": "complete"
+    },
+    {
+      "id": "09_mock_quiz",
+      "book_id": "09_bjt_official_mock",
+      "file": "data/quizzes/09_mock_quiz.json",
+      "title": "BJT公式模擬テスト＆ガイド — Audio Bank",
+      "type": "mcq",
+      "pillar": "Đề thi thử chính thức & Audio",
+      "total_items": 0,
+      "status": "needs_vision_ocr_for_mcq"
+    },
+    {
+      "id": "10_choukai_quiz",
+      "book_id": "10_bjt_choukai_yellow",
+      "file": "data/quizzes/10_choukai_quiz.json",
+      "title": "BJT 聴解・聴読解 Quyển Vàng — Audio Bank",
+      "type": "mcq",
+      "pillar": "Nghe hiểu & Nghe-Đọc (Part 1 & 2)",
+      "total_items": 0,
+      "status": "needs_vision_ocr_for_charts_and_mcq"
+    },
+    {
+      "id": "11_practice_quiz",
+      "book_id": "11_bjt_practice_cd",
+      "file": "data/quizzes/11_practice_quiz.json",
+      "title": "BJT 体験テストと解説 — Đề thi thử đầy đủ kèm Audio",
+      "type": "mcq",
+      "pillar": "Nghe • Nghe-Đọc • Đọc (Part 1–3)",
+      "total_items": 83,
+      "status": "complete"
+    }
   ]
 }

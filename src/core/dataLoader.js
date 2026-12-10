@@ -54,6 +54,23 @@ export async function loadBookByEntry(entry) {
   return data;
 }
 
+export async function loadQuizById(manifest, quizId) {
+  const entry = (manifest?.quizzes || []).find(q => q.id === quizId);
+  if (!entry) return null;
+  return loadBookByEntry(entry);
+}
+
+export async function loadAllQuizzes(manifest) {
+  const entries = manifest?.quizzes || [];
+  const results = await Promise.all(
+    entries.map(async entry => ({
+      entry,
+      data: await loadBookByEntry(entry)
+    }))
+  );
+  return results.filter(r => r.data);
+}
+
 export async function loadAllBooksForSearch(manifest) {
   const datasets = manifest?.datasets || [];
   const results = await Promise.all(
