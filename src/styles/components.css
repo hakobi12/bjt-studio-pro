@@ -410,7 +410,7 @@
 
 @media (max-width: 900px) {
   .split-pane {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
   .split-pane-col {
     max-height: none;

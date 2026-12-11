@@ -26,14 +26,14 @@ export function renderKeigo(container, data) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">敬語の指針 (文化審議会答申)</h1>
-          <p class="page-desc">Tài liệu chuẩn Quốc gia Nhật Bản về 5 loại Kính ngữ & 36 câu hỏi Q&A xử lý tình huống BJT.</p>
+          <h1 class="page-title">Hướng dẫn Kính ngữ chuẩn (敬語の指針)</h1>
+          <p class="page-desc">Tài liệu chuẩn Bộ Văn hóa Nhật Bản về hệ thống 5 loại Kính ngữ và 36 tình huống xử lý thực tế trong BJT.</p>
         </div>
-        <button class="btn btn-sm btn-vermilion" id="keigo-reflex-btn">${ICONS.exam} Reflex Drill 60s</button>
+        <button class="btn btn-sm btn-vermilion" id="keigo-reflex-btn">${ICONS.exam} Luyện phản xạ 60 giây</button>
       </div>
 
       <div class="tab-bar">
-        <button class="tab-btn ${tab === 'qa' ? 'active' : ''}" data-tab="qa">36 Tình huống Q&A (${data.keigo.chapter3_qas.length})</button>
+        <button class="tab-btn ${tab === 'qa' ? 'active' : ''}" data-tab="qa">36 Tình huống hỏi đáp (${data.keigo.chapter3_qas.length})</button>
         <button class="tab-btn ${tab === 'system' ? 'active' : ''}" data-tab="system">Chương 2: Hệ thống 5 loại Kính ngữ</button>
         <button class="tab-btn ${tab === 'philosophy' ? 'active' : ''}" data-tab="philosophy">Chương 1: Triết lý Kính ngữ</button>
       </div>
@@ -62,20 +62,20 @@ export function renderKeigo(container, data) {
                 </div>
               </div>
             `;
-          }).join('') || `<div class="empty-state">Không tìm thấy Q&A phù hợp.</div>`}
+          }).join('') || `<div class="empty-state">Không tìm thấy tình huống phù hợp.</div>`}
         </div>
       ` : ''}
 
       ${tab === 'system' ? `
         <div class="card">
-          <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:20px">第2章 敬語の仕組み (5 loại Kính ngữ)</h2>
+          <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:20px">Chương 2: Hệ thống 5 loại Kính ngữ (第2章 敬語の仕組み)</h2>
           <div class="jp-text">${fmt(data.keigo.chapter2_5_types_system)}</div>
         </div>
       ` : ''}
 
       ${tab === 'philosophy' ? `
         <div class="card">
-          <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:20px">第1章 敬語についての考え方</h2>
+          <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:20px">Chương 1: Triết lý &amp; Cách dùng Kính ngữ (第1章 敬語についての考え方)</h2>
           <div class="jp-text">${fmt(data.keigo.chapter1_philosophy)}</div>
         </div>
       ` : ''}

@@ -213,78 +213,78 @@ export function renderExam(container, data, params = {}) {
       container.innerHTML = `
         <div class="page-header">
           <div>
-            <h1 class="page-title">模擬試験（CBT）</h1>
-            <p class="page-desc">Pearson VUE CBT形式を再現：3パート構成（聴解／聴読解／読解）、音声1回制限、右クリック消去線、フラグ（Fキー）、所要時間計測。</p>
+            <h1 class="page-title">Thi thử CBT Pearson VUE</h1>
+            <p class="page-desc">Mô phỏng phòng thi thật: 3 phần (Nghe hiểu / Nghe-Đọc / Đọc hiểu), khóa nghe 1 lần, chuột phải gạch trừ đáp án, phím F gắn cờ và đo thời gian từng câu.</p>
           </div>
           <label class="card" style="padding:8px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600">
             <input type="checkbox" id="cbt-mode-toggle" ${cbtRealMode ? 'checked' : ''}>
-            <span>CBT本番モード（音声1回制限）</span>
+            <span>Chế độ thi thật CBT (khóa nghe lại âm thanh)</span>
           </label>
         </div>
 
         <div class="card" style="margin-bottom:18px;border-left:3px solid var(--indigo)">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-            <h3 style="margin:0;font-family:var(--font-serif);font-size:17px">カスタム模試（3問から自由設定）</h3>
-            <span class="pill pill-indigo">時間に合わせて出題</span>
+            <h3 style="margin:0;font-family:var(--font-serif);font-size:17px">Tự chọn số câu làm bài (từ 3 câu bất kỳ)</h3>
+            <span class="pill pill-indigo">Linh hoạt theo quỹ thời gian</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
             <select id="custom-source" class="search-input" style="max-width:300px">
-              <option value="combined_80">総合模試（聴解＋聴読解＋読解）</option>
-              <option value="04_dokkai">読解 実力養成問題集（90問）</option>
-              <option value="11_practice">BJT 体験テスト 音声・図表付き（83問）</option>
-              <option value="09_mock">BJT 公式模擬テスト 読解 Part 3（34問）</option>
-              <option value="01_phone">電話応対 基礎編 35 Units（163問）</option>
+              <option value="combined_80">Đề tổng hợp đa kỹ năng (Part 1 + 2 + 3)</option>
+              <option value="04_dokkai">Đọc hiểu Quyển Vàng (90 câu)</option>
+              <option value="11_practice">Đề trải nghiệm BJT kèm âm thanh &amp; hình ảnh (83 câu)</option>
+              <option value="09_mock">Đề thi thử chính thức BJT — Đọc hiểu Part 3 (34 câu)</option>
+              <option value="01_phone">Đối ứng điện thoại — 35 Units (163 câu)</option>
             </select>
             <div style="display:flex;align-items:center;gap:6px">
-              <label for="custom-count" style="font-size:13px;font-weight:600">問題数：</label>
+              <label for="custom-count" style="font-size:13px;font-weight:600">Số câu:</label>
               <input id="custom-count" type="number" min="3" max="163" value="10" class="search-input tabular" style="width:78px;flex:0 0 78px">
             </div>
             <div style="display:flex;gap:4px;flex-wrap:wrap">
-              ${[3, 5, 10, 15, 30, 80].map(n => `<button class="btn btn-sm" data-preset-n="${n}">${n}問</button>`).join('')}
+              ${[3, 5, 10, 15, 30, 80].map(n => `<button class="btn btn-sm" data-preset-n="${n}">${n} câu</button>`).join('')}
             </div>
-            <button class="btn btn-primary" id="start-custom">${ICONS.exam} 試験開始</button>
+            <button class="btn btn-primary" id="start-custom">${ICONS.exam} Bắt đầu thi</button>
           </div>
         </div>
 
         <div class="grid-2" style="margin-bottom:16px">
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="pill pill-vermilion">本番形式</span>
+              <span class="pill pill-vermilion">Chuẩn thi thật</span>
               <span class="pill">Part 1 + 2 + 3</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">総合模擬試験 80問 / 120分</h3>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">聴解・聴読解（体験テスト）と読解（実力養成問題集・公式模試）を組み合わせた実戦模試。</p>
-            <button class="btn btn-vermilion" style="width:100%" id="start-combined">${ICONS.exam} 80問を開始（120分）</button>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Đề tổng hợp 80 câu / 120 phút</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Kết hợp đầy đủ 3 phần: Nghe hiểu, Nghe-Đọc (kèm âm thanh &amp; hình ảnh) và Đọc hiểu từ bộ sách chuẩn.</p>
+            <button class="btn btn-vermilion" style="width:100%" id="start-combined">${ICONS.exam} Bắt đầu 80 câu (120 phút)</button>
           </div>
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="pill pill-indigo">音声・図表付き</span>
-              <span class="pill pill-matcha">83問</span>
+              <span class="pill pill-indigo">Kèm âm thanh &amp; hình</span>
+              <span class="pill pill-matcha">83 câu</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">BJT 体験テスト（CD-1 & CD-2）</h3>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">聴解35問・聴読解13問・読解35問。写真・図表・社内文書を拡大確認しながら解答できます。</p>
-            <button class="btn btn-primary" style="width:100%" id="start-11">${ICONS.audio} 体験テストを開始（83問）</button>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Đề trải nghiệm BJT (CD-1 &amp; CD-2)</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Gồm 35 câu Nghe hiểu, 13 câu Nghe-Đọc và 35 câu Đọc hiểu có hình biểu đồ phóng to trực tiếp.</p>
+            <button class="btn btn-primary" style="width:100%" id="start-11">${ICONS.audio} Thi đề trải nghiệm (83 câu)</button>
           </div>
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="pill pill-indigo">読解スピード</span>
-              <span class="pill">90問から出題</span>
+              <span class="pill pill-indigo">Luyện tốc độ đọc</span>
+              <span class="pill">90 câu chọn lọc</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">読解スプリント（15問 / 20分）</h3>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">1問80秒ペースの速読演習。90秒超過の問題を自動でハイライトします。</p>
-            <button class="btn" style="width:100%" id="start-sprint">${ICONS.dokkai} 15問スプリント（20分）</button>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Luyện nhanh Đọc hiểu (15 câu / 20 phút)</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Rèn nhịp độ 80 giây/câu và tự động cảnh báo những câu tốn quá 90 giây.</p>
+            <button class="btn" style="width:100%" id="start-sprint">${ICONS.dokkai} Luyện nhanh 15 câu (20 phút)</button>
           </div>
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="pill pill-ocher">電話応対</span>
-              <span class="pill">163問</span>
+              <span class="pill pill-ocher">Phản xạ điện thoại</span>
+              <span class="pill">163 câu</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">電話応対 基礎編ドリル（30問 / 20分）</h3>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">ビジネス電話の語彙・敬語表現をテンポよく確認します。</p>
-            <button class="btn" style="width:100%" id="start-01">${ICONS.phone} 30問ドリル（20分）</button>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Kiểm tra Đối ứng điện thoại (30 câu / 20 phút)</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Kiểm tra phản xạ kính ngữ và từ vựng giao tiếp điện thoại doanh nghiệp.</p>
+            <button class="btn" style="width:100%" id="start-01">${ICONS.phone} Làm bài 30 câu (20 phút)</button>
           </div>
         </div>
       `;
@@ -359,8 +359,8 @@ export function renderExam(container, data, params = {}) {
 
           ${q.image_url ? `
             <div class="visual-frame" style="margin-bottom:14px">
-              <img data-zoomable data-caption="${esc(`問 ${currentIndex + 1}`)}" src="${esc(resolveAudioUrl(q.image_url))}" alt="試験図表">
-              <div class="visual-zoom-hint">${ICONS.search} クリックで拡大表示</div>
+              <img data-zoomable data-caption="${esc(`Câu ${currentIndex + 1}`)}" src="${esc(resolveAudioUrl(q.image_url))}" alt="Hình minh họa đề thi">
+              <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
             </div>
           ` : ''}
 
@@ -458,8 +458,8 @@ export function renderExam(container, data, params = {}) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">Phân tích Kết quả CBT: ${esc(modeLabel)}</h1>
-          <p class="page-desc">Tất cả câu sai đã được tự động đẩy vào hàng đợi SRS SM-2.</p>
+          <h1 class="page-title">Phân tích kết quả thi thử: ${esc(modeLabel)}</h1>
+          <p class="page-desc">Tất cả câu làm sai đã được tự động lưu vào mục Ôn câu sai để nhắc ôn lại.</p>
         </div>
         <button class="btn btn-primary" id="exam-again">Làm đề khác</button>
       </div>
@@ -481,7 +481,7 @@ export function renderExam(container, data, params = {}) {
           <div class="stat-sub">TB ${Math.round((latest?.durationSec || 0) / Math.max(examQs.length, 1))}s / câu</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Cảnh báo Dokkai > 90s</div>
+          <div class="stat-label">Cảnh báo Đọc hiểu > 90s</div>
           <div class="stat-value" style="color:${slowDokkai.length ? 'var(--ocher)' : 'var(--matcha)'}">${slowDokkai.length}</div>
           <div class="stat-sub">Câu cần tăng tốc độ đọc</div>
         </div>
@@ -538,7 +538,7 @@ export function renderExam(container, data, params = {}) {
   }
 
   if (params.autoSprint) {
-    startExam('04_dokkai', 15, 20, 'Daily Dokkai Sprint (15 câu / 20p)');
+    startExam('04_dokkai', 15, 20, 'Luyện nhanh Đọc hiểu (15 câu / 20 phút)');
   } else {
     draw();
   }

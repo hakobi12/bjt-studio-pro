@@ -51,10 +51,10 @@ export function renderEmail(container, data) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">ビジネスメールの書き方講座</h1>
-          <p class="page-desc">5 chương cấu trúc email thương mại (có mục lục từng mục) & 11 nhóm mẫu câu 慣用表現集.</p>
+          <h1 class="page-title">Hướng dẫn viết Email thương mại (ビジネスメールの書き方講座)</h1>
+          <p class="page-desc">5 chương bố cục email công sở có mục lục từng mục và 11 nhóm mẫu câu thông dụng.</p>
         </div>
-        <button class="btn btn-sm btn-vermilion" id="email-reflex-btn">${ICONS.exam} Reflex Drill 60s</button>
+        <button class="btn btn-sm btn-vermilion" id="email-reflex-btn">${ICONS.exam} Luyện phản xạ 60 giây</button>
       </div>
 
       <div class="tab-bar">
@@ -104,7 +104,7 @@ export function renderEmail(container, data) {
                   <span class="pill pill-indigo">Nhóm ${curIdiom.id}</span>
                   <h3 style="margin:0;font-family:var(--font-serif);font-size:18px">${esc(curIdiom.title)}</h3>
                 </div>
-                <button class="btn btn-sm" id="email-copy-btn">${ICONS.copy} Copy</button>
+                <button class="btn btn-sm" id="email-copy-btn">${ICONS.copy} Sao chép</button>
               </div>
               <div class="jp-prompt">${fmt(curIdiom.expressions)}</div>
             ` : `<div class="empty-state">Không tìm thấy mẫu câu phù hợp.</div>`}
@@ -122,7 +122,7 @@ export function renderEmail(container, data) {
     container.querySelector('#email-copy-btn')?.addEventListener('click', () => {
       if (curIdiom && navigator.clipboard) {
         navigator.clipboard.writeText(reflowJapanese(curIdiom.expressions));
-        showToast(`Đã copy nhóm mẫu câu: ${curIdiom.title}`);
+        showToast(`Đã sao chép nhóm mẫu câu: ${curIdiom.title}`);
       }
     });
   }

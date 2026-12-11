@@ -52,8 +52,8 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">Thư viện Đọc sách Thông minh (Smart Reader)</h1>
-          <p class="page-desc">Đọc chuẩn khổ chữ 68ch, tra cứu highlight, nghe TTS & bookmark toàn bộ 11 sách mở rộng.</p>
+          <h1 class="page-title">Thư viện Đọc sách (${readerBooks.length} đầu sách mở rộng)</h1>
+          <p class="page-desc">Trình đọc dễ nhìn theo chuẩn khổ chữ, bôi đen tra cứu nhanh, nghe giọng Nhật tự nhiên và đánh dấu trang.</p>
         </div>
       </div>
 
@@ -66,8 +66,8 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
 
       ${!sections.length
         ? `<div class="empty-state">
-            <div>${loadedBook?.reocr_reason ? esc(loadedBook.reocr_reason) : 'Cuốn sách này chưa có nội dung text.'}</div>
-            <button class="btn btn-primary btn-sm" id="lib-switch-first">Mở sách khác (敬語トレーニング)</button>
+            <div>${loadedBook?.reocr_reason ? esc(loadedBook.reocr_reason) : 'Cuốn sách này chưa có nội dung văn bản.'}</div>
+            <button class="btn btn-primary btn-sm" id="lib-switch-first">Mở sách khác (Luyện tập Kính ngữ)</button>
           </div>`
         : `<div class="split-pane" style="grid-template-columns:270px minmax(0,1fr)">
             <div class="card split-pane-col" style="padding:10px">
@@ -89,9 +89,9 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
                   </div>
                   <h2 style="margin:0;font-family:var(--font-serif);font-size:19px">${esc(cur.title)}</h2>
                 </div>
-                <div style="display:flex;gap:6px">
-                  <button class="btn btn-sm" id="lib-tts-btn">${ICONS.audio} Đọc TTS</button>
-                  <button class="btn btn-sm" id="lib-bm-btn">${ICONS.bookmark} Lưu Bookmark</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button class="btn btn-sm" id="lib-tts-btn">${ICONS.audio} Đọc giọng Nhật</button>
+                  <button class="btn btn-sm" id="lib-bm-btn">${ICONS.bookmark} Đánh dấu trang</button>
                 </div>
               </div>
               <div class="jp-text">${bodyHtml}</div>
@@ -119,7 +119,7 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
         back: cur.content.slice(0, 400),
         source: entry?.title
       });
-      showToast('Đã lưu mục này vào Bookmarks.');
+      showToast('Đã đánh dấu mục này vào danh sách lưu.');
     });
   }
 

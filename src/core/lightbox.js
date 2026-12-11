@@ -11,11 +11,11 @@ export function openLightbox(src, caption = '') {
   overlay.innerHTML = `
     <div class="lightbox-inner">
       <div class="lightbox-toolbar">
-        <span class="lightbox-caption">${caption ? String(caption).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) : '拡大表示'}</span>
-        <button class="btn btn-sm lightbox-close" type="button" aria-label="閉じる">閉じる (Esc)</button>
+        <span class="lightbox-caption">${caption ? String(caption).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) : 'Xem phóng to'}</span>
+        <button class="btn btn-sm lightbox-close" type="button" aria-label="Đóng">Đóng (Esc)</button>
       </div>
       <div class="lightbox-stage">
-        <img src="${src}" alt="拡大画像">
+        <img src="${src}" alt="Ảnh phóng to">
       </div>
     </div>
   `;
@@ -43,7 +43,7 @@ export function bindLightboxImages(rootEl) {
   if (!rootEl) return;
   rootEl.querySelectorAll('img[data-zoomable]').forEach(img => {
     img.style.cursor = 'zoom-in';
-    img.title = 'クリックして拡大';
+    img.title = 'Bấm để phóng to';
     img.addEventListener('click', () => openLightbox(img.src, img.dataset.caption || img.alt || ''));
   });
 }

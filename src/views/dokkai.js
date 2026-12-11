@@ -41,8 +41,8 @@ export function renderDokkai(container, data, openOmniSearch) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">${esc(data.dokkai.book_title)}</h1>
-          <p class="page-desc">Chế độ Split-Pane cuộn độc lập — trái: văn bản đọc hiểu & danh sách câu, phải: trắc nghiệm & giải thích.</p>
+          <h1 class="page-title">Đọc hiểu Quyển Vàng (${allQs.length} câu)</h1>
+          <p class="page-desc">Bố cục 2 cột cuộn độc lập — cột trái: đoạn văn đọc hiểu &amp; bảng chọn câu, cột phải: chọn đáp án &amp; giải thích chi tiết.</p>
         </div>
         <button class="btn btn-sm" id="dokkai-reset-btn">Làm lại đáp án</button>
       </div>
@@ -157,7 +157,7 @@ export function renderDokkai(container, data, openOmniSearch) {
                 ` : ''}
 
                 <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
-                  <label class="stat-label" for="dokkai-note" style="display:block;margin-bottom:6px">Ghi chú cá nhân (tự động sao lưu trong Backup JSON)</label>
+                  <label class="stat-label" for="dokkai-note" style="display:block;margin-bottom:6px">Ghi chú cá nhân (tự động lưu trong bản sao lưu)</label>
                   <textarea id="dokkai-note" rows="2" class="search-input" style="width:100%;resize:vertical" placeholder="Ghi nhớ sắc thái kính ngữ hoặc từ vựng dễ nhầm...">${esc(noteVal)}</textarea>
                 </div>
               </article>
@@ -167,7 +167,7 @@ export function renderDokkai(container, data, openOmniSearch) {
     `;
 
     container.querySelector('#dokkai-reset-btn').addEventListener('click', () => {
-      if (confirm('Xóa toàn bộ đáp án đã chọn ở phần Đọc hiểu? (Mistake Bank vẫn được giữ nguyên)')) {
+      if (confirm('Xóa toàn bộ đáp án đã chọn ở phần Đọc hiểu? (Danh sách Ôn câu sai vẫn được giữ nguyên)')) {
         store.resetDokkaiProgress();
         draw();
       }
@@ -208,19 +208,19 @@ export function renderDokkai(container, data, openOmniSearch) {
       container.querySelectorAll('[data-choose]').forEach(btn => {
         btn.addEventListener('click', () => {
           const isCorrect = store.recordDokkaiAnswer(q.qKey, Number(btn.dataset.choose), q);
-          if (!isCorrect) showToast('Đã lưu vào Mistake Bank để ôn lại.');
+          if (!isCorrect) showToast('Đã lưu vào mục Ôn câu sai.');
           draw();
         });
       });
 
       container.querySelector('#dokkai-speak')?.addEventListener('click', () => {
         const completed = (q.question || '').replace(/＿+/g, q.answer_text || '');
-        speakJapanese(completed, `Dokkai Q${q.id}`);
+        speakJapanese(completed, `Đọc hiểu câu ${q.id}`);
       });
 
       container.querySelector('#dokkai-flag')?.addEventListener('click', () => {
         const fl = store.toggleFlagQuestion(q.qKey);
-        showToast(fl ? 'Đã gắn cờ phân vân (Ocher).' : 'Đã bỏ gắn cờ.');
+        showToast(fl ? 'Đã gắn cờ cần xem lại.' : 'Đã bỏ gắn cờ.');
         draw();
       });
 
@@ -228,12 +228,12 @@ export function renderDokkai(container, data, openOmniSearch) {
         const bm = store.toggleBookmark({
           id: q.qKey,
           type: 'dokkai',
-          title: `Dokkai Q${q.id}`,
+          title: `Đọc hiểu câu ${q.id}`,
           front: q.question,
           back: `${q.answer_text} — ${q.explanation}`,
           source: q.source
         });
-        showToast(bm ? 'Đã lưu Bookmark.' : 'Đã bỏ Bookmark.');
+        showToast(bm ? 'Đã lưu vào danh sách đánh dấu.' : 'Đã bỏ đánh dấu.');
         draw();
       });
 

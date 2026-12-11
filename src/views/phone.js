@@ -34,12 +34,12 @@ export function renderPhone(container, data) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">電話応対 基礎編 (35 Units)</h1>
-          <p class="page-desc">Luyện phản xạ đối ứng điện thoại doanh nghiệp chuẩn BJT — kèm phát âm tiếng Nhật.</p>
+          <h1 class="page-title">Đối ứng Điện thoại Cơ bản (35 bài — 電話応対 基礎編)</h1>
+          <p class="page-desc">Luyện phản xạ đối ứng điện thoại doanh nghiệp chuẩn BJT, kèm phát âm tiếng Nhật tự nhiên.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-sm btn-vermilion" id="phone-reflex-btn">${ICONS.exam} Reflex Drill 60s</button>
-          <button class="btn btn-sm" id="phone-anki-btn">${ICONS.download} Xuất 35 Units Anki</button>
+          <button class="btn btn-sm btn-vermilion" id="phone-reflex-btn">${ICONS.exam} Luyện phản xạ 60 giây</button>
+          <button class="btn btn-sm" id="phone-anki-btn">${ICONS.download} Xuất 35 bài sang Anki</button>
         </div>
       </div>
 
@@ -49,23 +49,23 @@ export function renderPhone(container, data) {
       </div>
 
       <div class="toolbar">
-        <input class="search-input" id="phone-search" type="search" placeholder="Tìm theo Unit, mẫu câu, từ vựng..." value="${esc(search)}">
+        <input class="search-input" id="phone-search" type="search" placeholder="Tìm theo số bài, mẫu câu, từ vựng..." value="${esc(search)}">
       </div>
 
-      <div style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start" class="phone-split">
-        <div class="card" style="padding:10px;max-height:68vh;overflow-y:auto">
+      <div class="split-pane" style="grid-template-columns:280px minmax(0,1fr)">
+        <div class="card split-pane-col" style="padding:10px">
           ${filtered.map(u => {
             const done = st.masteredUnits.includes(u.unit);
             return `
               <button class="nav-item ${current && current.unit === u.unit ? 'active' : ''}" data-unit="${u.unit}" style="margin-bottom:4px">
                 <span class="nav-item-main" style="overflow:hidden">
-                  <span class="pill ${done ? 'pill-matcha' : ''}" style="padding:1px 6px">U${u.unit}</span>
+                  <span class="pill ${done ? 'pill-matcha' : ''}" style="padding:1px 6px">Bài ${u.unit}</span>
                   <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.title)}</span>
                 </span>
                 ${done ? `<span style="color:var(--matcha)">${ICONS.check}</span>` : ''}
               </button>
             `;
-          }).join('') || `<div style="padding:16px;text-align:center;color:var(--muted)">Không có Unit khớp.</div>`}
+          }).join('') || `<div style="padding:16px;text-align:center;color:var(--muted)">Không tìm thấy bài học phù hợp.</div>`}
         </div>
 
         <div>
@@ -73,13 +73,13 @@ export function renderPhone(container, data) {
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px">
                 <div>
-                  <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
-                    <span class="pill pill-indigo">Unit ${current.unit}</span>
+                  <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
+                    <span class="pill pill-indigo">Bài ${current.unit}</span>
                     <span class="pill">${esc(current.category)}</span>
                   </div>
                   <h2 style="margin:0;font-family:var(--font-serif);font-size:21px">${esc(current.title)}</h2>
                 </div>
-                <div style="display:flex;gap:8px">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
                   <button class="btn btn-sm" id="phone-speak-key">${ICONS.audio} Nghe mẫu câu</button>
                   <button class="btn btn-sm ${isMastered ? 'btn-primary' : ''}" id="phone-master-btn">
                     ${ICONS.check} ${isMastered ? 'Đã thuộc' : 'Đánh dấu thuộc'}
@@ -93,8 +93,8 @@ export function renderPhone(container, data) {
 
               <div class="tab-bar" style="margin-bottom:14px">
                 <button class="tab-btn ${detailTab === 'overview' ? 'active' : ''}" data-dtab="overview">Điểm cốt lõi</button>
-                <button class="tab-btn ${detailTab === 'practice' ? 'active' : ''}" data-dtab="practice">Bài tập & Đáp án</button>
-                <button class="tab-btn ${detailTab === 'script' ? 'active' : ''}" data-dtab="script">Script & Roleplay</button>
+                <button class="tab-btn ${detailTab === 'practice' ? 'active' : ''}" data-dtab="practice">Bài tập &amp; Đáp án</button>
+                <button class="tab-btn ${detailTab === 'script' ? 'active' : ''}" data-dtab="script">Hội thoại mẫu &amp; Nhập vai</button>
                 <button class="tab-btn ${detailTab === 'vocab' ? 'active' : ''}" data-dtab="vocab">Từ vựng</button>
               </div>
 
@@ -120,7 +120,7 @@ export function renderPhone(container, data) {
               ${detailTab === 'script' ? `
                 <div>
                   <div style="margin-bottom:10px">
-                    <button class="btn btn-sm" id="phone-speak-script">${ICONS.audio} Đọc hội thoại (TTS)</button>
+                    <button class="btn btn-sm" id="phone-speak-script">${ICONS.audio} Nghe đọc hội thoại</button>
                   </div>
                   <div class="jp-text" style="background:var(--bg-subtle);padding:16px;border-radius:8px">${esc(current.scripts_roleplay_and_notes)}</div>
                 </div>
@@ -149,11 +149,11 @@ export function renderPhone(container, data) {
     container.querySelectorAll('[data-dtab]').forEach(b => b.addEventListener('click', () => { detailTab = b.dataset.dtab; draw(); }));
 
     if (current) {
-      container.querySelector('#phone-speak-key')?.addEventListener('click', () => speakJapanese(current.key_sentence, `Unit ${current.unit}: ${current.title}`));
-      container.querySelector('#phone-speak-script')?.addEventListener('click', () => speakJapanese(current.scripts_roleplay_and_notes.slice(0, 600), `Script Unit ${current.unit}`));
+      container.querySelector('#phone-speak-key')?.addEventListener('click', () => speakJapanese(current.key_sentence, `Bài ${current.unit}: ${current.title}`));
+      container.querySelector('#phone-speak-script')?.addEventListener('click', () => speakJapanese(current.scripts_roleplay_and_notes.slice(0, 600), `Hội thoại Bài ${current.unit}`));
       container.querySelector('#phone-master-btn')?.addEventListener('click', () => {
         store.toggleMasteredUnit(current.unit);
-        showToast(store.getState().masteredUnits.includes(current.unit) ? `Đã đánh dấu thuộc Unit ${current.unit}` : `Đã bỏ đánh dấu Unit ${current.unit}`);
+        showToast(store.getState().masteredUnits.includes(current.unit) ? `Đã đánh dấu thuộc Bài ${current.unit}` : `Đã bỏ đánh dấu Bài ${current.unit}`);
         draw();
       });
     }
