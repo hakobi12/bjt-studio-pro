@@ -167,8 +167,8 @@ export function renderPractice(container, data, params = {}, navigate) {
                 <div class="practice-progress-fill" style="width:${progressPct}%"></div>
               </div>
 
-              <article class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+              <article class="card" style="padding:16px 18px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
                     <span class="pill pill-indigo">Câu ${activeIdx + 1} / ${filtered.length}</span>
                     ${cur.part ? `<span class="pill">${esc(cur.part)}</span>` : ''}
@@ -181,66 +181,74 @@ export function renderPractice(container, data, params = {}, navigate) {
                 </div>
 
                 ${cur.audio_track ? `
-                  <div style="margin-bottom:14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-subtle);display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <div style="margin-bottom:12px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-subtle);display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     <span class="pill pill-indigo">${ICONS.audio} Audio gốc</span>
-                    <audio controls style="flex:1;min-width:220px;height:34px" src="${esc(resolveCdnUrl(cur.audio_track))}"></audio>
+                    <audio controls style="flex:1;min-width:200px;height:32px" src="${esc(resolveCdnUrl(cur.audio_track))}"></audio>
                   </div>
                 ` : ''}
 
-                ${cur.image_url ? `
-                  <div id="ph-img-wrap" class="visual-frame" style="margin-bottom:14px">
-                    <img id="ph-q-img" data-zoomable data-caption="${esc(cur.part || `Câu ${activeIdx + 1}`)}" src="${esc(resolveCdnUrl(cur.image_url))}" alt="Hình minh họa câu hỏi">
-                    <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
-                  </div>
-                ` : ''}
-
-                ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(reflowJapanese(cur.passage))}</div>` : ''}
-                <div class="jp-prompt" style="margin-bottom:14px">${esc(reflowJapanese(cur.question))}</div>
-
-                ${isCardBank ? `
-                  ${!cardRevealed
-                    ? `<button class="btn btn-primary" id="ph-reveal-card">Xem đáp án & giải thích</button>`
-                    : `<div class="explanation-box">
-                        ${cur.key_takeaway ? `<div style="font-weight:700;color:var(--matcha);margin-bottom:6px">${esc(reflowJapanese(cur.key_takeaway))}</div>` : ''}
-                        <div class="jp-text">${esc(reflowJapanese(cur.explanation || ''))}</div>
-                      </div>`
-                  }
-                ` : `
-                  <div class="option-list">
-                    ${cur.options.map((opt, idx) => {
-                      const n = idx + 1;
-                      let cls = '';
-                      if (saved) {
-                        if (n === Number(cur.answer)) cls = 'correct';
-                        else if (n === Number(saved.selected)) cls = 'wrong';
-                      }
-                      return `
-                        <button class="option-btn ${cls}" data-opt="${n}" ${saved ? 'disabled' : ''}>
-                          <span class="option-num">${n}</span>
-                          <span>${esc(opt)}</span>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-
-                  ${saved ? `
-                    <div class="explanation-box">
-                      <div style="font-weight:700;margin-bottom:4px;color:${saved.correct ? 'var(--matcha)' : 'var(--vermilion)'}">
-                        ${saved.correct ? 'Chính xác' : `Chưa đúng — Đáp án đúng: ${cur.answer}. ${esc(cur.answer_text)}`}
-                      </div>
-                      <div>${esc(cur.explanation || 'Chưa có giải thích.')}</div>
+                <div class="${(cur.image_url || cur.passage) ? 'practice-stage' : ''}">
+                  ${(cur.image_url || cur.passage) ? `
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                      ${cur.image_url ? `
+                        <div id="ph-img-wrap" class="visual-frame">
+                          <img id="ph-q-img" data-zoomable data-caption="${esc(cur.part || `Câu ${activeIdx + 1}`)}" src="${esc(resolveCdnUrl(cur.image_url))}" alt="Hình minh họa câu hỏi">
+                          <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
+                        </div>
+                      ` : ''}
+                      ${cur.passage ? `<div class="jp-prompt">${esc(reflowJapanese(cur.passage))}</div>` : ''}
                     </div>
                   ` : ''}
 
-                  ${cur.script ? `
-                    <details style="margin-top:14px">
-                      <summary style="cursor:pointer;font-weight:600;color:var(--indigo);font-size:13.5px">Xem hội thoại gốc (Script)</summary>
-                      <div class="jp-text" style="margin-top:8px;padding:12px;background:var(--bg-subtle);border-radius:8px;border:1px solid var(--border)">${esc(cur.script)}</div>
-                    </details>
-                  ` : ''}
-                `}
+                  <div>
+                    <div class="jp-prompt" style="margin-bottom:10px">${esc(reflowJapanese(cur.question))}</div>
 
-                <div style="display:flex;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);flex-wrap:wrap">
+                    ${isCardBank ? `
+                      ${!cardRevealed
+                        ? `<button class="btn btn-primary" id="ph-reveal-card">Xem đáp án &amp; giải thích</button>`
+                        : `<div class="explanation-box">
+                            ${cur.key_takeaway ? `<div style="font-weight:700;color:var(--matcha);margin-bottom:6px">${esc(reflowJapanese(cur.key_takeaway))}</div>` : ''}
+                            <div class="jp-text">${esc(reflowJapanese(cur.explanation || ''))}</div>
+                          </div>`
+                      }
+                    ` : `
+                      <div class="option-list">
+                        ${cur.options.map((opt, idx) => {
+                          const n = idx + 1;
+                          let cls = '';
+                          if (saved) {
+                            if (n === Number(cur.answer)) cls = 'correct';
+                            else if (n === Number(saved.selected)) cls = 'wrong';
+                          }
+                          return `
+                            <button class="option-btn ${cls}" data-opt="${n}" ${saved ? 'disabled' : ''}>
+                              <span class="option-num">${n}</span>
+                              <span>${esc(opt)}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      ${saved ? `
+                        <div class="explanation-box" style="margin-top:10px">
+                          <div style="font-weight:700;margin-bottom:4px;color:${saved.correct ? 'var(--matcha)' : 'var(--vermilion)'}">
+                            ${saved.correct ? 'Chính xác' : `Chưa đúng — Đáp án đúng: ${cur.answer}. ${esc(cur.answer_text)}`}
+                          </div>
+                          <div>${esc(cur.explanation || 'Chưa có giải thích.')}</div>
+                        </div>
+                      ` : ''}
+
+                      ${cur.script ? `
+                        <details style="margin-top:10px">
+                          <summary style="cursor:pointer;font-weight:600;color:var(--indigo);font-size:13px">Xem hội thoại gốc (Script)</summary>
+                          <div class="jp-text" style="margin-top:8px;padding:10px 12px;background:var(--bg-subtle);border-radius:8px;border:1px solid var(--border)">${esc(cur.script)}</div>
+                        </details>
+                      ` : ''}
+                    `}
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap">
                   <button class="btn btn-sm btn-ghost" id="ph-tts">${ICONS.audio} Nghe đọc mẫu</button>
                   <button class="btn btn-sm btn-ghost" id="ph-bm">${ICONS.bookmark} Lưu ôn lại</button>
                 </div>

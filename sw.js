@@ -1,5 +1,5 @@
 // BJT Studio Pro — Service Worker (Network-First for App Shell & JSON + Cache-First for Selective Audio)
-const SHELL_CACHE = 'bjt-shell-v10';
+const SHELL_CACHE = 'bjt-shell-v11';
 const AUDIO_CACHE = 'bjt-audio-v1';
 
 const APP_SHELL = [

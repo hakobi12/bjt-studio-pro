@@ -357,28 +357,36 @@ export function renderExam(container, data, params = {}) {
             </div>
           ` : ''}
 
-          ${q.image_url ? `
-            <div class="visual-frame" style="margin-bottom:14px">
-              <img data-zoomable data-caption="${esc(`Câu ${currentIndex + 1}`)}" src="${esc(resolveAudioUrl(q.image_url))}" alt="Hình minh họa đề thi">
-              <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
+          <div class="${(q.image_url || q.passage) ? 'practice-stage' : ''}">
+            ${(q.image_url || q.passage) ? `
+              <div style="display:flex;flex-direction:column;gap:10px">
+                ${q.image_url ? `
+                  <div class="visual-frame">
+                    <img data-zoomable data-caption="${esc(`Câu ${currentIndex + 1}`)}" src="${esc(resolveAudioUrl(q.image_url))}" alt="Hình minh họa đề thi">
+                    <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
+                  </div>
+                ` : ''}
+                ${q.passage ? `<div class="jp-prompt">${esc(reflowJapanese(q.passage))}</div>` : ''}
+              </div>
+            ` : ''}
+
+            <div>
+              <div class="jp-prompt" style="margin-bottom:10px">${esc(reflowJapanese(q.question))}</div>
+
+              <div class="option-list">
+                ${(q.options || []).map((opt, idx) => {
+                  const optNum = idx + 1;
+                  const sel = answers[currentIndex] === optNum;
+                  const isStruck = qStruck.has(optNum);
+                  return `
+                    <button class="option-btn ${sel ? 'selected' : ''}" data-opt="${optNum}" style="${isStruck ? 'text-decoration:line-through;opacity:0.45' : ''}">
+                      <span class="option-num">${optNum}</span>
+                      <span>${esc(opt)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
             </div>
-          ` : ''}
-
-          ${q.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(reflowJapanese(q.passage))}</div>` : ''}
-          <div class="jp-prompt">${esc(reflowJapanese(q.question))}</div>
-
-          <div class="option-list">
-            ${(q.options || []).map((opt, idx) => {
-              const optNum = idx + 1;
-              const sel = answers[currentIndex] === optNum;
-              const isStruck = qStruck.has(optNum);
-              return `
-                <button class="option-btn ${sel ? 'selected' : ''}" data-opt="${optNum}" style="${isStruck ? 'text-decoration:line-through;opacity:0.45' : ''}">
-                  <span class="option-num">${optNum}</span>
-                  <span>${esc(opt)}</span>
-                </button>
-              `;
-            }).join('')}
           </div>
 
           <div style="display:flex;justify-content:space-between;margin-top:20px">
