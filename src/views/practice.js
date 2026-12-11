@@ -4,6 +4,7 @@ import { loadQuizById } from '../core/dataLoader.js';
 import { store, renderSkeleton, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { reflowJapanese } from '../core/formatJp.js';
+import { bindLightboxImages } from '../core/lightbox.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -15,6 +16,7 @@ function resolveCdnUrl(relPath) {
   const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
   const encodePath = p => p.split('/').map(seg => encodeURIComponent(seg)).join('/');
   if (isLocal && relPath.startsWith('audio/')) return encodePath(relPath);
+  if (isLocal && relPath.startsWith('images/')) return encodePath(`audio/${relPath}`);
   const stripped = relPath.replace(/^\/?audio\//, '');
   return `https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/${encodePath(stripped)}`;
 }
@@ -186,8 +188,9 @@ export function renderPractice(container, data, params = {}, navigate) {
                 ` : ''}
 
                 ${cur.image_url ? `
-                  <div id="ph-img-wrap" style="margin-bottom:14px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;padding:8px;text-align:center">
-                    <img id="ph-q-img" src="${esc(resolveCdnUrl(cur.image_url))}" alt="Hình minh họa câu hỏi" style="max-width:100%;max-height:380px;object-fit:contain">
+                  <div id="ph-img-wrap" class="visual-frame" style="margin-bottom:14px">
+                    <img id="ph-q-img" data-zoomable data-caption="${esc(cur.part || `Câu ${activeIdx + 1}`)}" src="${esc(resolveCdnUrl(cur.image_url))}" alt="Hình minh họa câu hỏi">
+                    <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
                   </div>
                 ` : ''}
 
@@ -267,6 +270,8 @@ export function renderPractice(container, data, params = {}, navigate) {
         </div>
       ` : ''}
     `;
+
+    bindLightboxImages(container);
 
     // Graceful fallback if an illustration image fails to load (e.g. Book 11 Q1)
     const imgEl = container.querySelector('#ph-q-img');

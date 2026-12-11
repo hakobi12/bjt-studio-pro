@@ -1,8 +1,9 @@
-// Listening & Shadowing Studio — 3-Tier Script + Voice Memo Shadowing + Smart Offline Audio Cache
+// Listening & Shadowing Studio — Synced Visual Sheets + 3-Tier Script + Voice Memo Shadowing + Offline Cache
 import { ICONS } from '../core/icons.js';
 import { loadBookByEntry } from '../core/dataLoader.js';
 import { renderSkeleton, showToast } from '../core/store.js';
 import { reflowJapanese } from '../core/formatJp.js';
+import { bindLightboxImages } from '../core/lightbox.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,7 +28,6 @@ export function renderListening(container, data, params = {}) {
   let playbackRate = 1.0;
   let stickyBarEl = null;
 
-  // Voice Memo Shadowing state (MediaRecorder API)
   let mediaRecorder = null;
   let isRecording = false;
   let memoUrl = null;
@@ -37,27 +37,26 @@ export function renderListening(container, data, params = {}) {
     if (stickyBarEl) { stickyBarEl.remove(); stickyBarEl = null; }
   }
 
-  function getAudioUrl(relPath) {
+  function getCdnUrl(relPath) {
     if (!relPath) return '';
+    if (/^https?:\/\//i.test(relPath)) return relPath;
     const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
     const customBase = (localStorage.getItem(AUDIO_BASE_KEY) || '').trim().replace(/\/+$/, '');
     const defaultOnlineBase = 'https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main';
     const encodePath = p => p.split('/').map(seg => encodeURIComponent(seg)).join('/');
     if (customBase) return `${customBase}/${encodePath(relPath.replace(/^\/?audio\//, ''))}`;
-    if (isLocal) return encodePath(relPath);
+    if (isLocal) return encodePath(relPath.startsWith('audio/') ? relPath : `audio/${relPath}`);
     return `${defaultOnlineBase}/${encodePath(relPath.replace(/^\/?audio\//, ''))}`;
   }
 
   async function refreshCacheStatus() {
-    if (!('caches' in window)) { cacheStatusText = 'Trình duyệt không hỗ trợ Cache Storage.'; return; }
+    if (!('caches' in window)) { cacheStatusText = 'オフライン非対応'; return; }
     try {
       const cache = await caches.open(AUDIO_CACHE_NAME);
       const keys = await cache.keys();
-      const bookSlug = selectedBookId;
-      const matched = keys.filter(r => r.url.includes(bookSlug.slice(0, 10))).length;
       const est = navigator.storage?.estimate ? await navigator.storage.estimate() : null;
       const usedMb = est?.usage ? (est.usage / (1024 * 1024)).toFixed(1) : '?';
-      cacheStatusText = `Đã lưu offline: ${keys.length} tracks (${usedMb} MB dùng tổng)`;
+      cacheStatusText = `オフライン保存：${keys.length}件（${usedMb} MB）`;
       const el = container.querySelector('#cache-status-badge');
       if (el) el.textContent = cacheStatusText;
     } catch {
@@ -66,30 +65,30 @@ export function renderListening(container, data, params = {}) {
   }
 
   async function cacheCurrentBookAudio(tracks) {
-    if (!('caches' in window)) { showToast('Trình duyệt không hỗ trợ lưu offline.'); return; }
+    if (!('caches' in window)) { showToast('このブラウザはオフライン保存に対応していません。'); return; }
     const cache = await caches.open(AUDIO_CACHE_NAME);
     let done = 0;
-    showToast(`Bắt đầu tải ${tracks.length} track vào bộ nhớ offline...`);
+    showToast(`${tracks.length}トラックの保存を開始します...`);
     for (const t of tracks) {
-      const url = getAudioUrl(t);
+      const url = getCdnUrl(t);
       try {
         const hit = await cache.match(url);
         if (!hit) await cache.add(url);
         done++;
         const el = container.querySelector('#cache-status-badge');
         if (el && (done % 5 === 0 || done === tracks.length)) {
-          el.textContent = `Đang lưu offline: ${done}/${tracks.length} tracks...`;
+          el.textContent = `保存中：${done}/${tracks.length}...`;
         }
-      } catch { /* skip failed track */ }
+      } catch { /* skip */ }
     }
-    showToast(`Đã lưu offline ${done}/${tracks.length} track!`);
+    showToast(`${done}/${tracks.length}トラックを保存しました。`);
     refreshCacheStatus();
   }
 
   async function clearAudioCache() {
     if (!('caches' in window)) return;
     await caches.delete(AUDIO_CACHE_NAME);
-    showToast('Đã xóa toàn bộ bộ nhớ đệm audio offline.');
+    showToast('音声キャッシュを削除しました。');
     refreshCacheStatus();
   }
 
@@ -100,7 +99,7 @@ export function renderListening(container, data, params = {}) {
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
-      showToast('Trình duyệt không hỗ trợ ghi âm MediaRecorder.');
+      showToast('このブラウザは録音機能に対応していません。');
       return;
     }
     try {
@@ -112,16 +111,16 @@ export function renderListening(container, data, params = {}) {
         stream.getTracks().forEach(t => t.stop());
         if (memoUrl) URL.revokeObjectURL(memoUrl);
         memoUrl = URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' }));
-        showToast('Đã thu giọng Shadowing! Bấm phát bên dưới để đối chiếu.');
+        showToast('録音が完了しました。再生して発音を確認できます。');
         draw();
       };
       mediaRecorder.start();
       isRecording = true;
-      showToast('Đang thu âm giọng Shadowing... Bấm lại để dừng.');
+      showToast('録音中... もう一度押すと停止します。');
       const btn = stickyBarEl?.querySelector('#ls-memo-btn');
-      if (btn) { btn.className = 'btn btn-sm btn-vermilion'; btn.textContent = 'Dừng thu'; }
+      if (btn) { btn.className = 'btn btn-sm btn-vermilion'; btn.textContent = '録音停止'; }
     } catch {
-      showToast('Chưa cấp quyền Micro để thu âm Shadowing.');
+      showToast('マイクへのアクセスが許可されていません。');
     }
   }
 
@@ -137,24 +136,24 @@ export function renderListening(container, data, params = {}) {
     draw();
   }
 
-  function renderStickyBar(tracks, currentTrack) {
+  function renderStickyBar(tracks, currentTrack, trackLabel) {
     removeStickyBar();
     stickyBarEl = document.createElement('div');
     stickyBarEl.className = 'sticky-audio-bar';
     stickyBarEl.innerHTML = `
-      <div style="display:flex;align-items:center;gap:8px;min-width:160px;max-width:220px">
-        <span class="pill pill-indigo">${tracks.length ? trackIdx + 1 : 0}/${tracks.length}</span>
-        <span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(currentTrack.split('/').pop() || 'Chưa chọn')}</span>
+      <div style="display:flex;align-items:center;gap:8px;min-width:170px;max-width:240px">
+        <span class="pill pill-indigo tabular">${tracks.length ? trackIdx + 1 : 0}/${tracks.length}</span>
+        <span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(trackLabel || currentTrack.split('/').pop() || '未選択')}</span>
       </div>
-      <audio id="ls-audio-el" controls style="flex:1;min-width:200px;height:36px" src="${esc(getAudioUrl(currentTrack))}"></audio>
+      <audio id="ls-audio-el" controls style="flex:1;min-width:200px;height:36px" src="${esc(getCdnUrl(currentTrack))}"></audio>
       <div style="display:flex;gap:5px;flex-wrap:wrap">
         <button class="btn btn-sm" id="ls-prev" ${trackIdx <= 0 ? 'disabled' : ''}>←</button>
         <button class="btn btn-sm" id="ls-next" ${trackIdx >= tracks.length - 1 ? 'disabled' : ''}>→</button>
         <button class="btn btn-sm tabular" id="ls-rate">${playbackRate}x</button>
         <button class="btn btn-sm ${loopA !== null ? 'btn-primary' : ''}" id="ls-loop-a">A${loopA !== null ? ` ${loopA.toFixed(0)}s` : ''}</button>
         <button class="btn btn-sm ${loopB !== null ? 'btn-ocher' : ''}" id="ls-loop-b">B${loopB !== null ? ` ${loopB.toFixed(0)}s` : ''}</button>
-        ${loopA !== null || loopB !== null ? `<button class="btn btn-sm btn-ghost" id="ls-loop-clear">Xóa Loop</button>` : ''}
-        <button class="btn btn-sm ${isRecording ? 'btn-vermilion' : ''}" id="ls-memo-btn">${isRecording ? 'Dừng thu' : 'Thu Shadowing'}</button>
+        ${loopA !== null || loopB !== null ? `<button class="btn btn-sm btn-ghost" id="ls-loop-clear">解除</button>` : ''}
+        <button class="btn btn-sm ${isRecording ? 'btn-vermilion' : ''}" id="ls-memo-btn">${isRecording ? '録音停止' : '録音'}</button>
       </div>
     `;
     document.body.appendChild(stickyBarEl);
@@ -182,25 +181,25 @@ export function renderListening(container, data, params = {}) {
       stickyBarEl.querySelector('#ls-rate').textContent = `${playbackRate}x`;
     });
     stickyBarEl.querySelector('#ls-loop-a')?.addEventListener('click', () => {
-      if (audioEl) { loopA = audioEl.currentTime; showToast(`Điểm A: ${loopA.toFixed(1)}s`); renderStickyBar(tracks, currentTrack); }
+      if (audioEl) { loopA = audioEl.currentTime; showToast(`A地点：${loopA.toFixed(1)}秒`); renderStickyBar(tracks, currentTrack, trackLabel); }
     });
     stickyBarEl.querySelector('#ls-loop-b')?.addEventListener('click', () => {
-      if (audioEl) { loopB = audioEl.currentTime; showToast(`Điểm B: ${loopB.toFixed(1)}s — Đang lặp A-B`); renderStickyBar(tracks, currentTrack); }
+      if (audioEl) { loopB = audioEl.currentTime; showToast(`B地点：${loopB.toFixed(1)}秒（A-Bリピート）`); renderStickyBar(tracks, currentTrack, trackLabel); }
     });
-    stickyBarEl.querySelector('#ls-loop-clear')?.addEventListener('click', () => { loopA = null; loopB = null; renderStickyBar(tracks, currentTrack); });
+    stickyBarEl.querySelector('#ls-loop-clear')?.addEventListener('click', () => { loopA = null; loopB = null; renderStickyBar(tracks, currentTrack, trackLabel); });
     stickyBarEl.querySelector('#ls-memo-btn')?.addEventListener('click', toggleVoiceMemo);
   }
 
   function formatScriptByTier(rawText) {
-    if (!rawText) return 'Chưa có nội dung văn bản cho sách này.';
+    if (!rawText) return '<div class="empty-state" style="padding:28px 16px">この教材は図表を見ながら音声で演習します。</div>';
     if (scriptTier === 'blind') {
-      return `<div class="empty-state" style="padding:36px 16px"><div>Chế độ <b>Blind Listening</b> đang bật — tập trung nghe 100% không nhìn chữ.</div><button class="btn btn-sm" id="reveal-kw-btn">Hiện từ khóa & bẫy kính ngữ</button></div>`;
+      return `<div class="empty-state" style="padding:36px 16px"><div><b>ブラインド聴解モード</b> — 文字を見ずに音声に集中します。</div><button class="btn btn-sm" id="reveal-kw-btn">敬語キーワードを表示</button></div>`;
     }
     if (scriptTier === 'keywords') {
       const matches = [...new Set(rawText.match(KEIGO_TRAP_RE) || [])];
-      if (!matches.length) return `<div class="empty-state">Không phát hiện cụm bẫy kính ngữ nổi bật ở mục này. Chuyển sang <b>Full Script</b> để đọc chi tiết.</div>`;
+      if (!matches.length) return `<div class="empty-state">このパートに該当する敬語キーワードは検出されませんでした。</div>`;
       return `
-        <div class="stat-label" style="margin-bottom:10px">Từ khóa & Bẫy kính ngữ xuất hiện trong phần này (${matches.length} cụm)</div>
+        <div class="stat-label" style="margin-bottom:10px">敬語・頻出表現キーワード（${matches.length}件）</div>
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           ${matches.map(m => `<span class="pill pill-ocher" style="font-family:var(--font-jp);font-size:14px;padding:4px 12px">${esc(m)}</span>`).join('')}
         </div>
@@ -219,19 +218,20 @@ export function renderListening(container, data, params = {}) {
     const docs = loadedBook?.documents || [];
     const sections = docs.flatMap(d => d.sections || []);
     const currentTrack = tracks[trackIdx] || '';
+    const tMeta = loadedBook?.track_meta?.[currentTrack] || null;
     const currentSec = sections[secIdx];
     const audioBase = localStorage.getItem(AUDIO_BASE_KEY) || '';
 
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">Listening & Shadowing Studio (334 Tracks)</h1>
-          <p class="page-desc">Ẩn script 3 nấc (Blind → Từ khóa/Bẫy kính ngữ → Full), thu giọng Shadowing & lưu offline từng bộ đĩa.</p>
+          <h1 class="page-title">聴解・シャドーイング</h1>
+          <p class="page-desc">音声・問題図表・3段階スクリプト（ブラインド／敬語キーワード／フル）・シャドーイング録音に対応。</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          <span class="pill" id="cache-status-badge">${esc(cacheStatusText || 'Cache offline sẵn sàng')}</span>
-          <button class="btn btn-sm btn-primary" id="cache-book-btn">${ICONS.download} Lưu offline bộ này</button>
-          <button class="btn btn-sm btn-ghost" id="clear-cache-btn">${ICONS.trash} Xóa cache</button>
+          <span class="pill" id="cache-status-badge">${esc(cacheStatusText || 'オフライン対応')}</span>
+          <button class="btn btn-sm btn-primary" id="cache-book-btn">${ICONS.download} オフライン保存</button>
+          <button class="btn btn-sm btn-ghost" id="clear-cache-btn">${ICONS.trash} キャッシュ削除</button>
           <button class="btn btn-sm" id="audio-cdn-btn">Audio URL</button>
         </div>
       </div>
@@ -239,58 +239,77 @@ export function renderListening(container, data, params = {}) {
       <div class="tab-bar">
         ${audioBooks.map(b => `
           <button class="tab-btn ${b.id === selectedBookId ? 'active' : ''}" data-abook="${esc(b.id)}">
-            ${esc(b.title.split('(')[0].trim())} (${b.audio_tracks})
+            ${esc(b.title.split('(')[0].trim())}（${b.audio_tracks}）
           </button>
         `).join('')}
       </div>
 
       ${memoUrl ? `
         <div class="card" style="margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:3px solid var(--matcha)">
-          <span class="pill pill-matcha">Bản thu Shadowing của bạn</span>
+          <span class="pill pill-matcha">シャドーイング録音</span>
           <audio controls src="${memoUrl}" style="flex:1;min-width:220px;height:34px"></audio>
-          <button class="btn btn-sm btn-ghost" id="ls-memo-clear">${ICONS.trash} Xóa</button>
+          <button class="btn btn-sm btn-ghost" id="ls-memo-clear">${ICONS.trash} 削除</button>
         </div>
       ` : ''}
 
-      <div class="split-pane" style="grid-template-columns:270px minmax(0,1fr)">
+      <div class="split-pane" style="grid-template-columns:280px minmax(0,1fr)">
         <div class="card split-pane-col" style="padding:10px">
-          <div class="stat-label" style="padding:6px 8px">Danh sách Audio (${tracks.length})</div>
-          ${tracks.map((t, i) => `
-            <button class="nav-item ${i === trackIdx ? 'active' : ''}" data-track="${i}" style="padding:7px 10px;font-size:12.5px">
-              <span class="tabular" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i + 1}. ${esc(t.split('/').pop())}</span>
-            </button>
-          `).join('')}
+          <div class="stat-label" style="padding:6px 8px">トラック一覧（${tracks.length}）</div>
+          ${tracks.map((t, i) => {
+            const m = loadedBook?.track_meta?.[t];
+            const disp = m?.label || t.split('/').pop();
+            return `
+              <button class="nav-item ${i === trackIdx ? 'active' : ''}" data-track="${i}" style="padding:7px 10px;font-size:12.5px">
+                <span class="tabular" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i + 1}. ${esc(disp)}</span>
+              </button>
+            `;
+          }).join('')}
         </div>
 
         <div class="card split-pane-col">
+          ${tMeta?.image_url ? `
+            <div style="margin-bottom:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span class="pill pill-indigo">${esc(tMeta.label || `Track ${trackIdx + 1}`)}</span>
+                <span style="font-size:12px;color:var(--muted)">図表・写真（クリックで拡大）</span>
+              </div>
+              <div class="visual-frame">
+                <img data-zoomable data-caption="${esc(tMeta.label || '')}" src="${esc(getCdnUrl(tMeta.image_url))}" alt="聴解問題シート">
+              </div>
+            </div>
+          ` : ''}
+
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
             <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button class="tab-btn ${scriptTier === 'blind' ? 'active' : ''}" data-tier="blind">1. Blind (Ẩn)</button>
-              <button class="tab-btn ${scriptTier === 'keywords' ? 'active' : ''}" data-tier="keywords">2. Từ khóa & Bẫy kính ngữ</button>
-              <button class="tab-btn ${scriptTier === 'full' ? 'active' : ''}" data-tier="full">3. Full Script</button>
+              <button class="tab-btn ${scriptTier === 'blind' ? 'active' : ''}" data-tier="blind">1. ブラインド</button>
+              <button class="tab-btn ${scriptTier === 'keywords' ? 'active' : ''}" data-tier="keywords">2. 敬語キーワード</button>
+              <button class="tab-btn ${scriptTier === 'full' ? 'active' : ''}" data-tier="full">3. フルスクリプト</button>
             </div>
-            <input class="search-input" id="ls-script-search" type="search" placeholder="Tìm trong script..." value="${esc(searchScript)}" style="max-width:200px;padding:5px 10px">
+            <input class="search-input" id="ls-script-search" type="search" placeholder="スクリプト内検索..." value="${esc(searchScript)}" style="max-width:200px;padding:5px 10px">
           </div>
 
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
-            ${sections.map((s, i) => `
-              <button class="tab-btn ${i === secIdx ? 'active' : ''}" data-sec="${i}" style="font-size:11.5px;padding:4px 9px">${esc(s.title.slice(0, 24))}</button>
-            `).join('')}
-          </div>
+          ${sections.length > 1 ? `
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+              ${sections.map((s, i) => `
+                <button class="tab-btn ${i === secIdx ? 'active' : ''}" data-sec="${i}" style="font-size:11.5px;padding:4px 9px">${esc(s.title.slice(0, 24))}</button>
+              `).join('')}
+            </div>
+          ` : ''}
 
           <div class="jp-text">${formatScriptByTier(currentSec?.content)}</div>
         </div>
       </div>
     `;
 
-    renderStickyBar(tracks, currentTrack);
+    bindLightboxImages(container);
+    renderStickyBar(tracks, currentTrack, tMeta?.label);
     refreshCacheStatus();
 
     container.querySelector('#cache-book-btn').addEventListener('click', () => cacheCurrentBookAudio(tracks));
     container.querySelector('#clear-cache-btn').addEventListener('click', clearAudioCache);
     container.querySelector('#audio-cdn-btn').addEventListener('click', () => {
-      const next = prompt('Nhập Audio Base URL (để trống để tự dùng bjt-audio-cdn / local):', audioBase);
-      if (next !== null) { localStorage.setItem(AUDIO_BASE_KEY, next.trim()); showToast('Đã cập nhật Audio Base URL.'); draw(); }
+      const next = prompt('Audio Base URL（空欄で既定のCDNを使用）：', audioBase);
+      if (next !== null) { localStorage.setItem(AUDIO_BASE_KEY, next.trim()); showToast('Audio Base URLを更新しました。'); draw(); }
     });
     container.querySelector('#ls-memo-clear')?.addEventListener('click', () => {
       if (memoUrl) URL.revokeObjectURL(memoUrl);

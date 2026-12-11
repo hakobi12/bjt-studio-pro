@@ -126,6 +126,22 @@ function scanObject(obj, fileLabel, isBjtExamFile) {
               errors.push(`[AUDIO_FORMAT] ${qTag}: invalid audio_track "${q.audio_track}"`);
             }
           }
+          if (q.image_url) {
+            const imgPath = path.join(ROOT, 'audio', q.image_url.replace(/^\/?audio\//, ''));
+            if (fs.existsSync(path.join(ROOT, 'audio'))) {
+              if (!fs.existsSync(imgPath)) {
+                errors.push(`[IMAGE_MISSING] ${qTag}: missing local CDN image "${q.image_url}"`);
+              } else {
+                const sz = fs.statSync(imgPath).size;
+                if (sz < 4000) {
+                  errors.push(`[IMAGE_BLANK] ${qTag}: image "${q.image_url}" is too small (${sz}B < 4000B, likely blank page)`);
+                }
+              }
+            }
+          }
+          if (typeof q.explanation === 'string' && /選択肢[zxcv]/.test(q.explanation)) {
+            errors.push(`[FONT_GLYPH] ${qTag}: explanation still contains z/x/c/v choice glyph`);
+          }
           const ans = Number(q.answer);
           if (!Number.isInteger(ans) || ans < 1 || ans > q.options.length) {
             errors.push(`[ANSWER_RANGE] ${qTag}: invalid 1-indexed answer "${q.answer}"`);

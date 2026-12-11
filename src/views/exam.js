@@ -2,6 +2,8 @@
 import { ICONS } from '../core/icons.js';
 import { loadQuizById } from '../core/dataLoader.js';
 import { store, renderSkeleton, showToast } from '../core/store.js';
+import { reflowJapanese } from '../core/formatJp.js';
+import { bindLightboxImages } from '../core/lightbox.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,9 +35,10 @@ function shuffle(arr) {
 
 function resolveAudioUrl(relPath) {
   if (!relPath) return '';
+  if (/^https?:\/\//i.test(relPath)) return relPath;
   const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
   const encodePath = p => p.split('/').map(seg => encodeURIComponent(seg)).join('/');
-  if (isLocal) return encodePath(relPath);
+  if (isLocal) return encodePath(relPath.startsWith('audio/') ? relPath : `audio/${relPath}`);
   const stripped = relPath.replace(/^\/?audio\//, '');
   return `https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/${encodePath(stripped)}`;
 }
@@ -210,83 +213,79 @@ export function renderExam(container, data, params = {}) {
       container.innerHTML = `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Thi thử CBT Pearson VUE</h1>
-            <p class="page-desc">Mô phỏng phòng thi thật: 3 chặng (聴解 / 聴読解 / 読解), khóa nghe 1 lần, chuột phải gạch trừ đáp án, phím F gắn cờ & đo thời gian từng câu.</p>
+            <h1 class="page-title">模擬試験（CBT）</h1>
+            <p class="page-desc">Pearson VUE CBT形式を再現：3パート構成（聴解／聴読解／読解）、音声1回制限、右クリック消去線、フラグ（Fキー）、所要時間計測。</p>
           </div>
           <label class="card" style="padding:8px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600">
             <input type="checkbox" id="cbt-mode-toggle" ${cbtRealMode ? 'checked' : ''}>
-            <span>CBT Real Mode (Khóa nghe lại Audio)</span>
+            <span>CBT本番モード（音声1回制限）</span>
           </label>
         </div>
 
         <div class="card" style="margin-bottom:18px;border-left:3px solid var(--indigo)">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-            <h3 style="margin:0;font-family:var(--font-serif);font-size:17px">Tự chọn số câu làm bài (từ 3 câu bất kỳ)</h3>
-            <span class="pill pill-indigo">Linh hoạt theo thời gian rảnh</span>
+            <h3 style="margin:0;font-family:var(--font-serif);font-size:17px">カスタム模試（3問から自由設定）</h3>
+            <span class="pill pill-indigo">時間に合わせて出題</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
-            <select id="custom-source" class="search-input" style="max-width:290px">
-              <option value="combined_80">Tổng hợp đa kỹ năng (Part 1 + 2 + 3)</option>
-              <option value="04_dokkai">Sách 04: Đọc hiểu Quyển Vàng (90 câu)</option>
-              <option value="11_practice">Sách 11: BJT 体験テスト kèm Audio (83 câu)</option>
-              <option value="09_mock">Sách 09: BJT 公式模擬テスト Đọc hiểu (34 câu)</option>
-              <option value="01_phone">Sách 01: 35 Units 電話応対 (163 câu)</option>
+            <select id="custom-source" class="search-input" style="max-width:300px">
+              <option value="combined_80">総合模試（聴解＋聴読解＋読解）</option>
+              <option value="04_dokkai">読解 実力養成問題集（90問）</option>
+              <option value="11_practice">BJT 体験テスト 音声・図表付き（83問）</option>
+              <option value="09_mock">BJT 公式模擬テスト 読解 Part 3（34問）</option>
+              <option value="01_phone">電話応対 基礎編 35 Units（163問）</option>
             </select>
             <div style="display:flex;align-items:center;gap:6px">
-              <label for="custom-count" style="font-size:13px;font-weight:600">Số câu:</label>
+              <label for="custom-count" style="font-size:13px;font-weight:600">問題数：</label>
               <input id="custom-count" type="number" min="3" max="163" value="10" class="search-input tabular" style="width:78px;flex:0 0 78px">
             </div>
             <div style="display:flex;gap:4px;flex-wrap:wrap">
-              ${[3, 5, 10, 15, 30, 80].map(n => `<button class="btn btn-sm" data-preset-n="${n}">${n} câu</button>`).join('')}
+              ${[3, 5, 10, 15, 30, 80].map(n => `<button class="btn btn-sm" data-preset-n="${n}">${n}問</button>`).join('')}
             </div>
-            <button class="btn btn-primary" id="start-custom">${ICONS.exam} Bắt đầu ngay</button>
+            <button class="btn btn-primary" id="start-custom">${ICONS.exam} 試験開始</button>
           </div>
         </div>
 
         <div class="grid-2" style="margin-bottom:16px">
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="pill pill-vermilion">Chuẩn BJT Full</span>
+              <span class="pill pill-vermilion">本番形式</span>
               <span class="pill">Part 1 + 2 + 3</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Đề Tổng hợp 80 câu / 120 phút</h3>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Ghép chuẩn 3 chặng từ sách 11 (Nghe + Nghe-Đọc có Audio) & sách 04 Quyển Vàng (Đọc hiểu).</p>
-            <button class="btn btn-vermilion" style="width:100%" id="start-combined">${ICONS.exam} Bắt đầu 80 câu (120p)</button>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">総合模擬試験 80問 / 120分</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">聴解・聴読解（体験テスト）と読解（実力養成問題集・公式模試）を組み合わせた実戦模試。</p>
+            <button class="btn btn-vermilion" style="width:100%" id="start-combined">${ICONS.exam} 80問を開始（120分）</button>
           </div>
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="pill pill-indigo">Sách 11 • Đề kèm Audio</span>
-              <span class="pill pill-matcha">83 câu xác thực</span>
+              <span class="pill pill-indigo">音声・図表付き</span>
+              <span class="pill pill-matcha">83問</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">BJT 体験テストと解説 (CD-1 & CD-2)</h3>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Đề thi thử đầy đủ gồm 35 câu Nghe (Part 1), 13 câu Nghe-Đọc (Part 2) & 35 câu Đọc hiểu (Part 3).</p>
-            <button class="btn btn-primary" style="width:100%" id="start-11">${ICONS.audio} Thi thử sách 11 (83 câu)</button>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">BJT 体験テスト（CD-1 & CD-2）</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">聴解35問・聴読解13問・読解35問。写真・図表・社内文書を拡大確認しながら解答できます。</p>
+            <button class="btn btn-primary" style="width:100%" id="start-11">${ICONS.audio} 体験テストを開始（83問）</button>
           </div>
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="pill pill-indigo">Sách 04 • Đọc hiểu</span>
-              <span class="pill">90 câu S1–S3</span>
+              <span class="pill pill-indigo">読解スピード</span>
+              <span class="pill">90問から出題</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Daily Dokkai Sprint (15 câu / 20p)</h3>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Chạy nước rút tốc độ 80 giây/câu — cảnh báo các câu vượt quá 90 giây.</p>
-            <button class="btn" style="width:100%" id="start-sprint">${ICONS.dokkai} Daily Sprint 15 câu (20p)</button>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">読解スプリント（15問 / 20分）</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">1問80秒ペースの速読演習。90秒超過の問題を自動でハイライトします。</p>
+            <button class="btn" style="width:100%" id="start-sprint">${ICONS.dokkai} 15問スプリント（20分）</button>
           </div>
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-              <span class="pill pill-ocher">Sách 01 • Điện thoại</span>
-              <span class="pill">166 câu A–C</span>
+              <span class="pill pill-ocher">電話応対</span>
+              <span class="pill">163問</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">35 Units 電話応対 Drill (30 câu / 20p)</h3>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Kiểm tra phản xạ đối ứng điện thoại doanh nghiệp từ 166 câu hỏi sạch.</p>
-            <button class="btn" style="width:100%" id="start-01">${ICONS.phone} Làm Drill 30 câu (20p)</button>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">電話応対 基礎編ドリル（30問 / 20分）</h3>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px">ビジネス電話の語彙・敬語表現をテンポよく確認します。</p>
+            <button class="btn" style="width:100%" id="start-01">${ICONS.phone} 30問ドリル（20分）</button>
           </div>
-        </div>
-
-        <div class="card" style="font-size:12.5px;color:var(--muted)">
-          <b>Ghi chú kho đề:</b> Sách <code>09_bjt_official_mock</code> (71 audio) & <code>10_bjt_choukai_yellow</code> (127 audio) đang chờ Vision OCR biểu đồ/lựa chọn nên chưa đưa vào chế độ trắc nghiệm CBT (có thể luyện nghe trực tiếp tại <b>Listening Studio</b>).
         </div>
       `;
 
@@ -359,13 +358,14 @@ export function renderExam(container, data, params = {}) {
           ` : ''}
 
           ${q.image_url ? `
-            <div style="margin-bottom:14px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff;padding:8px;text-align:center">
-              <img src="${esc(resolveAudioUrl(q.image_url))}" alt="Hình minh họa / Biểu đồ đề thi" style="max-width:100%;max-height:400px;object-fit:contain">
+            <div class="visual-frame" style="margin-bottom:14px">
+              <img data-zoomable data-caption="${esc(`問 ${currentIndex + 1}`)}" src="${esc(resolveAudioUrl(q.image_url))}" alt="試験図表">
+              <div class="visual-zoom-hint">${ICONS.search} クリックで拡大表示</div>
             </div>
           ` : ''}
 
-          ${q.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(q.passage)}</div>` : ''}
-          <div class="jp-prompt">${esc(q.question)}</div>
+          ${q.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(reflowJapanese(q.passage))}</div>` : ''}
+          <div class="jp-prompt">${esc(reflowJapanese(q.question))}</div>
 
           <div class="option-list">
             ${(q.options || []).map((opt, idx) => {
@@ -407,6 +407,7 @@ export function renderExam(container, data, params = {}) {
         ` : ''}
       `;
 
+      bindLightboxImages(container);
       const cbtAudio = container.querySelector('#cbt-audio');
       if (cbtAudio && cbtRealMode) {
         cbtAudio.addEventListener('ended', () => {
