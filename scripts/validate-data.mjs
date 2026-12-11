@@ -14,8 +14,9 @@ const DATA_DIR = path.join(ROOT, 'data');
 const SRC_DIR = path.join(ROOT, 'src');
 
 const WATERMARK_RE = /minainai\.taobao\.com|MANTAROU|CANG\s*MINH\s*MAN|大家网日语论坛|bbs\.topsage\.com|bszip\.com|gaubebong\.blogspot\.com/i;
-const CTRL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/;
+const CTRL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]/;
 const AUDIO_PATH_RE = /^audio\/[0-9]{2}_[a-z0-9_]+\/[^/\x00-\x1f]+\.(mp3|m4a|ogg|wav)$/i;
+const CDN_IMG_PREFIX = 'https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/';
 
 const errors = [];
 const warnings = [];
@@ -35,11 +36,15 @@ function walkFiles(dir, ext) {
   return out.sort();
 }
 
-// 1. Check JS syntax across src/**/*.js
+// 1. Check JS syntax across src/**/*.js (Node 18+ ESM-safe via --input-type=module)
 const jsFiles = walkFiles(SRC_DIR, '.js');
 for (const jf of jsFiles) {
   try {
-    execFileSync(process.execPath, ['--check', jf], { stdio: 'pipe' });
+    const src = fs.readFileSync(jf, 'utf-8');
+    execFileSync(process.execPath, ['--input-type=module', '--check'], {
+      input: src,
+      stdio: ['pipe', 'pipe', 'pipe']
+    });
     checkedJsFiles++;
   } catch (err) {
     errors.push(`[JS SYNTAX] ${path.relative(ROOT, jf)}: ${err.stderr?.toString().trim() || err.message}`);
@@ -127,7 +132,10 @@ function scanObject(obj, fileLabel, isBjtExamFile) {
             }
           }
           if (q.image_url) {
-            const imgPath = path.join(ROOT, 'audio', q.image_url.replace(/^\/?audio\//, ''));
+            const relImg = q.image_url.startsWith(CDN_IMG_PREFIX)
+              ? q.image_url.slice(CDN_IMG_PREFIX.length)
+              : q.image_url.replace(/^\/?audio\//, '');
+            const imgPath = path.join(ROOT, 'audio', relImg);
             if (fs.existsSync(path.join(ROOT, 'audio'))) {
               if (!fs.existsSync(imgPath)) {
                 errors.push(`[IMAGE_MISSING] ${qTag}: missing local CDN image "${q.image_url}"`);
@@ -139,7 +147,7 @@ function scanObject(obj, fileLabel, isBjtExamFile) {
               }
             }
           }
-          if (typeof q.explanation === 'string' && /選択肢[zxcv]/.test(q.explanation)) {
+          if (typeof q.explanation === 'string' && /(?:選択肢|正解|解)[zxcv]/.test(q.explanation)) {
             errors.push(`[FONT_GLYPH] ${qTag}: explanation still contains z/x/c/v choice glyph`);
           }
           const ans = Number(q.answer);

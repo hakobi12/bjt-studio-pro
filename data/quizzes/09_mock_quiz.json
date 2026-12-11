@@ -1,7 +1,7 @@
 {
   "quiz_id": "09_mock_quiz",
   "book_id": "09_bjt_official_mock",
-  "title": "BJT公式模擬テスト＆ガイド — 第3部 読解テスト (Vision 100% chuẩn)",
+  "title": "BJT公式模擬テスト＆ガイド — 第3部読解テスト (Vision 100% chuẩn)",
   "schema_version": "question_bank_v3",
   "status": "complete_reading",
   "total_audio_tracks": 71,
@@ -10,7 +10,7 @@
     {
       "id": "09_r_01",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -31,7 +31,7 @@
     {
       "id": "09_r_02",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -52,7 +52,7 @@
     {
       "id": "09_r_03",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -73,7 +73,7 @@
     {
       "id": "09_r_04",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -94,7 +94,7 @@
     {
       "id": "09_r_05",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -115,7 +115,7 @@
     {
       "id": "09_r_06",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -136,7 +136,7 @@
     {
       "id": "09_r_07",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -157,7 +157,7 @@
     {
       "id": "09_r_08",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -178,7 +178,7 @@
     {
       "id": "09_r_09",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -199,7 +199,7 @@
     {
       "id": "09_r_10",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション1",
+      "part": "第3部読解テストセクション1",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -220,7 +220,7 @@
     {
       "id": "09_r_11",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -241,7 +241,7 @@
     {
       "id": "09_r_12",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -262,7 +262,7 @@
     {
       "id": "09_r_13",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -283,7 +283,7 @@
     {
       "id": "09_r_14",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -304,7 +304,7 @@
     {
       "id": "09_r_15",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -325,7 +325,7 @@
     {
       "id": "09_r_16",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -346,7 +346,7 @@
     {
       "id": "09_r_17",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -367,7 +367,7 @@
     {
       "id": "09_r_18",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -388,7 +388,7 @@
     {
       "id": "09_r_19",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -409,7 +409,7 @@
     {
       "id": "09_r_20",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -430,7 +430,7 @@
     {
       "id": "09_r_21",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション3",
+      "part": "第3部読解テストセクション3",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -451,7 +451,7 @@
     {
       "id": "09_r_22",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション3",
+      "part": "第3部読解テストセクション3",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -472,7 +472,7 @@
     {
       "id": "09_r_23",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション3",
+      "part": "第3部読解テストセクション3",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -493,7 +493,7 @@
     {
       "id": "09_r_24",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション3",
+      "part": "第3部読解テストセクション3",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -514,7 +514,7 @@
     {
       "id": "09_r_25",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション3",
+      "part": "第3部読解テストセクション3",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -535,7 +535,7 @@
     {
       "id": "09_r_26",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -556,7 +556,7 @@
     {
       "id": "09_r_27",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -577,7 +577,7 @@
     {
       "id": "09_r_28",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -598,7 +598,7 @@
     {
       "id": "09_r_29",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -619,7 +619,7 @@
     {
       "id": "09_r_30",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -640,7 +640,7 @@
     {
       "id": "09_r_31",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -661,7 +661,7 @@
     {
       "id": "09_r_32",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -682,7 +682,7 @@
     {
       "id": "09_r_33",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
@@ -703,7 +703,7 @@
     {
       "id": "09_r_34",
       "book_id": "09_bjt_official_mock",
-      "part": "第3部 読解テスト セクション2",
+      "part": "第3部読解テストセクション2",
       "pillar": "Đọc hiểu (Part 3)",
       "level": "J2–J1+",
       "audio_track": null,
