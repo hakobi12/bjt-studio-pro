@@ -22,12 +22,11 @@ let activeCleanup = null;
 let omni = null;
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Tổng quan', icon: 'dashboard', group: 'daily' },
-  { id: 'practice', label: 'Luyện tập', icon: 'check', group: 'daily' },
-  { id: 'listening', label: 'Nghe & Shadowing', icon: 'audio', group: 'daily' },
-  { id: 'exam', label: 'Thi thử CBT', icon: 'exam', group: 'daily' },
-  { id: 'mistakes', label: 'Ôn câu sai', icon: 'mistake', group: 'library' },
-  { id: 'references', label: 'Thư viện 15 sách', icon: 'dokkai', group: 'library' }
+  { id: 'dashboard', label: 'Trang chủ', icon: 'dashboard' },
+  { id: 'practice', label: 'Luyện kỹ năng', icon: 'check' },
+  { id: 'exam', label: 'Thi thử CBT', icon: 'exam' },
+  { id: 'mistakes', label: 'Ôn câu sai', icon: 'mistake' },
+  { id: 'references', label: 'Tài liệu & Tra cứu', icon: 'dokkai' }
 ];
 
 const BOOK_SUBROUTES = {
@@ -73,28 +72,21 @@ function renderSidebar() {
   };
 
   const isNavActive = (id) => {
+    if (id === 'practice') return ['practice', 'listening'].includes(activeRoute);
     if (id === 'references') return ['references', 'dokkai', 'phone', 'email', 'keigo', 'library'].includes(activeRoute);
     return activeRoute === id;
   };
 
-  const renderGroup = (title, group) => `
-    <div>
-      <div class="nav-group-label">${title}</div>
-      <div class="nav-list">
-        ${NAV_ITEMS.filter(n => n.group === group).map(n => `
-          <button class="nav-item ${isNavActive(n.id) ? 'active' : ''}" data-route="${n.id}" title="${n.label}">
-            <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
-            ${badgeFor(n.id)}
-          </button>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
   const sb = document.getElementById('sidebar');
   sb.innerHTML = `
-    ${renderGroup('Học mỗi ngày', 'daily')}
-    ${renderGroup('Kho ôn tập', 'library')}
+    <div class="nav-list">
+      ${NAV_ITEMS.map(n => `
+        <button class="nav-item ${isNavActive(n.id) ? 'active' : ''}" data-route="${n.id}" title="${n.label}">
+          <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
+          ${badgeFor(n.id)}
+        </button>
+      `).join('')}
+    </div>
   `;
 
   sb.querySelectorAll('[data-route]').forEach(btn => {
@@ -106,10 +98,10 @@ function renderSidebar() {
 
   // Mobile 4-Tab Bottom Navigation (< 768px)
   const mobileTabs = [
-    { id: 'dashboard', label: 'Tổng quan', icon: 'dashboard', match: ['dashboard', 'references', 'mistakes'] },
-    { id: 'practice', label: 'Luyện tập', icon: 'check', match: ['practice', 'dokkai', 'keigo', 'phone', 'email', 'library'] },
-    { id: 'listening', label: 'Nghe hiểu', icon: 'audio', match: ['listening'] },
-    { id: 'exam', label: 'Thi thử', icon: 'exam', match: ['exam'] }
+    { id: 'dashboard', label: 'Trang chủ', icon: 'dashboard', match: ['dashboard', 'references', 'dokkai', 'keigo', 'phone', 'email', 'library'] },
+    { id: 'practice', label: 'Luyện tập', icon: 'check', match: ['practice', 'listening'] },
+    { id: 'exam', label: 'Thi thử', icon: 'exam', match: ['exam'] },
+    { id: 'mistakes', label: 'Ôn câu sai', icon: 'mistake', match: ['mistakes'] }
   ];
   const bn = document.getElementById('bottom-nav');
   bn.innerHTML = mobileTabs.map(t => `

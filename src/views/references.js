@@ -33,13 +33,34 @@ export function renderReferences(container, data, navigate) {
     const totalAudio = books.reduce((s, b) => s + (b.audio_tracks || 0), 0);
 
     container.innerHTML = `
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Thư viện 15 đầu sách BJT</h1>
-          <p class="page-desc">
-            Tổng hợp <b>${books.length} giáo trình luyện thi BJT</b> và <b>${totalAudio} file audio gốc</b>. Chọn bất kỳ cuốn nào để đọc chi tiết, luôn có nút quay lại thư viện ở đầu trang.
-          </p>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <h1 class="page-title" style="font-size:20px;margin:0">Tài liệu &amp; Tra cứu (${books.length} sách • ${totalAudio} bài nghe)</h1>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:16px">
+        <button class="card card-hover" data-quick-route="keigo" style="text-align:left;cursor:pointer;padding:14px;border-left:3px solid var(--indigo)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <strong style="font-size:14.5px;color:var(--ink)">Sổ tay Kính ngữ chuẩn</strong>
+            <span class="pill pill-indigo">36 Q&amp;A</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted)">Tra cứu 5 loại kính ngữ &amp; 36 tình huống Bộ Văn hóa Nhật.</div>
+        </button>
+
+        <button class="card card-hover" data-quick-route="email" style="text-align:left;cursor:pointer;padding:14px;border-left:3px solid var(--matcha)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <strong style="font-size:14.5px;color:var(--ink)">Mẫu câu Email công sở</strong>
+            <span class="pill pill-matcha">11 nhóm</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted)">5 chương bố cục email &amp; 11 nhóm mẫu câu sao chép nhanh.</div>
+        </button>
+
+        <button class="card card-hover" data-quick-route="phone" style="text-align:left;cursor:pointer;padding:14px;border-left:3px solid var(--ocher)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <strong style="font-size:14.5px;color:var(--ink)">Đối ứng Điện thoại</strong>
+            <span class="pill pill-ocher">35 bài</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted)">Mẫu câu trọng tâm, hội thoại nhập vai &amp; từ vựng.</div>
+        </button>
       </div>
 
       <div class="tab-bar">
@@ -73,6 +94,10 @@ export function renderReferences(container, data, navigate) {
         `).join('')}
       </div>
     `;
+
+    container.querySelectorAll('[data-quick-route]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.quickRoute));
+    });
 
     container.querySelectorAll('[data-cat]').forEach(btn => {
       btn.addEventListener('click', () => { activeCat = btn.dataset.cat; draw(); });

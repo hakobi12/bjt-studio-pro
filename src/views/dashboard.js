@@ -61,7 +61,7 @@ function renderRadarSvg(pillarStats = {}) {
     { key: 'choukai', label: 'Nghe hiểu', skill: 'listening_mix' },
     { key: 'choudokkai', label: 'Nghe-Đọc', skill: 'listening_mix' },
     { key: 'dokkai', label: 'Đọc hiểu', skill: 'reading' },
-    { key: 'keigo', label: 'Kính ngữ', skill: 'keigo' },
+    { key: 'keigo', label: 'Kính ngữ', skill: 'reading' },
     { key: 'phone_mail', label: 'Điện thoại', skill: 'phone' }
   ];
   const cx = 135, cy = 118, rMax = 72;
@@ -201,7 +201,7 @@ export function renderDashboard(container, data, navigate, openSearch) {
                 <strong style="font-size:14.5px">Luyện tập theo kỹ năng</strong>
                 <span class="pill pill-indigo">4 kỹ năng</span>
               </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Chọn Đọc hiểu, Nghe & Nghe-Đọc, Điện thoại hoặc Kính ngữ (5–20 câu/lượt).</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Đọc hiểu (124), Nghe &amp; Nghe-Đọc (281 bài kèm ảnh) hoặc Điện thoại (163).</div>
             </div>
           </button>
 
@@ -209,10 +209,10 @@ export function renderDashboard(container, data, navigate, openSearch) {
             <span class="step-num">3</span>
             <div style="flex:1;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:14.5px">Nghe hiểu & Shadowing</strong>
-                <span class="pill pill-indigo">${totalAudio} audio</span>
+                <strong style="font-size:14.5px">Shadowing &amp; Lặp đoạn A-B</strong>
+                <span class="pill pill-indigo">${totalAudio} bài nghe</span>
               </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Luyện nghe lặp đoạn A-B, ẩn script 3 nấc và thu âm đối chiếu giọng đọc.</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Nghe kèm hình biểu đồ, ẩn lời thoại 3 mức và ghi âm đối chiếu.</div>
             </div>
           </button>
 

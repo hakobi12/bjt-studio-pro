@@ -211,14 +211,11 @@ export function renderExam(container, data, params = {}) {
   function draw(pillarBreakdown = null, slowDokkai = []) {
     if (phase === 'setup') {
       container.innerHTML = `
-        <div class="page-header">
-          <div>
-            <h1 class="page-title">Thi thử CBT Pearson VUE</h1>
-            <p class="page-desc">Mô phỏng phòng thi thật: 3 phần (Nghe hiểu / Nghe-Đọc / Đọc hiểu), khóa nghe 1 lần, chuột phải gạch trừ đáp án, phím F gắn cờ và đo thời gian từng câu.</p>
-          </div>
-          <label class="card" style="padding:8px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <h1 class="page-title" style="font-size:20px;margin:0">Thi thử CBT Pearson VUE</h1>
+          <label class="card" style="padding:6px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;font-weight:600">
             <input type="checkbox" id="cbt-mode-toggle" ${cbtRealMode ? 'checked' : ''}>
-            <span>Chế độ thi thật CBT (khóa nghe lại âm thanh)</span>
+            <span>Chế độ thi thật (khóa nghe lại âm thanh)</span>
           </label>
         </div>
 

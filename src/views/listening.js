@@ -216,87 +216,89 @@ export function renderListening(container, data, params = {}) {
   function draw() {
     const tracks = loadedBook?.audio_tracks || [];
     const docs = loadedBook?.documents || [];
-    const sections = docs.flatMap(d => d.sections || []);
+    let sections = docs.flatMap(d => d.sections || []);
+    // Filter out non-script visual/front-matter OCR noise in Book 09 (keep only real scripts p.66+)
+    if (selectedBookId === '09_bjt_official_mock') {
+      const cleanSecs = sections.filter(s => (s.page_range?.[0] || 0) >= 66 && (s.content || '').length > 800);
+      if (cleanSecs.length) sections = cleanSecs;
+    }
+    if (secIdx >= sections.length) secIdx = 0;
     const currentTrack = tracks[trackIdx] || '';
     const tMeta = loadedBook?.track_meta?.[currentTrack] || null;
     const currentSec = sections[secIdx];
     const audioBase = localStorage.getItem(AUDIO_BASE_KEY) || '';
 
     container.innerHTML = `
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Phòng Nghe &amp; Shadowing (334 bài)</h1>
-          <p class="page-desc">Luyện nghe kèm hình biểu đồ đồng bộ, ẩn chữ 3 cấp độ, lặp đoạn A-B, ghi âm đối chiếu và lưu offline từng bộ đĩa.</p>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          <span class="pill" id="cache-status-badge">${esc(cacheStatusText || 'Hỗ trợ lưu offline')}</span>
-          <button class="btn btn-sm btn-primary" id="cache-book-btn">${ICONS.download} Lưu offline bộ này</button>
-          <button class="btn btn-sm btn-ghost" id="clear-cache-btn">${ICONS.trash} Xóa cache</button>
-          <button class="btn btn-sm" id="audio-cdn-btn">Nguồn âm thanh</button>
-        </div>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <select class="search-input" id="ls-book-select" style="flex:1;min-width:220px;max-width:420px;font-weight:600" aria-label="Chọn bộ đĩa nghe">
+          ${audioBooks.map(b => `
+            <option value="${esc(b.id)}" ${b.id === selectedBookId ? 'selected' : ''}>
+              ${esc(b.title.split('(')[0].trim())} (${b.audio_tracks} bài)
+            </option>
+          `).join('')}
+        </select>
 
-      <div class="tab-bar">
-        ${audioBooks.map(b => `
-          <button class="tab-btn ${b.id === selectedBookId ? 'active' : ''}" data-abook="${esc(b.id)}">
-            ${esc(b.title.split('(')[0].trim())} (${b.audio_tracks} bài)
-          </button>
-        `).join('')}
+        <details style="position:relative">
+          <summary class="btn btn-sm" style="list-style:none;cursor:pointer">${ICONS.settings} Tùy chọn offline</summary>
+          <div class="card" style="position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:250px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-hover)">
+            <div style="font-size:12px;color:var(--muted)" id="cache-status-badge">${esc(cacheStatusText || 'Hỗ trợ lưu offline')}</div>
+            <button class="btn btn-sm btn-primary" id="cache-book-btn">${ICONS.download} Lưu offline bộ đĩa này</button>
+            <button class="btn btn-sm btn-ghost" id="clear-cache-btn">${ICONS.trash} Xóa cache âm thanh</button>
+            <button class="btn btn-sm" id="audio-cdn-btn">Đổi nguồn âm thanh</button>
+          </div>
+        </details>
       </div>
 
       ${memoUrl ? `
-        <div class="card" style="margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:3px solid var(--matcha)">
-          <span class="pill pill-matcha">Bản thu Shadowing của bạn</span>
-          <audio controls src="${memoUrl}" style="flex:1;min-width:220px;height:34px"></audio>
-          <button class="btn btn-sm btn-ghost" id="ls-memo-clear">${ICONS.trash} Xóa bản thu</button>
+        <div class="card" style="margin-bottom:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-left:3px solid var(--matcha)">
+          <span class="pill pill-matcha">Bản thu Shadowing</span>
+          <audio controls src="${memoUrl}" style="flex:1;min-width:200px;height:32px"></audio>
+          <button class="btn btn-sm btn-ghost" id="ls-memo-clear">${ICONS.trash} Xóa</button>
         </div>
       ` : ''}
 
-      <div class="split-pane" style="grid-template-columns:280px minmax(0,1fr)">
-        <div class="card split-pane-col" style="padding:10px">
-          <div class="stat-label" style="padding:6px 8px">Danh sách bài nghe (${tracks.length})</div>
+      <div class="split-pane" style="grid-template-columns:255px minmax(0,1fr)">
+        <div class="card split-pane-col" style="padding:8px">
+          <div class="stat-label" style="padding:4px 8px">Danh sách bài nghe (${tracks.length})</div>
           ${tracks.map((t, i) => {
             const m = loadedBook?.track_meta?.[t];
             const disp = m?.label || t.split('/').pop();
             return `
-              <button class="nav-item ${i === trackIdx ? 'active' : ''}" data-track="${i}" style="padding:7px 10px;font-size:12.5px">
+              <button class="nav-item ${i === trackIdx ? 'active' : ''}" data-track="${i}" style="padding:6px 8px;font-size:12.5px">
                 <span class="tabular" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i + 1}. ${esc(disp)}</span>
               </button>
             `;
           }).join('')}
         </div>
 
-        <div class="card split-pane-col">
+        <div class="card split-pane-col" style="padding:14px">
           ${tMeta?.image_url ? `
-            <div style="margin-bottom:16px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-                <span class="pill pill-indigo">${esc(tMeta.label || `Bài ${trackIdx + 1}`)}</span>
-                <span style="font-size:12px;color:var(--muted)">Hình đề bài / biểu đồ (bấm để phóng to)</span>
-              </div>
+            <div style="margin-bottom:12px">
               <div class="visual-frame">
                 <img data-zoomable data-caption="${esc(tMeta.label || `Bài ${trackIdx + 1}`)}" src="${esc(getCdnUrl(tMeta.image_url))}" alt="Hình đề bài nghe hiểu">
+                <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
               </div>
             </div>
           ` : ''}
 
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button class="tab-btn ${scriptTier === 'blind' ? 'active' : ''}" data-tier="blind">1. Ẩn chữ (Nghe mù)</button>
-              <button class="tab-btn ${scriptTier === 'keywords' ? 'active' : ''}" data-tier="keywords">2. Từ khóa kính ngữ</button>
-              <button class="tab-btn ${scriptTier === 'full' ? 'active' : ''}" data-tier="full">3. Toàn bộ lời thoại</button>
+          ${sections.length ? `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+              <div style="display:flex;gap:5px;flex-wrap:wrap">
+                <button class="tab-btn ${scriptTier === 'blind' ? 'active' : ''}" data-tier="blind">Ẩn chữ</button>
+                <button class="tab-btn ${scriptTier === 'keywords' ? 'active' : ''}" data-tier="keywords">Từ khóa kính ngữ</button>
+                <button class="tab-btn ${scriptTier === 'full' ? 'active' : ''}" data-tier="full">Lời thoại</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                ${sections.length > 1 ? `
+                  <select class="search-input" id="ls-sec-select" style="padding:4px 8px;font-size:12.5px;max-width:190px" aria-label="Chọn phần lời thoại">
+                    ${sections.map((s, i) => `<option value="${i}" ${i === secIdx ? 'selected' : ''}>${esc(s.title.slice(0, 26))}</option>`).join('')}
+                  </select>
+                ` : ''}
+                <input class="search-input" id="ls-script-search" type="search" placeholder="Tìm trong lời thoại..." value="${esc(searchScript)}" style="max-width:170px;padding:4px 8px;font-size:12.5px">
+              </div>
             </div>
-            <input class="search-input" id="ls-script-search" type="search" placeholder="Tìm từ trong lời thoại..." value="${esc(searchScript)}" style="max-width:210px;padding:5px 10px">
-          </div>
-
-          ${sections.length > 1 ? `
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
-              ${sections.map((s, i) => `
-                <button class="tab-btn ${i === secIdx ? 'active' : ''}" data-sec="${i}" style="font-size:11.5px;padding:4px 9px">${esc(s.title.slice(0, 24))}</button>
-              `).join('')}
-            </div>
+            <div class="jp-text">${formatScriptByTier(currentSec?.content)}</div>
           ` : ''}
-
-          <div class="jp-text">${formatScriptByTier(currentSec?.content)}</div>
         </div>
       </div>
     `;
@@ -305,9 +307,10 @@ export function renderListening(container, data, params = {}) {
     renderStickyBar(tracks, currentTrack, tMeta?.label);
     refreshCacheStatus();
 
-    container.querySelector('#cache-book-btn').addEventListener('click', () => cacheCurrentBookAudio(tracks));
-    container.querySelector('#clear-cache-btn').addEventListener('click', clearAudioCache);
-    container.querySelector('#audio-cdn-btn').addEventListener('click', () => {
+    container.querySelector('#ls-book-select')?.addEventListener('change', e => selectBook(e.target.value));
+    container.querySelector('#cache-book-btn')?.addEventListener('click', () => cacheCurrentBookAudio(tracks));
+    container.querySelector('#clear-cache-btn')?.addEventListener('click', clearAudioCache);
+    container.querySelector('#audio-cdn-btn')?.addEventListener('click', () => {
       const next = prompt('Nhập địa chỉ nguồn âm thanh tùy chỉnh (để trống để dùng CDN mặc định):', audioBase);
       if (next !== null) { localStorage.setItem(AUDIO_BASE_KEY, next.trim()); showToast('Đã cập nhật nguồn âm thanh.'); draw(); }
     });
@@ -318,12 +321,11 @@ export function renderListening(container, data, params = {}) {
     });
     container.querySelector('#reveal-kw-btn')?.addEventListener('click', () => { scriptTier = 'keywords'; draw(); });
     container.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => { scriptTier = b.dataset.tier; draw(); }));
-    container.querySelectorAll('[data-abook]').forEach(b => b.addEventListener('click', () => selectBook(b.dataset.abook)));
     container.querySelectorAll('[data-track]').forEach(b => b.addEventListener('click', () => {
       trackIdx = Number(b.dataset.track); loopA = null; loopB = null; draw();
       setTimeout(() => stickyBarEl?.querySelector('#ls-audio-el')?.play().catch(() => {}), 60);
     }));
-    container.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => { secIdx = Number(b.dataset.sec); draw(); }));
+    container.querySelector('#ls-sec-select')?.addEventListener('change', e => { secIdx = Number(e.target.value); draw(); });
     container.querySelector('#ls-script-search')?.addEventListener('input', e => { searchScript = e.target.value; draw(); });
   }
 
