@@ -1,4 +1,4 @@
-// Mistake Bank & SM-2 SRS Review Queue + Bookmarks + Anki CSV Export
+// Mistake Bank & SM-2 SRS Review Queue + Bookmarks + Anki CSV Export (Vietnamese-First)
 import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
 import { exportMistakesToAnki, exportBookmarksToAnki } from '../core/ankiExport.js';
@@ -38,8 +38,8 @@ export function renderMistakes(container, _data, navigate, params = {}) {
 
   function rateCurrent(cur, quality) {
     const res = store.reviewSrsItem(cur.bucket, cur.key, quality);
-    const labels = { 1: 'Quên (10 phút nữa)', 2: `Khó (${res?.interval || 1} ngày)`, 3: `Tốt (${res?.interval || 1} ngày)`, 4: `Dễ (${res?.interval || 3} ngày)` };
-    showToast(`SRS SM-2: ${labels[quality]}`);
+    const labels = { 1: 'Quên (ôn lại sau 10 phút)', 2: `Khó (ôn sau ${res?.interval || 1} ngày)`, 3: `Tốt (ôn sau ${res?.interval || 1} ngày)`, 4: `Dễ (ôn sau ${res?.interval || 3} ngày)` };
+    showToast(`Đã lưu lịch ôn: ${labels[quality]}`);
     srsRevealed = false;
     draw();
   }
@@ -56,38 +56,37 @@ export function renderMistakes(container, _data, navigate, params = {}) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">弱点復習・ブックマーク</h1>
-          <p class="page-desc">間違えた問題を自動で復習出題（Spaceで解答表示、1〜4キーで記憶度を記録）• Anki用CSV出力対応。</p>
+          <h1 class="page-title">Ôn câu sai & Đã lưu</h1>
+          <p class="page-desc">Tự động nhắc ôn lại các câu từng làm sai (nhấn Space để xem đáp án, phím 1–4 để đánh giá mức độ nhớ).</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" id="mb-export-mistakes">${ICONS.download} 弱点問題CSV</button>
-          <button class="btn" id="mb-export-bm">${ICONS.download} ブックマークCSV</button>
+          <button class="btn btn-primary btn-sm" id="mb-export-mistakes">${ICONS.download} Xuất Anki (Câu sai)</button>
+          <button class="btn btn-sm" id="mb-export-bm">${ICONS.download} Xuất Anki (Đã lưu)</button>
         </div>
       </div>
 
       <div class="tab-bar">
-        <button class="tab-btn ${tab === 'srs' ? 'active' : ''}" data-tab="srs">本日の復習 (${due.length})</button>
-        <button class="tab-btn ${tab === 'mistakes' ? 'active' : ''}" data-tab="mistakes">間違えた問題一覧 (${mistakes.length})</button>
-        <button class="tab-btn ${tab === 'bookmarks' ? 'active' : ''}" data-tab="bookmarks">ブックマーク (${bookmarks.length})</button>
+        <button class="tab-btn ${tab === 'srs' ? 'active' : ''}" data-tab="srs">Cần ôn hôm nay (${due.length})</button>
+        <button class="tab-btn ${tab === 'mistakes' ? 'active' : ''}" data-tab="mistakes">Danh sách câu sai (${mistakes.length})</button>
+        <button class="tab-btn ${tab === 'bookmarks' ? 'active' : ''}" data-tab="bookmarks">Đã đánh dấu (${bookmarks.length})</button>
       </div>
 
       ${tab === 'srs' ? `
         ${!cur
           ? `<div class="empty-state">
-              <div>Tuyệt vời! Bạn đã hoàn thành toàn bộ hàng đợi SRS SM-2 hôm nay.</div>
+              <div>Tuyệt vời! Bạn đã ôn xong toàn bộ câu đến hạn hôm nay.</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn btn-primary btn-sm" id="mb-go-dokkai">${ICONS.dokkai} Luyện Đọc hiểu</button>
+                <button class="btn btn-primary btn-sm" id="mb-go-practice">${ICONS.check} Luyện nhanh 10 câu</button>
                 <button class="btn btn-sm" id="mb-go-exam">${ICONS.exam} Làm đề Thi thử CBT</button>
               </div>
             </div>`
           : `<div class="card" style="max-width:760px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
                 <div style="display:flex;gap:6px;align-items:center">
-                  <span class="pill pill-indigo">Còn ${due.length} thẻ đến hạn</span>
-                  <span class="pill">${esc(cur.section || cur.title || 'SRS')}</span>
-                  <span class="pill pill-ocher">EF ${Number(cur.easeFactor || 2.5).toFixed(2)} • Rep ${cur.reps || 0}</span>
+                  <span class="pill pill-indigo">Còn ${due.length} câu cần ôn</span>
+                  <span class="pill">${esc(cur.section || cur.title || 'Ôn tập')}</span>
                 </div>
-                <span style="font-size:12px;color:var(--muted)">Space: Lật • 1–4: Chấm điểm</span>
+                <span style="font-size:12px;color:var(--muted)">Space: Xem đáp án • 1–4: Đánh giá</span>
               </div>
 
               ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(cur.passage)}</div>` : ''}
@@ -105,7 +104,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
 
               ${!srsRevealed
                 ? `<div style="margin-top:18px;text-align:center">
-                    <button class="btn btn-primary" id="srs-reveal-btn">Hiện đáp án & giải thích (Space)</button>
+                    <button class="btn btn-primary" id="srs-reveal-btn">Xem đáp án & giải thích (Space)</button>
                   </div>`
                 : `<div class="explanation-box" style="margin-top:14px">
                     ${cur.answer_text ? `<div style="font-weight:700;color:var(--matcha);margin-bottom:4px">Đáp án ${cur.answer}: ${esc(cur.answer_text)}</div>` : ''}
@@ -125,10 +124,10 @@ export function renderMistakes(container, _data, navigate, params = {}) {
       ${tab === 'mistakes' ? `
         ${mistakes.length === 0
           ? `<div class="empty-state">
-              <div>Mistake Bank đang trống. Mọi câu làm sai ở Đọc hiểu hoặc Thi thử sẽ tự động lưu tại đây.</div>
+              <div>Chưa có câu sai nào. Mọi câu làm sai trong lúc Luyện tập hoặc Thi thử sẽ tự động lưu vào đây.</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="btn btn-primary btn-sm" id="mb-go-dokkai">${ICONS.dokkai} Luyện Đọc hiểu</button>
-                <button class="btn btn-sm" id="mb-go-exam">${ICONS.exam} Vào Thi thử BJT</button>
+                <button class="btn btn-primary btn-sm" id="mb-go-practice">${ICONS.check} Vào Luyện tập</button>
+                <button class="btn btn-sm" id="mb-go-exam">${ICONS.exam} Vào Thi thử CBT</button>
               </div>
             </div>`
           : `<div style="display:flex;flex-direction:column;gap:14px">
@@ -143,7 +142,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
                         <span class="pill">${esc(m.section)}</span>
                       </div>
                       <div style="display:flex;gap:6px">
-                        <button class="btn btn-sm" data-toggle-ans="${esc(m.qKey)}">${showAns ? 'Ẩn đáp án' : 'Hiện đáp án'}</button>
+                        <button class="btn btn-sm" data-toggle-ans="${esc(m.qKey)}">${showAns ? 'Ẩn đáp án' : 'Xem đáp án'}</button>
                         <button class="btn btn-sm btn-ghost" data-remove="${esc(m.qKey)}">${ICONS.check} Đã thuộc</button>
                       </div>
                     </div>
@@ -159,8 +158,8 @@ export function renderMistakes(container, _data, navigate, params = {}) {
       ${tab === 'bookmarks' ? `
         ${bookmarks.length === 0
           ? `<div class="empty-state">
-              <div>Chưa có Bookmark nào. Hãy đánh dấu câu hỏi hoặc cụm kính ngữ để ôn theo lịch SM-2.</div>
-              <button class="btn btn-primary btn-sm" id="mb-go-dokkai">${ICONS.dokkai} Mở Đọc hiểu Quyển Vàng</button>
+              <div>Chưa có câu nào được đánh dấu. Bấm "Lưu ôn lại" khi học để tạo sổ tay ghi nhớ riêng.</div>
+              <button class="btn btn-primary btn-sm" id="mb-go-practice">${ICONS.check} Vào Luyện tập</button>
             </div>`
           : `<div style="display:flex;flex-direction:column;gap:12px">
               ${bookmarks.map(b => `
@@ -183,7 +182,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
 
     container.querySelector('#mb-export-mistakes').addEventListener('click', () => exportMistakesToAnki(store.getState().mistakeBank));
     container.querySelector('#mb-export-bm').addEventListener('click', () => exportBookmarksToAnki(store.getState().bookmarks));
-    container.querySelector('#mb-go-dokkai')?.addEventListener('click', () => navigate?.('dokkai'));
+    container.querySelector('#mb-go-practice')?.addEventListener('click', () => navigate?.('practice'));
     container.querySelector('#mb-go-exam')?.addEventListener('click', () => navigate?.('exam'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; srsRevealed = false; draw(); }));
     container.querySelector('#srs-reveal-btn')?.addEventListener('click', () => { srsRevealed = true; draw(); });
@@ -195,7 +194,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
     }));
     container.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => {
       store.removeMistake(b.dataset.remove);
-      showToast('Đã đánh dấu thuộc & gỡ khỏi Mistake Bank.');
+      showToast('Đã đánh dấu thuộc & gỡ khỏi danh sách ôn.');
       draw();
     }));
     container.querySelectorAll('[data-unbm]').forEach(b => b.addEventListener('click', () => {

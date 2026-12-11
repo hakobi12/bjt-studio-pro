@@ -1,10 +1,17 @@
-// Pro Executive Japanese Dashboard — Indigo Editorial Hero + 4-Step Daily Study Path + Radar & Streak
+// Vietnamese-First Dashboard — Compact Action Header + 4-Step Daily Path + Radar & Goal Settings
 import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
 import { exportMistakesToAnki } from '../core/ankiExport.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Chào buổi sáng';
+  if (h < 18) return 'Chào buổi chiều';
+  return 'Chào buổi tối';
 }
 
 function renderStreakHeatmapSvg(activityLog = {}) {
@@ -40,7 +47,7 @@ function renderStreakHeatmapSvg(activityLog = {}) {
   const rects = cells.map((cell, idx) => {
     const col = Math.floor(idx / 7);
     const row = idx % 7;
-    return `<rect x="${col * (size + gap) + 2}" y="${row * (size + gap) + 2}" width="${size}" height="${size}" rx="2.5" fill="${colorFor(cell.count)}" stroke="var(--border)" stroke-width="0.6"><title>${cell.key}: ${cell.count}</title></rect>`;
+    return `<rect x="${col * (size + gap) + 2}" y="${row * (size + gap) + 2}" width="${size}" height="${size}" rx="2.5" fill="${colorFor(cell.count)}" stroke="var(--border)" stroke-width="0.6"><title>${cell.key}: ${cell.count} hoạt động</title></rect>`;
   }).join('');
 
   return {
@@ -51,17 +58,25 @@ function renderStreakHeatmapSvg(activityLog = {}) {
 
 function renderRadarSvg(pillarStats = {}) {
   const pillars = [
-    { key: 'choukai', label: '聴解' },
-    { key: 'choudokkai', label: '聴読解' },
-    { key: 'dokkai', label: '読解' },
-    { key: 'keigo', label: '敬語・マナー' },
-    { key: 'phone_mail', label: '電話・メール' }
+    { key: 'choukai', label: 'Nghe hiểu', skill: 'listening_mix' },
+    { key: 'choudokkai', label: 'Nghe-Đọc', skill: 'listening_mix' },
+    { key: 'dokkai', label: 'Đọc hiểu', skill: 'reading' },
+    { key: 'keigo', label: 'Kính ngữ', skill: 'keigo' },
+    { key: 'phone_mail', label: 'Điện thoại', skill: 'phone' }
   ];
-  const cx = 130, cy = 118, rMax = 74;
+  const cx = 135, cy = 118, rMax = 72;
   const scores = pillars.map(p => {
     const s = pillarStats[p.key] || { correct: 0, total: 0 };
     return s.total > 0 ? Math.max(0.15, s.correct / s.total) : 0.25;
   });
+
+  // Identify weakest skill for smart CTA
+  let weakestIdx = 0;
+  for (let i = 1; i < scores.length; i++) {
+    if (scores[i] < scores[weakestIdx]) weakestIdx = i;
+  }
+  const weakest = pillars[weakestIdx];
+
   const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
   const estScore = Math.round(280 + avg * 520);
   const estBand = estScore >= 600 ? 'J1+' : estScore >= 530 ? 'J1' : estScore >= 420 ? 'J2' : 'J3';
@@ -78,7 +93,7 @@ function renderRadarSvg(pillarStats = {}) {
 
   const axes = pillars.map((p, i) => {
     const [x, y] = pt(i, 1);
-    const [lx, ly] = pt(i, 1.24);
+    const [lx, ly] = pt(i, 1.26);
     return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border)" stroke-width="0.8"/>
             <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="var(--ink-2)" font-size="10.5" font-weight="600">${p.label}</text>`;
   }).join('');
@@ -92,7 +107,8 @@ function renderRadarSvg(pillarStats = {}) {
   return {
     estScore,
     estBand,
-    svg: `<svg viewBox="0 0 260 236" style="width:100%;max-width:250px;height:auto;display:block;margin:0 auto">
+    weakest,
+    svg: `<svg viewBox="0 0 270 236" style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto">
       ${rings}${axes}
       <polygon points="${polyPts}" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="1.8"/>
       ${dots}
@@ -108,60 +124,62 @@ export function renderDashboard(container, data, navigate, openSearch) {
   const totalBooks = data.manifest?.datasets?.length || 15;
   const totalAudio = (data.manifest?.datasets || []).reduce((s, b) => s + (b.audio_tracks || 0), 0);
   const answeredTotal = Object.keys(st.dokkaiAnswers).length;
+  const targetScore = st.targetScore || 600;
+  const targetBand = targetScore >= 600 ? 'J1+' : targetScore >= 530 ? 'J1' : 'J2';
   const daysLeft = st.examDate ? Math.max(0, Math.ceil((new Date(st.examDate).getTime() - Date.now()) / 86400000)) : null;
 
   container.innerHTML = `
-    <!-- Signature Indigo Editorial Hero Banner -->
-    <section class="hero-banner">
-      <div style="position:relative;z-index:2;max-width:600px">
-        <div class="hero-kicker">
-          <span>BJT STUDIO PRO</span>
-          <span>•</span>
-          <span>目標 ${st.targetScore || 600}点 (${(st.targetScore || 600) >= 600 ? 'J1+' : 'J1'})</span>
-          ${daysLeft !== null ? `<span>•</span><span>試験まであと ${daysLeft}日</span>` : ''}
+    <!-- Compact Vietnamese Action Header -->
+    <section class="dash-header">
+      <div style="min-width:0">
+        <h1 class="dash-header-title">${getGreeting()} — Lộ trình BJT ${targetBand}</h1>
+        <div class="dash-header-meta">
+          <span class="pill pill-indigo">Mục tiêu ${targetScore} / 800 điểm</span>
+          ${daysLeft !== null
+            ? `<span class="pill pill-vermilion">Còn ${daysLeft} ngày đến kỳ thi</span>`
+            : `<span>Chưa đặt ngày thi (chọn ở góc phải bên dưới)</span>`}
         </div>
-        <h1 class="hero-title">ビジネス日本語能力テスト 総合対策</h1>
-        <p class="hero-sub">
-          全${totalBooks}冊の専門教材・音声${totalAudio}トラック・実践演習400問を一元管理。毎日の4ステップでJ1・J1+スコアへ。
-        </p>
       </div>
-      <div class="hero-actions">
-        <button class="btn hero-btn-light" id="dash-start-exam">${ICONS.exam} 模擬試験を始める</button>
-        <button class="btn hero-btn-outline" id="dash-omni-btn">${ICONS.search} 教材横断検索</button>
+      <div class="dash-header-actions">
+        ${dueSrs.length > 0
+          ? `<button class="btn btn-vermilion" id="dash-smart-cta">${ICONS.mistake} Ôn ${dueSrs.length} câu đến hạn</button>`
+          : `<button class="btn btn-primary" id="dash-smart-cta">${ICONS.check} Luyện nhanh 10 câu (${esc(radar.weakest.label)})</button>`
+        }
+        <button class="btn" id="dash-start-exam">${ICONS.exam} Thi thử CBT</button>
       </div>
     </section>
 
-    <!-- 4 Crisp KPI Strip -->
-    <div class="grid-4" style="margin-bottom:22px">
+    <!-- 4 Crisp KPI Cards -->
+    <div class="grid-4" style="margin-bottom:20px">
       <div class="stat-card">
-        <div class="stat-label">予測スコア</div>
+        <div class="stat-label">Điểm dự đoán</div>
         <div class="stat-value">${radar.estScore} <span style="font-size:13px;color:var(--matcha)">${radar.estBand}</span></div>
-        <div class="stat-sub">目標 ${st.targetScore || 600} / 800点</div>
+        <div class="stat-sub">Mục tiêu ${targetScore} điểm</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">本日の復習</div>
-        <div class="stat-value" style="color:${dueSrs.length ? 'var(--vermilion)' : 'var(--matcha)'}">${dueSrs.length}問</div>
-        <div class="stat-sub">${dueSrs.length ? '間違えた問題を再確認' : '復習完了'}</div>
+        <div class="stat-label">Cần ôn hôm nay</div>
+        <div class="stat-value" style="color:${dueSrs.length ? 'var(--vermilion)' : 'var(--matcha)'}">${dueSrs.length} câu</div>
+        <div class="stat-sub">${dueSrs.length ? 'Câu sai & đã đánh dấu' : 'Đã ôn xong hôm nay'}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">累計解答数</div>
-        <div class="stat-value">${answeredTotal}問</div>
-        <div class="stat-sub">全400問の演習バンク</div>
+        <div class="stat-label">Đã luyện tập</div>
+        <div class="stat-value">${answeredTotal} câu</div>
+        <div class="stat-sub">Kho 400+ câu hỏi BJT</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">連続学習</div>
-        <div class="stat-value" style="color:var(--matcha)">${heatmap.streak}日</div>
-        <div class="stat-sub">直近90日記録中</div>
+        <div class="stat-label">Chuỗi học liên tiếp</div>
+        <div class="stat-value" style="color:var(--matcha)">${heatmap.streak} ngày</div>
+        <div class="stat-sub">Theo dõi 90 ngày gần nhất</div>
       </div>
     </div>
 
-    <!-- Main 2-Column Executive Workspace -->
+    <!-- Main 2-Column Workspace -->
     <div class="split-pane" style="grid-template-columns:minmax(0,1.2fr) minmax(0,0.9fr);margin-bottom:22px">
-      <!-- Left: Clear 4-Step Daily Study Path -->
+      <!-- Left: 4-Step Daily Study Path + Exam History -->
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h2 style="margin:0;font-family:var(--font-serif);font-size:17px">本日の学習ステップ</h2>
-          <button class="btn btn-sm btn-ghost" data-nav="references">全15冊の教材を見る →</button>
+          <h2 style="margin:0;font-family:var(--font-serif);font-size:17px">4 bước học gợi ý hôm nay</h2>
+          <button class="btn btn-sm btn-ghost" data-nav="references">Xem đủ ${totalBooks} sách →</button>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px">
@@ -169,10 +187,10 @@ export function renderDashboard(container, data, navigate, openSearch) {
             <span class="step-num" style="${dueSrs.length ? 'background:var(--vermilion-soft);color:var(--vermilion);border-color:var(--vermilion-border)' : ''}">1</span>
             <div style="flex:1;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:14.5px">弱点復習（間違えた問題）</strong>
-                <span class="pill ${dueSrs.length ? 'pill-vermilion' : 'pill-matcha'}">${dueSrs.length}問</span>
+                <strong style="font-size:14.5px">Ôn câu sai & Đã lưu</strong>
+                <span class="pill ${dueSrs.length ? 'pill-vermilion' : 'pill-matcha'}">${dueSrs.length} câu</span>
               </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">間違えた問題とブックマークを復習し、記憶を定着させます。</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Ôn lại các câu hay nhầm theo lịch lặp lại ngắt quãng để nhớ lâu.</div>
             </div>
           </button>
 
@@ -180,10 +198,10 @@ export function renderDashboard(container, data, navigate, openSearch) {
             <span class="step-num">2</span>
             <div style="flex:1;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:14.5px">問題演習（3問〜自由に選択）</strong>
-                <span class="pill pill-indigo">400問</span>
+                <strong style="font-size:14.5px">Luyện tập theo kỹ năng</strong>
+                <span class="pill pill-indigo">4 kỹ năng</span>
               </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">読解・電話応対・体験テスト・公式模擬から好きな問題数で演習。</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Chọn Đọc hiểu, Nghe & Nghe-Đọc, Điện thoại hoặc Kính ngữ (5–20 câu/lượt).</div>
             </div>
           </button>
 
@@ -191,10 +209,10 @@ export function renderDashboard(container, data, navigate, openSearch) {
             <span class="step-num">3</span>
             <div style="flex:1;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:14.5px">聴解・シャドーイング</strong>
-                <span class="pill pill-indigo">${totalAudio}音声</span>
+                <strong style="font-size:14.5px">Nghe hiểu & Shadowing</strong>
+                <span class="pill pill-indigo">${totalAudio} audio</span>
               </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">A-Bリピート・3段階スクリプト・録音比較で聴解力を強化。</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Luyện nghe lặp đoạn A-B, ẩn script 3 nấc và thu âm đối chiếu giọng đọc.</div>
             </div>
           </button>
 
@@ -202,27 +220,27 @@ export function renderDashboard(container, data, navigate, openSearch) {
             <span class="step-num">4</span>
             <div style="flex:1;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:14.5px">CBT模擬試験・スピード演習</strong>
-                <span class="pill pill-ocher">時間計測</span>
+                <strong style="font-size:14.5px">Thi thử CBT bấm giờ</strong>
+                <span class="pill pill-ocher">Mô phỏng thi thật</span>
               </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">本番形式のタイマーと消去線機能で実践感覚を養います。</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Làm đề tính giờ, chuột phải gạch đáp án sai và đánh dấu câu phân vân.</div>
             </div>
           </button>
         </div>
 
-        <!-- Recent CBT Exam History -->
+        <!-- Recent Exam History -->
         <div class="card" style="margin-top:16px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-            <span class="stat-label">直近の模擬試験履歴</span>
-            <button class="btn btn-sm btn-ghost" id="dash-export-anki">${ICONS.download} Anki CSV</button>
+            <span class="stat-label">Lịch sử thi thử gần đây</span>
+            <button class="btn btn-sm btn-ghost" id="dash-export-anki">${ICONS.download} Xuất thẻ Anki</button>
           </div>
           ${st.examHistory.length === 0
-            ? `<p style="margin:0;font-size:13px;color:var(--muted)">まだ模擬試験の記録がありません。ステップ4から3問〜80問で始められます。</p>`
+            ? `<p style="margin:0;font-size:13px;color:var(--muted)">Chưa có bài thi nào. Chọn Bước 4 để làm thử từ 3 đến 80 câu.</p>`
             : `<div style="display:flex;flex-direction:column;gap:6px">
                 ${st.examHistory.slice(0, 4).map(h => `
                   <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;background:var(--bg-subtle);font-size:12.5px">
-                    <div><b>${esc(h.mode)}</b> <span style="color:var(--muted);margin-left:6px">${new Date(h.date).toLocaleDateString('ja-JP')}</span></div>
-                    <div style="display:flex;gap:6px"><span class="pill pill-indigo">${h.correct}/${h.total}</span><span class="pill pill-matcha">${h.estimatedScore}点 (${h.level})</span></div>
+                    <div><b>${esc(h.mode)}</b> <span style="color:var(--muted);margin-left:6px">${new Date(h.date).toLocaleDateString('vi-VN')}</span></div>
+                    <div style="display:flex;gap:6px"><span class="pill pill-indigo">${h.correct}/${h.total}</span><span class="pill pill-matcha">${h.estimatedScore}đ (${h.level})</span></div>
                   </div>
                 `).join('')}
               </div>`
@@ -230,24 +248,24 @@ export function renderDashboard(container, data, navigate, openSearch) {
         </div>
       </div>
 
-      <!-- Right: Analytics Panel (5-Pillar Radar + 90-Day Heatmap + Goal Settings) -->
+      <!-- Right: 5-Pillar Radar + Goal Settings & 90-Day Heatmap -->
       <div style="display:flex;flex-direction:column;gap:14px">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-            <span class="stat-label">5分野スキル分析</span>
-            <span class="pill pill-indigo">${radar.estBand} (約${radar.estScore}点)</span>
+            <span class="stat-label">Phân tích 5 kỹ năng BJT</span>
+            <span class="pill pill-indigo">${radar.estBand} (~${radar.estScore}đ)</span>
           </div>
           ${radar.svg}
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <span class="stat-label">試験日・目標スコア設定</span>
-            <span class="pill pill-matcha">90日記録</span>
+            <span class="stat-label">Ngày thi & Điểm mục tiêu</span>
+            <span class="pill pill-matcha">90 ngày</span>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
-            <input type="date" id="dash-exam-date" class="search-input" value="${esc(st.examDate || '')}" style="flex:1;padding:6px 8px;font-size:12.5px">
-            <input type="number" id="dash-target-score" class="search-input tabular" min="400" max="800" step="10" value="${st.targetScore || 600}" style="width:82px;flex:0 0 82px;padding:6px 8px;font-size:12.5px" title="目標スコア">
+          <div class="goal-grid">
+            <input type="date" id="dash-exam-date" class="search-input" value="${esc(st.examDate || '')}" title="Chọn ngày thi dự kiến">
+            <input type="number" id="dash-target-score" class="search-input tabular" min="400" max="800" step="10" value="${targetScore}" title="Điểm BJT mục tiêu (400–800)">
           </div>
           ${heatmap.svg}
         </div>
@@ -255,19 +273,25 @@ export function renderDashboard(container, data, navigate, openSearch) {
     </div>
   `;
 
-  container.querySelector('#dash-omni-btn').addEventListener('click', () => openSearch?.(''));
+  container.querySelector('#dash-smart-cta').addEventListener('click', () => {
+    if (dueSrs.length > 0) {
+      navigate('mistakes', { tab: 'srs' });
+    } else {
+      navigate('practice', { skill: radar.weakest.skill, limit: 10 });
+    }
+  });
   container.querySelector('#dash-start-exam').addEventListener('click', () => navigate('exam'));
   container.querySelector('#step-review').addEventListener('click', () => navigate('mistakes', { tab: 'srs' }));
   container.querySelector('#step-sprint').addEventListener('click', () => navigate('exam'));
   container.querySelector('#dash-export-anki').addEventListener('click', () => exportMistakesToAnki(store.getState().mistakeBank));
   container.querySelector('#dash-exam-date').addEventListener('change', e => {
     store.setGoal({ examDate: e.target.value });
-    showToast('試験日を更新しました。');
+    showToast('Đã cập nhật ngày thi mục tiêu.');
     renderDashboard(container, data, navigate, openSearch);
   });
   container.querySelector('#dash-target-score').addEventListener('change', e => {
     store.setGoal({ targetScore: Number(e.target.value) });
-    showToast('目標スコアを更新しました。');
+    showToast('Đã cập nhật điểm mục tiêu.');
     renderDashboard(container, data, navigate, openSearch);
   });
   container.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.nav)));

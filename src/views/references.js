@@ -1,4 +1,4 @@
-// Reference Books Showcase (参考文献 — 15 Đầu Sách Chuẩn BJT)
+// Reference Books Library (15 Đầu Sách Chuẩn BJT — Vietnamese-First)
 import { ICONS } from '../core/icons.js';
 
 function esc(s) {
@@ -8,11 +8,11 @@ function esc(s) {
 const CAT_LABELS = {
   all: 'Tất cả (15 cuốn)',
   dokkai: 'Đọc hiểu (Part 3)',
-  mock_listening: 'Nghe hiểu & Đề thi (Part 1–2)',
-  keigo: 'Kính ngữ chuẩn',
+  mock_listening: 'Nghe hiểu & Đề thi',
+  keigo: 'Kính ngữ',
   phone_manner: 'Điện thoại & Tác phong',
-  email: 'Business Email',
-  advanced: 'Mở rộng Nâng cao (J1+)'
+  email: 'Email công sở',
+  advanced: 'Mở rộng J1+'
 };
 
 function routeForBook(b) {
@@ -35,33 +35,10 @@ export function renderReferences(container, data, navigate) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">Thư mục Đầu sách & Nguồn Tham khảo (参考文献)</h1>
+          <h1 class="page-title">Thư viện 15 đầu sách BJT</h1>
           <p class="page-desc">
-            Toàn bộ hệ thống BJT Studio Pro được biên soạn & số hóa chuẩn xác từ <b>${books.length} đầu sách kinh điển</b> (kèm ${totalAudio} track audio gốc) của Culture Agency Japan, JETRO/BJT, 3A Network, ALC & ASK.
+            Tổng hợp <b>${books.length} giáo trình luyện thi BJT</b> và <b>${totalAudio} file audio gốc</b>. Chọn bất kỳ cuốn nào để đọc chi tiết, luôn có nút quay lại thư viện ở đầu trang.
           </p>
-        </div>
-      </div>
-
-      <div class="grid-4" style="margin-bottom:18px">
-        <div class="stat-card">
-          <div class="stat-label">Tổng đầu sách</div>
-          <div class="stat-value">${books.length}</div>
-          <div class="stat-sub">100% đã QA tiếng Nhật</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Trụ cột BJT</div>
-          <div class="stat-value">Part 1–3</div>
-          <div class="stat-sub">Nghe • Nghe-Đọc • Đọc</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Kho Audio gốc</div>
-          <div class="stat-value">${totalAudio}</div>
-          <div class="stat-sub">4 bộ đĩa luyện nghe</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Mục tiêu đầu ra</div>
-          <div class="stat-value" style="color:var(--vermilion)">J1–J1+</div>
-          <div class="stat-sub">530 – 800 điểm BJT</div>
         </div>
       </div>
 

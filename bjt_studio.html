@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1E3A5F">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>BJT Studio Pro — Washi Editorial 2.0 (J1–J1+)</title>
+  <title>BJT Studio Pro — Luyện thi BJT (J1–J1+)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,24 +16,38 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" id="menu-btn" aria-label="Mở thư viện & cài đặt"></button>
-      <button class="collapse-btn" id="sidebar-collapse-btn" title="Thu gọn / Mở rộng Sidebar (Focus Mode)" aria-label="Focus Mode"></button>
+      <button class="menu-btn" id="menu-btn" aria-label="Mở menu"></button>
+      <button class="collapse-btn" id="sidebar-collapse-btn" title="Thu gọn / Mở rộng thanh bên" aria-label="Thu gọn thanh bên"></button>
       <div class="brand" id="brand-home">
         <div class="hanko">J1+</div>
         <div class="brand-text">
           <span class="brand-title">BJT Studio Pro</span>
-          <span class="brand-sub">ビジネス日本語 • J1–J1+</span>
+          <span class="brand-sub">Luyện thi BJT • Mục tiêu J1–J1+</span>
         </div>
       </div>
     </div>
     <div class="topbar-actions">
       <button class="btn btn-sm" id="omni-open-btn" title="Tra cứu xuyên 15 sách (Ctrl+K)"></button>
-      <div class="font-stepper" aria-label="Chỉnh cỡ chữ tiếng Nhật">
-        <button id="font-dec-btn" title="Giảm cỡ chữ">A-</button>
-        <span class="font-val" id="font-scale-val">100%</span>
-        <button id="font-inc-btn" title="Tăng cỡ chữ">A+</button>
+      <button class="btn btn-icon" id="theme-toggle-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
+      <div class="settings-wrap">
+        <button class="btn btn-icon" id="settings-toggle-btn" title="Cài đặt & Sao lưu" aria-label="Cài đặt & Sao lưu"></button>
+        <div class="settings-popover" id="settings-popover" aria-hidden="true">
+          <div class="settings-section">
+            <div class="settings-label">Cỡ chữ tiếng Nhật</div>
+            <div class="font-stepper" aria-label="Chỉnh cỡ chữ tiếng Nhật">
+              <button id="font-dec-btn" title="Giảm cỡ chữ">A-</button>
+              <span class="font-val" id="font-scale-val">100%</span>
+              <button id="font-inc-btn" title="Tăng cỡ chữ">A+</button>
+            </div>
+          </div>
+          <div class="settings-divider"></div>
+          <div class="settings-section">
+            <div class="settings-label">Sao lưu tiến độ học</div>
+            <button class="btn btn-sm settings-action" id="pop-export-backup"></button>
+            <button class="btn btn-sm settings-action" id="pop-import-backup"></button>
+          </div>
+        </div>
       </div>
-      <button class="btn btn-icon" id="theme-toggle-btn" title="Đổi giao diện Sáng / Tối"></button>
     </div>
   </header>
 
