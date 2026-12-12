@@ -9,7 +9,7 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-export function renderPhone(container, data) {
+export function renderPhone(container, data, navigate) {
   const units = data.phone.units || [];
   const categories = [...new Set(units.map(u => u.category))];
   let activeCat = 'all';
@@ -81,9 +81,13 @@ export function renderPhone(container, data) {
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                   <button class="btn btn-sm" id="phone-speak-key">${ICONS.audio} Nghe mẫu câu</button>
+                  <button class="btn btn-sm ${store.getState().bookmarks?.['phone_u' + current.unit] ? 'btn-primary' : ''}" id="phone-bm-btn" title="Lưu Unit vào Bookmark">
+                    ${store.getState().bookmarks?.['phone_u' + current.unit] ? ICONS.bookmarkFilled : ICONS.bookmark} Lưu
+                  </button>
                   <button class="btn btn-sm ${isMastered ? 'btn-primary' : ''}" id="phone-master-btn">
                     ${ICONS.check} ${isMastered ? 'Đã thuộc' : 'Đánh dấu thuộc'}
                   </button>
+                  ${navigate ? `<button class="btn btn-sm btn-vermilion" id="phone-practice-btn">${ICONS.check} Luyện 163 câu</button>` : ''}
                 </div>
               </div>
 
@@ -151,7 +155,23 @@ export function renderPhone(container, data) {
     if (current) {
       container.querySelector('#phone-speak-key')?.addEventListener('click', () => speakJapanese(current.key_sentence, `Bài ${current.unit}: ${current.title}`));
       container.querySelector('#phone-speak-script')?.addEventListener('click', () => speakJapanese(current.scripts_roleplay_and_notes.slice(0, 600), `Hội thoại Bài ${current.unit}`));
-      container.querySelector('#phone-master-btn')?.addEventListener('click', () => {
+      container.querySelector('#phone-bm-btn')?.addEventListener('click', () => {
+      if (!current) return;
+      const added = store.toggleBookmark({
+        id: 'phone_u' + current.unit,
+        type: 'unit',
+        source: `Sách #01 • Bài ${current.unit}`,
+        level: 'J2–J1',
+        title: current.title,
+        jp: current.key_sentence || current.title,
+        vi: current.explanation || current.category,
+        route: 'phone'
+      });
+      showToast(added ? 'Đã lưu bài vào Bookmark' : 'Đã bỏ Bookmark');
+      draw();
+    });
+    container.querySelector('#phone-practice-btn')?.addEventListener('click', () => navigate?.('practice', { bankId: '01_phone_quiz' }));
+    container.querySelector('#phone-master-btn')?.addEventListener('click', () => {
         store.toggleMasteredUnit(current.unit);
         showToast(store.getState().masteredUnits.includes(current.unit) ? `Đã đánh dấu thuộc Bài ${current.unit}` : `Đã bỏ đánh dấu Bài ${current.unit}`);
         draw();

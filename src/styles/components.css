@@ -1150,3 +1150,106 @@ body.sidebar-collapsed .sticky-audio-bar {
   display: block;
   margin: 0 auto;
 }
+
+/* === BJT Studio Pro 3.0 — 4-Group Sidebar, Roadmap & Bookmarks Hub === */
+.nav-group { margin-bottom: 12px; }
+.nav-group-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 4px 10px 4px;
+}
+.sidebar .nav-item {
+  padding: 7px 10px;
+  font-size: 13.5px;
+}
+.nav-level-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.nav-item.active .nav-level-tag {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  border-color: transparent;
+}
+body.sidebar-collapsed .nav-group-label,
+body.sidebar-collapsed .nav-level-tag { display: none; }
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .roadmap-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.roadmap-stage {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+.roadmap-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.roadmap-progress-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.roadmap-progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--indigo);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.roadmap-books {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.roadmap-book-btn {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s;
+}
+.roadmap-book-btn:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.bm-card-item { padding: 14px; }
+.bm-flashcard {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.study-next-bar {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}

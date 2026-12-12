@@ -15,18 +15,49 @@ import { renderReferences } from './views/references.js';
 import { renderListening } from './views/listening.js';
 import { renderLibrary } from './views/library.js';
 import { renderPractice } from './views/practice.js';
+import { renderRoadmap } from './views/roadmap.js';
+import { renderBookmarks } from './views/bookmarks.js';
 
 let appData = null;
 let activeRoute = 'dashboard';
+let activeParams = {};
 let activeCleanup = null;
 let omni = null;
 
-const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Trang chủ', icon: 'dashboard' },
-  { id: 'practice', label: 'Luyện kỹ năng', icon: 'check' },
-  { id: 'exam', label: 'Thi thử CBT', icon: 'exam' },
-  { id: 'mistakes', label: 'Ôn câu sai', icon: 'mistake' },
-  { id: 'references', label: 'Tài liệu & Tra cứu', icon: 'dokkai' }
+const NAV_GROUPS = [
+  {
+    title: 'Định hướng',
+    items: [
+      { id: 'dashboard', label: 'Tổng quan', icon: 'dashboard' },
+      { id: 'roadmap', label: 'Lộ trình J2 → J1+', icon: 'map' }
+    ]
+  },
+  {
+    title: 'Kiến thức (Dễ → Khó)',
+    items: [
+      { id: 'phone', label: '1. Điện thoại & Giao tiếp', icon: 'phone', tag: 'J2' },
+      { id: 'keigo', label: '2. Kính ngữ & Tác phong', icon: 'keigo', tag: 'J2–J1' },
+      { id: 'email', label: '3. Email & Văn bản', icon: 'mail', tag: 'J1' },
+      { id: 'expressions', label: '4. Biểu đạt & Văn hóa', icon: 'layers', tag: 'J1+', route: 'library', params: { bookId: '14_jp_expression_500' } }
+    ]
+  },
+  {
+    title: 'Luyện kỹ năng & Thi',
+    items: [
+      { id: 'dokkai', label: 'Đọc hiểu (Part 3)', icon: 'dokkai' },
+      { id: 'listening', label: 'Nghe & Shadowing', icon: 'audio' },
+      { id: 'practice', label: 'Ngân hàng Bài tập', icon: 'check' },
+      { id: 'exam', label: 'Thi thử CBT', icon: 'exam' }
+    ]
+  },
+  {
+    title: 'Kho cá nhân',
+    items: [
+      { id: 'bookmarks', label: 'Bookmark của tôi', icon: 'bookmark' },
+      { id: 'mistakes', label: 'Ôn câu sai (SRS)', icon: 'mistake' },
+      { id: 'references', label: 'Thư viện 15 sách', icon: 'list' }
+    ]
+  }
 ];
 
 const BOOK_SUBROUTES = {
@@ -63,45 +94,60 @@ function closeSettingsPopover() {
 
 function renderSidebar() {
   const dueCount = store.getDueSrsItems().length;
+  const bmCount = Object.keys(store.getState().bookmarks || {}).length;
   const totalBooks = appData?.manifest?.datasets?.length || 15;
 
-  const badgeFor = (id) => {
-    if (id === 'references') return `<span class="nav-badge">${totalBooks}</span>`;
-    if (id === 'mistakes' && dueCount > 0) return `<span class="nav-badge danger">${dueCount}</span>`;
+  const badgeFor = (n) => {
+    if (n.tag) return `<span class="nav-level-tag">${n.tag}</span>`;
+    if (n.id === 'references') return `<span class="nav-badge">${totalBooks}</span>`;
+    if (n.id === 'bookmarks' && bmCount > 0) return `<span class="nav-badge">${bmCount}</span>`;
+    if (n.id === 'mistakes' && dueCount > 0) return `<span class="nav-badge danger">${dueCount}</span>`;
     return '';
   };
 
-  const isNavActive = (id) => {
-    if (id === 'practice') return ['practice', 'listening'].includes(activeRoute);
-    if (id === 'references') return ['references', 'dokkai', 'phone', 'email', 'keigo', 'library'].includes(activeRoute);
-    return activeRoute === id;
+  const isNavActive = (n) => {
+    if (n.id === 'expressions') {
+      return activeRoute === 'library' && ['14_jp_expression_500', '15_wakaru_business_jp'].includes(activeParams?.bookId);
+    }
+    if (n.id === 'references') {
+      return activeRoute === 'references' || (activeRoute === 'library' && !['14_jp_expression_500', '15_wakaru_business_jp'].includes(activeParams?.bookId));
+    }
+    return activeRoute === n.id;
   };
 
-  const sb = document.getElementById('sidebar');
-  sb.innerHTML = `
-    <div class="nav-list">
-      ${NAV_ITEMS.map(n => `
-        <button class="nav-item ${isNavActive(n.id) ? 'active' : ''}" data-route="${n.id}" title="${n.label}">
-          <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
-          ${badgeFor(n.id)}
-        </button>
-      `).join('')}
-    </div>
-  `;
+  const itemLookup = {};
+  NAV_GROUPS.forEach(g => g.items.forEach(n => { itemLookup[n.id] = n; }));
 
-  sb.querySelectorAll('[data-route]').forEach(btn => {
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = NAV_GROUPS.map(g => `
+    <div class="nav-group">
+      <div class="nav-group-label">${g.title}</div>
+      <div class="nav-list">
+        ${g.items.map(n => `
+          <button class="nav-item ${isNavActive(n) ? 'active' : ''}" data-nav-id="${n.id}" title="${n.label}">
+            <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
+            ${badgeFor(n)}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  sb.querySelectorAll('[data-nav-id]').forEach(btn => {
     btn.addEventListener('click', () => {
-      navigate(btn.dataset.route);
+      const n = itemLookup[btn.dataset.navId];
+      if (n) navigate(n.route || n.id, n.params || {});
       closeDrawer();
     });
   });
 
-  // Mobile 4-Tab Bottom Navigation (< 768px)
+  // Mobile 5-Tab Bottom Navigation (< 768px)
   const mobileTabs = [
-    { id: 'dashboard', label: 'Trang chủ', icon: 'dashboard', match: ['dashboard', 'references', 'dokkai', 'keigo', 'phone', 'email', 'library'] },
-    { id: 'practice', label: 'Luyện tập', icon: 'check', match: ['practice', 'listening'] },
-    { id: 'exam', label: 'Thi thử', icon: 'exam', match: ['exam'] },
-    { id: 'mistakes', label: 'Ôn câu sai', icon: 'mistake', match: ['mistakes'] }
+    { id: 'dashboard', label: 'Tổng quan', icon: 'dashboard', match: ['dashboard', 'references', 'phone', 'keigo', 'email', 'library'] },
+    { id: 'roadmap', label: 'Lộ trình', icon: 'map', match: ['roadmap'] },
+    { id: 'practice', label: 'Luyện tập', icon: 'check', match: ['practice', 'dokkai', 'listening'] },
+    { id: 'bookmarks', label: 'Bookmark', icon: 'bookmark', match: ['bookmarks', 'mistakes'] },
+    { id: 'exam', label: 'Thi thử', icon: 'exam', match: ['exam'] }
   ];
   const bn = document.getElementById('bottom-nav');
   bn.innerHTML = mobileTabs.map(t => `
@@ -140,10 +186,11 @@ export function navigate(route, params = {}) {
   stopAudio();
   closeSettingsPopover();
   activeRoute = route;
+  activeParams = params || {};
   renderSidebar();
 
   const stage = document.getElementById('stage');
-  stage.className = ['exam', 'phone', 'listening', 'library', 'references', 'dokkai', 'practice'].includes(route) ? 'stage wide' : 'stage';
+  stage.className = ['exam', 'phone', 'listening', 'library', 'references', 'dokkai', 'practice', 'roadmap'].includes(route) ? 'stage wide' : 'stage';
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   switch (route) {
@@ -151,10 +198,12 @@ export function navigate(route, params = {}) {
     case 'references': renderReferences(stage, appData, navigate); break;
     case 'dokkai': activeCleanup = renderDokkai(stage, appData, (q) => omni?.open(q)); break;
     case 'listening': activeCleanup = renderListening(stage, appData, params); break;
+    case 'roadmap': renderRoadmap(stage, appData, navigate); break;
+    case 'bookmarks': renderBookmarks(stage, appData, navigate); break;
     case 'library': activeCleanup = renderLibrary(stage, appData, params, (q) => omni?.open(q)); break;
-    case 'phone': renderPhone(stage, appData); break;
-    case 'email': renderEmail(stage, appData); break;
-    case 'keigo': renderKeigo(stage, appData); break;
+    case 'phone': renderPhone(stage, appData, navigate); break;
+    case 'email': renderEmail(stage, appData, navigate); break;
+    case 'keigo': renderKeigo(stage, appData, navigate); break;
     case 'exam': activeCleanup = renderExam(stage, appData, params); break;
     case 'mistakes': activeCleanup = renderMistakes(stage, appData, navigate, params); break;
     default: renderDashboard(stage, appData, navigate, (q) => omni?.open(q || '')); break;

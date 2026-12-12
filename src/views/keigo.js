@@ -2,6 +2,7 @@
 import { ICONS } from '../core/icons.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { launchReflexDrill } from '../core/reflexDrill.js';
+import { store, showToast } from '../core/store.js';
 import { reflowJapanese } from '../core/formatJp.js';
 
 function esc(s) {
@@ -12,7 +13,7 @@ function fmt(s) {
   return esc(reflowJapanese(s));
 }
 
-export function renderKeigo(container, data) {
+export function renderKeigo(container, data, navigate) {
   let tab = 'qa'; // qa | system | philosophy
   let search = '';
   const openSet = new Set([1]);
@@ -29,7 +30,10 @@ export function renderKeigo(container, data) {
           <h1 class="page-title">Hướng dẫn Kính ngữ chuẩn (敬語の指針)</h1>
           <p class="page-desc">Tài liệu chuẩn Bộ Văn hóa Nhật Bản về hệ thống 5 loại Kính ngữ và 36 tình huống xử lý thực tế trong BJT.</p>
         </div>
-        <button class="btn btn-sm btn-vermilion" id="keigo-reflex-btn">${ICONS.exam} Luyện phản xạ 60 giây</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${navigate ? `<button class="btn btn-sm btn-primary" id="keigo-practice-btn">${ICONS.check} Luyện 62 câu NG/OK</button>` : ''}
+          <button class="btn btn-sm btn-vermilion" id="keigo-reflex-btn">${ICONS.exam} Luyện phản xạ 60 giây</button>
+        </div>
       </div>
 
       <div class="tab-bar">
@@ -55,8 +59,11 @@ export function renderKeigo(container, data) {
                   <span style="flex-shrink:0;transform:${isOpen ? 'rotate(180deg)' : 'none'};transition:transform 0.15s">${ICONS.chevron}</span>
                 </button>
                 <div class="accordion-body">
-                  <div style="display:flex;justify-content:flex-end;margin:10px 0 6px">
+                  <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:10px 0 6px">
                     <button class="btn btn-sm btn-ghost" data-speak-qa="${q.question_no}">${ICONS.audio} Đọc câu hỏi</button>
+                    <button class="btn btn-sm ${store.getState().bookmarks?.['keigo_q' + q.question_no] ? 'btn-primary' : ''}" data-bm-qa="${q.question_no}">
+                      ${store.getState().bookmarks?.['keigo_q' + q.question_no] ? ICONS.bookmarkFilled : ICONS.bookmark} Lưu Bookmark
+                    </button>
                   </div>
                   <div class="jp-text">${fmt(q.explanation)}</div>
                 </div>
@@ -81,6 +88,26 @@ export function renderKeigo(container, data) {
       ` : ''}
     `;
 
+    container.querySelector('#keigo-practice-btn')?.addEventListener('click', () => navigate?.('practice', { bankId: '07_keigo_1min_quiz' }));
+    container.querySelectorAll('[data-bm-qa]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qno = Number(btn.dataset.bmQa);
+        const item = (data.keigo.chapter3_qas || []).find(x => x.question_no === qno);
+        if (!item) return;
+        const added = store.toggleBookmark({
+          id: 'keigo_q' + qno,
+          type: 'phrase',
+          source: `Sách #03 • Kính ngữ Q${qno}`,
+          level: 'J1–J1+',
+          title: item.question,
+          jp: item.question,
+          explanation: item.explanation,
+          route: 'keigo'
+        });
+        showToast(added ? 'Đã lưu Q&A Kính ngữ vào Bookmark' : 'Đã bỏ Bookmark');
+        draw();
+      });
+    });
     container.querySelector('#keigo-reflex-btn')?.addEventListener('click', () => launchReflexDrill(data.manifest, '01_phone_quiz'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
     container.querySelector('#keigo-search')?.addEventListener('input', e => { search = e.target.value; draw(); });

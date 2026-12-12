@@ -1,6 +1,6 @@
 // Business Email View — Split-Pane Interactive Table of Contents + 11 Idiom Groups + 5 Chapters
 import { ICONS } from '../core/icons.js';
-import { showToast } from '../core/store.js';
+import { store, showToast } from '../core/store.js';
 import { launchReflexDrill } from '../core/reflexDrill.js';
 import { reflowJapanese } from '../core/formatJp.js';
 
@@ -29,7 +29,7 @@ function parseChapterSubsections(content) {
   return sections;
 }
 
-export function renderEmail(container, data) {
+export function renderEmail(container, data, navigate) {
   let tab = 'chapters'; // chapters | idioms
   let search = '';
   let activeChapter = data.email.chapters[0]?.chapter || 1;
@@ -80,7 +80,15 @@ export function renderEmail(container, data) {
             `).join('')}
           </div>
           <div class="card split-pane-col">
-            <h2 style="margin:0 0 12px;font-family:var(--font-serif);font-size:19px">${esc(curSub?.title || curChap?.title || '')}</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+              <h2 style="margin:0;font-family:var(--font-serif);font-size:19px">${esc(curSub?.title || curChap?.title || '')}</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-sm ${store.getState().bookmarks?.['email_c' + (curChap?.chapter || 1) + '_' + activeSubIdx] ? 'btn-primary' : ''}" id="email-bm-btn">
+                  ${store.getState().bookmarks?.['email_c' + (curChap?.chapter || 1) + '_' + activeSubIdx] ? ICONS.bookmarkFilled : ICONS.bookmark} Lưu mục này
+                </button>
+                ${navigate ? `<button class="btn btn-sm" id="email-go-handbook">${ICONS.dokkai} Sổ tay Văn bản (#13)</button>` : ''}
+              </div>
+            </div>
             <div class="jp-text">${esc((curSub?.body || []).join('\n'))}</div>
           </div>
         </div>
@@ -116,6 +124,21 @@ export function renderEmail(container, data) {
     container.querySelector('#email-reflex-btn')?.addEventListener('click', () => launchReflexDrill(data.manifest, '01_phone_quiz'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
     container.querySelector('#email-search')?.addEventListener('input', e => { search = e.target.value; draw(); });
+    container.querySelector('#email-bm-btn')?.addEventListener('click', () => {
+      const bmId = 'email_c' + (curChap?.chapter || 1) + '_' + activeSubIdx;
+      const added = store.toggleBookmark({
+        id: bmId,
+        type: 'phrase',
+        source: `Sách #02 • Chương ${curChap?.chapter || 1}`,
+        level: 'J2–J1',
+        title: curSub?.title || curChap?.title || 'Business Email',
+        jp: (curSub?.body || []).slice(0, 4).join('\n'),
+        route: 'email'
+      });
+      showToast(added ? 'Đã lưu vào Bookmark' : 'Đã bỏ Bookmark');
+      draw();
+    });
+    container.querySelector('#email-go-handbook')?.addEventListener('click', () => navigate?.('library', { bookId: '13_business_jp_handbook' }));
     container.querySelectorAll('[data-chap]').forEach(b => b.addEventListener('click', () => { activeChapter = Number(b.dataset.chap); activeSubIdx = 0; draw(); }));
     container.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => { activeSubIdx = Number(b.dataset.sub); draw(); }));
     container.querySelectorAll('[data-idiom]').forEach(b => b.addEventListener('click', () => { activeIdiomId = Number(b.dataset.idiom); draw(); }));
