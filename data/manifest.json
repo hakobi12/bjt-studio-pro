@@ -60,7 +60,7 @@
       "category": "keigo",
       "pillar": "Kính ngữ thực chiến",
       "level": "J2–J1",
-      "stats": "165 trang • 18 Bài + Đáp án & Script",
+      "stats": "18 bài luyện kính ngữ + Bảng phụ lục • Vision chuẩn",
       "audio_tracks": 0,
       "status": "complete"
     },
@@ -72,7 +72,7 @@
       "category": "phone_manner",
       "pillar": "Tác phong & Văn hóa doanh nghiệp",
       "level": "J1–J1+",
-      "stats": "211 trang • 7 Chương",
+      "stats": "7 chương tác phong & kỹ năng công sở • Vision chuẩn",
       "audio_tracks": 0,
       "status": "complete"
     },
@@ -84,7 +84,7 @@
       "category": "keigo",
       "pillar": "Kính ngữ tốc độ cao",
       "level": "J2–J1",
-      "stats": "191 trang (đã lọc 6 trang rác) • 4 Phần theo tần suất",
+      "stats": "12 chương • 496 mẫu câu GOOD/BAD • 62 câu trắc nghiệm",
       "audio_tracks": 0,
       "status": "complete"
     },
@@ -108,7 +108,7 @@
       "category": "mock_listening",
       "pillar": "Đề thi thử chính thức & Audio",
       "level": "J2–J1+",
-      "stats": "143 trang • 10 Phần • 71 Audio tracks",
+      "stats": "99 câu trọn bộ (Part 1–3) • 71 Audio • Vision chuẩn",
       "audio_dir": "audio/09_bjt_official_mock",
       "audio_tracks": 71,
       "status": "complete"
@@ -147,7 +147,7 @@
       "category": "mock_listening",
       "pillar": "Giao tiếp thương mại 30 giờ & Audio",
       "level": "J2–J1",
-      "stats": "181 trang • 12 Phần (8 Bài + Script + Từ vựng) • 57 Audio tracks",
+      "stats": "8 bài hội thoại + 57 Audio + Từ vựng • Vision chuẩn",
       "audio_dir": "audio/12_business_jp_30hours",
       "audio_tracks": 57,
       "status": "complete"
@@ -160,7 +160,7 @@
       "category": "advanced",
       "pillar": "Tra cứu văn bản & Biểu mẫu thương mại",
       "level": "J1–J1+",
-      "stats": "136 trang • 53 Mục tra cứu",
+      "stats": "4 chương + Phụ lục song ngữ Nhật–Việt • Vision chuẩn",
       "audio_tracks": 0,
       "status": "complete"
     },
@@ -172,7 +172,7 @@
       "category": "advanced",
       "pillar": "500 Mẫu câu biểu đạt cao cấp (N1–J1+)",
       "level": "J1–J1+",
-      "stats": "238 trang • 33 Phần (30 Nhóm văn phạm + Đáp án)",
+      "stats": "30 bài • 500 mẫu ngữ pháp N2–N1 + Đáp án • Vision chuẩn",
       "audio_tracks": 0,
       "status": "complete"
     },
@@ -184,7 +184,7 @@
       "category": "advanced",
       "pillar": "Hội thoại & Văn hóa doanh nghiệp nâng cao",
       "level": "J2–J1+",
-      "stats": "152 trang • 8 Phần (Re-OCR ảnh sạch)",
+      "stats": "45 tình huống công sở + Đáp án • Vision chuẩn",
       "audio_tracks": 0,
       "status": "complete"
     }
@@ -227,7 +227,7 @@
       "title": "BJT公式模擬テスト＆ガイド — Đọc hiểu (34 câu Vision)",
       "type": "mcq",
       "pillar": "Đề thi thử chính thức & Audio",
-      "total_items": 34,
+      "total_items": 99,
       "status": "complete"
     },
     {
@@ -248,6 +248,14 @@
       "type": "mcq",
       "pillar": "Nghe • Nghe-Đọc • Đọc (Part 1–3)",
       "total_items": 83,
+      "status": "complete"
+    },
+    {
+      "id": "07_keigo_1min_quiz",
+      "book_id": "07_keigo_1min_master",
+      "file": "data/quizzes/07_keigo_1min_quiz.json",
+      "type": "mcq",
+      "total_items": 62,
       "status": "complete"
     }
   ]

@@ -25,34 +25,36 @@ function resolveCdnUrl(relPath) {
 export function renderPractice(container, data, params = {}, navigate) {
   const getQuizCount = (id) => (data.manifest?.quizzes || []).find(q => q.id === id)?.total_items || 0;
   const dokkaiCount = data.dokkai.allQuestions.length;
-  const mockReadCount = getQuizCount('09_mock_quiz') || 34;
+  const mockCount = getQuizCount('09_mock_quiz') || 99;
+  const keigoMcqCount = getQuizCount('07_keigo_1min_quiz') || 62;
+  const phoneCount = getQuizCount('01_phone_quiz') || 163;
 
   const SKILL_GROUPS = [
     {
       id: 'reading',
       label: 'Đọc hiểu',
-      totalBadge: dokkaiCount + mockReadCount,
+      totalBadge: dokkaiCount,
       banks: [
-        { id: '04_dokkai_yellow', label: 'Đọc hiểu Quyển Vàng (Part 3 — S1–S3)', type: 'mcq', count: dokkaiCount },
-        { id: '09_mock_quiz', label: 'Đề chính thức BJT — Đọc hiểu Part 3', type: 'mcq', count: mockReadCount }
+        { id: '04_dokkai_yellow', label: 'Đọc hiểu Quyển Vàng (Part 3 — S1–S3)', type: 'mcq', count: dokkaiCount }
       ]
     },
     {
       id: 'listening_mix',
-      label: 'Nghe & Nghe-Đọc',
-      totalBadge: 83 + 127 + 71,
+      label: 'Nghe & Đề tổng hợp',
+      totalBadge: 83 + mockCount + 127,
       banks: [
+        { id: '09_mock_quiz', label: 'Đề chính thức BJT — Trọn bộ Part 1–3 (Chấm điểm • Audio & Ảnh)', type: 'mcq', count: mockCount },
         { id: '11_practice_quiz', label: 'Đề trải nghiệm BJT (Chấm điểm • Audio & Ảnh)', type: 'mcq', count: getQuizCount('11_practice_quiz') || 83 },
-        { id: '10_choukai_visual', label: 'Nghe-Đọc Quyển Vàng (127 bài • Ảnh biểu đồ)', type: 'self_audio', count: 127, datasetId: '10_bjt_choukai_yellow' },
-        { id: '09_mock_visual', label: 'Đề chính thức BJT — Nghe Part 1–2 (71 bài • Ảnh)', type: 'self_audio', count: 71, datasetId: '09_bjt_official_mock' }
+        { id: '10_choukai_visual', label: 'Nghe-Đọc Quyển Vàng (127 bài • Ảnh biểu đồ)', type: 'self_audio', count: 127, datasetId: '10_bjt_choukai_yellow' }
       ]
     },
     {
       id: 'phone',
-      label: 'Điện thoại',
-      totalBadge: getQuizCount('01_phone_quiz') || 163,
+      label: 'Kính ngữ & Điện thoại',
+      totalBadge: keigoMcqCount + phoneCount,
       banks: [
-        { id: '01_phone_quiz', label: 'Đối ứng điện thoại — 35 Units', type: 'mcq', count: getQuizCount('01_phone_quiz') || 163 }
+        { id: '07_keigo_1min_quiz', label: 'Kính ngữ thực chiến NG/OK (62 câu • Sách 07)', type: 'mcq', count: keigoMcqCount },
+        { id: '01_phone_quiz', label: 'Đối ứng điện thoại — 35 Units', type: 'mcq', count: phoneCount }
       ]
     },
     {

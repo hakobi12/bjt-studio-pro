@@ -115,6 +115,10 @@ export function renderExam(container, data, params = {}) {
       return (q01?.questions || []).map(q => ({ ...q, qKey: q.id }));
     }
     // Combined 80Q multi-skill bank (Part 1 + Part 2 + Part 3 including Book 04, 09, 11)
+    if (sourceId === '07_keigo') {
+      const q07 = await loadQuizById(data.manifest, '07_keigo_1min_quiz');
+      return (q07?.questions || []).map(q => ({ ...q, qKey: q.id }));
+    }
     if (sourceId === '09_mock') {
       const q09 = await loadQuizById(data.manifest, '09_mock_quiz');
       return (q09?.questions || []).map(q => ({ ...q, qKey: q.id }));
@@ -227,9 +231,10 @@ export function renderExam(container, data, params = {}) {
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
             <select id="custom-source" class="search-input" style="max-width:300px">
               <option value="combined_80">Đề tổng hợp đa kỹ năng (Part 1 + 2 + 3)</option>
+              <option value="09_mock">Đề chính thức BJT trọn bộ kèm Audio &amp; Ảnh (99 câu)</option>
+              <option value="11_practice">Đề trải nghiệm BJT kèm Audio &amp; Ảnh (83 câu)</option>
               <option value="04_dokkai">Đọc hiểu Quyển Vàng (90 câu)</option>
-              <option value="11_practice">Đề trải nghiệm BJT kèm âm thanh &amp; hình ảnh (83 câu)</option>
-              <option value="09_mock">Đề thi thử chính thức BJT — Đọc hiểu Part 3 (34 câu)</option>
+              <option value="07_keigo">Kính ngữ thực chiến NG/OK (62 câu)</option>
               <option value="01_phone">Đối ứng điện thoại — 35 Units (163 câu)</option>
             </select>
             <div style="display:flex;align-items:center;gap:6px">
