@@ -364,7 +364,7 @@ export function renderExam(container, data, params = {}) {
               <div style="display:flex;flex-direction:column;gap:10px">
                 ${q.image_url ? `
                   <div class="visual-frame">
-                    <img data-zoomable data-caption="${esc(`Câu ${currentIndex + 1}`)}" src="${esc(resolveAudioUrl(q.image_url))}" alt="Hình minh họa đề thi">
+                    <img data-zoomable data-caption="${esc(`Câu ${currentIndex + 1}`)}" src="${esc(resolveAudioUrl(q.image_url))}" alt="Hình minh họa đề thi" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.textContent='Ảnh minh họa chưa có trên CDN cho câu này.';">
                     <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
                   </div>
                 ` : ''}

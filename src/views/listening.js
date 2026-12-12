@@ -275,7 +275,7 @@ export function renderListening(container, data, params = {}) {
           ${tMeta?.image_url ? `
             <div style="margin-bottom:12px">
               <div class="visual-frame">
-                <img data-zoomable data-caption="${esc(tMeta.label || `Bài ${trackIdx + 1}`)}" src="${esc(getCdnUrl(tMeta.image_url))}" alt="Hình đề bài nghe hiểu">
+                <img data-zoomable data-caption="${esc(tMeta.label || `Bài ${trackIdx + 1}`)}" src="${esc(getCdnUrl(tMeta.image_url))}" alt="Hình đề bài nghe hiểu" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.textContent='Ảnh minh họa chưa có trên CDN cho bài này.';">
                 <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
               </div>
             </div>
