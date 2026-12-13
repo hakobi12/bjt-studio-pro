@@ -1253,3 +1253,42 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
   flex-wrap: wrap;
   gap: 10px;
 }
+
+.md-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.md-table th, .md-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.md-table th {
+  background: var(--surface-2);
+  font-weight: 700;
+  color: var(--ink);
+}
+.md-table tr:last-child td { border-bottom: none; }
+.jp-md-h3 {
+  margin: 16px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--indigo);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+.jp-md-h4 {
+  margin: 12px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}

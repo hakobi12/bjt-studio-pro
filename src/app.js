@@ -35,10 +35,10 @@ const NAV_GROUPS = [
   {
     title: 'Kiến thức (Dễ → Khó)',
     items: [
-      { id: 'phone', label: '1. Điện thoại & Giao tiếp', icon: 'phone', tag: 'J2' },
-      { id: 'keigo', label: '2. Kính ngữ & Tác phong', icon: 'keigo', tag: 'J2–J1' },
-      { id: 'email', label: '3. Email & Văn bản', icon: 'mail', tag: 'J1' },
-      { id: 'expressions', label: '4. Biểu đạt & Văn hóa', icon: 'layers', tag: 'J1+', route: 'library', params: { bookId: '14_jp_expression_500' } }
+      { id: 'phone', label: '1. Điện thoại', icon: 'phone', tag: 'J2' },
+      { id: 'keigo', label: '2. Kính ngữ', icon: 'keigo', tag: 'J2–J1' },
+      { id: 'email', label: '3. Email', icon: 'mail', tag: 'J1' },
+      { id: 'expressions', label: '4. Biểu đạt J1+', icon: 'layers', tag: 'J1+', route: 'library', params: { bookId: '14_jp_expression_500' } }
     ]
   },
   {

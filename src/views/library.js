@@ -10,10 +10,64 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+function renderMarkdownJp(raw, searchTerm) {
+  const cleaned = String(raw || '').replace(/\[p\.\d+\]\n?/g, '\n').replace(/\r\n?/g, '\n');
+  const lines = cleaned.split('\n');
+  const blocks = [];
+  let textBuf = [];
+  let i = 0;
+
+  const flushText = () => {
+    if (!textBuf.length) return;
+    let t = esc(reflowJapanese(textBuf.join('\n')));
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    if (searchTerm) {
+      const re = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      t = t.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');
+    }
+    blocks.push(`<div class="jp-text">${t}</div>`);
+    textBuf = [];
+  };
+
+  while (i < lines.length) {
+    const ln = lines[i].trim();
+    if (/^#{2,3}\s+/.test(ln)) {
+      flushText();
+      const lvl = ln.startsWith('###') ? 4 : 3;
+      const heading = esc(ln.replace(/^#{2,3}\s+/, '').replace(/\*\*/g, ''));
+      blocks.push(`<h${lvl} class="jp-md-h${lvl}">${heading}</h${lvl}>`);
+      i++;
+      continue;
+    }
+    if (ln.startsWith('|') && i + 1 < lines.length && /^\|[\s:-|]+\|$/.test(lines[i + 1].trim())) {
+      flushText();
+      const parseRow = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => esc(c.trim()));
+      const headers = parseRow(ln);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        rows.push(parseRow(lines[i]));
+        i++;
+      }
+      blocks.push(`
+        <div class="md-table-wrap"><table class="md-table">
+          <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+      `);
+      continue;
+    }
+    textBuf.push(lines[i]);
+    i++;
+  }
+  flushText();
+  return blocks.join('');
+}
+
 export function renderLibrary(container, data, params = {}, openOmniSearch) {
   const detachPop = attachSelectionPopover(container, openOmniSearch, 'Smart Reader');
   const readerBooks = (data.manifest?.datasets || []).filter(b =>
-    !['01_phone', '02_email', '03_keigo_guide', '04_dokkai_yellow'].includes(b.id)
+    !['01_phone', '02_email', '03_keigo_guide', '04_dokkai_yellow', '10_bjt_choukai_yellow', '11_bjt_practice_cd'].includes(b.id)
   );
   let selectedId = params.bookId && readerBooks.some(b => b.id === params.bookId)
     ? params.bookId
@@ -42,12 +96,7 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
     const entry = readerBooks.find(b => b.id === selectedId);
     const sections = getSections(loadedBook);
     const cur = sections[activeSec] || sections[0];
-    const cleanText = cur ? reflowJapanese(cur.content.replace(/\[p\.\d+\]\n?/g, '\n')) : '';
-    let bodyHtml = esc(cleanText);
-    if (search && cur) {
-      const re = new RegExp(`(${search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-      bodyHtml = bodyHtml.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');
-    }
+    const bodyHtml = cur ? renderMarkdownJp(cur.content, search) : '';
 
     container.innerHTML = `
       <div class="page-header">
@@ -94,7 +143,7 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
                   <button class="btn btn-sm" id="lib-bm-btn">${ICONS.bookmark} Đánh dấu trang</button>
                 </div>
               </div>
-              <div class="jp-text">${bodyHtml}</div>
+              ${bodyHtml}
             </div>
           </div>`
       }

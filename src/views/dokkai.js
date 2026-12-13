@@ -1,5 +1,6 @@
 // Dokkai Practice View — Washi Editorial 2.0 Independent Split-Pane Layout
 import { ICONS } from '../core/icons.js';
+import { reflowJapanese } from '../core/formatJp.js';
 import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { attachSelectionPopover } from '../core/selectionPopover.js';
@@ -86,9 +87,9 @@ export function renderDokkai(container, data, openOmniSearch) {
 
                 ${q.passage
                   ? `<div class="stat-label" style="margin-bottom:8px">Văn bản / Tài liệu thương mại</div>
-                     <div class="jp-prompt">${esc(q.passage)}</div>`
+                     <div class="jp-prompt">${esc(reflowJapanese(q.passage))}</div>`
                   : `<div class="stat-label" style="margin-bottom:8px">Câu hỏi</div>
-                     <div class="jp-prompt">${esc(q.question)}</div>`
+                     <div class="jp-prompt">${esc(reflowJapanese(q.question))}</div>`
                 }
               </div>
 
@@ -128,7 +129,7 @@ export function renderDokkai(container, data, openOmniSearch) {
                   </div>
                 </div>
 
-                ${q.passage ? `<div class="jp-text" style="font-weight:600;margin-bottom:12px">${esc(q.question)}</div>` : ''}
+                ${q.passage ? `<div class="jp-text" style="font-weight:600;margin-bottom:12px">${esc(reflowJapanese(q.question))}</div>` : ''}
 
                 <div class="option-list">
                   ${(q.options || []).map((opt, idx) => {

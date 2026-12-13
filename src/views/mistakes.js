@@ -1,5 +1,6 @@
 // Mistake Bank & SM-2 SRS Review Queue + Bookmarks + Anki CSV Export (Vietnamese-First)
 import { ICONS } from '../core/icons.js';
+import { reflowJapanese } from '../core/formatJp.js';
 import { store, showToast } from '../core/store.js';
 import { exportMistakesToAnki, exportBookmarksToAnki } from '../core/ankiExport.js';
 
@@ -89,8 +90,8 @@ export function renderMistakes(container, _data, navigate, params = {}) {
                 <span style="font-size:12px;color:var(--muted)">Space: Xem đáp án • 1–4: Đánh giá</span>
               </div>
 
-              ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(cur.passage)}</div>` : ''}
-              <div class="jp-prompt">${esc(cur.question || cur.front || cur.title)}</div>
+              ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(reflowJapanese(cur.passage))}</div>` : ''}
+              <div class="jp-prompt">${esc(reflowJapanese(cur.question || cur.front || cur.title))}</div>
 
               ${Array.isArray(cur.options) && cur.options.length ? `
                 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;font-family:var(--font-jp-ui);font-size:14px">
@@ -146,8 +147,8 @@ export function renderMistakes(container, _data, navigate, params = {}) {
                         <button class="btn btn-sm btn-ghost" data-remove="${esc(m.qKey)}">${ICONS.check} Đã thuộc</button>
                       </div>
                     </div>
-                    <div class="jp-prompt">${esc(m.question)}</div>
-                    ${showAns ? `<div class="explanation-box"><b>Đáp án ${m.answer}: ${esc(m.answer_text)}</b><br>${esc(m.explanation || '')}</div>` : ''}
+                    <div class="jp-prompt">${esc(reflowJapanese(m.question))}</div>
+                    ${showAns ? `<div class="explanation-box"><b>Đáp án ${m.answer}: ${esc(m.answer_text)}</b><br>${esc(reflowJapanese(m.explanation || ''))}</div>` : ''}
                   </div>
                 `;
               }).join('')}
@@ -171,8 +172,8 @@ export function renderMistakes(container, _data, navigate, params = {}) {
                     </div>
                     <button class="btn btn-sm btn-ghost" data-unbm="${esc(b.id)}">${ICONS.trash} Bỏ lưu</button>
                   </div>
-                  <div class="jp-prompt" style="margin-bottom:10px">${esc(b.front)}</div>
-                  <div class="explanation-box">${esc(b.back)}</div>
+                  <div class="jp-prompt" style="margin-bottom:10px">${esc(reflowJapanese(b.front))}</div>
+                  <div class="explanation-box">${esc(reflowJapanese(b.back))}</div>
                 </div>
               `).join('')}
             </div>`

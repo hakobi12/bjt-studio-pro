@@ -4,6 +4,8 @@ import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { exportPhoneKeySentencesToAnki } from '../core/ankiExport.js';
 import { launchReflexDrill } from '../core/reflexDrill.js';
+import { loadQuizById } from '../core/dataLoader.js';
+import { reflowJapanese } from '../core/formatJp.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,6 +18,13 @@ export function renderPhone(container, data, navigate) {
   let search = '';
   let selectedUnitNo = units[0]?.unit || 1;
   let detailTab = 'overview'; // overview | practice | script | vocab
+  let phoneQuiz = null;
+  let unitAnswers = {}; // { [qId]: optIdx }
+
+  loadQuizById('01_phone_quiz').then(q => {
+    phoneQuiz = q?.questions || [];
+    if (detailTab === 'practice') draw();
+  }).catch(() => {});
 
   function draw() {
     const st = store.getState();
@@ -108,30 +117,72 @@ export function renderPhone(container, data, navigate) {
                 </ul>
               ` : ''}
 
-              ${detailTab === 'practice' ? `
-                <div style="display:flex;flex-direction:column;gap:14px">
-                  <div>
-                    <div class="stat-label" style="margin-bottom:6px">Câu hỏi luyện tập</div>
-                    <div class="jp-text" style="background:var(--bg-subtle);padding:14px;border-radius:8px">${esc(current.practice_questions)}</div>
+              ${detailTab === 'practice' ? (() => {
+                const uPrefix = '01_u' + String(current.unit).padStart(2, '0') + '_';
+                const uPrefixPart = 'Unit ' + current.unit + ':';
+                const unitQs = (phoneQuiz || []).filter(q => q.id?.startsWith(uPrefix) || q.part?.startsWith(uPrefixPart));
+                if (unitQs.length) {
+                  return `
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                      ${unitQs.map((uq, qi) => {
+                        const chosen = unitAnswers[uq.id];
+                        const answered = chosen !== undefined;
+                        return `
+                          <div class="card" style="padding:14px;background:var(--bg-subtle)">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                              <span class="pill pill-indigo">Câu ${qi + 1}/${unitQs.length}</span>
+                              ${uq.part ? `<span class="muted" style="font-size:12px">${esc(uq.part)}</span>` : ''}
+                            </div>
+                            <div class="jp-prompt" style="margin-bottom:10px;font-weight:600">${esc(reflowJapanese(uq.question))}</div>
+                            <div class="option-list">
+                              ${(uq.options || []).map((opt, oi) => {
+                                const num = oi + 1;
+                                const isSel = chosen === num;
+                                const isRight = num === uq.answer;
+                                let cls = 'option-btn';
+                                if (answered) {
+                                  if (isRight) cls += ' correct';
+                                  else if (isSel) cls += ' wrong';
+                                }
+                                return `
+                                  <button class="${cls}" data-uquiz="${esc(uq.id)}" data-uopt="${num}" ${answered ? 'disabled' : ''}>
+                                    <span class="option-num">${num}</span>
+                                    <span>${esc(opt)}</span>
+                                  </button>
+                                `;
+                              }).join('')}
+                            </div>
+                            ${answered && uq.explanation ? `
+                              <div class="explanation-box" style="margin-top:10px">${esc(reflowJapanese(uq.explanation))}</div>
+                            ` : ''}
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  `;
+                }
+                return `
+                  <div style="display:flex;flex-direction:column;gap:14px">
+                    <div class="jp-text" style="background:var(--bg-subtle);padding:14px;border-radius:8px">${esc(reflowJapanese(current.practice_questions))}</div>
+                    <details>
+                      <summary style="cursor:pointer;font-weight:700;color:var(--indigo);padding:6px 0">Xem đáp án &amp; giải thích</summary>
+                      <div class="explanation-box">${esc(reflowJapanese(current.answers_and_explanations))}</div>
+                    </details>
                   </div>
-                  <details>
-                    <summary style="cursor:pointer;font-weight:700;color:var(--indigo);padding:6px 0">Xem đáp án & giải thích</summary>
-                    <div class="explanation-box">${esc(current.answers_and_explanations)}</div>
-                  </details>
-                </div>
-              ` : ''}
+                `;
+              })() : ''}
 
               ${detailTab === 'script' ? `
                 <div>
                   <div style="margin-bottom:10px">
                     <button class="btn btn-sm" id="phone-speak-script">${ICONS.audio} Nghe đọc hội thoại</button>
                   </div>
-                  <div class="jp-text" style="background:var(--bg-subtle);padding:16px;border-radius:8px">${esc(current.scripts_roleplay_and_notes)}</div>
+                  <div class="jp-text" style="background:var(--bg-subtle);padding:16px;border-radius:8px">${esc(reflowJapanese(current.scripts_roleplay_and_notes))}</div>
                 </div>
               ` : ''}
 
               ${detailTab === 'vocab' ? `
-                <div class="jp-text" style="background:var(--bg-subtle);padding:16px;border-radius:8px">${esc(current.vocabulary)}</div>
+                <div class="jp-text" style="background:var(--bg-subtle);padding:16px;border-radius:8px">${esc(reflowJapanese(current.vocabulary))}</div>
               ` : ''}
             </div>
           ` : ''}
@@ -150,6 +201,12 @@ export function renderPhone(container, data, navigate) {
     container.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.cat; draw(); }));
     container.querySelector('#phone-search').addEventListener('input', e => { search = e.target.value; draw(); });
     container.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => { selectedUnitNo = Number(b.dataset.unit); draw(); }));
+    container.querySelectorAll('[data-uquiz]').forEach(b => {
+      b.addEventListener('click', () => {
+        unitAnswers[b.dataset.uquiz] = Number(b.dataset.uopt);
+        draw();
+      });
+    });
     container.querySelectorAll('[data-dtab]').forEach(b => b.addEventListener('click', () => { detailTab = b.dataset.dtab; draw(); }));
 
     if (current) {

@@ -1,6 +1,8 @@
-// Smart Japanese Prose Reflow — Eliminates hard PDF mid-sentence line breaks & stray JP spaces
+// Smart Japanese Prose Reflow — Eliminates hard PDF mid-sentence line breaks, orphan quotes & stray JP spaces
 const KEEP_BREAK_AFTER_RE = /[。！？？」』】\]:：]$/;
-const KEEP_BREAK_BEFORE_RE = /^(?:\[p\.\d+\]|【|■|●|◆|◇|※|・|→|↓|①|②|③|④|⑤|⑥|⑦|⑧|⑨|⑩|第[0-9０-９一二三四五六七八九十]+|[0-9０-９]+[.\)．、）\s]|[A-DＡ-Ｄ][：:\s]|男[12１２]?[：:]|女[12１２]?[：:]|「|（注|＜|≪|─|━)/;
+const KEEP_BREAK_BEFORE_RE = /^(?:\[p\.\d+\]|【|■|●|◆|◇|※|・|→|↓|第[0-9０-９一二三四五六七八九十]+(?:章|節|部)|[0-9０-９]+[.\)．、）\s]|[A-DＡ-Ｄ][：:\s]|男[12１２]?[：:]|女[12１２]?[：:]|（注|＜|≪|─|━)/;
+const QUOTE_START_RE = /^[「『]/;
+const ORPHAN_INLINE_RE = /^(?:[①②③④⑤⑥⑦⑧⑨⑩]|（[ぁ-んァ-ヶー]{1,12}）|[」』、。！？])$/;
 const JP_SPACE_RE = /([\u3000-\u303f\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff])[ \t]+([\u3000-\u303f\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff])/g;
 
 export function reflowJapanese(raw) {
@@ -23,16 +25,28 @@ export function reflowJapanese(raw) {
     }
 
     const prev = out[out.length - 1];
+
+    // Never leave an orphan circled number (⑥), short furigana (（わたくし）), or closing punctuation on its own line
+    if (ORPHAN_INLINE_RE.test(cur)) {
+      out[out.length - 1] = prev + cur;
+      continue;
+    }
+    // If previous line was just an orphan circled number or open quote fragment like "「こ", merge forward
+    if (ORPHAN_INLINE_RE.test(prev) || (QUOTE_START_RE.test(prev) && !/[。！？？」』]$/.test(prev) && prev.length < 18)) {
+      out[out.length - 1] = prev + cur;
+      continue;
+    }
+
     const shouldBreak =
       KEEP_BREAK_AFTER_RE.test(prev) ||
       KEEP_BREAK_BEFORE_RE.test(cur) ||
-      KEEP_BREAK_BEFORE_RE.test(prev) && prev.length < 28 ||
+      QUOTE_START_RE.test(cur) ||
+      (KEEP_BREAK_BEFORE_RE.test(prev) && prev.length < 24) ||
       prev.startsWith('[p.');
 
     if (shouldBreak) {
       out.push(cur);
     } else {
-      // Join smoothly without introducing a broken orphan line
       out[out.length - 1] = prev + cur;
     }
   }

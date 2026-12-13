@@ -262,7 +262,7 @@ export function renderListening(container, data, params = {}) {
           <div class="stat-label" style="padding:4px 8px">Danh sách bài nghe (${tracks.length})</div>
           ${tracks.map((t, i) => {
             const m = loadedBook?.track_meta?.[t];
-            const disp = m?.label || t.split('/').pop();
+            const disp = m?.label || t.split('/').pop().replace(/\.mp3$/i, '').replace(/^.*?(_\d+|CD\d+-\d+)$/i, 'Track$1');
             return `
               <button class="nav-item ${i === trackIdx ? 'active' : ''}" data-track="${i}" style="padding:6px 8px;font-size:12.5px">
                 <span class="tabular" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i + 1}. ${esc(disp)}</span>
@@ -275,7 +275,7 @@ export function renderListening(container, data, params = {}) {
           ${tMeta?.image_url ? `
             <div style="margin-bottom:12px">
               <div class="visual-frame">
-                <img data-zoomable data-caption="${esc(tMeta.label || `Bài ${trackIdx + 1}`)}" src="${esc(getCdnUrl(tMeta.image_url))}" alt="Hình đề bài nghe hiểu" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.textContent='Ảnh minh họa chưa có trên CDN cho bài này.';">
+                <img data-zoomable data-caption="${esc(tMeta.label || `Bài ${trackIdx + 1}`)}" src="${esc(getCdnUrl(tMeta.image_url))}" alt="Hình đề bài nghe hiểu" onerror="const wrap=this.closest('.visual-frame')?.parentElement;if(wrap)wrap.style.display='none';">
                 <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
               </div>
             </div>

@@ -89,7 +89,7 @@ export function renderEmail(container, data, navigate) {
                 ${navigate ? `<button class="btn btn-sm" id="email-go-handbook">${ICONS.dokkai} Sổ tay Văn bản (#13)</button>` : ''}
               </div>
             </div>
-            <div class="jp-text">${esc((curSub?.body || []).join('\n'))}</div>
+            <div class="jp-text">${fmt((curSub?.body || []).join('\n'))}</div>
           </div>
         </div>
       ` : `
