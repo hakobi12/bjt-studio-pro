@@ -12,10 +12,25 @@ function esc(s) {
 
 function renderMarkdownJp(raw, searchTerm) {
   const cleaned = String(raw || '').replace(/\[p\.\d+\]\n?/g, '\n').replace(/\r\n?/g, '\n');
-  const lines = cleaned.split('\n');
+  const rawLines = cleaned.split('\n');
+  // Merge multi-line Markdown table rows (where a row starts with '|' and doesn't close with '|')
+  const lines = [];
+  for (let k = 0; k < rawLines.length; k++) {
+    let cur = rawLines[k];
+    if (cur.trim().startsWith('|') && !cur.trim().endsWith('|') && !/^\|[\s:-|]+\|$/.test(cur.trim())) {
+      while (k + 1 < rawLines.length && !cur.trim().endsWith('|')) {
+        k++;
+        cur += ' <br> ' + rawLines[k].trim();
+      }
+    }
+    lines.push(cur);
+  }
+
   const blocks = [];
   let textBuf = [];
   let i = 0;
+
+  const fmtCell = (c) => esc(c.trim()).replace(/&lt;br&gt;/g, '<br>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 
   const flushText = () => {
     if (!textBuf.length) return;
@@ -31,22 +46,43 @@ function renderMarkdownJp(raw, searchTerm) {
 
   while (i < lines.length) {
     const ln = lines[i].trim();
-    if (/^#{2,3}\s+/.test(ln)) {
+    if (/^#{1,4}\s+/.test(ln)) {
       flushText();
-      const lvl = ln.startsWith('###') ? 4 : 3;
-      const heading = esc(ln.replace(/^#{2,3}\s+/, '').replace(/\*\*/g, ''));
+      const lvl = Math.min(4, Math.max(3, (ln.match(/^#+/)?.[0].length || 2) + 1));
+      const heading = esc(ln.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, ''));
       blocks.push(`<h${lvl} class="jp-md-h${lvl}">${heading}</h${lvl}>`);
       i++;
       continue;
     }
+    // Standard Markdown table (with |---| separator)
     if (ln.startsWith('|') && i + 1 < lines.length && /^\|[\s:-|]+\|$/.test(lines[i + 1].trim())) {
       flushText();
-      const parseRow = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => esc(c.trim()));
+      const parseRow = r => r.trim().replace(/^\||\|$/g, '').split('|').map(fmtCell);
       const headers = parseRow(ln);
       i += 2;
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) {
         rows.push(parseRow(lines[i]));
+        i++;
+      }
+      blocks.push(`
+        <div class="md-table-wrap"><table class="md-table">
+          <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+      `);
+      continue;
+    }
+    // Pipe-delimited table without |---| separator (e.g. Book 06 "基本語 | ①尊敬語 | ②謙譲語 | ③ていねい語")
+    const pipeCount = (ln.match(/\|/g) || []).length;
+    if (pipeCount >= 2 && i + 1 < lines.length && (lines[i + 1].trim().match(/\|/g) || []).length === pipeCount) {
+      flushText();
+      const parsePlainRow = r => r.trim().replace(/^\||\|$/g, '').split('|').map(fmtCell);
+      const headers = parsePlainRow(ln);
+      i++;
+      const rows = [];
+      while (i < lines.length && (lines[i].trim().match(/\|/g) || []).length >= 2) {
+        if (!/^\|[\s:-|]+\|$/.test(lines[i].trim())) rows.push(parsePlainRow(lines[i]));
         i++;
       }
       blocks.push(`

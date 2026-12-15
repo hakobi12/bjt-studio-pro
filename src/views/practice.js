@@ -43,7 +43,7 @@ export function renderPractice(container, data, params = {}, navigate) {
       label: 'Nghe & Đề tổng hợp',
       totalBadge: 83 + mockCount + 127,
       banks: [
-        { id: '09_mock_quiz', label: 'Đề chính thức BJT — Trọn bộ Part 1–3 (Chấm điểm • Audio & Ảnh)', type: 'mcq', count: mockCount },
+        { id: '09_mock_quiz', label: 'Đề chính thức BJT — Part 1–3 (Audio & Ảnh)', type: 'mcq', count: mockCount },
         { id: '11_practice_quiz', label: 'Đề trải nghiệm BJT (Chấm điểm • Audio & Ảnh)', type: 'mcq', count: getQuizCount('11_practice_quiz') || 83 },
         { id: '10_choukai_visual', label: 'Nghe-Đọc Quyển Vàng (127 bài • Ảnh biểu đồ)', type: 'self_audio', count: 127, datasetId: '10_bjt_choukai_yellow' }
       ]
@@ -368,15 +368,20 @@ export function renderPractice(container, data, params = {}, navigate) {
       });
       container.querySelector('#ph-tts')?.addEventListener('click', () => speakJapanese(cur.question, `Câu ${activeIdx + 1}`));
       container.querySelector('#ph-bm')?.addEventListener('click', () => {
-        store.toggleBookmark({
+        const added = store.toggleBookmark({
           id: qKey,
-          type: 'practice',
-          title: `${activeBankId} #${activeIdx + 1}`,
-          front: cur.question,
-          back: cur.answer_text ? `${cur.answer_text} — ${cur.explanation || ''}` : (cur.explanation || 'Bài nghe hiểu BJT'),
-          source: activeBankId
+          type: 'question',
+          title: cur.question,
+          question: cur.question,
+          passage: cur.passage || '',
+          answer_text: cur.answer_text || '',
+          explanation: cur.explanation || '',
+          level: cur.level || '',
+          source: activeBankId,
+          route: 'practice',
+          params: { bankId: activeBankId }
         });
-        showToast('Đã lưu vào mục Ôn câu sai.');
+        showToast(added ? 'Đã lưu vào Bookmark của tôi.' : 'Đã bỏ khỏi Bookmark của tôi.');
       });
     }
   }

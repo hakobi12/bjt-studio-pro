@@ -84,18 +84,17 @@ export async function loadAllBooksForSearch(manifest) {
 
 export async function loadAllDatasets() {
   const manifest = await fetchJsonSafe('data/manifest.json') || { datasets: [], total_books: 15, total_audio_tracks: 334 };
-  const [phone, email, keigo, dokkaiFull, dokkaiS1] = await Promise.all([
+  const [phone, email, keigo, dokkaiFull] = await Promise.all([
     fetchJsonSafe('data/01_phone_35_units_full.json'),
     fetchJsonSafe('data/02_email_full.json'),
     fetchJsonSafe('data/03_keigo_guide_full.json'),
-    fetchJsonSafe('data/04_bjt_dokkai_yellow_full.json'),
-    fetchJsonSafe('data/04_bjt_dokkai_yellow_section1.json')
+    fetchJsonSafe('data/04_bjt_dokkai_yellow_full.json')
   ]);
 
   if (phone) bookCache.set('01_phone', phone);
   if (email) bookCache.set('02_email', email);
   if (keigo) bookCache.set('03_keigo_guide', keigo);
-  const dokkaiRaw = dokkaiFull || dokkaiS1;
+  const dokkaiRaw = dokkaiFull;
   if (dokkaiRaw) bookCache.set('04_dokkai_yellow', dokkaiRaw);
 
   const dokkai = normalizeDokkai(dokkaiRaw);

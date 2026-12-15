@@ -9,7 +9,10 @@ function esc(s) {
 }
 
 function getItemType(item) {
-  if (item.type) return item.type; // 'question' | 'unit' | 'phrase' | 'reading'
+  const t = item.type;
+  if (t === 'practice' || t === 'dokkai' || t === 'question') return 'question';
+  if (t === 'book' || t === 'reading') return 'reading';
+  if (t === 'unit' || t === 'phrase') return t;
   if (item.options || item.answer) return 'question';
   return 'reading';
 }
@@ -105,7 +108,7 @@ export function renderBookmarks(container, data, navigate) {
               </div>
 
               <div class="jp-prompt" style="margin:8px 0 6px;font-weight:600">
-                ${esc(reflowJapanese(item.title || item.question || item.jp || 'Mục đã đánh dấu'))}
+                ${esc(reflowJapanese(item.question || item.jp || (!/^[0-9a-z_]+ #\d+$/i.test(item.title || '') ? item.title : '') || item.front || 'Mục đã đánh dấu'))}
               </div>
 
               ${item.passage ? `<div class="muted" style="font-size:13px;line-height:1.5;margin-bottom:6px">${esc(reflowJapanese(item.passage.slice(0, 180)))}${item.passage.length > 180 ? '...' : ''}</div>` : ''}
