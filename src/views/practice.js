@@ -142,8 +142,10 @@ export function renderPractice(container, data, params = {}, navigate) {
     const cur = filtered[activeIdx];
     const qKey = cur ? (cur.qKey || cur.id) : '';
     const saved = cur && !cur.selfAudio ? st.dokkaiAnswers[qKey] : null;
+    const isBookmarked = cur ? Boolean(st.bookmarks?.[qKey]) : false;
     const selfPick = cur && cur.selfAudio ? selfChoices[qKey] : null;
     const progressPct = filtered.length ? Math.round(((activeIdx + 1) / filtered.length) * 100) : 0;
+    const validImg = cur && cur.image_url && String(cur.image_url).trim().length > 0 ? resolveCdnUrl(cur.image_url) : '';
 
     container.innerHTML = `
       <div class="practice-shell">
@@ -212,12 +214,12 @@ export function renderPractice(container, data, params = {}, navigate) {
                   </div>
                 ` : ''}
 
-                <div class="${(cur.image_url || cur.passage) ? 'practice-stage' : ''}">
-                  ${(cur.image_url || cur.passage) ? `
+                <div class="${(validImg || cur.passage) ? 'practice-stage' : ''}">
+                  ${(validImg || cur.passage) ? `
                     <div style="display:flex;flex-direction:column;gap:8px">
-                      ${cur.image_url ? `
+                      ${validImg ? `
                         <div id="ph-img-wrap" class="visual-frame">
-                          <img id="ph-q-img" data-zoomable data-caption="${esc(cur.part || `Câu ${activeIdx + 1}`)}" src="${esc(resolveCdnUrl(cur.image_url))}" alt="Hình minh họa câu hỏi">
+                          <img id="ph-q-img" data-zoomable data-caption="${esc(cur.part || `Câu ${activeIdx + 1}`)}" src="${esc(validImg)}" alt="Hình minh họa câu hỏi">
                           <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
                         </div>
                       ` : ''}
@@ -280,7 +282,7 @@ export function renderPractice(container, data, params = {}, navigate) {
 
                 <div style="display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap">
                   ${!cur.audio_track ? `<button class="btn btn-sm btn-ghost" id="ph-tts">${ICONS.audio} Nghe đọc mẫu</button>` : ''}
-                  <button class="btn btn-sm btn-ghost" id="ph-bm">${ICONS.bookmark} Lưu ôn lại</button>
+                  <button class="btn btn-sm ${isBookmarked ? 'btn-ocher' : 'btn-ghost'}" id="ph-bm">${isBookmarked ? ICONS.bookmarkFilled : ICONS.bookmark} ${isBookmarked ? 'Đã lưu' : 'Lưu ôn lại'}</button>
                 </div>
               </article>`
         }
@@ -382,6 +384,7 @@ export function renderPractice(container, data, params = {}, navigate) {
           params: { bankId: activeBankId }
         });
         showToast(added ? 'Đã lưu vào Bookmark của tôi.' : 'Đã bỏ khỏi Bookmark của tôi.');
+        draw();
       });
     }
   }

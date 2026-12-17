@@ -30,12 +30,16 @@ function renderMarkdownJp(raw, searchTerm) {
   let textBuf = [];
   let i = 0;
 
-  const fmtCell = (c) => esc(c.trim()).replace(/&lt;br&gt;/g, '<br>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const fmtCell = (c) => esc(c.trim())
+    .replace(/&lt;br&gt;/g, '<br>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
 
   const flushText = () => {
     if (!textBuf.length) return;
     let t = esc(reflowJapanese(textBuf.join('\n')));
     t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    t = t.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
     if (searchTerm) {
       const re = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
       t = t.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');
@@ -44,8 +48,28 @@ function renderMarkdownJp(raw, searchTerm) {
     textBuf = [];
   };
 
+  const isTableSep = (s) => /^\|?[\s:]*-{2,}[\s:]*(?:\|[\s:]*-{2,}[\s:]*)+\|?$/.test(s);
+
   while (i < lines.length) {
     const ln = lines[i].trim();
+    if (/^```/.test(ln)) {
+      flushText();
+      i++;
+      const codeLines = [];
+      while (i < lines.length && !/^```/.test(lines[i].trim())) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      blocks.push(`<pre class="jp-prompt" style="margin:10px 0;overflow-x:auto">${esc(codeLines.join('\n'))}</pre>`);
+      continue;
+    }
+    if (/^-{3,}$/.test(ln)) {
+      flushText();
+      blocks.push('<hr style="border:none;border-top:1px solid var(--border);margin:14px 0">');
+      i++;
+      continue;
+    }
     if (/^#{1,4}\s+/.test(ln)) {
       flushText();
       const lvl = Math.min(4, Math.max(3, (ln.match(/^#+/)?.[0].length || 2) + 1));
@@ -54,15 +78,15 @@ function renderMarkdownJp(raw, searchTerm) {
       i++;
       continue;
     }
-    // Standard Markdown table (with |---| separator)
-    if (ln.startsWith('|') && i + 1 < lines.length && /^\|[\s:-|]+\|$/.test(lines[i + 1].trim())) {
+    // Standard Markdown table (with |---| or |:---:| separator)
+    if (ln.startsWith('|') && i + 1 < lines.length && isTableSep(lines[i + 1].trim())) {
       flushText();
       const parseRow = r => r.trim().replace(/^\||\|$/g, '').split('|').map(fmtCell);
       const headers = parseRow(ln);
       i += 2;
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) {
-        rows.push(parseRow(lines[i]));
+        if (!isTableSep(lines[i].trim())) rows.push(parseRow(lines[i]));
         i++;
       }
       blocks.push(`
@@ -73,16 +97,16 @@ function renderMarkdownJp(raw, searchTerm) {
       `);
       continue;
     }
-    // Pipe-delimited table without |---| separator (e.g. Book 06 "基本語 | ①尊敬語 | ②謙譲語 | ③ていねい語")
+    // Pipe-delimited table without |---| separator
     const pipeCount = (ln.match(/\|/g) || []).length;
-    if (pipeCount >= 2 && i + 1 < lines.length && (lines[i + 1].trim().match(/\|/g) || []).length === pipeCount) {
+    if (pipeCount >= 2 && i + 1 < lines.length && (lines[i + 1].trim().match(/\|/g) || []).length >= 2) {
       flushText();
       const parsePlainRow = r => r.trim().replace(/^\||\|$/g, '').split('|').map(fmtCell);
       const headers = parsePlainRow(ln);
       i++;
       const rows = [];
       while (i < lines.length && (lines[i].trim().match(/\|/g) || []).length >= 2) {
-        if (!/^\|[\s:-|]+\|$/.test(lines[i].trim())) rows.push(parsePlainRow(lines[i]));
+        if (!isTableSep(lines[i].trim())) rows.push(parsePlainRow(lines[i]));
         i++;
       }
       blocks.push(`
