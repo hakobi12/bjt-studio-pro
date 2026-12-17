@@ -121,7 +121,7 @@ export function renderEmail(container, data, navigate) {
       `}
     `;
 
-    container.querySelector('#email-reflex-btn')?.addEventListener('click', () => launchReflexDrill(data.manifest, '01_phone_quiz'));
+    container.querySelector('#email-reflex-btn')?.addEventListener('click', () => launchReflexDrill(data.manifest, '07_keigo_1min_quiz'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
     container.querySelector('#email-search')?.addEventListener('input', e => { search = e.target.value; draw(); });
     container.querySelector('#email-bm-btn')?.addEventListener('click', () => {

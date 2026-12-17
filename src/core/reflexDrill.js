@@ -73,7 +73,7 @@ export async function launchReflexDrill(manifest, quizId = '01_phone_quiz') {
       <div class="card" style="width:100%;max-width:640px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <div style="display:flex;gap:6px;align-items:center">
-            <span class="pill pill-vermilion">Reflex Drill 60s</span>
+            <span class="pill pill-vermilion">Luyện phản xạ 60 giây</span>
             <span class="pill">Câu ${idx + 1} / ${items.length}</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
@@ -100,11 +100,11 @@ export async function launchReflexDrill(manifest, quizId = '01_phone_quiz') {
   function renderDone() {
     overlay.innerHTML = `
       <div class="card" style="width:100%;max-width:480px;text-align:center">
-        <span class="pill pill-matcha" style="margin-bottom:10px">Hoàn tất Reflex Drill 60s</span>
+        <span class="pill pill-matcha" style="margin-bottom:10px">Hoàn tất Luyện phản xạ 60 giây</span>
         <h2 style="margin:6px 0;font-family:var(--font-serif);font-size:28px" class="tabular">${score} / ${items.length} đúng</h2>
-        <p style="font-size:13.5px;color:var(--muted);margin:0 0 18px">Các câu trả lời sai hoặc hết giờ đã được đưa vào hàng đợi SRS SM-2.</p>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 18px">Các câu trả lời sai hoặc hết giờ đã được tự động lưu vào mục Ôn câu sai.</p>
         <div style="display:flex;gap:8px;justify-content:center">
-          <button class="btn btn-primary" id="rfx-again">Chơi lại 60s</button>
+          <button class="btn btn-primary" id="rfx-again">Luyện lại 60 giây</button>
           <button class="btn" id="rfx-close">Đóng</button>
         </div>
       </div>

@@ -77,10 +77,25 @@ export function renderPractice(container, data, params = {}, navigate) {
 
   let items = [];
   let partFilter = 'all';
+  let statusFilter = 'all'; // all | unanswered | wrong
   let limitCount = 10; // Default 10 questions for compact, focused sessions
   let activeIdx = 0;
   let drawerOpen = false;
-  let selfChoices = {}; // { [itemId]: 1|2|3|4 } for self_audio banks (Books 10 & 09 Part 1-2)
+  const SELF_KEY = 'bjt_self_audio_choices_v1';
+  let selfChoices = (() => {
+    try { return JSON.parse(localStorage.getItem(SELF_KEY) || '{}') || {}; } catch { return {}; }
+  })();
+  const saveSelfChoices = () => {
+    try { localStorage.setItem(SELF_KEY, JSON.stringify(selfChoices)); } catch {}
+  };
+  const shuffleList = (arr) => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
 
   async function loadBank(id) {
     if (activeSkillId === 'shadowing') {
@@ -136,7 +151,18 @@ export function renderPractice(container, data, params = {}, navigate) {
     const st = store.getState();
     const grp = activeGroup();
     const parts = [...new Set(items.map(x => x.part).filter(Boolean))];
-    const baseFiltered = partFilter === 'all' ? items : items.filter(x => x.part === partFilter);
+    const baseFiltered = items.filter(x => {
+      if (partFilter !== 'all' && x.part !== partFilter) return false;
+      const k = x.qKey || x.id;
+      if (statusFilter === 'unanswered') {
+        return x.selfAudio ? !selfChoices[k] : !st.dokkaiAnswers[k];
+      }
+      if (statusFilter === 'wrong') {
+        const a = st.dokkaiAnswers[k];
+        return !x.selfAudio && a && !a.correct;
+      }
+      return true;
+    });
     const filtered = limitCount >= 3 ? baseFiltered.slice(0, limitCount) : baseFiltered;
     if (activeIdx >= filtered.length) activeIdx = Math.max(0, filtered.length - 1);
     const cur = filtered[activeIdx];
@@ -175,13 +201,21 @@ export function renderPractice(container, data, params = {}, navigate) {
             </select>
           ` : ''}
 
-          <select class="search-input" id="ph-limit-select" style="flex:0 0 auto;min-width:130px" aria-label="Số câu mỗi lượt">
+          <select class="search-input" id="ph-status-filter" style="flex:0 0 auto;min-width:125px" aria-label="Lọc trạng thái">
+            <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
+            <option value="unanswered" ${statusFilter === 'unanswered' ? 'selected' : ''}>Chưa làm</option>
+            <option value="wrong" ${statusFilter === 'wrong' ? 'selected' : ''}>Câu từng sai</option>
+          </select>
+
+          <select class="search-input" id="ph-limit-select" style="flex:0 0 auto;min-width:120px" aria-label="Số câu mỗi lượt">
             <option value="3" ${limitCount === 3 ? 'selected' : ''}>3 câu nhanh</option>
             <option value="5" ${limitCount === 5 ? 'selected' : ''}>5 câu</option>
             <option value="10" ${limitCount === 10 ? 'selected' : ''}>10 câu (Gợi ý)</option>
             <option value="20" ${limitCount === 20 ? 'selected' : ''}>20 câu</option>
             <option value="0" ${limitCount === 0 ? 'selected' : ''}>Tất cả (${baseFiltered.length})</option>
           </select>
+
+          <button class="btn btn-sm" id="ph-shuffle-btn" title="Trộn ngẫu nhiên thứ tự câu hỏi">Trộn đề</button>
         </div>
 
         ${!cur
@@ -341,7 +375,9 @@ export function renderPractice(container, data, params = {}, navigate) {
 
     container.querySelector('#ph-bank-select')?.addEventListener('change', e => loadBank(e.target.value));
     container.querySelector('#ph-part-filter')?.addEventListener('change', e => { partFilter = e.target.value; activeIdx = 0; draw(); });
+    container.querySelector('#ph-status-filter')?.addEventListener('change', e => { statusFilter = e.target.value; activeIdx = 0; draw(); });
     container.querySelector('#ph-limit-select')?.addEventListener('change', e => { limitCount = Number(e.target.value); activeIdx = 0; draw(); });
+    container.querySelector('#ph-shuffle-btn')?.addEventListener('click', () => { items = shuffleList(items); activeIdx = 0; showToast('Đã trộn ngẫu nhiên thứ tự câu hỏi.'); draw(); });
     container.querySelector('#ph-switch-11')?.addEventListener('click', () => { activeSkillId = 'listening_mix'; loadBank('11_practice_quiz'); });
 
     container.querySelector('#ph-open-drawer')?.addEventListener('click', () => { drawerOpen = true; draw(); });
@@ -358,6 +394,7 @@ export function renderPractice(container, data, params = {}, navigate) {
       container.querySelectorAll('[data-self-opt]').forEach(b => {
         b.addEventListener('click', () => {
           selfChoices[qKey] = Number(b.dataset.selfOpt);
+          saveSelfChoices();
           draw();
         });
       });
@@ -389,5 +426,32 @@ export function renderPractice(container, data, params = {}, navigate) {
     }
   }
 
+  function onKey(e) {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      const btn = container.querySelector(`[data-opt="${e.key}"]:not([disabled]), [data-self-opt="${e.key}"]`);
+      if (btn) { e.preventDefault(); btn.click(); }
+    } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+      const nextBtn = container.querySelector('#ph-next:not([disabled])');
+      if (nextBtn && (e.key === 'ArrowRight' || container.querySelector('.explanation-box'))) {
+        e.preventDefault(); nextBtn.click();
+      }
+    } else if (e.key === 'ArrowLeft') {
+      const prevBtn = container.querySelector('#ph-prev:not([disabled])');
+      if (prevBtn) { e.preventDefault(); prevBtn.click(); }
+    } else if (k === 'b') {
+      const bmBtn = container.querySelector('#ph-bm');
+      if (bmBtn) { e.preventDefault(); bmBtn.click(); }
+    } else if (k === 'r') {
+      const audioEl = container.querySelector('audio');
+      if (audioEl) { e.preventDefault(); audioEl.currentTime = 0; audioEl.play().catch(() => {}); }
+      else { container.querySelector('#ph-tts')?.click(); }
+    }
+  }
+  document.addEventListener('keydown', onKey);
+
   loadBank(activeBankId);
+  return () => document.removeEventListener('keydown', onKey);
 }

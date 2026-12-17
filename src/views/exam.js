@@ -129,10 +129,11 @@ export function renderExam(container, data, params = {}) {
     ]);
     const p11 = (q11?.questions || []).map(q => ({ ...q, qKey: q.id }));
     const p09 = (q09?.questions || []).map(q => ({ ...q, qKey: q.id }));
-    const p1 = p11.filter(q => stageForQuestion(q) === '第1部 聴解');
-    const p2 = p11.filter(q => stageForQuestion(q) === '第2部 聴読解');
-    const p3 = [...dokkaiPool, ...p09, ...p11.filter(q => stageForQuestion(q) === '第3部 読解')];
-    return [...p1.slice(0, 25), ...p2.slice(0, 15), ...shuffle(p3).slice(0, 40)];
+    const allMulti = [...p11, ...p09];
+    const p1 = shuffle(allMulti.filter(q => stageForQuestion(q) === '第1部 聴解'));
+    const p2 = shuffle(allMulti.filter(q => stageForQuestion(q) === '第2部 聴読解'));
+    const p3 = shuffle([...dokkaiPool, ...allMulti.filter(q => stageForQuestion(q) === '第3部 読解')]);
+    return [...p1.slice(0, 25), ...p2.slice(0, 20), ...p3.slice(0, 35)];
   }
 
   async function startExam(sourceId, count, minutes, label) {
@@ -465,13 +466,17 @@ export function renderExam(container, data, params = {}) {
     // Result Phase with Pillar Breakdown & >90s Dokkai Time Telemetry
     const latest = store.getState().examHistory[0];
     const pb = pillarBreakdown || latest?.pillarBreakdown || {};
+    const wrongQs = examQs.filter((q, idx) => Number(answers[idx]) !== Number(q.answer));
     container.innerHTML = `
       <div class="page-header">
         <div>
           <h1 class="page-title">Phân tích kết quả thi thử: ${esc(modeLabel)}</h1>
           <p class="page-desc">Tất cả câu làm sai đã được tự động lưu vào mục Ôn câu sai để nhắc ôn lại.</p>
         </div>
-        <button class="btn btn-primary" id="exam-again">Làm đề khác</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${wrongQs.length ? `<button class="btn btn-vermilion" id="exam-retry-wrong">${ICONS.mistake} Làm lại ${wrongQs.length} câu sai</button>` : ''}
+          <button class="btn btn-primary" id="exam-again">Làm đề khác</button>
+        </div>
       </div>
 
       <div class="grid-4" style="margin-bottom:18px">
@@ -544,6 +549,32 @@ export function renderExam(container, data, params = {}) {
       </div>
     `;
 
+    container.querySelector('#exam-retry-wrong')?.addEventListener('click', () => {
+      if (!wrongQs.length) return;
+      examQs = [...wrongQs];
+      answers = {};
+      flags = new Set();
+      struck = {};
+      audioPlayedOnce = new Set();
+      timeSpent = {};
+      currentIndex = 0;
+      totalSec = Math.max(5, Math.round(examQs.length * 1.5)) * 60;
+      remainingSec = totalSec;
+      modeLabel = `Ôn lại ${examQs.length} câu vừa sai`;
+      drawerOpen = false;
+      phase = 'running';
+      stopTimer();
+      timerId = setInterval(() => {
+        remainingSec--;
+        timeSpent[currentIndex] = (timeSpent[currentIndex] || 0) + 1;
+        const tEl = container.querySelector('#exam-timer-val');
+        if (tEl) tEl.textContent = formatTime(remainingSec);
+        const qtEl = container.querySelector('#exam-qtime-val');
+        if (qtEl) qtEl.textContent = `${timeSpent[currentIndex]}s`;
+        if (remainingSec <= 0) submitExam();
+      }, 1000);
+      draw();
+    });
     container.querySelector('#exam-again').addEventListener('click', () => { phase = 'setup'; draw(); });
   }
 

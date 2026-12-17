@@ -108,7 +108,7 @@ export function renderKeigo(container, data, navigate) {
         draw();
       });
     });
-    container.querySelector('#keigo-reflex-btn')?.addEventListener('click', () => launchReflexDrill(data.manifest, '01_phone_quiz'));
+    container.querySelector('#keigo-reflex-btn')?.addEventListener('click', () => launchReflexDrill(data.manifest, '07_keigo_1min_quiz'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
     container.querySelector('#keigo-search')?.addEventListener('input', e => { search = e.target.value; draw(); });
 

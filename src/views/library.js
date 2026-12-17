@@ -136,12 +136,17 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
   let activeSec = 0;
   let search = params.search || '';
 
-  async function openBook(id) {
+  async function openBook(id, targetSecId = null) {
     selectedId = id;
     activeSec = 0;
     container.innerHTML = renderSkeleton(3);
     const entry = readerBooks.find(b => b.id === id);
     loadedBook = await loadBookByEntry(entry);
+    if (targetSecId) {
+      const secs = getSections(loadedBook);
+      const foundIdx = secs.findIndex(s => s.section_id === targetSecId);
+      if (foundIdx >= 0) activeSec = foundIdx;
+    }
     draw();
   }
 
@@ -232,6 +237,6 @@ export function renderLibrary(container, data, params = {}, openOmniSearch) {
     });
   }
 
-  openBook(selectedId);
+  openBook(selectedId, params.secId || null);
   return () => detachPop();
 }

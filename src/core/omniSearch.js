@@ -1,5 +1,5 @@
 // Global Omni-Search & Command Palette (Ctrl+K) — Supports 15-book search AND '>' quick commands
-import { loadAllBooksForSearch } from './dataLoader.js';
+import { loadAllBooksForSearch, loadQuizById } from './dataLoader.js';
 import { store, showToast } from './store.js';
 import { ICONS } from './icons.js';
 
@@ -51,12 +51,15 @@ function buildCorpus(loaded) {
 
 export function initOmniSearch(manifest, navigate) {
   const COMMANDS = [
+    { cmd: '> roadmap', desc: 'Mở Lộ trình học BJT (4 chặng J2 → J1+)', run: () => navigate('roadmap') },
+    { cmd: '> practice', desc: 'Mở Ngân hàng Bài tập theo kỹ năng', run: () => navigate('practice') },
     { cmd: '> exam', desc: 'Mở phòng Thi thử CBT Pearson VUE', run: () => navigate('exam') },
-    { cmd: '> sprint', desc: 'Bắt đầu ngay Daily Dokkai Sprint 15 câu / 20p', run: () => navigate('exam', { autoSprint: true }) },
-    { cmd: '> srs', desc: 'Vào hàng đợi ôn tập SRS SM-2 hôm nay', run: () => navigate('mistakes', { tab: 'srs' }) },
-    { cmd: '> listening', desc: 'Mở Listening & Shadowing Studio (334 Audio)', run: () => navigate('listening') },
-    { cmd: '> dokkai', desc: 'Mở Đọc hiểu Split-Pane Quyển Vàng', run: () => navigate('dokkai') },
-    { cmd: '> refs', desc: 'Xem Thư mục 15 đầu sách tham khảo', run: () => navigate('references') },
+    { cmd: '> sprint', desc: 'Bắt đầu ngay Luyện nhanh Đọc hiểu 15 câu / 20p', run: () => navigate('exam', { autoSprint: true }) },
+    { cmd: '> srs', desc: 'Vào mục Ôn câu sai hôm nay', run: () => navigate('mistakes', { tab: 'srs' }) },
+    { cmd: '> bookmarks', desc: 'Mở Bookmark của tôi (Danh sách & Flashcard)', run: () => navigate('bookmarks') },
+    { cmd: '> listening', desc: 'Mở Phòng Nghe & Shadowing (334 bài)', run: () => navigate('listening') },
+    { cmd: '> dokkai', desc: 'Mở Đọc hiểu Quyển Vàng (90 câu)', run: () => navigate('dokkai') },
+    { cmd: '> refs', desc: 'Xem Thư viện 15 đầu sách tham khảo', run: () => navigate('references') },
     { cmd: '> dark', desc: 'Bật giao diện Tối (Charcoal Ink)', run: () => { store.setTheme('dark'); showToast('Đã chuyển Dark Mode.'); } },
     { cmd: '> light', desc: 'Bật giao diện Sáng (Washi Paper)', run: () => { store.setTheme('light'); showToast('Đã chuyển Light Mode.'); } },
     { cmd: '> focus', desc: 'Thu gọn / Mở rộng Sidebar (Focus Mode)', run: () => store.toggleSidebarCollapsed() },
@@ -140,7 +143,7 @@ export function initOmniSearch(manifest, navigate) {
       btn.addEventListener('click', () => {
         const h = hits[Number(btn.dataset.hit)];
         close();
-        navigate(h.route, { bookId: h.bookId, search: q });
+        navigate(h.route, { bookId: h.bookId, secId: h.secId, bankId: h.bankId, search: q });
       });
     });
   }
@@ -150,9 +153,26 @@ export function initOmniSearch(manifest, navigate) {
     input.value = prefill;
     input.focus();
     if (!cachedCorpus && !prefill.startsWith('>')) {
-      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)">Đang nạp chỉ mục 15 đầu sách...</div>`;
-      const loaded = await loadAllBooksForSearch(manifest);
-      cachedCorpus = buildCorpus(loaded);
+      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)">Đang nạp chỉ mục 15 đầu sách &amp; kho đề...</div>`;
+      const [loaded, q07, q09, q11] = await Promise.all([
+        loadAllBooksForSearch(manifest),
+        loadQuizById(manifest, '07_keigo_1min_quiz'),
+        loadQuizById(manifest, '09_mock_quiz'),
+        loadQuizById(manifest, '11_practice_quiz')
+      ]);
+      const base = buildCorpus(loaded);
+      for (const [bankId, title, qObj] of [
+        ['07_keigo_1min_quiz', 'Kính ngữ thực chiến NG/OK (62 câu)', q07],
+        ['09_mock_quiz', 'Đề chính thức BJT (99 câu)', q09],
+        ['11_practice_quiz', 'Đề trải nghiệm BJT (83 câu)', q11]
+      ]) {
+        (qObj?.questions || []).forEach((q, idx) => base.push({
+          bankId, bookId: q.book_id, bookTitle: title, route: 'practice',
+          label: `${q.part || 'Câu'} #${idx + 1}`,
+          text: `${q.passage || ''}\n${q.question || ''}\n${(q.options || []).join(' ')}\n${q.explanation || ''}`
+        }));
+      }
+      cachedCorpus = base;
     }
     renderResults();
   }

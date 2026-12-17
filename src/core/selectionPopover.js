@@ -31,11 +31,12 @@ export function attachSelectionPopover(container, openOmniSearch, sourceLabel = 
 
       removePop();
       popEl = document.createElement('div');
-      popEl.style.cssText = `position:fixed;z-index:75;top:${Math.max(60, rect.top - 44)}px;left:${Math.min(window.innerWidth - 290, Math.max(12, rect.left))}px;background:var(--surface-elevated);border:1px solid var(--indigo-border);border-radius:8px;padding:4px 6px;display:flex;gap:4px;align-items:center;`;
+      popEl.style.cssText = `position:fixed;z-index:75;top:${Math.max(60, rect.top - 46)}px;left:${Math.min(window.innerWidth - 340, Math.max(12, rect.left))}px;background:var(--surface-elevated);border:1px solid var(--indigo-border);border-radius:8px;padding:4px 6px;display:flex;gap:4px;align-items:center;box-shadow:var(--shadow-hover);flex-wrap:wrap;max-width:calc(100vw - 24px);`;
       popEl.innerHTML = `
         <button class="btn btn-sm btn-ghost" data-act="search">${ICONS.search} Tra 15 sách</button>
-        <button class="btn btn-sm btn-ghost" data-act="tts">${ICONS.audio} TTS</button>
-        <button class="btn btn-sm btn-ghost" data-act="note">${ICONS.bookmark} Margin Note</button>
+        <button class="btn btn-sm btn-ghost" data-act="mazii">${ICONS.dokkai} Mazii</button>
+        <button class="btn btn-sm btn-ghost" data-act="tts">${ICONS.audio} Đọc</button>
+        <button class="btn btn-sm btn-ghost" data-act="note">${ICONS.bookmark} Lưu</button>
       `;
       document.body.appendChild(popEl);
 
@@ -43,22 +44,26 @@ export function attachSelectionPopover(container, openOmniSearch, sourceLabel = 
         removePop();
         openOmniSearch?.(text);
       });
+      popEl.querySelector('[data-act="mazii"]').addEventListener('click', () => {
+        window.open(`https://mazii.net/vi-VN/search/word/javi/${encodeURIComponent(text)}`, '_blank', 'noopener');
+        removePop();
+      });
       popEl.querySelector('[data-act="tts"]').addEventListener('click', () => {
         speakJapanese(text, text.slice(0, 24));
         removePop();
       });
       popEl.querySelector('[data-act="note"]').addEventListener('click', () => {
-        const note = prompt(`Lưu Margin Note cho "${text}":`, '');
+        const note = prompt(`Lưu ghi chú cho "${text}":`, '');
         if (note !== null) {
           store.toggleBookmark({
             id: `note_${Date.now()}`,
-            type: 'margin_note',
-            title: `Margin Note (${sourceLabel})`,
-            front: text,
-            back: note.trim() || `Trích từ ${sourceLabel}`,
+            type: 'phrase',
+            title: text,
+            jp: text,
+            vi: note.trim() || `Trích từ ${sourceLabel}`,
             source: sourceLabel
           });
-          showToast('Đã lưu Margin Note vào hàng đợi SRS.');
+          showToast('Đã lưu vào Bookmark của tôi.');
         }
         removePop();
       });
@@ -70,11 +75,13 @@ export function attachSelectionPopover(container, openOmniSearch, sourceLabel = 
   }
 
   container.addEventListener('mouseup', onMouseUp);
+  container.addEventListener('touchend', onMouseUp);
   document.addEventListener('mousedown', onMouseDown);
 
   return () => {
     removePop();
     container.removeEventListener('mouseup', onMouseUp);
+    container.removeEventListener('touchend', onMouseUp);
     document.removeEventListener('mousedown', onMouseDown);
   };
 }
