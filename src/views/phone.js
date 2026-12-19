@@ -200,17 +200,22 @@ export function renderPhone(container, data, navigate, opts = {}) {
         </div>
       ` : ''}
 
-      <div class="filter-strip">
-        <button class="chip-btn ${activeCat === 'all' ? 'active' : ''}" data-cat="all">Tất cả (${units.length} bài)</button>
-        ${categories.map(c => `
-          <button class="chip-btn ${activeCat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>
-        `).join('')}
+      <div class="compact-control-bar">
+        <div class="submode-group">
+          <button class="submode-btn ${detailTab === 'chat' ? 'active' : ''}" data-dtab="chat">${ICONS.phone} Chat & Nhập vai</button>
+          <button class="submode-btn ${detailTab === 'practice' ? 'active' : ''}" data-dtab="practice">${ICONS.check} Trắc nghiệm (${unitQs.length})</button>
+          <button class="submode-btn ${detailTab === 'vocab' ? 'active' : ''}" data-dtab="vocab">${ICONS.book} Từ vựng (${vocabItems.length})</button>
+        </div>
+        <select class="search-input compact-select" id="phone-cat-select" aria-label="Lọc nhóm tình huống điện thoại">
+          <option value="all" ${activeCat === 'all' ? 'selected' : ''}>Tất cả chủ đề (${units.length} bài)</option>
+          ${categories.map(c => `<option value="${esc(c)}" ${activeCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+        </select>
+        <input class="search-input compact-search" id="phone-search" type="search" placeholder="Tìm bài (1–35) hoặc mẫu câu..." value="${esc(search)}">
       </div>
 
       <div class="phone-studio-grid">
         <!-- Left Unit List -->
         <div class="card phone-unit-rail">
-          <input class="search-input" id="phone-search" type="search" placeholder="Tìm bài (1–35) hoặc mẫu câu..." value="${esc(search)}" style="margin-bottom:8px">
           <div class="phone-unit-scroll">
             ${filtered.map(u => {
               const done = (st.masteredUnits || []).includes(u.unit);
@@ -267,22 +272,11 @@ export function renderPhone(container, data, navigate, opts = {}) {
               ` : ''}
             </div>
 
-            <!-- 3 Clean Interactive Sub-tabs -->
-            <div class="submode-bar" style="margin-top:12px">
-              <button class="submode-btn ${detailTab === 'chat' ? 'active' : ''}" data-dtab="chat">
-                ${ICONS.phone} Hội thoại Chat & Nhập vai (${scenes.length})
-              </button>
-              <button class="submode-btn ${detailTab === 'practice' ? 'active' : ''}" data-dtab="practice">
-                ${ICONS.check} Trắc nghiệm Bài ${current.unit} (${unitQs.length})
-              </button>
-              <button class="submode-btn ${detailTab === 'vocab' ? 'active' : ''}" data-dtab="vocab">
-                ${ICONS.book} Từ vựng cốt lõi (${vocabItems.length})
-              </button>
+            <div style="margin-top:12px">
+              ${detailTab === 'chat' ? renderChatTab(current, scenes, tips) : ''}
+              ${detailTab === 'practice' ? renderPracticeTab(current, unitQs) : ''}
+              ${detailTab === 'vocab' ? renderVocabTab(vocabItems) : ''}
             </div>
-
-            ${detailTab === 'chat' ? renderChatTab(current, scenes, tips) : ''}
-            ${detailTab === 'practice' ? renderPracticeTab(current, unitQs) : ''}
-            ${detailTab === 'vocab' ? renderVocabTab(vocabItems) : ''}
           ` : ''}
         </div>
       </div>
@@ -463,10 +457,10 @@ export function renderPhone(container, data, navigate, opts = {}) {
 
   function bindEvents(current, unitQs) {
     container.querySelector('#phone-anki-btn')?.addEventListener('click', () => exportPhoneKeySentencesToAnki(units));
-    container.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
-      activeCat = b.dataset.cat;
+    container.querySelector('#phone-cat-select')?.addEventListener('change', e => {
+      activeCat = e.target.value;
       draw();
-    }));
+    });
 
     const sInput = container.querySelector('#phone-search');
     if (sInput) {

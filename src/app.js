@@ -24,14 +24,36 @@ let activeRoute = 'dashboard';
 let activeParams = {};
 let activeCleanup = null;
 let omni = null;
+let openAccordion = null; // 'knowledge' | 'practice' | null
+let lastKnowledgeTab = localStorage.getItem('bjt_last_kn_tab') || 'keigo';
+let lastPracticeChild = localStorage.getItem('bjt_last_pr_child') || 'reading';
 
 const NAV_GROUPS = [
   {
     title: 'Học tập trọng tâm',
     items: [
       { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard' },
-      { id: 'knowledge', label: 'Kiến thức thực chiến', icon: 'layers' },
-      { id: 'practice', label: 'Luyện đề & Nghe', icon: 'check' },
+      {
+        id: 'knowledge',
+        label: 'Kiến thức thực chiến',
+        icon: 'layers',
+        children: [
+          { id: 'kn_keigo', label: 'Kính ngữ Công sở', icon: 'keigo', route: 'knowledge', params: { tab: 'keigo' }, key: 'keigo' },
+          { id: 'kn_phone', label: 'Đối ứng Điện thoại', icon: 'phone', route: 'knowledge', params: { tab: 'phone' }, key: 'phone' },
+          { id: 'kn_email', label: 'Viết Email Thương mại', icon: 'mail', route: 'knowledge', params: { tab: 'email' }, key: 'email' }
+        ]
+      },
+      {
+        id: 'practice',
+        label: 'Luyện đề & Nghe',
+        icon: 'check',
+        children: [
+          { id: 'pr_reading', label: 'Đọc hiểu (90)', icon: 'dokkai', route: 'practice', params: { skill: 'reading' }, key: 'reading' },
+          { id: 'pr_mix', label: 'Nghe & Đề tổng hợp', icon: 'audio', route: 'practice', params: { skill: 'listening_mix' }, key: 'listening_mix' },
+          { id: 'pr_phone', label: 'Kính ngữ & Điện thoại', icon: 'phone', route: 'practice', params: { skill: 'phone' }, key: 'phone' },
+          { id: 'pr_shadow', label: 'Shadowing (334)', icon: 'audio', route: 'listening', params: {}, key: 'shadowing' }
+        ]
+      },
       { id: 'exam', label: 'Thi thử CBT', icon: 'exam' },
       { id: 'mistakes', label: 'Sổ tay của tôi', icon: 'bookmark' }
     ]
@@ -86,8 +108,23 @@ function renderSidebar() {
     return activeRoute === n.id;
   };
 
+  const isChildActive = (parentId, child) => {
+    if (parentId === 'knowledge') {
+      return activeRoute === 'knowledge' && (activeParams?.tab || lastKnowledgeTab) === child.key;
+    }
+    if (parentId === 'practice') {
+      if (child.key === 'shadowing') return activeRoute === 'listening';
+      return activeRoute === 'practice' && (activeParams?.skill || lastPracticeChild) === child.key;
+    }
+    return false;
+  };
+
   const itemLookup = {};
-  NAV_GROUPS.forEach(g => g.items.forEach(n => { itemLookup[n.id] = n; }));
+  const childLookup = {};
+  NAV_GROUPS.forEach(g => g.items.forEach(n => {
+    itemLookup[n.id] = n;
+    (n.children || []).forEach(c => { childLookup[c.id] = c; });
+  }));
 
   const isRefsActive = ['references', 'library'].includes(activeRoute);
   const sb = document.getElementById('sidebar');
@@ -95,12 +132,29 @@ function renderSidebar() {
     <div class="nav-group">
       <div class="nav-group-label">${g.title}</div>
       <div class="nav-list">
-        ${g.items.map(n => `
-          <button class="nav-item ${isNavActive(n) ? 'active' : ''}" data-nav-id="${n.id}" title="${n.label}">
-            <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
-            ${badgeFor(n)}
-          </button>
-        `).join('')}
+        ${g.items.map(n => {
+          const hasKids = Array.isArray(n.children) && n.children.length > 0;
+          const isOpen = hasKids && openAccordion === n.id;
+          const isAct = isNavActive(n);
+          return `
+            <div class="nav-acc-wrap ${isOpen ? 'open' : ''}">
+              <button class="nav-item ${isAct ? 'active' : ''} ${hasKids ? 'nav-parent' : ''}" data-nav-id="${n.id}" aria-expanded="${isOpen}" title="${n.label}">
+                <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
+                ${hasKids ? `<span class="nav-chevron">${ICONS.chevron}</span>` : badgeFor(n)}
+              </button>
+              ${hasKids && isOpen ? `
+                <div class="nav-sublist">
+                  ${n.children.map(c => `
+                    <button class="nav-subitem ${isChildActive(n.id, c) ? 'active' : ''}" data-child-id="${c.id}" title="${c.label}">
+                      <span class="nav-subdot"></span>
+                      <span class="nav-label">${c.label}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
       </div>
     </div>
   `).join('') + `
@@ -117,11 +171,32 @@ function renderSidebar() {
   sb.querySelectorAll('[data-nav-id]').forEach(btn => {
     btn.addEventListener('click', () => {
       const n = itemLookup[btn.dataset.navId];
-      if (n) navigate(n.route || n.id, n.params || {});
+      if (!n) return;
+      if (n.id === 'knowledge') {
+        openAccordion = 'knowledge';
+        navigate('knowledge', { tab: lastKnowledgeTab });
+      } else if (n.id === 'practice') {
+        openAccordion = 'practice';
+        if (lastPracticeChild === 'shadowing') navigate('listening');
+        else navigate('practice', { skill: lastPracticeChild });
+      } else {
+        openAccordion = null;
+        navigate(n.route || n.id, n.params || {});
+      }
       closeDrawer();
     });
   });
+
+  sb.querySelectorAll('[data-child-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const c = childLookup[btn.dataset.childId];
+      if (c) navigate(c.route, c.params || {});
+      closeDrawer();
+    });
+  });
+
   sb.querySelector('#sb-open-refs')?.addEventListener('click', () => {
+    openAccordion = null;
     navigate('references');
     closeDrawer();
   });
@@ -170,8 +245,37 @@ export function navigate(route, params = {}) {
   }
   stopAudio();
   closeSettingsPopover();
+
+  // Normalize parent-child accordion & remember last-visited child
+  const p = { ...(params || {}) };
+  if (['knowledge', 'keigo', 'phone', 'email'].includes(route)) {
+    const tab = route === 'knowledge' ? (p.tab || lastKnowledgeTab) : route;
+    lastKnowledgeTab = tab;
+    try { localStorage.setItem('bjt_last_kn_tab', tab); } catch {}
+    openAccordion = 'knowledge';
+    route = 'knowledge';
+    p.tab = tab;
+  } else if (route === 'listening') {
+    lastPracticeChild = 'shadowing';
+    try { localStorage.setItem('bjt_last_pr_child', 'shadowing'); } catch {}
+    openAccordion = 'practice';
+  } else if (route === 'practice') {
+    const inferredSkill = p.skill || (
+      p.bankId === '04_dokkai_yellow' ? 'reading'
+      : ['09_mock_quiz', '11_practice_quiz', '10_choukai_visual'].includes(p.bankId) ? 'listening_mix'
+      : ['07_keigo_1min_quiz', '01_phone_quiz'].includes(p.bankId) ? 'phone'
+      : (lastPracticeChild === 'shadowing' ? 'reading' : lastPracticeChild)
+    );
+    lastPracticeChild = inferredSkill;
+    try { localStorage.setItem('bjt_last_pr_child', inferredSkill); } catch {}
+    openAccordion = 'practice';
+    p.skill = inferredSkill;
+  } else if (route !== 'dokkai') {
+    openAccordion = null;
+  }
+
   activeRoute = route;
-  activeParams = params || {};
+  activeParams = p;
   renderSidebar();
 
   const stage = document.getElementById('stage');
@@ -179,23 +283,20 @@ export function navigate(route, params = {}) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   switch (route) {
-    case 'knowledge': activeCleanup = renderKnowledge(stage, appData, navigate, params); break;
-    case 'keigo': activeCleanup = renderKnowledge(stage, appData, navigate, { ...params, tab: 'keigo' }); break;
-    case 'phone': activeCleanup = renderKnowledge(stage, appData, navigate, { ...params, tab: 'phone' }); break;
-    case 'email': activeCleanup = renderKnowledge(stage, appData, navigate, { ...params, tab: 'email' }); break;
-    case 'practice': renderPractice(stage, appData, params, navigate); break;
+    case 'knowledge': activeCleanup = renderKnowledge(stage, appData, navigate, p); break;
+    case 'practice': renderPractice(stage, appData, p, navigate); break;
     case 'references': renderReferences(stage, appData, navigate); break;
     case 'dokkai': activeCleanup = renderDokkai(stage, appData, (q) => omni?.open(q)); break;
-    case 'listening': activeCleanup = renderListening(stage, appData, params, navigate); break;
+    case 'listening': activeCleanup = renderListening(stage, appData, p, navigate); break;
     case 'roadmap': renderRoadmap(stage, appData, navigate); break;
-    case 'bookmarks': activeCleanup = renderMistakes(stage, appData, navigate, { ...params, tab: 'bookmarks' }); break;
-    case 'library': activeCleanup = renderLibrary(stage, appData, params, (q) => omni?.open(q)); break;
-    case 'exam': activeCleanup = renderExam(stage, appData, params); break;
-    case 'mistakes': activeCleanup = renderMistakes(stage, appData, navigate, params); break;
+    case 'bookmarks': activeCleanup = renderMistakes(stage, appData, navigate, { ...p, tab: 'bookmarks' }); break;
+    case 'library': activeCleanup = renderLibrary(stage, appData, p, (q) => omni?.open(q)); break;
+    case 'exam': activeCleanup = renderExam(stage, appData, p); break;
+    case 'mistakes': activeCleanup = renderMistakes(stage, appData, navigate, p); break;
     default: renderDashboard(stage, appData, navigate, (q) => omni?.open(q || '')); break;
   }
 
-  attachBookBreadcrumb(stage, route, params);
+  attachBookBreadcrumb(stage, route, p);
 }
 
 async function init() {

@@ -230,7 +230,7 @@ export function renderListening(container, data, params = {}, navigate) {
 
     const dokkaiCount = data.dokkai?.allQuestions?.length || 90;
     container.innerHTML = `
-      <div class="tab-bar" style="margin-bottom:10px">
+      <div class="tab-bar parent-switcher-strip" style="margin-bottom:10px">
         <button class="tab-btn" data-go-skill="reading">Đọc hiểu (${dokkaiCount})</button>
         <button class="tab-btn" data-go-skill="listening_mix">Nghe &amp; Đề tổng hợp (309)</button>
         <button class="tab-btn" data-go-skill="phone">Kính ngữ &amp; Điện thoại (225)</button>

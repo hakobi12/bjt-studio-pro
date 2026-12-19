@@ -175,7 +175,7 @@ export function renderPractice(container, data, params = {}, navigate) {
 
     container.innerHTML = `
       <div class="practice-shell">
-        <div class="tab-bar" style="margin-bottom:10px">
+        <div class="tab-bar parent-switcher-strip" style="margin-bottom:10px">
           ${SKILL_GROUPS.map(g => `
             <button class="tab-btn ${g.id === activeSkillId ? 'active' : ''}" data-skill="${g.id}">
               ${esc(g.label)} (${g.totalBadge})
@@ -363,11 +363,16 @@ export function renderPractice(container, data, params = {}, navigate) {
 
     container.querySelectorAll('[data-skill]').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeSkillId = btn.dataset.skill;
-        if (activeSkillId === 'shadowing') {
+        const nextSkill = btn.dataset.skill;
+        if (nextSkill === 'shadowing') {
           if (navigate) navigate('listening');
           return;
         }
+        if (navigate) {
+          navigate('practice', { skill: nextSkill });
+          return;
+        }
+        activeSkillId = nextSkill;
         const firstBank = activeGroup().banks[0]?.id;
         if (firstBank) loadBank(firstBank);
       });

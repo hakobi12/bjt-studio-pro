@@ -2368,3 +2368,51 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
   .phone-unit-scroll { max-height: 190px; }
   .game-choice-row { grid-template-columns: 1fr; }
 }
+
+
+/* Single-Row Compact Control Bar (Mode + Topic Dropdown + Search) */
+.compact-control-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.submode-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.compact-select {
+  flex: 0 1 215px;
+  min-width: 160px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.compact-search {
+  flex: 1 1 180px;
+  min-width: 150px;
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+/* Collapsible 4-Diagram Header Bar */
+.diagram-head-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.diagram-tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.svg-click-node:hover rect {
+  filter: brightness(0.97);
+}

@@ -1,4 +1,4 @@
-// Visual Keigo Studio — Uchi/Soto SVG Diagram + 62 NG-vs-OK Comparison Cards + Spot-the-NG Mini-Game
+// Visual Keigo Studio — 1-Row Compact Toolbar + 4 Collapsible Interactive SVG Diagrams + 62 NG-vs-OK Cards + Spot-the-NG Mini-Game
 import { ICONS } from '../core/icons.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { store, showToast } from '../core/store.js';
@@ -51,6 +51,126 @@ const UCHI_SOTO_SCENARIOS = [
   }
 ];
 
+const FIVE_KEIGO_TYPES = [
+  {
+    id: 'sonkei',
+    jp: '尊敬語',
+    vi: 'Tôn kính ngữ (Nâng đối phương ↑)',
+    badge: 'Chủ ngữ = Khách hàng / Sếp',
+    ruleVi: 'Dùng để nâng cao hành động, trạng thái, đồ vật của người đối diện hoặc người bề trên. Tuyệt đối KHÔNG dùng cho hành động của bản thân hay phe công ty mình.',
+    ng: '× 私が資料をご覧になります。',
+    ok: '◎ 部長が資料をご覧になります。',
+    verbs: 'いらっしゃる・おっしゃる・ご覧になる・なさる'
+  },
+  {
+    id: 'kenjo1',
+    jp: '謙譲語Ⅰ',
+    vi: 'Khiêm nhường ngữ I (Hạ mình hướng tới đối phương ↓)',
+    badge: 'Có đối tượng tiếp nhận (Khách/Sếp)',
+    ruleVi: 'Hạ thấp hành động của bản thân/công ty mình khi hành động đó tác động trực tiếp đến Khách hàng hoặc Cấp trên (như đến thăm, gửi tài liệu, hỏi ý kiến).',
+    ng: '× 明日、御社に参ります。（Chưa nhấn đối tượng）',
+    ok: '◎ 明日、御社に伺います。／資料をお送りいたします。',
+    verbs: '伺う・申し上げる・拝見する・差し上げる・お〜する'
+  },
+  {
+    id: 'kenjo2',
+    jp: '謙譲語Ⅱ (丁重語)',
+    vi: 'Khiêm nhường ngữ II / Đinh trọng ngữ',
+    badge: 'Không cần đối tượng tiếp nhận',
+    ruleVi: 'Diễn đạt hành động của mình một cách trang trọng với người nghe (như tự giới thiệu tên, báo cáo việc công ty mình di chuyển/tổ chức) dù không tác động lên người nghe.',
+    ng: '× 私は山本商事の田中と言います。',
+    ok: '◎ わたくし、山本商事の田中と申します。／間もなく電車が参ります。',
+    verbs: '参る・申す・いたす・おる・存じる'
+  },
+  {
+    id: 'teinei',
+    jp: '丁寧語',
+    vi: 'Lịch sự ngữ (です・ます・ございます)',
+    badge: 'Nền tảng bắt buộc mọi câu công sở',
+    ruleVi: 'Thể hiện thái độ lịch sự cơ bản với người nghe ở cuối câu. Trong môi trường BJT,「〜でございます」lịch sự hơn「〜です」khi tiếp khách hoặc trực điện thoại.',
+    ng: '× はい、山本商事だ。／こちらが資料です。',
+    ok: '◎ はい、山本商事でございます。／こちらが資料でございます。',
+    verbs: '〜です・〜ます・〜でございます'
+  },
+  {
+    id: 'bika',
+    jp: '美化語',
+    vi: 'Mỹ hóa ngữ (お・ご làm đẹp từ)',
+    badge: 'Làm lời nói thanh lịch hơn',
+    ruleVi: 'Gắn tiền tố「お」(từ thuần Nhật) hoặc「ご」(từ Hán-Nhật) để làm mềm và lịch sự hóa danh từ chung — KHÔNG nhằm nâng ai lên.',
+    ng: '× 酒をお持ちしましょうか。／連絡を待ちます。',
+    ok: '◎ お飲み物をお持ちいたしましょうか。／ご連絡をお待ちしております。',
+    verbs: 'お酒・お茶・お菓子・お料理・ご連絡'
+  }
+];
+
+const DOUBLE_KEIGO_CASES = [
+  {
+    id: 'ossharu',
+    title: '1. おっしゃられる (NG)',
+    isException: false,
+    ng: '× 部長がおっしゃられました。',
+    ok: '◎ 部長がおっしゃいました。',
+    ruleVi: '「おっしゃる」bản thân đã là Tôn kính ngữ của「言う」. Gắn thêm「〜られる」thành Kính ngữ kép (二重敬語) → Sai ngữ pháp BJT.'
+  },
+  {
+    id: 'goran',
+    title: '2. ご覧になられる (NG)',
+    isException: false,
+    ng: '× 資料をご覧になられましたか。',
+    ok: '◎ 資料をご覧になりましたか。',
+    ruleVi: '「ご覧になる」đã là Tôn kính ngữ của「見る」. Không gắn thêm「〜られる」ở đuôi.'
+  },
+  {
+    id: 'okaeri',
+    title: '3. お帰りになられる (NG)',
+    isException: false,
+    ng: '× 社長はもうお帰りになられました。',
+    ok: '◎ 社長はもうお帰りになりました。（Hoặc 帰られました）',
+    ruleVi: 'Không gộp đồng thời 2 khung tôn kính「お〜になる」và「〜られる」vào cùng một động từ.'
+  },
+  {
+    id: 'shachosama',
+    title: '4. 社長様・部長様 (NG)',
+    isException: false,
+    ng: '× 田中部長様はいらっしゃいますか。',
+    ok: '◎ 部長の田中様はいらっしゃいますか。（Hoặc 田中部長）',
+    ruleVi: 'Chức danh「部長・社長」vốn đã mang sắc thái tôn kính, không ghép thêm「様」ngay sau chức danh.'
+  },
+  {
+    id: 'exceptions',
+    title: '5. Ngoại lệ ĐƯỢC PHÉP (OK)',
+    isException: true,
+    ng: '× Lầm tưởng là sai nên né dùng',
+    ok: '◎ お召し上がりになる ／ お伺いする ／ お見えになる',
+    ruleVi: 'Bộ Văn hóa Nhật công nhận 3 cụm quen dùng lâu đời này là CHUẨN MỰC (không bị tính là lỗi Kính ngữ kép trong BJT)!'
+  }
+];
+
+const MANNER_SCENES = [
+  {
+    id: 'meeting_room',
+    title: '1. Phòng họp & Tiếp khách',
+    badge: 'Quy tắc vàng: Xa cửa = 上座 (VIP)',
+    ruleVi: 'Ghế ngồi xa cửa ra vào nhất (và hướng mặt ra cửa / có tranh đẹp phía sau) là 上座 (Kamiza) dành cho Khách hàng & Cấp trên. Ghế gần cửa nhất là 下座 (Shimoza) dành cho Mình để tiện ra vào phục vụ.',
+    ok: '◎ Mời khách ngồi ghế số 1 (xa cửa nhất), người đón tiếp ngồi ghế số 4 (sát cửa).'
+  },
+  {
+    id: 'elevator_taxi',
+    title: '2. Thang máy & Xe Taxi',
+    badge: 'Người phục vụ đứng sát nút bấm / ghế phụ',
+    ruleVi: 'Trong thang máy: đứng trước bảng nút bấm là 下座 (mình bấm nút giữ cửa cho khách), góc trong bên trái/phải là 上座. Trên Taxi: ghế sau ghế lái là 上座 (số 1), ghế phụ cạnh tài xế là 下座 (mình ngồi để thanh toán).',
+    ok: '◎ Lên thang máy sau khách (hoặc vào trước giữ nút Mở), xuống sau khách.'
+  },
+  {
+    id: 'meishi',
+    title: '3. Trao đổi Danh thiếp (名刺交換)',
+    badge: '3 bước không mất điểm tác phong',
+    ruleVi: '(1) Đứng dậy, trao bằng 2 tay, xoay chiều chữ hướng về phía đối tác, cầm mép thẻ không che tên/logo. (2) Đưa danh thiếp mình ở vị trí THẤP hơn danh thiếp khách. (3) Nhận xong đọc to tên khách「〇〇様でいらっしゃいますね」rồi đặt lên hộp danh thiếp trên bàn theo thứ tự chỗ ngồi.',
+    ok: '◎ 頂戴いたします。〇〇株式会社の〇〇様でいらっしゃいますね。'
+  }
+];
+
 const CORE_VERB_TABLE = [
   { base: '行く・来る (Đi / Đến)', sonkei: 'いらっしゃる / お越しになる', kenjo: '伺う (うかがう) / 参る' },
   { base: 'いる (Có mặt)', sonkei: 'いらっしゃる / おいでになる', kenjo: 'おる' },
@@ -69,9 +189,7 @@ function parseKeigoCards(questions) {
     const okText = q.answer_text || q.options?.[q.answer - 1] || '';
     const exp = String(q.explanation || '');
     const parts = exp.split(/【NG表現の解説】/);
-    const okNote = (parts[0] || '')
-      .replace(/^◎[^\n]*\n?/, '')
-      .trim();
+    const okNote = (parts[0] || '').replace(/^◎[^\n]*\n?/, '').trim();
 
     const ngMap = new Map();
     const ngBlock = parts[1] || '';
@@ -108,29 +226,24 @@ function renderUchiSotoSvg(activeArrow) {
 
   return `
     <svg viewBox="0 0 540 205" class="keigo-diagram-svg" role="img" aria-label="Sơ đồ Uchi và Soto trong Kính ngữ Nhật Bản">
-      <!-- UCHI Zone -->
       <rect x="12" y="14" width="265" height="176" rx="14" fill="var(--accent-indigo-soft)" stroke="var(--accent-indigo)" stroke-width="1.5" stroke-dasharray="5 3"/>
       <text x="26" y="36" font-size="12" font-weight="700" fill="var(--accent-indigo)">ウチ (PHE NỘI BỘ CÔNG TY MÌNH)</text>
 
-      <!-- SOTO Zone -->
       <rect x="308" y="14" width="220" height="176" rx="14" fill="var(--accent-vermilion-soft)" stroke="var(--accent-vermilion)" stroke-width="1.5"/>
       <text x="324" y="36" font-size="12" font-weight="700" fill="var(--accent-vermilion)">ソト (KHÁCH HÀNG / ĐỐI TÁC)</text>
 
-      <!-- Boss Node -->
       <g opacity="${isMeClient ? '0.55' : '1'}">
         <rect x="32" y="54" width="104" height="52" rx="10" fill="var(--bg-surface)" stroke="${isBossClient || isMeBoss ? 'var(--accent-indigo)' : 'var(--border-subtle)'}" stroke-width="${isBossClient || isMeBoss ? '2.2' : '1.2'}"/>
         <text x="84" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-primary)">Sếp (部長)</text>
         <text x="84" y="94" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">${isBossClient ? 'Hạ xuống (謙譲語)' : 'Cấp trên nội bộ'}</text>
       </g>
 
-      <!-- Me Node -->
       <g>
         <rect x="150" y="118" width="110" height="52" rx="10" fill="var(--accent-indigo)" stroke="var(--accent-indigo)"/>
         <text x="205" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Bạn (社員)</text>
         <text x="205" y="157" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">Người đang nói</text>
       </g>
 
-      <!-- Client Node -->
       <g opacity="${isMeBoss ? '0.45' : '1'}">
         <rect x="352" y="76" width="142" height="68" rx="12" fill="var(--bg-surface)" stroke="${!isMeBoss ? 'var(--accent-vermilion)' : 'var(--border-subtle)'}" stroke-width="${!isMeBoss ? '2.2' : '1.2'}"/>
         <text x="423" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">Khách hàng (様)</text>
@@ -162,63 +275,199 @@ function renderUchiSotoSvg(activeArrow) {
   `;
 }
 
+function renderFiveTypesSvg(activeId) {
+  const box = (id, x, y, w, h, title, sub, accent) => {
+    const act = activeId === id;
+    return `
+      <g class="svg-click-node" data-five="${id}" style="cursor:pointer">
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"
+          fill="${act ? accent : 'var(--bg-surface)'}"
+          stroke="${accent}" stroke-width="${act ? '2.4' : '1.4'}"/>
+        <text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" font-size="13" font-weight="700" fill="${act ? '#FFF' : 'var(--text-primary)'}">${title}</text>
+        <text x="${x + w / 2}" y="${y + 39}" text-anchor="middle" font-size="10.5" fill="${act ? 'rgba(255,255,255,0.9)' : 'var(--text-muted)'}">${sub}</text>
+      </g>
+    `;
+  };
+  return `
+    <svg viewBox="0 0 540 205" class="keigo-diagram-svg" role="img" aria-label="Sơ đồ 5 loại Kính ngữ Nhật Bản">
+      <text x="270" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">BẤM VÀO TỪNG Ô ĐỂ XEM QUY TẮC & VÍ DỤ</text>
+      ${box('sonkei', 22, 34, 240, 52, '1. 尊敬語 (Tôn kính ngữ)', 'Nâng hành động Đối phương ↑', 'var(--accent-vermilion)')}
+      ${box('kenjo1', 278, 34, 240, 52, '2. 謙譲語Ⅰ (Khiêm nhường I)', 'Hạ mình hướng tới Đối phương ↓', 'var(--color-matcha)')}
+      ${box('kenjo2', 22, 98, 162, 52, '3. 謙譲語Ⅱ (丁重語)', 'Hạ mình trang trọng', 'var(--accent-indigo)')}
+      ${box('teinei', 194, 98, 152, 52, '4. 丁寧語 (Lịch sự)', 'です・ます・ございます', 'var(--accent-indigo)')}
+      ${box('bika', 356, 98, 162, 52, '5. 美化語 (Mỹ hóa)', 'お・ご làm đẹp từ', 'var(--ocher)')}
+      <rect x="22" y="162" width="496" height="30" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+      <text x="270" y="181" text-anchor="middle" font-size="11" fill="var(--text-secondary)">Gợi nhớ nhanh: Nâng khách (1) • Hạ mình có đối tượng (2) • Nói trang trọng (3–5)</text>
+    </svg>
+  `;
+}
+
+function renderDoubleKeigoSvg(activeCase) {
+  const isExc = activeCase.isException;
+  return `
+    <svg viewBox="0 0 540 205" class="keigo-diagram-svg" role="img" aria-label="Sơ đồ Bẫy Kính ngữ kép">
+      <rect x="18" y="18" width="504" height="74" rx="12" fill="${isExc ? 'var(--matcha-soft)' : 'var(--accent-vermilion-soft)'}" stroke="${isExc ? 'var(--color-matcha)' : 'var(--accent-vermilion)'}" stroke-width="1.6"/>
+      <text x="36" y="42" font-size="11.5" font-weight="700" fill="${isExc ? 'var(--color-matcha)' : 'var(--accent-vermilion)'}">
+        ${isExc ? 'NGOẠI LỆ CHUẨN MỰC (ĐƯỢC PHÉP DÙNG TRONG BJT)' : 'CẢNH BÁO BẪY KÍNH NGỮ KÉP (二重敬語 — MẤT ĐIỂM)'}
+      </text>
+      <text x="36" y="72" font-size="15.5" font-weight="700" fill="var(--text-primary)">${esc(isExc ? activeCase.ok : activeCase.ng)}</text>
+
+      <line x1="270" y1="94" x2="270" y2="118" stroke="var(--accent-indigo)" stroke-width="2"/>
+      <polygon points="270,122 264,113 276,113" fill="var(--accent-indigo)"/>
+
+      <rect x="18" y="124" width="504" height="64" rx="12" fill="var(--matcha-soft)" stroke="var(--color-matcha)" stroke-width="1.8"/>
+      <text x="36" y="146" font-size="11.5" font-weight="700" fill="var(--color-matcha)">CÁCH NÓI CHUẨN BJT J1+</text>
+      <text x="36" y="172" font-size="15" font-weight="700" fill="var(--text-primary)">${esc(activeCase.ok)}</text>
+    </svg>
+  `;
+}
+
+function renderMannerSvg(sceneId) {
+  if (sceneId === 'elevator_taxi') {
+    return `
+      <svg viewBox="0 0 540 205" class="keigo-diagram-svg" role="img" aria-label="Sơ đồ vị trí đứng Thang máy và Taxi">
+        <!-- Elevator -->
+        <rect x="18" y="18" width="242" height="170" rx="12" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="139" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-indigo)">THANG MÁY (エレベーター)</text>
+        <rect x="36" y="50" width="94" height="44" rx="8" fill="var(--accent-vermilion-soft)" stroke="var(--accent-vermilion)" stroke-width="1.6"/>
+        <text x="83" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-vermilion)">① 上座 (Khách)</text>
+        <text x="83" y="85" text-anchor="middle" font-size="10" fill="var(--text-muted)">Góc trong cùng</text>
+        <rect x="148" y="50" width="94" height="44" rx="8" fill="var(--accent-indigo-soft)" stroke="var(--accent-indigo)"/>
+        <text x="195" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-indigo)">② Khách 2</text>
+        <rect x="148" y="106" width="94" height="44" rx="8" fill="var(--matcha-soft)" stroke="var(--color-matcha)" stroke-width="1.6"/>
+        <text x="195" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--color-matcha)">④ 下座 (Bạn)</text>
+        <text x="195" y="141" text-anchor="middle" font-size="10" fill="var(--text-muted)">Sát bảng nút bấm</text>
+        <rect x="76" y="166" width="126" height="16" rx="4" fill="var(--border-strong)"/>
+        <text x="139" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">CỬA THANG MÁY</text>
+
+        <!-- Taxi -->
+        <rect x="280" y="18" width="242" height="170" rx="12" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="401" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-indigo)">XE TAXI (タクシー)</text>
+        <rect x="298" y="50" width="94" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="345" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-secondary)">Tài xế (Lái)</text>
+        <rect x="410" y="50" width="94" height="44" rx="8" fill="var(--matcha-soft)" stroke="var(--color-matcha)" stroke-width="1.6"/>
+        <text x="457" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--color-matcha)">④ 下座 (Bạn)</text>
+        <text x="457" y="85" text-anchor="middle" font-size="10" fill="var(--text-muted)">Ghế phụ trả tiền</text>
+        <rect x="298" y="112" width="94" height="54" rx="8" fill="var(--accent-vermilion-soft)" stroke="var(--accent-vermilion)" stroke-width="1.8"/>
+        <text x="345" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-vermilion)">① 上座 (VIP)</text>
+        <text x="345" y="153" text-anchor="middle" font-size="10" fill="var(--text-muted)">Sau ghế lái</text>
+        <rect x="410" y="112" width="94" height="54" rx="8" fill="var(--accent-indigo-soft)" stroke="var(--accent-indigo)"/>
+        <text x="457" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-indigo)">② Khách 2</text>
+        <text x="457" y="153" text-anchor="middle" font-size="10" fill="var(--text-muted)">Sau ghế phụ</text>
+      </svg>
+    `;
+  }
+  if (sceneId === 'meishi') {
+    return `
+      <svg viewBox="0 0 540 205" class="keigo-diagram-svg" role="img" aria-label="Sơ đồ 3 bước trao đổi danh thiếp">
+        <rect x="18" y="24" width="154" height="156" rx="12" fill="var(--bg-surface)" stroke="var(--accent-indigo)" stroke-width="1.5"/>
+        <text x="95" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-indigo)">BƯỚC 1: TRAO 2 TAY</text>
+        <rect x="45" y="64" width="100" height="58" rx="6" fill="var(--accent-indigo-soft)" stroke="var(--accent-indigo)"/>
+        <text x="95" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-primary)">山田商事 鈴木</text>
+        <text x="95" y="108" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Xoay chữ về khách</text>
+        <text x="95" y="148" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">Không che tên/logo</text>
+        <text x="95" y="165" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">Đứng thẳng, hơi cúi</text>
+
+        <rect x="193" y="24" width="154" height="156" rx="12" fill="var(--bg-surface)" stroke="var(--accent-vermilion)" stroke-width="1.5"/>
+        <text x="270" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-vermilion)">BƯỚC 2: THẤP HƠN</text>
+        <rect x="220" y="62" width="100" height="32" rx="5" fill="var(--accent-vermilion-soft)" stroke="var(--accent-vermilion)"/>
+        <text x="270" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-vermilion)">Danh thiếp Khách (Cao)</text>
+        <rect x="220" y="102" width="100" height="32" rx="5" fill="var(--matcha-soft)" stroke="var(--color-matcha)"/>
+        <text x="270" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--color-matcha)">Danh thiếp Bạn (Thấp)</text>
+        <text x="270" y="160" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">Đưa thấp hơn thể hiện kính trọng</text>
+
+        <rect x="368" y="24" width="154" height="156" rx="12" fill="var(--bg-surface)" stroke="var(--color-matcha)" stroke-width="1.5"/>
+        <text x="445" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--color-matcha)">BƯỚC 3: ĐẶT LÊN BÀN</text>
+        <rect x="392" y="66" width="106" height="58" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <rect x="404" y="76" width="82" height="38" rx="4" fill="var(--bg-surface)" stroke="var(--color-matcha)"/>
+        <text x="445" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-primary)">Đặt trên hộp thẻ</text>
+        <text x="445" y="148" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">Xếp theo thứ tự ghế</text>
+        <text x="445" y="165" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">Không cất ngay vào túi</text>
+      </svg>
+    `;
+  }
+  // Default: Meeting Room Kamiza/Shimoza
+  return `
+    <svg viewBox="0 0 540 205" class="keigo-diagram-svg" role="img" aria-label="Sơ đồ vị trí ghế phòng họp Kamiza và Shimoza">
+      <rect x="18" y="16" width="504" height="174" rx="12" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+      <!-- Door on right -->
+      <rect x="476" y="128" width="46" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-dasharray="3 2"/>
+      <text x="499" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-secondary)">CỬA</text>
+
+      <!-- Table -->
+      <rect x="132" y="74" width="236" height="58" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.5"/>
+      <text x="250" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">BÀN HỌP / TIẾP KHÁCH</text>
+
+      <!-- Top VIP seats (Kamiza) -->
+      <rect x="144" y="28" width="102" height="36" rx="8" fill="var(--accent-vermilion-soft)" stroke="var(--accent-vermilion)" stroke-width="1.8"/>
+      <text x="195" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-vermilion)">① 上座 (Khách VIP)</text>
+
+      <rect x="258" y="28" width="102" height="36" rx="8" fill="var(--accent-indigo-soft)" stroke="var(--accent-indigo)"/>
+      <text x="309" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-indigo)">② Khách đi cùng</text>
+
+      <!-- Bottom Host seats (Shimoza) -->
+      <rect x="144" y="142" width="102" height="36" rx="8" fill="var(--accent-indigo-soft)" stroke="var(--accent-indigo)"/>
+      <text x="195" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-indigo)">③ Sếp công ty mình</text>
+
+      <rect x="258" y="142" width="102" height="36" rx="8" fill="var(--matcha-soft)" stroke="var(--color-matcha)" stroke-width="1.8"/>
+      <text x="309" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--color-matcha)">④ 下座 (Bạn • Gần cửa)</text>
+
+      <!-- Wall / Window label -->
+      <text x="74" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-vermilion)">XA CỬA NHẤT</text>
+      <text x="74" y="114" text-anchor="middle" font-size="10" fill="var(--text-muted)">(Vị trí trang trọng)</text>
+    </svg>
+  `;
+}
+
 export function renderKeigo(container, data, navigate, opts = {}) {
   const embedded = Boolean(opts.embedded);
   const cards = parseKeigoCards(data.keigoPractical?.questions || []);
   let mode = opts.initialSubTab || 'cards'; // cards | game | cheat
+  let diagramTab = 'uchi_soto'; // uchi_soto | five_types | double_keigo | kamiza
+  let diagramCollapsed = localStorage.getItem('bjt_keigo_diag_collapsed') === '1';
   let scenarioIdx = 0;
+  let fiveTypeId = 'sonkei';
+  let doubleCaseIdx = 0;
+  let mannerSceneIdx = 0;
   let chapterFilter = 'all';
   let search = '';
-  const selectedNgIdx = new Map(); // cardId -> index of NG option shown
+  const selectedNgIdx = new Map();
   const openWhySet = new Set();
   const openQaSet = new Set();
 
-  // Mini-game state ("Bắt lỗi Kính ngữ")
+  // Mini-game state
   let gameDeck = [];
   let gameIdx = 0;
   let gameScore = 0;
   let gameStreak = 0;
   let gameBestStreak = 0;
-  let gameAnswered = null; // { userSaysOk: boolean, isCorrect: boolean }
+  let gameAnswered = null;
   let gameFinished = false;
   let gameTimed = true;
   let timeLeft = 10;
   let timerId = null;
 
   function stopTimer() {
-    if (timerId) {
-      clearInterval(timerId);
-      timerId = null;
-    }
+    if (timerId) { clearInterval(timerId); timerId = null; }
   }
 
   function buildGameDeck(size = 12) {
     const pool = [];
     cards.forEach(c => {
       pool.push({
-        cardId: c.id,
-        scene: c.scene,
-        chapterLabel: c.chapterLabel,
-        phrase: c.okText,
-        isOk: true,
-        correctPhrase: c.okText,
+        cardId: c.id, scene: c.scene, chapterLabel: c.chapterLabel,
+        phrase: c.okText, isOk: true, correctPhrase: c.okText,
         reason: c.okNote || 'Câu kính ngữ chuẩn mực, đúng vai vế trong môi trường công sở Nhật.',
         rawQuestion: c.rawQuestion
       });
       c.ngItems.forEach(ng => {
         pool.push({
-          cardId: c.id,
-          scene: c.scene,
-          chapterLabel: c.chapterLabel,
-          phrase: ng.text,
-          isOk: false,
-          correctPhrase: c.okText,
-          reason: ng.reason,
-          rawQuestion: c.rawQuestion
+          cardId: c.id, scene: c.scene, chapterLabel: c.chapterLabel,
+          phrase: ng.text, isOk: false, correctPhrase: c.okText,
+          reason: ng.reason, rawQuestion: c.rawQuestion
         });
       });
     });
-    // Balanced 50% OK / 50% NG shuffle
     const oks = pool.filter(x => x.isOk).sort(() => Math.random() - 0.5).slice(0, Math.ceil(size / 2));
     const ngs = pool.filter(x => !x.isOk).sort(() => Math.random() - 0.5).slice(0, Math.floor(size / 2));
     return [...oks, ...ngs].sort(() => Math.random() - 0.5);
@@ -249,7 +498,7 @@ export function renderKeigo(container, data, navigate, opts = {}) {
       if (lbl) lbl.textContent = `${Math.max(0, timeLeft)}s`;
       if (timeLeft <= 0) {
         stopTimer();
-        submitGameChoice(null); // timeout
+        submitGameChoice(null);
       }
     }, 1000);
   }
@@ -298,19 +547,127 @@ export function renderKeigo(container, data, navigate, opts = {}) {
     if (mode !== 'game') return;
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
     if (!gameFinished && !gameAnswered) {
-      if (e.key === '1' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        submitGameChoice(false);
-      } else if (e.key === '2' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        submitGameChoice(true);
-      }
+      if (e.key === '1' || e.key === 'ArrowLeft') { e.preventDefault(); submitGameChoice(false); }
+      else if (e.key === '2' || e.key === 'ArrowRight') { e.preventDefault(); submitGameChoice(true); }
     } else if (!gameFinished && gameAnswered && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
       nextGameCard();
     }
   }
   window.addEventListener('keydown', onKeyDown);
+
+  function renderDiagramPanel() {
+    const sc = UCHI_SOTO_SCENARIOS[scenarioIdx] || UCHI_SOTO_SCENARIOS[0];
+    const ft = FIVE_KEIGO_TYPES.find(x => x.id === fiveTypeId) || FIVE_KEIGO_TYPES[0];
+    const dc = DOUBLE_KEIGO_CASES[doubleCaseIdx] || DOUBLE_KEIGO_CASES[0];
+    const ms = MANNER_SCENES[mannerSceneIdx] || MANNER_SCENES[0];
+
+    return `
+      <div class="card visual-diagram-card">
+        <div class="diagram-head-bar">
+          <div class="diagram-tab-strip">
+            <button class="chip-btn ${diagramTab === 'uchi_soto' ? 'active' : ''}" data-dtab="uchi_soto">1. ウチ・ソト</button>
+            <button class="chip-btn ${diagramTab === 'five_types' ? 'active' : ''}" data-dtab="five_types">2. 5 loại Kính ngữ</button>
+            <button class="chip-btn ${diagramTab === 'double_keigo' ? 'active' : ''}" data-dtab="double_keigo">3. Bẫy Kính ngữ kép</button>
+            <button class="chip-btn ${diagramTab === 'kamiza' ? 'active' : ''}" data-dtab="kamiza">4. 上座・下座 &amp; Danh thiếp</button>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="keigo-toggle-diag">
+            ${diagramCollapsed ? 'Mở sơ đồ' : 'Thu gọn sơ đồ'}
+            <span style="display:inline-flex;transform:${diagramCollapsed ? 'none' : 'rotate(180deg)'};transition:transform 0.15s">${ICONS.chevron}</span>
+          </button>
+        </div>
+
+        ${!diagramCollapsed ? `
+          <div class="diagram-grid" style="margin-top:12px">
+            <div class="diagram-svg-wrap">
+              ${diagramTab === 'uchi_soto' ? renderUchiSotoSvg(sc.activeArrow) : ''}
+              ${diagramTab === 'five_types' ? renderFiveTypesSvg(ft.id) : ''}
+              ${diagramTab === 'double_keigo' ? renderDoubleKeigoSvg(dc) : ''}
+              ${diagramTab === 'kamiza' ? renderMannerSvg(ms.id) : ''}
+            </div>
+
+            <div class="diagram-info">
+              ${diagramTab === 'uchi_soto' ? `
+                <div class="diagram-pills">
+                  ${UCHI_SOTO_SCENARIOS.map((item, idx) => `
+                    <button class="chip-btn ${idx === scenarioIdx ? 'active' : ''}" data-sc="${idx}">${esc(item.title)}</button>
+                  `).join('')}
+                </div>
+                <div style="margin-top:10px">
+                  <span class="pill pill-vermilion">${esc(sc.badge)}</span>
+                  <p style="margin:8px 0 10px;font-size:0.88rem;line-height:1.55;color:var(--text-primary)">${esc(sc.ruleVi)}</p>
+                  <div class="mini-compare-pair">
+                    <div class="mini-ng">${esc(sc.ng)}</div>
+                    <div class="mini-ok">
+                      <span>${esc(sc.ok)}</span>
+                      <button class="btn-tts-inline" data-tts="${esc(sc.ok.replace(/^◎\s*/, ''))}" title="Nghe câu chuẩn">${ICONS.audio}</button>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${diagramTab === 'five_types' ? `
+                <div class="diagram-pills">
+                  ${FIVE_KEIGO_TYPES.map(item => `
+                    <button class="chip-btn ${item.id === ft.id ? 'active' : ''}" data-five="${item.id}">${esc(item.jp)}</button>
+                  `).join('')}
+                </div>
+                <div style="margin-top:10px">
+                  <span class="pill pill-indigo">${esc(ft.badge)}</span>
+                  <div style="font-weight:700;font-size:0.95rem;margin-top:6px">${esc(ft.vi)}</div>
+                  <p style="margin:6px 0 8px;font-size:0.87rem;line-height:1.55;color:var(--text-primary)">${esc(ft.ruleVi)}</p>
+                  <div style="font-size:0.82rem;color:var(--accent-indigo);font-family:var(--font-jp);margin-bottom:8px"><strong>Từ điển hình:</strong> ${esc(ft.verbs)}</div>
+                  <div class="mini-compare-pair">
+                    <div class="mini-ng">${esc(ft.ng)}</div>
+                    <div class="mini-ok">
+                      <span>${esc(ft.ok)}</span>
+                      <button class="btn-tts-inline" data-tts="${esc(ft.ok.replace(/^◎\s*/, '').split('／')[0])}" title="Nghe câu chuẩn">${ICONS.audio}</button>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${diagramTab === 'double_keigo' ? `
+                <div class="diagram-pills">
+                  ${DOUBLE_KEIGO_CASES.map((item, idx) => `
+                    <button class="chip-btn ${idx === doubleCaseIdx ? 'active' : ''}" data-dcase="${idx}">${esc(item.title)}</button>
+                  `).join('')}
+                </div>
+                <div style="margin-top:10px">
+                  <span class="pill ${dc.isException ? 'pill-matcha' : 'pill-vermilion'}">${dc.isException ? 'Ngoại lệ hợp lệ BJT' : 'Bẫy 二重敬語 hay gặp'}</span>
+                  <p style="margin:8px 0 10px;font-size:0.88rem;line-height:1.55;color:var(--text-primary)">${esc(dc.ruleVi)}</p>
+                  <div class="mini-compare-pair">
+                    ${!dc.isException ? `<div class="mini-ng">${esc(dc.ng)}</div>` : ''}
+                    <div class="mini-ok">
+                      <span>${esc(dc.ok)}</span>
+                      <button class="btn-tts-inline" data-tts="${esc(dc.ok.replace(/^◎\s*/, '').replace(/（.*）/, ''))}" title="Nghe câu chuẩn">${ICONS.audio}</button>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${diagramTab === 'kamiza' ? `
+                <div class="diagram-pills">
+                  ${MANNER_SCENES.map((item, idx) => `
+                    <button class="chip-btn ${idx === mannerSceneIdx ? 'active' : ''}" data-mscene="${idx}">${esc(item.title)}</button>
+                  `).join('')}
+                </div>
+                <div style="margin-top:10px">
+                  <span class="pill pill-indigo">${esc(ms.badge)}</span>
+                  <p style="margin:8px 0 10px;font-size:0.88rem;line-height:1.55;color:var(--text-primary)">${esc(ms.ruleVi)}</p>
+                  <div class="mini-compare-pair">
+                    <div class="mini-ok">
+                      <span>${esc(ms.ok)}</span>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
 
   function draw() {
     const chapters = Object.keys(CHAPTER_LABELS);
@@ -321,69 +678,34 @@ export function renderKeigo(container, data, navigate, opts = {}) {
       return hay.includes(search.toLowerCase());
     });
 
-    const sc = UCHI_SOTO_SCENARIOS[scenarioIdx] || UCHI_SOTO_SCENARIOS[0];
-
     container.innerHTML = `
       ${!embedded ? `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Kính ngữ Thực chiến (ウチ・ソト & 62 Tình huống)</h1>
-            <p class="page-desc">Học nhanh bằng sơ đồ vai vế, thẻ đối chiếu Câu sai – Câu chuẩn và trò chơi bắt lỗi phản xạ.</p>
+            <h1 class="page-title">Kính ngữ Thực chiến (4 Sơ đồ &amp; 62 Tình huống)</h1>
+            <p class="page-desc">Học nhanh bằng 4 sơ đồ trực quan, thẻ đối chiếu Câu sai – Câu chuẩn và trò chơi bắt lỗi phản xạ.</p>
           </div>
         </div>
       ` : ''}
 
-      <div class="submode-bar">
-        <button class="submode-btn ${mode === 'cards' ? 'active' : ''}" data-mode="cards">
-          ${ICONS.layers} Thẻ Đối chiếu × Sai / ◎ Chuẩn (${cards.length})
-        </button>
-        <button class="submode-btn ${mode === 'game' ? 'active' : ''}" data-mode="game">
-          ${ICONS.zap} Mini-Game: Bắt lỗi Kính ngữ
-        </button>
-        <button class="submode-btn ${mode === 'cheat' ? 'active' : ''}" data-mode="cheat">
-          ${ICONS.book} Bảng quy đổi 8 động từ & Tra cứu sâu
-        </button>
+      <!-- Single Compact 1-Row Toolbar: Mode + Topic Dropdown + Search -->
+      <div class="compact-control-bar">
+        <div class="submode-group">
+          <button class="submode-btn ${mode === 'cards' ? 'active' : ''}" data-mode="cards">${ICONS.layers} Thẻ ×/◎ (${cards.length})</button>
+          <button class="submode-btn ${mode === 'game' ? 'active' : ''}" data-mode="game">${ICONS.zap} Mini-Game</button>
+          <button class="submode-btn ${mode === 'cheat' ? 'active' : ''}" data-mode="cheat">${ICONS.book} Bảng động từ</button>
+        </div>
+        ${mode === 'cards' ? `
+          <select class="search-input compact-select" id="keigo-chap-select" aria-label="Chọn chủ đề Kính ngữ">
+            <option value="all" ${chapterFilter === 'all' ? 'selected' : ''}>Tất cả chủ đề (${cards.length})</option>
+            ${chapters.map(ch => `<option value="${esc(ch)}" ${chapterFilter === ch ? 'selected' : ''}>${esc(CHAPTER_LABELS[ch])}</option>`).join('')}
+          </select>
+          <input class="search-input compact-search" id="keigo-card-search" type="search" placeholder="Tìm tình huống, mẫu câu..." value="${esc(search)}">
+        ` : ''}
       </div>
 
       ${mode === 'cards' ? `
-        <!-- Visual Uchi-Soto Interactive Banner -->
-        <div class="card visual-diagram-card">
-          <div class="diagram-grid">
-            <div class="diagram-svg-wrap">
-              ${renderUchiSotoSvg(sc.activeArrow)}
-            </div>
-            <div class="diagram-info">
-              <div class="diagram-pills">
-                ${UCHI_SOTO_SCENARIOS.map((item, idx) => `
-                  <button class="chip-btn ${idx === scenarioIdx ? 'active' : ''}" data-sc="${idx}">${esc(item.title)}</button>
-                `).join('')}
-              </div>
-              <div style="margin-top:10px">
-                <span class="pill pill-vermilion">${esc(sc.badge)}</span>
-                <p style="margin:8px 0 10px;font-size:0.9rem;line-height:1.55;color:var(--text-primary)">${esc(sc.ruleVi)}</p>
-                <div class="mini-compare-pair">
-                  <div class="mini-ng">${esc(sc.ng)}</div>
-                  <div class="mini-ok">
-                    <span>${esc(sc.ok)}</span>
-                    <button class="btn-tts-inline" data-tts="${esc(sc.ok.replace(/^◎\s*/, ''))}" title="Nghe câu chuẩn">${ICONS.audio}</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Chapter Chips & Search -->
-        <div class="filter-strip">
-          <button class="chip-btn ${chapterFilter === 'all' ? 'active' : ''}" data-chap="all">Tất cả (${cards.length})</button>
-          ${chapters.map(ch => `
-            <button class="chip-btn ${chapterFilter === ch ? 'active' : ''}" data-chap="${esc(ch)}">${esc(CHAPTER_LABELS[ch])}</button>
-          `).join('')}
-        </div>
-
-        <div class="toolbar" style="margin-bottom:14px">
-          <input class="search-input" id="keigo-card-search" type="search" placeholder="Tìm tình huống hoặc mẫu câu (vd: 申します, いただく, お詫び, 電話...)" value="${esc(search)}">
-        </div>
+        ${renderDiagramPanel()}
 
         <div class="keigo-cards-grid">
           ${filteredCards.map(c => {
@@ -406,7 +728,6 @@ export function renderKeigo(container, data, navigate, opts = {}) {
                 </div>
 
                 <div class="keigo-vs-body">
-                  <!-- NG Column -->
                   <div class="vs-box vs-ng">
                     <div class="vs-box-top">
                       <span class="vs-badge vs-badge-ng">× Hay nói sai</span>
@@ -421,7 +742,6 @@ export function renderKeigo(container, data, navigate, opts = {}) {
                     <div class="vs-jp-text">${esc(curNg.text)}</div>
                   </div>
 
-                  <!-- OK Column -->
                   <div class="vs-box vs-ok">
                     <div class="vs-box-top">
                       <span class="vs-badge vs-badge-ok">◎ Chuẩn BJT J1+</span>
@@ -451,7 +771,6 @@ export function renderKeigo(container, data, navigate, opts = {}) {
       ` : ''}
 
       ${mode === 'game' ? renderGameSection() : ''}
-
       ${mode === 'cheat' ? renderCheatSection() : ''}
     `;
 
@@ -459,9 +778,7 @@ export function renderKeigo(container, data, navigate, opts = {}) {
   }
 
   function renderGameSection() {
-    if (!gameDeck.length) {
-      gameDeck = buildGameDeck(12);
-    }
+    if (!gameDeck.length) gameDeck = buildGameDeck(12);
     if (gameFinished) {
       const pct = Math.round((gameScore / gameDeck.length) * 100);
       return `
@@ -517,27 +834,17 @@ export function renderKeigo(container, data, navigate, opts = {}) {
             <div class="game-choice-row">
               <button class="game-choice-btn choice-ng" id="btn-guess-ng">
                 <span class="choice-symbol">×</span>
-                <span>
-                  <strong>Thất lễ / Sai</strong>
-                  <small>Phím ← hoặc 1</small>
-                </span>
+                <span><strong>Thất lễ / Sai</strong><small>Phím ← hoặc 1</small></span>
               </button>
               <button class="game-choice-btn choice-ok" id="btn-guess-ok">
                 <span class="choice-symbol">◎</span>
-                <span>
-                  <strong>Chuẩn công sở</strong>
-                  <small>Phím → hoặc 2</small>
-                </span>
+                <span><strong>Chuẩn công sở</strong><small>Phím → hoặc 2</small></span>
               </button>
             </div>
           ` : `
             <div class="game-feedback ${gameAnswered.isCorrect ? 'fb-correct' : 'fb-wrong'}">
               <div class="fb-headline">
-                <strong>
-                  ${gameAnswered.userSaysOk === null
-                    ? 'Hết giờ!'
-                    : (gameAnswered.isCorrect ? 'Chính xác!' : 'Chưa đúng!')}
-                </strong>
+                <strong>${gameAnswered.userSaysOk === null ? 'Hết giờ!' : (gameAnswered.isCorrect ? 'Chính xác!' : 'Chưa đúng!')}</strong>
                 <span>Câu trên là: <strong>${item.isOk ? '◎ CÂU CHUẨN BJT' : '× CÂU SAI / THẤT LỄ'}</strong></span>
               </div>
               ${!item.isOk ? `
@@ -628,18 +935,42 @@ export function renderKeigo(container, data, navigate, opts = {}) {
       });
     });
 
-    container.querySelectorAll('[data-sc]').forEach(btn => {
+    container.querySelector('#keigo-toggle-diag')?.addEventListener('click', () => {
+      diagramCollapsed = !diagramCollapsed;
+      try { localStorage.setItem('bjt_keigo_diag_collapsed', diagramCollapsed ? '1' : '0'); } catch {}
+      draw();
+    });
+
+    container.querySelectorAll('[data-dtab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        scenarioIdx = Number(btn.dataset.sc);
+        diagramTab = btn.dataset.dtab;
+        if (diagramCollapsed) {
+          diagramCollapsed = false;
+          try { localStorage.setItem('bjt_keigo_diag_collapsed', '0'); } catch {}
+        }
         draw();
       });
     });
 
-    container.querySelectorAll('[data-chap]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        chapterFilter = btn.dataset.chap;
-        draw();
-      });
+    container.querySelectorAll('[data-sc]').forEach(btn => {
+      btn.addEventListener('click', () => { scenarioIdx = Number(btn.dataset.sc); draw(); });
+    });
+
+    container.querySelectorAll('[data-five]').forEach(el => {
+      el.addEventListener('click', () => { fiveTypeId = el.dataset.five; draw(); });
+    });
+
+    container.querySelectorAll('[data-dcase]').forEach(btn => {
+      btn.addEventListener('click', () => { doubleCaseIdx = Number(btn.dataset.dcase); draw(); });
+    });
+
+    container.querySelectorAll('[data-mscene]').forEach(btn => {
+      btn.addEventListener('click', () => { mannerSceneIdx = Number(btn.dataset.mscene); draw(); });
+    });
+
+    container.querySelector('#keigo-chap-select')?.addEventListener('change', e => {
+      chapterFilter = e.target.value;
+      draw();
     });
 
     const sInput = container.querySelector('#keigo-card-search');
@@ -649,18 +980,12 @@ export function renderKeigo(container, data, navigate, opts = {}) {
         const pos = e.target.selectionStart;
         draw();
         const next = container.querySelector('#keigo-card-search');
-        if (next) {
-          next.focus();
-          next.setSelectionRange(pos, pos);
-        }
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
       });
     }
 
     container.querySelectorAll('[data-ng]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedNgIdx.set(btn.dataset.card, Number(btn.dataset.ng));
-        draw();
-      });
+      btn.addEventListener('click', () => { selectedNgIdx.set(btn.dataset.card, Number(btn.dataset.ng)); draw(); });
     });
 
     container.querySelectorAll('[data-why]').forEach(btn => {
@@ -673,10 +998,7 @@ export function renderKeigo(container, data, navigate, opts = {}) {
     });
 
     container.querySelectorAll('[data-tts]').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        speakJapanese(btn.dataset.tts);
-      });
+      btn.addEventListener('click', e => { e.stopPropagation(); speakJapanese(btn.dataset.tts); });
     });
 
     container.querySelectorAll('[data-bm]').forEach(btn => {
@@ -697,7 +1019,6 @@ export function renderKeigo(container, data, navigate, opts = {}) {
       });
     });
 
-    // Game controls
     container.querySelector('#btn-guess-ng')?.addEventListener('click', () => submitGameChoice(false));
     container.querySelector('#btn-guess-ok')?.addEventListener('click', () => submitGameChoice(true));
     container.querySelector('#btn-game-next')?.addEventListener('click', () => nextGameCard());
@@ -709,7 +1030,6 @@ export function renderKeigo(container, data, navigate, opts = {}) {
       draw();
     });
 
-    // Cheat-sheet QAs
     container.querySelectorAll('.accordion-item').forEach(item => {
       const qno = Number(item.dataset.qno);
       item.querySelector('.accordion-header')?.addEventListener('click', () => {

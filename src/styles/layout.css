@@ -376,3 +376,104 @@ body.sidebar-collapsed .sidebar .nav-item {
     display: grid;
   }
 }
+
+
+/* ==========================================================================
+   Sidebar Accordion (2 Parent-Child Groups) & Responsive Parent Switcher
+   ========================================================================== */
+.nav-acc-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-chevron {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+.nav-chevron svg {
+  width: 15px;
+  height: 15px;
+}
+.nav-acc-wrap.open .nav-chevron {
+  transform: rotate(180deg);
+  color: var(--indigo);
+}
+
+.nav-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 3px 0 6px 14px;
+  padding-left: 10px;
+  border-left: 1.5px solid var(--border-strong);
+}
+
+.nav-subitem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.8px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.nav-subitem:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+.nav-subitem.active {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-weight: 700;
+}
+.nav-subdot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.nav-subitem.active .nav-subdot {
+  background: var(--indigo);
+}
+
+/* Hide accordion sublists & chevrons when desktop sidebar is collapsed to 64px */
+body.sidebar-collapsed .nav-sublist,
+body.sidebar-collapsed .nav-chevron {
+  display: none !important;
+}
+
+/* Parent Switcher Strip: Hidden on expanded Desktop, auto-shown on Mobile (<768px) or collapsed 64px Sidebar */
+.parent-switcher-strip {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.parent-switcher-strip .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.parent-switcher-strip .tab-btn svg {
+  width: 14px;
+  height: 14px;
+}
+body.sidebar-collapsed .parent-switcher-strip {
+  display: flex;
+}
+@media (max-width: 767px) {
+  .parent-switcher-strip {
+    display: flex;
+  }
+}

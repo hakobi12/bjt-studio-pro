@@ -207,16 +207,22 @@ export function renderEmail(container, data, navigate, opts = {}) {
         </div>
       ` : ''}
 
-      <div class="submode-bar">
-        <button class="submode-btn ${mode === 'anatomy' ? 'active' : ''}" data-mode="anatomy">
-          ${ICONS.mail} Giải phẫu Bức Email chuẩn (5 phần)
-        </button>
-        <button class="submode-btn ${mode === 'builder' ? 'active' : ''}" data-mode="builder">
-          ${ICONS.layers} Lắp Ráp Câu Email & 11 Nhóm mẫu câu
-        </button>
-        <button class="submode-btn ${mode === 'chapters' ? 'active' : ''}" data-mode="chapters">
-          ${ICONS.book} Đọc sâu 5 Chương lý thuyết
-        </button>
+      <div class="compact-control-bar">
+        <div class="submode-group">
+          <button class="submode-btn ${mode === 'anatomy' ? 'active' : ''}" data-mode="anatomy">${ICONS.mail} Giải phẫu Email</button>
+          <button class="submode-btn ${mode === 'builder' ? 'active' : ''}" data-mode="builder">${ICONS.layers} Lắp Ráp Câu</button>
+          <button class="submode-btn ${mode === 'chapters' ? 'active' : ''}" data-mode="chapters">${ICONS.book} 5 Chương sâu</button>
+        </div>
+        ${mode === 'builder' ? `
+          <select class="search-input compact-select" id="email-group-select" aria-label="Chọn nhóm mẫu câu Email">
+            ${groups.map(g => `<option value="${g.id}" ${curGroup && curGroup.id === g.id ? 'selected' : ''}>${esc(IDIOM_GROUP_VI[g.id] || `${g.id}. ${g.title}`)}</option>`).join('')}
+          </select>
+        ` : ''}
+        ${mode === 'chapters' ? `
+          <select class="search-input compact-select" id="email-chap-select" aria-label="Chọn chương Email">
+            ${(data.email?.chapters || []).map(c => `<option value="${c.chapter}" ${activeChapter === c.chapter ? 'selected' : ''}>Chương ${c.chapter}: ${esc(c.title.replace(/^第[1-5１-５]章\s*/, ''))}</option>`).join('')}
+          </select>
+        ` : ''}
       </div>
 
       ${mode === 'anatomy' ? renderAnatomySection(zone) : ''}
@@ -292,14 +298,6 @@ export function renderEmail(container, data, navigate, opts = {}) {
 
   function renderBuilderSection(groups, curGroup, parsedGroup) {
     return `
-      <div class="filter-strip" style="margin-bottom:14px">
-        ${groups.map(g => `
-          <button class="chip-btn ${curGroup && curGroup.id === g.id ? 'active' : ''}" data-gid="${g.id}">
-            ${esc(IDIOM_GROUP_VI[g.id] || `${g.id}. ${g.title}`)}
-          </button>
-        `).join('')}
-      </div>
-
       ${parsedGroup.isBuilder ? (() => {
         const builtSentence = getSelectedSentence(curGroup.id, parsedGroup.slots);
         return `
@@ -377,13 +375,6 @@ export function renderEmail(container, data, navigate, opts = {}) {
     const curSub = subs[activeSubIdx];
 
     return `
-      <div class="filter-strip" style="margin-bottom:12px">
-        ${chapters.map(c => `
-          <button class="chip-btn ${curChap && curChap.chapter === c.chapter ? 'active' : ''}" data-chap="${c.chapter}">
-            Chương ${c.chapter}: ${esc(c.title.replace(/^第[1-5１-５]章\s*/, ''))}
-          </button>
-        `).join('')}
-      </div>
       <div class="phone-studio-grid">
         <div class="card phone-unit-rail">
           <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px">Mục lục Chương ${curChap?.chapter || 1}</div>
@@ -418,11 +409,15 @@ export function renderEmail(container, data, navigate, opts = {}) {
       });
     });
 
-    container.querySelectorAll('[data-gid]').forEach(b => {
-      b.addEventListener('click', () => {
-        activeGroupId = Number(b.dataset.gid);
-        draw();
-      });
+    container.querySelector('#email-group-select')?.addEventListener('change', e => {
+      activeGroupId = Number(e.target.value);
+      draw();
+    });
+
+    container.querySelector('#email-chap-select')?.addEventListener('change', e => {
+      activeChapter = Number(e.target.value);
+      activeSubIdx = 0;
+      draw();
     });
 
     container.querySelectorAll('[data-slot]').forEach(b => {
