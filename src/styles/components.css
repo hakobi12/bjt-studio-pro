@@ -1348,7 +1348,7 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
 }
 .knowledge-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(195px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   flex: 1;
 }
