@@ -57,6 +57,12 @@ function parseChatScenes(rawScript, unitQuestions) {
     }
   }
 
+  // Strip explanatory coaching-note paragraphs (→ ...) before extracting spoken dialogue turns
+  const dialogueOnly = text
+    .split(/\r?\n/)
+    .filter(ln => !/^\s*(?:→|[①-⑩]\s*\S|例）)/.test(ln))
+    .join('\n');
+
   // Extract quoted utterances & A/B/C reply options
   const tokenRegex = /([ABC])?\s*「([^」]+)」(?:\s*（([^）]{1,18})）)?/g;
   const scenes = [];
@@ -110,11 +116,11 @@ function parseChatScenes(rawScript, unitQuestions) {
   }
 
   let m;
-  while ((m = tokenRegex.exec(text)) !== null) {
+  while ((m = tokenRegex.exec(dialogueOnly)) !== null) {
     const letter = m[1] || '';
     const line = cleanDialogueLine(m[2]);
     const tone = m[3] ? m[3].trim() : '';
-    if (!line || line.length < 2) continue;
+    if (!line || line.length < 4) continue;
     // Skip placeholder practice instruction lines
     if (line.includes('あなたの会社名')) continue;
 
