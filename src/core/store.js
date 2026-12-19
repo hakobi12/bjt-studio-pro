@@ -234,13 +234,24 @@ export const store = {
     saveState();
   },
 
+  isBookmarked(id) {
+    return Boolean(state.bookmarks && state.bookmarks[id]);
+  },
+
+  recordAnswer(qKey, isCorrect, questionObj = {}) {
+    const selected = isCorrect ? Number(questionObj.answer || 1) : 0;
+    return this.recordDokkaiAnswer(qKey, selected, questionObj);
+  },
+
   toggleBookmark(item) {
+    const front = item.front || item.jp || item.title || '';
+    const back = item.back || item.note || item.vi || '';
     if (state.bookmarks[item.id]) {
       delete state.bookmarks[item.id];
       saveState();
       return false;
     }
-    state.bookmarks[item.id] = ensureSrsFields({ ...item, savedAt: Date.now(), nextReviewAt: Date.now() });
+    state.bookmarks[item.id] = ensureSrsFields({ ...item, front, back, savedAt: Date.now(), nextReviewAt: Date.now() });
     saveState();
     return true;
   },

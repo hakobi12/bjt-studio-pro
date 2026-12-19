@@ -1,9 +1,8 @@
-// Phone Correspondence View — 電話応対 基礎編 (35 Units)
+// Visual Phone Call Studio — 35 Units with 2-Way Chat Bubbles, Roleplay Masking, Inline Reply Mini-Game & Clean Vocab
 import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { exportPhoneKeySentencesToAnki } from '../core/ankiExport.js';
-import { launchReflexDrill } from '../core/reflexDrill.js';
 import { loadQuizById } from '../core/dataLoader.js';
 import { reflowJapanese } from '../core/formatJp.js';
 
@@ -11,226 +10,551 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-export function renderPhone(container, data, navigate) {
-  const units = data.phone.units || [];
+function cleanDialogueLine(raw) {
+  return reflowJapanese(String(raw || ''))
+    .replace(/[①②③④⑤⑥⑦⑧⑨⑩]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseCleanVocab(rawVocab) {
+  const lines = String(rawVocab || '')
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
+  let start = 0;
+  if (lines[0] === '日本語' && lines[1] === '英語') start = 4;
+  const items = [];
+  let i = start;
+  while (i + 3 < lines.length) {
+    const jp = lines[i];
+    const en = lines[i + 1];
+    const ko = lines[i + 3];
+    // Korean Hangul check guarantees exact 4-column row alignment and drops leaked margin notes
+    if (/[\uAC00-\uD7AF]/.test(ko) && /[A-Za-z]/.test(en)) {
+      items.push({ jp, en });
+      i += 4;
+    } else {
+      i += 1;
+    }
+  }
+  return items;
+}
+
+function parseChatScenes(rawScript, unitQuestions) {
+  const text = String(rawScript || '');
+  // Extract coaching tips (① ... → ...)
+  const tips = [];
+  const tipRegex = /([①-⑥])\s*([^\n→]+)\s*\n?\s*→\s*([\s\S]*?)(?=(?:[①-⑥]\s*[^\n]+\s*\n?\s*→)|(?:[ABC]\s*「)|(?:チャレンジ)|$)/g;
+  let tm;
+  while ((tm = tipRegex.exec(text)) !== null) {
+    const head = reflowJapanese(tm[2]).trim();
+    const body = reflowJapanese(tm[3])
+      .replace(/(?:スクリプト|チェック\s*\d|CD|ノート|リスニング|モノローグ|録音例)/g, '')
+      .trim();
+    if (head && body && body.length > 6) {
+      tips.push({ head, body: body.slice(0, 220) });
+    }
+  }
+
+  // Extract quoted utterances & A/B/C reply options
+  const tokenRegex = /([ABC])?\s*「([^」]+)」(?:\s*（([^）]{1,18})）)?/g;
+  const scenes = [];
+  let curTurns = [];
+  let curChoices = [];
+
+  function detectFirstSpeakerIsStaff(firstLine) {
+    if (/でございます[。！]?$/.test(firstLine) && !/申します/.test(firstLine)) return true;
+    if (/お電話ありがとうございます|はい、.{1,15}(?:部|課|商事|企画|センター)/.test(firstLine)) return true;
+    return false;
+  }
+
+  function flushScene() {
+    if (!curTurns.length && !curChoices.length) return;
+    const firstStaff = curTurns.length ? detectFirstSpeakerIsStaff(curTurns[0].text) : false;
+    const turns = curTurns.map((t, idx) => {
+      const isStaff = firstStaff ? idx % 2 === 0 : idx % 2 === 1;
+      return {
+        role: isStaff ? 'staff' : 'caller',
+        label: isStaff ? 'Bạn (Nhân viên)' : 'Khách / Đối tác',
+        text: t.text,
+        tone: t.tone
+      };
+    });
+
+    // Try matching choices A/B/C against verified listening quiz for this unit
+    let matchedAnswer = null;
+    let explanation = '';
+    if (curChoices.length >= 2 && Array.isArray(unitQuestions)) {
+      const norm = s => s.replace(/[「」①-⑨\s。、！？]/g, '');
+      for (const uq of unitQuestions) {
+        const uOpts = (uq.options || []).map(norm);
+        const cOpts = curChoices.map(c => norm(c.text));
+        const hits = cOpts.filter(co => co && uOpts.some(uo => uo.includes(co) || co.includes(uo)));
+        if (hits.length >= 2) {
+          matchedAnswer = uq.answer; // 1-based
+          explanation = uq.explanation || '';
+          break;
+        }
+      }
+    }
+
+    scenes.push({
+      turns,
+      choices: curChoices.length >= 2 ? curChoices : [],
+      answer: matchedAnswer,
+      explanation
+    });
+    curTurns = [];
+    curChoices = [];
+  }
+
+  let m;
+  while ((m = tokenRegex.exec(text)) !== null) {
+    const letter = m[1] || '';
+    const line = cleanDialogueLine(m[2]);
+    const tone = m[3] ? m[3].trim() : '';
+    if (!line || line.length < 2) continue;
+    // Skip placeholder practice instruction lines
+    if (line.includes('あなたの会社名')) continue;
+
+    if (letter) {
+      if (letter === 'A' && curChoices.length > 0) {
+        flushScene();
+      }
+      curChoices.push({ letter, text: line, tone });
+      if (letter === 'C') {
+        flushScene();
+      }
+    } else {
+      if (curChoices.length > 0) {
+        flushScene();
+      }
+      curTurns.push({ text: line, tone });
+    }
+  }
+  flushScene();
+
+  return { scenes: scenes.filter(s => s.turns.length > 0 || s.choices.length >= 2), tips: tips.slice(0, 4) };
+}
+
+export function renderPhone(container, data, navigate, opts = {}) {
+  const embedded = Boolean(opts.embedded);
+  const units = data.phone?.units || [];
   const categories = [...new Set(units.map(u => u.category))];
   let activeCat = 'all';
   let search = '';
   let selectedUnitNo = units[0]?.unit || 1;
-  let detailTab = 'overview'; // overview | practice | script | vocab
+  let detailTab = 'chat'; // chat | practice | vocab
+  let roleplayMask = false; // blur staff lines to practice speaking
+  const revealedBubbles = new Set();
+  const sceneReplies = {}; // key -> chosen index (1..3)
   let phoneQuiz = null;
-  let unitAnswers = {}; // { [qId]: optIdx }
+  const unitAnswers = {}; // qId -> 1..4
 
-  loadQuizById('01_phone_quiz').then(q => {
+  // Properly pass data.manifest as 1st argument!
+  loadQuizById(data.manifest, '01_phone_quiz').then(q => {
     phoneQuiz = q?.questions || [];
-    if (detailTab === 'practice') draw();
+    draw();
   }).catch(() => {});
+
+  function getUnitQuestions(unitNo) {
+    const uPrefix = '01_u' + String(unitNo).padStart(2, '0') + '_';
+    const uPrefixPart = 'Unit ' + unitNo + ':';
+    return (phoneQuiz || []).filter(q => q.id?.startsWith(uPrefix) || q.part?.startsWith(uPrefixPart));
+  }
 
   function draw() {
     const st = store.getState();
     const filtered = units.filter(u => {
       if (activeCat !== 'all' && u.category !== activeCat) return false;
       if (search) {
-        const hay = `${u.unit} ${u.title} ${u.key_sentence} ${(u.points || []).join(' ')} ${u.vocabulary || ''}`.toLowerCase();
+        const hay = `${u.unit} ${u.title} ${u.key_sentence} ${(u.points || []).join(' ')}`.toLowerCase();
         if (!hay.includes(search.toLowerCase())) return false;
       }
       return true;
     });
 
-    const current = units.find(u => u.unit === selectedUnitNo) || filtered[0];
-    const isMastered = current && st.masteredUnits.includes(current.unit);
+    const current = filtered.find(u => u.unit === selectedUnitNo) || units.find(u => u.unit === selectedUnitNo) || filtered[0];
+    const isMastered = current && (st.masteredUnits || []).includes(current.unit);
+    const unitQs = current ? getUnitQuestions(current.unit) : [];
+    const { scenes, tips } = current ? parseChatScenes(current.scripts_roleplay_and_notes, unitQs) : { scenes: [], tips: [] };
+    const vocabItems = current ? parseCleanVocab(current.vocabulary) : [];
 
     container.innerHTML = `
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Đối ứng Điện thoại Cơ bản (35 bài — 電話応対 基礎編)</h1>
-          <p class="page-desc">Luyện phản xạ đối ứng điện thoại doanh nghiệp chuẩn BJT, kèm phát âm tiếng Nhật tự nhiên.</p>
+      ${!embedded ? `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Đối ứng Điện thoại Thực chiến (35 Tình huống)</h1>
+            <p class="page-desc">Học qua khung Chat 2 chiều, bật chế độ Nhập vai che lời để tập phản xạ nói và làm trắc nghiệm từng bài.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm" id="phone-anki-btn">${ICONS.download} Xuất 35 mẫu câu Anki</button>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-sm btn-vermilion" id="phone-reflex-btn">${ICONS.exam} Luyện phản xạ 60 giây</button>
-          <button class="btn btn-sm" id="phone-anki-btn">${ICONS.download} Xuất 35 bài sang Anki</button>
-        </div>
+      ` : ''}
+
+      <div class="filter-strip">
+        <button class="chip-btn ${activeCat === 'all' ? 'active' : ''}" data-cat="all">Tất cả (${units.length} bài)</button>
+        ${categories.map(c => `
+          <button class="chip-btn ${activeCat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>
+        `).join('')}
       </div>
 
-      <div class="tab-bar">
-        <button class="tab-btn ${activeCat === 'all' ? 'active' : ''}" data-cat="all">Tất cả (${units.length})</button>
-        ${categories.map(c => `<button class="tab-btn ${activeCat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
-      </div>
-
-      <div class="toolbar">
-        <input class="search-input" id="phone-search" type="search" placeholder="Tìm theo số bài, mẫu câu, từ vựng..." value="${esc(search)}">
-      </div>
-
-      <div class="split-pane" style="grid-template-columns:280px minmax(0,1fr)">
-        <div class="card split-pane-col" style="padding:10px">
-          ${filtered.map(u => {
-            const done = st.masteredUnits.includes(u.unit);
-            return `
-              <button class="nav-item ${current && current.unit === u.unit ? 'active' : ''}" data-unit="${u.unit}" style="margin-bottom:4px">
-                <span class="nav-item-main" style="overflow:hidden">
-                  <span class="pill ${done ? 'pill-matcha' : ''}" style="padding:1px 6px">Bài ${u.unit}</span>
-                  <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.title)}</span>
-                </span>
-                ${done ? `<span style="color:var(--matcha)">${ICONS.check}</span>` : ''}
-              </button>
-            `;
-          }).join('') || `<div style="padding:16px;text-align:center;color:var(--muted)">Không tìm thấy bài học phù hợp.</div>`}
+      <div class="phone-studio-grid">
+        <!-- Left Unit List -->
+        <div class="card phone-unit-rail">
+          <input class="search-input" id="phone-search" type="search" placeholder="Tìm bài (1–35) hoặc mẫu câu..." value="${esc(search)}" style="margin-bottom:8px">
+          <div class="phone-unit-scroll">
+            ${filtered.map(u => {
+              const done = (st.masteredUnits || []).includes(u.unit);
+              const isAct = current && current.unit === u.unit;
+              return `
+                <button class="unit-rail-btn ${isAct ? 'active' : ''}" data-unit="${u.unit}">
+                  <span class="unit-num-badge ${done ? 'done' : ''}">${u.unit}</span>
+                  <span class="unit-rail-title">${esc(u.title)}</span>
+                  ${done ? `<span style="color:var(--color-matcha);flex-shrink:0">${ICONS.check}</span>` : ''}
+                </button>
+              `;
+            }).join('') || `<div style="padding:14px;text-align:center;color:var(--text-muted);font-size:0.85rem">Không tìm thấy bài phù hợp.</div>`}
+          </div>
         </div>
 
-        <div>
+        <!-- Right Main Workspace -->
+        <div class="phone-main-col">
           ${current ? `
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-                <div>
-                  <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
-                    <span class="pill pill-indigo">Bài ${current.unit}</span>
-                    <span class="pill">${esc(current.category)}</span>
-                  </div>
-                  <h2 style="margin:0;font-family:var(--font-serif);font-size:21px">${esc(current.title)}</h2>
+            <!-- Key Sentence Hero Card -->
+            <div class="card phone-hero-card">
+              <div class="phone-hero-top">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="pill pill-indigo">Bài ${current.unit} / 35</span>
+                  <span class="pill">${esc(current.category)}</span>
+                  <h2 class="phone-unit-heading">${esc(current.title)}</h2>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button class="btn btn-sm" id="phone-speak-key">${ICONS.audio} Nghe mẫu câu</button>
-                  <button class="btn btn-sm ${store.getState().bookmarks?.['phone_u' + current.unit] ? 'btn-primary' : ''}" id="phone-bm-btn" title="Lưu Unit vào Bookmark">
-                    ${store.getState().bookmarks?.['phone_u' + current.unit] ? ICONS.bookmarkFilled : ICONS.bookmark} Lưu
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button class="btn btn-sm ${store.isBookmarked('phone_u' + current.unit) ? 'btn-primary' : ''}" id="phone-bm-btn">
+                    ${store.isBookmarked('phone_u' + current.unit) ? ICONS.bookmarkFilled : ICONS.bookmark} Lưu
                   </button>
                   <button class="btn btn-sm ${isMastered ? 'btn-primary' : ''}" id="phone-master-btn">
                     ${ICONS.check} ${isMastered ? 'Đã thuộc' : 'Đánh dấu thuộc'}
                   </button>
-                  ${navigate ? `<button class="btn btn-sm btn-vermilion" id="phone-practice-btn">${ICONS.check} Luyện 163 câu</button>` : ''}
                 </div>
               </div>
 
-              <div class="jp-prompt" style="margin-bottom:16px;font-weight:700">
-                ${esc(current.key_sentence)}
-              </div>
-
-              <div class="tab-bar" style="margin-bottom:14px">
-                <button class="tab-btn ${detailTab === 'overview' ? 'active' : ''}" data-dtab="overview">Điểm cốt lõi</button>
-                <button class="tab-btn ${detailTab === 'practice' ? 'active' : ''}" data-dtab="practice">Bài tập &amp; Đáp án</button>
-                <button class="tab-btn ${detailTab === 'script' ? 'active' : ''}" data-dtab="script">Hội thoại mẫu &amp; Nhập vai</button>
-                <button class="tab-btn ${detailTab === 'vocab' ? 'active' : ''}" data-dtab="vocab">Từ vựng</button>
-              </div>
-
-              ${detailTab === 'overview' ? `
-                <ul style="margin:0;padding-left:20px;line-height:1.9;font-family:var(--font-jp);font-size:calc(15px * var(--font-scale))">
-                  ${(current.points || []).map(p => `<li>${esc(p)}</li>`).join('')}
-                </ul>
-              ` : ''}
-
-              ${detailTab === 'practice' ? (() => {
-                const uPrefix = '01_u' + String(current.unit).padStart(2, '0') + '_';
-                const uPrefixPart = 'Unit ' + current.unit + ':';
-                const unitQs = (phoneQuiz || []).filter(q => q.id?.startsWith(uPrefix) || q.part?.startsWith(uPrefixPart));
-                if (unitQs.length) {
-                  return `
-                    <div style="display:flex;flex-direction:column;gap:12px">
-                      ${unitQs.map((uq, qi) => {
-                        const chosen = unitAnswers[uq.id];
-                        const answered = chosen !== undefined;
-                        return `
-                          <div class="card" style="padding:14px;background:var(--bg-subtle)">
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                              <span class="pill pill-indigo">Câu ${qi + 1}/${unitQs.length}</span>
-                              ${uq.part ? `<span class="muted" style="font-size:12px">${esc(uq.part)}</span>` : ''}
-                            </div>
-                            <div class="jp-prompt" style="margin-bottom:10px;font-weight:600">${esc(reflowJapanese(uq.question))}</div>
-                            <div class="option-list">
-                              ${(uq.options || []).map((opt, oi) => {
-                                const num = oi + 1;
-                                const isSel = chosen === num;
-                                const isRight = num === uq.answer;
-                                let cls = 'option-btn';
-                                if (answered) {
-                                  if (isRight) cls += ' correct';
-                                  else if (isSel) cls += ' wrong';
-                                }
-                                return `
-                                  <button class="${cls}" data-uquiz="${esc(uq.id)}" data-uopt="${num}" ${answered ? 'disabled' : ''}>
-                                    <span class="option-num">${num}</span>
-                                    <span>${esc(opt)}</span>
-                                  </button>
-                                `;
-                              }).join('')}
-                            </div>
-                            ${answered && uq.explanation ? `
-                              <div class="explanation-box" style="margin-top:10px">${esc(reflowJapanese(uq.explanation))}</div>
-                            ` : ''}
-                          </div>
-                        `;
-                      }).join('')}
-                    </div>
-                  `;
-                }
-                return `
-                  <div style="display:flex;flex-direction:column;gap:14px">
-                    <div class="jp-text" style="background:var(--bg-subtle);padding:14px;border-radius:8px">${esc(reflowJapanese(current.practice_questions))}</div>
-                    <details>
-                      <summary style="cursor:pointer;font-weight:700;color:var(--indigo);padding:6px 0">Xem đáp án &amp; giải thích</summary>
-                      <div class="explanation-box">${esc(reflowJapanese(current.answers_and_explanations))}</div>
-                    </details>
-                  </div>
-                `;
-              })() : ''}
-
-              ${detailTab === 'script' ? `
+              <div class="phone-key-banner">
                 <div>
-                  <div style="margin-bottom:10px">
-                    <button class="btn btn-sm" id="phone-speak-script">${ICONS.audio} Nghe đọc hội thoại</button>
-                  </div>
-                  <div class="jp-text" style="background:var(--bg-subtle);padding:16px;border-radius:8px">${esc(reflowJapanese(current.scripts_roleplay_and_notes))}</div>
+                  <div class="phone-key-label">MẪU CÂU CỬA MIỆNG CỦA BÀI</div>
+                  <div class="phone-key-jp">${esc(current.key_sentence)}</div>
                 </div>
-              ` : ''}
+                <button class="btn btn-primary btn-sm" id="phone-speak-key">${ICONS.audio} Nghe mẫu</button>
+              </div>
 
-              ${detailTab === 'vocab' ? `
-                <div class="jp-text" style="background:var(--bg-subtle);padding:16px;border-radius:8px">${esc(reflowJapanese(current.vocabulary))}</div>
+              ${(current.points || []).length ? `
+                <div class="phone-points-row">
+                  ${(current.points || []).map((p, idx) => `
+                    <div class="phone-point-chip">
+                      <span class="point-idx">${idx + 1}</span>
+                      <span style="font-family:var(--font-jp)">${esc(p)}</span>
+                    </div>
+                  `).join('')}
+                </div>
               ` : ''}
             </div>
+
+            <!-- 3 Clean Interactive Sub-tabs -->
+            <div class="submode-bar" style="margin-top:12px">
+              <button class="submode-btn ${detailTab === 'chat' ? 'active' : ''}" data-dtab="chat">
+                ${ICONS.phone} Hội thoại Chat & Nhập vai (${scenes.length})
+              </button>
+              <button class="submode-btn ${detailTab === 'practice' ? 'active' : ''}" data-dtab="practice">
+                ${ICONS.check} Trắc nghiệm Bài ${current.unit} (${unitQs.length})
+              </button>
+              <button class="submode-btn ${detailTab === 'vocab' ? 'active' : ''}" data-dtab="vocab">
+                ${ICONS.book} Từ vựng cốt lõi (${vocabItems.length})
+              </button>
+            </div>
+
+            ${detailTab === 'chat' ? renderChatTab(current, scenes, tips) : ''}
+            ${detailTab === 'practice' ? renderPracticeTab(current, unitQs) : ''}
+            ${detailTab === 'vocab' ? renderVocabTab(vocabItems) : ''}
           ` : ''}
         </div>
       </div>
     `;
 
-    // Responsive adjustment for phone split on narrow screens
-    if (window.innerWidth <= 820) {
-      const sp = container.querySelector('.phone-split');
-      if (sp) sp.style.gridTemplateColumns = '1fr';
+    bindEvents(current, unitQs);
+  }
+
+  function renderChatTab(current, scenes, tips) {
+    return `
+      <div class="card">
+        <div class="chat-toolbar">
+          <div>
+            <strong style="font-size:0.95rem">Mô phỏng cuộc gọi thực tế</strong>
+            <span style="font-size:0.82rem;color:var(--text-secondary);margin-left:8px">Bấm loa từng câu để nghe giọng Nhật tự nhiên</span>
+          </div>
+          <button class="btn btn-sm ${roleplayMask ? 'btn-vermilion' : ''}" id="toggle-roleplay-btn">
+            ${roleplayMask ? ICONS.eye : ICONS.eyeOff}
+            ${roleplayMask ? 'Đang bật Nhập vai (Hiện lại lời)' : 'Tập Nhập vai (Che lời nhân viên)'}
+          </button>
+        </div>
+
+        <div class="chat-scenes-stack">
+          ${scenes.map((sc, sIdx) => {
+            const replyKey = `u${current.unit}_s${sIdx}`;
+            const chosenIdx = sceneReplies[replyKey];
+            return `
+              <div class="chat-scene-box">
+                <div class="chat-scene-label">Tình huống gọi #${sIdx + 1}</div>
+
+                <div class="chat-thread">
+                  ${sc.turns.map((t, tIdx) => {
+                    const bKey = `${replyKey}_t${tIdx}`;
+                    const isMasked = roleplayMask && t.role === 'staff' && !revealedBubbles.has(bKey);
+                    return `
+                      <div class="chat-row ${t.role === 'staff' ? 'is-staff' : 'is-caller'}">
+                        <div class="chat-avatar ${t.role === 'staff' ? 'av-staff' : 'av-caller'}">
+                          ${t.role === 'staff' ? 'Bạn' : 'Khách'}
+                        </div>
+                        <div class="chat-bubble ${t.role === 'staff' ? 'bubble-staff' : 'bubble-caller'} ${isMasked ? 'is-masked' : ''}" ${isMasked ? `data-reveal="${bKey}"` : ''}>
+                          <div class="chat-meta">
+                            <span>${esc(t.label)}</span>
+                            ${t.tone ? `<span class="pill" style="font-size:0.7rem">${esc(t.tone)}</span>` : ''}
+                          </div>
+                          ${isMasked ? `
+                            <div class="masked-prompt">Đến lượt bạn nói! Hãy tự nhẩm câu đối ứng rồi <strong>bấm vào đây</strong> để mở đáp án mẫu.</div>
+                          ` : `
+                            <div class="chat-jp-row">
+                              <span class="chat-jp-text">${esc(t.text)}</span>
+                              <button class="btn-tts-inline" data-tts="${esc(t.text)}" title="Nghe câu thoại">${ICONS.audio}</button>
+                            </div>
+                          `}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${sc.choices.length >= 2 ? `
+                  <div class="chat-reply-challenge">
+                    <div class="reply-challenge-title">
+                      ${ICONS.zap} <strong>Phản xạ tổng đài:</strong> Câu nào dưới đây là cách đáp chuẩn mực nhất?
+                    </div>
+                    <div class="reply-options-grid">
+                      ${sc.choices.map((ch, cIdx) => {
+                        const num = cIdx + 1;
+                        let cls = 'reply-chip';
+                        if (chosenIdx !== undefined && sc.answer) {
+                          if (num === sc.answer) cls += ' is-correct';
+                          else if (num === chosenIdx) cls += ' is-wrong';
+                        } else if (chosenIdx === num) {
+                          cls += ' is-selected';
+                        }
+                        return `
+                          <button class="${cls}" data-reply-key="${replyKey}" data-reply-num="${num}" data-tts-auto="${esc(ch.text)}">
+                            <span class="reply-letter">${esc(ch.letter)}</span>
+                            <span class="reply-jp">${esc(ch.text)} ${ch.tone ? `<small style="color:var(--text-muted)">(${esc(ch.tone)})</small>` : ''}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${chosenIdx !== undefined && sc.answer ? `
+                      <div class="reply-feedback ${chosenIdx === sc.answer ? 'ok' : 'ng'}">
+                        <strong>${chosenIdx === sc.answer ? 'Chuẩn xác!' : `Chưa chuẩn — Đáp án đúng là ${sc.choices[sc.answer - 1]?.letter || sc.answer}`}</strong>
+                        ${sc.explanation ? `<div style="margin-top:4px;font-family:var(--font-jp)">${esc(reflowJapanese(sc.explanation))}</div>` : ''}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        ${tips.length ? `
+          <div class="phone-tips-box">
+            <div class="phone-tips-title">Lưu ý tác phong ghi điểm BJT</div>
+            <div class="phone-tips-grid">
+              ${tips.map(tp => `
+                <div class="phone-tip-item">
+                  <div class="tip-head">◎ ${esc(tp.head)}</div>
+                  <div class="tip-body">${esc(tp.body)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderPracticeTab(current, unitQs) {
+    if (!phoneQuiz) {
+      return `<div class="card" style="padding:24px;text-align:center;color:var(--text-muted)">Đang tải câu hỏi trắc nghiệm...</div>`;
+    }
+    if (!unitQs.length) {
+      return `<div class="card" style="padding:24px;text-align:center;color:var(--text-muted)">Bài này không có câu trắc nghiệm riêng. Hãy luyện trong tab Hội thoại Chat!</div>`;
+    }
+    return `
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${unitQs.map((uq, qi) => {
+          const chosen = unitAnswers[uq.id];
+          const answered = chosen !== undefined;
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+                <span class="pill pill-indigo">Câu ${qi + 1} / ${unitQs.length}</span>
+                <span style="font-size:0.8rem;color:var(--text-muted)">${esc(uq.part || '')}</span>
+              </div>
+              <div class="jp-prompt" style="margin-bottom:10px;font-weight:600">${esc(reflowJapanese(uq.question))}</div>
+              <div class="option-list">
+                ${(uq.options || []).map((opt, oi) => {
+                  const num = oi + 1;
+                  let cls = 'option-btn';
+                  if (answered) {
+                    if (num === uq.answer) cls += ' correct';
+                    else if (num === chosen) cls += ' wrong';
+                  }
+                  return `
+                    <button class="${cls}" data-uquiz="${esc(uq.id)}" data-uopt="${num}" ${answered ? 'disabled' : ''}>
+                      <span class="option-num">${num}</span>
+                      <span style="font-family:var(--font-jp)">${esc(opt)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${answered && uq.explanation ? `
+                <div class="explanation-box" style="margin-top:10px;font-family:var(--font-jp)">${esc(reflowJapanese(uq.explanation))}</div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderVocabTab(vocabItems) {
+    return `
+      <div class="card">
+        <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong style="font-size:0.95rem">Từ vựng & Cụm từ chuyên môn trong bài</strong>
+          <span style="font-size:0.8rem;color:var(--text-muted)">Đã lọc gọn (bỏ chữ Trung/Hàn gây nhiễu)</span>
+        </div>
+        <div class="clean-vocab-grid">
+          ${vocabItems.map(v => `
+            <div class="clean-vocab-card">
+              <div>
+                <div class="vocab-jp">${esc(v.jp)}</div>
+                <div class="vocab-en">${esc(v.en)}</div>
+              </div>
+              <button class="btn-tts-inline" data-tts="${esc(v.jp.replace(/（.*）|〜/g, ''))}" title="Nghe từ vựng">${ICONS.audio}</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindEvents(current, unitQs) {
+    container.querySelector('#phone-anki-btn')?.addEventListener('click', () => exportPhoneKeySentencesToAnki(units));
+    container.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+      activeCat = b.dataset.cat;
+      draw();
+    }));
+
+    const sInput = container.querySelector('#phone-search');
+    if (sInput) {
+      sInput.addEventListener('input', e => {
+        search = e.target.value;
+        const pos = e.target.selectionStart;
+        draw();
+        const next = container.querySelector('#phone-search');
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
     }
 
-    container.querySelector('#phone-reflex-btn').addEventListener('click', () => launchReflexDrill(data.manifest, '01_phone_quiz'));
-    container.querySelector('#phone-anki-btn').addEventListener('click', () => exportPhoneKeySentencesToAnki(units));
-    container.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.cat; draw(); }));
-    container.querySelector('#phone-search').addEventListener('input', e => { search = e.target.value; draw(); });
-    container.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => { selectedUnitNo = Number(b.dataset.unit); draw(); }));
-    container.querySelectorAll('[data-uquiz]').forEach(b => {
-      b.addEventListener('click', () => {
-        unitAnswers[b.dataset.uquiz] = Number(b.dataset.uopt);
+    container.querySelectorAll('[data-unit]').forEach(b => b.addEventListener('click', () => {
+      selectedUnitNo = Number(b.dataset.unit);
+      revealedBubbles.clear();
+      draw();
+    }));
+
+    container.querySelectorAll('[data-dtab]').forEach(b => b.addEventListener('click', () => {
+      detailTab = b.dataset.dtab;
+      draw();
+    }));
+
+    container.querySelector('#toggle-roleplay-btn')?.addEventListener('click', () => {
+      roleplayMask = !roleplayMask;
+      revealedBubbles.clear();
+      draw();
+    });
+
+    container.querySelectorAll('[data-reveal]').forEach(el => {
+      el.addEventListener('click', () => {
+        revealedBubbles.add(el.dataset.reveal);
         draw();
       });
     });
-    container.querySelectorAll('[data-dtab]').forEach(b => b.addEventListener('click', () => { detailTab = b.dataset.dtab; draw(); }));
+
+    container.querySelectorAll('[data-reply-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sceneReplies[btn.dataset.replyKey] = Number(btn.dataset.replyNum);
+        if (btn.dataset.ttsAuto) speakJapanese(btn.dataset.ttsAuto);
+        draw();
+      });
+    });
+
+    container.querySelectorAll('[data-uquiz]').forEach(b => {
+      b.addEventListener('click', () => {
+        const qId = b.dataset.uquiz;
+        const chosen = Number(b.dataset.uopt);
+        unitAnswers[qId] = chosen;
+        const uq = unitQs.find(x => x.id === qId);
+        if (uq) {
+          store.recordAnswer(qId, chosen === uq.answer, {
+            source: `Điện thoại Bài ${current?.unit || ''}`,
+            section: uq.part || '',
+            question: uq.question,
+            options: uq.options,
+            answer: uq.answer,
+            answer_text: uq.answer_text,
+            explanation: uq.explanation
+          });
+        }
+        draw();
+      });
+    });
+
+    container.querySelectorAll('[data-tts]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        speakJapanese(btn.dataset.tts);
+      });
+    });
 
     if (current) {
-      container.querySelector('#phone-speak-key')?.addEventListener('click', () => speakJapanese(current.key_sentence, `Bài ${current.unit}: ${current.title}`));
-      container.querySelector('#phone-speak-script')?.addEventListener('click', () => speakJapanese(current.scripts_roleplay_and_notes.slice(0, 600), `Hội thoại Bài ${current.unit}`));
+      container.querySelector('#phone-speak-key')?.addEventListener('click', () => speakJapanese(current.key_sentence));
       container.querySelector('#phone-bm-btn')?.addEventListener('click', () => {
-      if (!current) return;
-      const added = store.toggleBookmark({
-        id: 'phone_u' + current.unit,
-        type: 'unit',
-        source: `Sách #01 • Bài ${current.unit}`,
-        level: 'J2–J1',
-        title: current.title,
-        jp: current.key_sentence || current.title,
-        vi: current.explanation || current.category,
-        route: 'phone'
+        const added = store.toggleBookmark({
+          id: 'phone_u' + current.unit,
+          type: 'unit',
+          source: `Điện thoại • Bài ${current.unit}`,
+          title: `Bài ${current.unit}: ${current.title}`,
+          jp: current.key_sentence,
+          note: (current.points || []).join(' / '),
+          route: 'knowledge',
+          params: { tab: 'phone' }
+        });
+        showToast(added ? 'Đã lưu mẫu câu Điện thoại vào Sổ tay' : 'Đã bỏ lưu');
+        draw();
       });
-      showToast(added ? 'Đã lưu bài vào Bookmark' : 'Đã bỏ Bookmark');
-      draw();
-    });
-    container.querySelector('#phone-practice-btn')?.addEventListener('click', () => navigate?.('practice', { bankId: '01_phone_quiz' }));
-    container.querySelector('#phone-master-btn')?.addEventListener('click', () => {
+      container.querySelector('#phone-master-btn')?.addEventListener('click', () => {
         store.toggleMasteredUnit(current.unit);
-        showToast(store.getState().masteredUnits.includes(current.unit) ? `Đã đánh dấu thuộc Bài ${current.unit}` : `Đã bỏ đánh dấu Bài ${current.unit}`);
+        showToast(store.getState().masteredUnits.includes(current.unit) ? `Đã thuộc Bài ${current.unit}` : `Đã bỏ đánh dấu Bài ${current.unit}`);
         draw();
       });
     }

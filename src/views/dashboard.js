@@ -173,13 +173,43 @@ export function renderDashboard(container, data, navigate, openSearch) {
       </div>
     </div>
 
+    <!-- Compact 4-Stage J2 -> J1+ Roadmap Strip -->
+    <div class="card roadmap-strip-card" style="margin-bottom:18px;padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="stat-label">Lộ trình 4 chặng chinh phục J1+ (Bấm chặng bất kỳ để học ngay)</span>
+        <span style="font-size:12px;color:var(--muted)">Đã thuộc ${(st.masteredUnits || []).length}/35 bài Điện thoại • Đã làm ${answeredTotal} câu</span>
+      </div>
+      <div class="roadmap-mini-grid">
+        <button class="roadmap-mini-step" data-kn="phone">
+          <span class="rm-badge">Chặng 1 • J2</span>
+          <strong>Điện thoại Chat 2 chiều</strong>
+          <small>35 bài hội thoại & nhập vai</small>
+        </button>
+        <button class="roadmap-mini-step" data-kn="keigo">
+          <span class="rm-badge">Chặng 2 • J2→J1</span>
+          <strong>Kính ngữ ×/◎ & Game</strong>
+          <small>Sơ đồ ウチ・ソト & 62 thẻ</small>
+        </button>
+        <button class="roadmap-mini-step" data-kn="email">
+          <span class="rm-badge">Chặng 3 • J1</span>
+          <strong>Giải phẫu & Lắp ráp Email</strong>
+          <small>5 vùng thư & Lego mẫu câu</small>
+        </button>
+        <button class="roadmap-mini-step" data-nav="exam">
+          <span class="rm-badge">Chặng 4 • J1+</span>
+          <strong>Luyện đề Nghe-Đọc & CBT</strong>
+          <small>Mô phỏng Pearson VUE 80 câu</small>
+        </button>
+      </div>
+    </div>
+
     <!-- Main 2-Column Workspace -->
     <div class="split-pane" style="grid-template-columns:minmax(0,1.2fr) minmax(0,0.9fr);margin-bottom:22px">
       <!-- Left: 4-Step Daily Study Path + Exam History -->
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h2 style="margin:0;font-family:var(--font-serif);font-size:17px">4 bước học gợi ý hôm nay</h2>
-          <button class="btn btn-sm btn-ghost" data-nav="references">Xem đủ ${totalBooks} sách →</button>
+          <h2 style="margin:0;font-family:var(--font-serif);font-size:17px">Bàn học hôm nay</h2>
+          <button class="btn btn-sm btn-ghost" data-nav="references">Tra cứu sách gốc (${totalBooks}) →</button>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px">
@@ -187,32 +217,32 @@ export function renderDashboard(container, data, navigate, openSearch) {
             <span class="step-num" style="${dueSrs.length ? 'background:var(--vermilion-soft);color:var(--vermilion);border-color:var(--vermilion-border)' : ''}">1</span>
             <div style="flex:1;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:14.5px">Ôn câu sai & Đã lưu</strong>
-                <span class="pill ${dueSrs.length ? 'pill-vermilion' : 'pill-matcha'}">${dueSrs.length} câu</span>
+                <strong style="font-size:14.5px">Sổ tay của tôi (Ôn câu sai & Đã lưu)</strong>
+                <span class="pill ${dueSrs.length ? 'pill-vermilion' : 'pill-matcha'}">${dueSrs.length} đến hạn</span>
               </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Ôn lại các câu hay nhầm theo lịch lặp lại ngắt quãng để nhớ lâu.</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Ôn nhanh các câu từng nhầm và mẫu câu đã đánh dấu để nhớ sâu.</div>
+            </div>
+          </button>
+
+          <button class="step-card" data-nav="knowledge">
+            <span class="step-num">2</span>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <strong style="font-size:14.5px">Kiến thức Thực chiến & Mini-Game</strong>
+                <span class="pill pill-indigo">Trực quan</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Thẻ Kính ngữ × Sai / ◎ Chuẩn, Game bắt lỗi, Khung Chat Điện thoại & Lắp ráp Email.</div>
             </div>
           </button>
 
           <button class="step-card" data-nav="practice">
-            <span class="step-num">2</span>
-            <div style="flex:1;min-width:0">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:14.5px">Luyện tập theo kỹ năng</strong>
-                <span class="pill pill-indigo">4 kỹ năng</span>
-              </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Đọc hiểu (124), Nghe &amp; Nghe-Đọc (281 bài kèm ảnh) hoặc Điện thoại (163).</div>
-            </div>
-          </button>
-
-          <button class="step-card" data-nav="listening">
             <span class="step-num">3</span>
             <div style="flex:1;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <strong style="font-size:14.5px">Shadowing &amp; Lặp đoạn A-B</strong>
-                <span class="pill pill-indigo">${totalAudio} bài nghe</span>
+                <strong style="font-size:14.5px">Luyện đề &amp; Nghe biểu đồ</strong>
+                <span class="pill pill-indigo">527 câu • ${totalAudio} audio</span>
               </div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Nghe kèm hình biểu đồ, ẩn lời thoại 3 mức và ghi âm đối chiếu.</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Luyện theo lượt ngắn 10 câu (Đọc hiểu, Nghe biểu đồ, Điện thoại) và Shadowing.</div>
             </div>
           </button>
 
@@ -294,5 +324,6 @@ export function renderDashboard(container, data, navigate, openSearch) {
     showToast('Đã cập nhật điểm mục tiêu.');
     renderDashboard(container, data, navigate, openSearch);
   });
+  container.querySelectorAll('[data-kn]').forEach(el => el.addEventListener('click', () => navigate('knowledge', { tab: el.dataset.kn })));
   container.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.nav)));
 }

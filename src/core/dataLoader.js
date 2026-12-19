@@ -84,16 +84,18 @@ export async function loadAllBooksForSearch(manifest) {
 
 export async function loadAllDatasets() {
   const manifest = await fetchJsonSafe('data/manifest.json') || { datasets: [], total_books: 15, total_audio_tracks: 334 };
-  const [phone, email, keigo, dokkaiFull] = await Promise.all([
+  const [phone, email, keigo, dokkaiFull, keigoPractical] = await Promise.all([
     fetchJsonSafe('data/01_phone_35_units_full.json'),
     fetchJsonSafe('data/02_email_full.json'),
     fetchJsonSafe('data/03_keigo_guide_full.json'),
-    fetchJsonSafe('data/04_bjt_dokkai_yellow_full.json')
+    fetchJsonSafe('data/04_bjt_dokkai_yellow_full.json'),
+    fetchJsonSafe('data/quizzes/07_keigo_1min_quiz.json')
   ]);
 
   if (phone) bookCache.set('01_phone', phone);
   if (email) bookCache.set('02_email', email);
   if (keigo) bookCache.set('03_keigo_guide', keigo);
+  if (keigoPractical) bookCache.set('07_keigo_1min_quiz', keigoPractical);
   const dokkaiRaw = dokkaiFull;
   if (dokkaiRaw) bookCache.set('04_dokkai_yellow', dokkaiRaw);
 
@@ -104,6 +106,7 @@ export async function loadAllDatasets() {
     phone: phone || { source: '電話応対 基礎編', total_units: 0, units: [] },
     email: email || { source: 'ビジネスメール', total_chapters: 0, chapters: [], idiom_groups_11: [] },
     keigo: keigo || { source: '敬語の指針', chapter1_philosophy: '', chapter2_5_types_system: '', chapter3_qas: [] },
+    keigoPractical: keigoPractical || { questions: [] },
     dokkai,
     isDokkaiFull: Boolean(dokkaiFull)
   };

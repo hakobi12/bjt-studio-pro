@@ -13,7 +13,7 @@ const AUDIO_BASE_KEY = 'bjt_audio_base_url';
 const AUDIO_CACHE_NAME = 'bjt-audio-v1';
 const KEIGO_TRAP_RE = /(?:お[ぁ-ん一-龥]{1,6}(?:になり|いたし|ください|願い|待ち|掛け|越し)|ご[一-龥]{1,4}(?:いただき|ください|連絡|確認|案内|査収|承知|存じ)|させて(?:いただき|もらい)|申し(?:上げ|訳)|恐れ入り|かしこまり|承知|拝見|伺(?:い|っ|う)|参(?:り|っ|る)|ございま|存じ(?:ます|上げ)|いかがでしょう|よろしいでしょう)/g;
 
-export function renderListening(container, data, params = {}) {
+export function renderListening(container, data, params = {}, navigate) {
   const audioBooks = (data.manifest?.datasets || []).filter(b => (b.audio_tracks || 0) > 0);
   let selectedBookId = params.bookId && audioBooks.some(b => b.id === params.bookId)
     ? params.bookId
@@ -228,7 +228,14 @@ export function renderListening(container, data, params = {}) {
     const currentSec = sections[secIdx];
     const audioBase = localStorage.getItem(AUDIO_BASE_KEY) || '';
 
+    const dokkaiCount = data.dokkai?.allQuestions?.length || 90;
     container.innerHTML = `
+      <div class="tab-bar" style="margin-bottom:10px">
+        <button class="tab-btn" data-go-skill="reading">Đọc hiểu (${dokkaiCount})</button>
+        <button class="tab-btn" data-go-skill="listening_mix">Nghe &amp; Đề tổng hợp (309)</button>
+        <button class="tab-btn" data-go-skill="phone">Kính ngữ &amp; Điện thoại (225)</button>
+        <button class="tab-btn active">Shadowing (334)</button>
+      </div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
         <select class="search-input" id="ls-book-select" style="flex:1;min-width:220px;max-width:420px;font-weight:600" aria-label="Chọn bộ đĩa nghe">
           ${audioBooks.map(b => `
@@ -307,6 +314,9 @@ export function renderListening(container, data, params = {}) {
     renderStickyBar(tracks, currentTrack, tMeta?.label);
     refreshCacheStatus();
 
+    container.querySelectorAll('[data-go-skill]').forEach(btn => {
+      btn.addEventListener('click', () => navigate?.('practice', { skill: btn.dataset.goSkill }));
+    });
     container.querySelector('#ls-book-select')?.addEventListener('change', e => selectBook(e.target.value));
     container.querySelector('#cache-book-btn')?.addEventListener('click', () => cacheCurrentBookAudio(tracks));
     container.querySelector('#clear-cache-btn')?.addEventListener('click', clearAudioCache);

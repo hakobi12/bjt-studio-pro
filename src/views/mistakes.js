@@ -2,6 +2,7 @@
 import { ICONS } from '../core/icons.js';
 import { reflowJapanese } from '../core/formatJp.js';
 import { store, showToast } from '../core/store.js';
+import { speakJapanese } from '../core/audioPlayer.js';
 import { exportMistakesToAnki, exportBookmarksToAnki } from '../core/ankiExport.js';
 
 function esc(s) {
@@ -57,8 +58,8 @@ export function renderMistakes(container, _data, navigate, params = {}) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">Ôn câu sai & Đã lưu</h1>
-          <p class="page-desc">Tự động nhắc ôn lại các câu từng làm sai (nhấn Space để xem đáp án, phím 1–4 để đánh giá mức độ nhớ).</p>
+          <h1 class="page-title">Sổ tay của tôi (Câu sai &amp; Thẻ đã lưu)</h1>
+          <p class="page-desc">Tự động nhắc ôn lại các câu từng nhầm và mẫu câu Kính ngữ / Điện thoại / Email bạn đã lưu.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-primary btn-sm" id="mb-export-mistakes">${ICONS.download} Xuất Anki (Câu sai)</button>
@@ -91,7 +92,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
               </div>
 
               ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(reflowJapanese(cur.passage))}</div>` : ''}
-              <div class="jp-prompt">${esc(reflowJapanese(cur.question || cur.front || cur.title))}</div>
+              <div class="jp-prompt">${esc(reflowJapanese(cur.question || cur.front || cur.jp || cur.title))}</div>
 
               ${Array.isArray(cur.options) && cur.options.length ? `
                 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;font-family:var(--font-jp-ui);font-size:14px">
@@ -109,7 +110,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
                   </div>`
                 : `<div class="explanation-box" style="margin-top:14px">
                     ${cur.answer_text ? `<div style="font-weight:700;color:var(--matcha);margin-bottom:4px">Đáp án ${cur.answer}: ${esc(cur.answer_text)}</div>` : ''}
-                    <div>${esc(cur.explanation || cur.back || '')}</div>
+                    <div>${esc(reflowJapanese(cur.explanation || cur.back || cur.note || cur.vi || ''))}</div>
                   </div>
                   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px">
                     <button class="btn btn-vermilion" data-rate="1">1. Quên</button>
@@ -163,19 +164,26 @@ export function renderMistakes(container, _data, navigate, params = {}) {
               <button class="btn btn-primary btn-sm" id="mb-go-practice">${ICONS.check} Vào Luyện tập</button>
             </div>`
           : `<div style="display:flex;flex-direction:column;gap:12px">
-              ${bookmarks.map(b => `
+              ${bookmarks.map(b => {
+                const frontText = b.front || b.jp || b.title || '';
+                const backText = b.back || b.note || b.vi || '';
+                return `
                 <div class="card">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-                    <div style="display:flex;gap:6px">
-                      <span class="pill pill-ocher">${esc(b.title)}</span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <span class="pill pill-ocher">${esc(b.title || 'Thẻ đã lưu')}</span>
                       <span class="pill pill-indigo">${fmtNextReview(b.nextReviewAt)}</span>
                     </div>
-                    <button class="btn btn-sm btn-ghost" data-unbm="${esc(b.id)}">${ICONS.trash} Bỏ lưu</button>
+                    <div style="display:flex;gap:6px">
+                      ${frontText ? `<button class="btn btn-sm btn-ghost" data-tts-bm="${esc(frontText)}">${ICONS.audio} Nghe</button>` : ''}
+                      <button class="btn btn-sm btn-ghost" data-unbm="${esc(b.id)}">${ICONS.trash} Bỏ lưu</button>
+                    </div>
                   </div>
-                  <div class="jp-prompt" style="margin-bottom:10px">${esc(reflowJapanese(b.front))}</div>
-                  <div class="explanation-box">${esc(reflowJapanese(b.back))}</div>
+                  <div class="jp-prompt" style="margin-bottom:${backText ? '10px' : '0'}">${esc(reflowJapanese(frontText))}</div>
+                  ${backText ? `<div class="explanation-box">${esc(reflowJapanese(backText))}</div>` : ''}
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>`
         }
       ` : ''}
@@ -198,6 +206,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
       showToast('Đã đánh dấu thuộc & gỡ khỏi danh sách ôn.');
       draw();
     }));
+    container.querySelectorAll('[data-tts-bm]').forEach(b => b.addEventListener('click', () => speakJapanese(b.dataset.ttsBm)));
     container.querySelectorAll('[data-unbm]').forEach(b => b.addEventListener('click', () => {
       store.toggleBookmark({ id: b.dataset.unbm });
       draw();

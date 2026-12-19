@@ -85,6 +85,17 @@
 }
 
 :root {
+  --accent-indigo: var(--indigo);
+  --accent-indigo-soft: var(--indigo-soft);
+  --accent-vermilion: var(--vermilion);
+  --accent-vermilion-soft: var(--vermilion-soft);
+  --color-matcha: var(--matcha);
+  --bg-surface: var(--surface);
+  --border-subtle: var(--border);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--muted);
+
   --font-serif: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
   --font-sans: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
   --font-jp: 'Shippori Mincho', 'Noto Serif JP', 'Noto Sans JP', serif;
