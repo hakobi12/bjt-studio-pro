@@ -1,6 +1,6 @@
 // Listening & Shadowing Studio — 100% Vietnamese UI + Synced Visual Sheets + 3-Tier Script + Voice Memo + Offline Cache
 import { ICONS } from '../core/icons.js';
-import { loadBookByEntry } from '../core/dataLoader.js';
+import { loadBookByEntry, loadQuizById } from '../core/dataLoader.js';
 import { renderSkeleton, showToast } from '../core/store.js';
 import { reflowJapanese } from '../core/formatJp.js';
 import { bindLightboxImages } from '../core/lightbox.js';
@@ -19,6 +19,8 @@ export function renderListening(container, data, params = {}, navigate) {
     ? params.bookId
     : audioBooks[0]?.id;
   let loadedBook = null;
+  let trackQuizMap = new Map();
+  let showFullSection = false;
   let trackIdx = 0;
   let secIdx = 0;
   let scriptTier = 'full'; // blind | keywords | full
@@ -124,15 +126,32 @@ export function renderListening(container, data, params = {}, navigate) {
     }
   }
 
+  const BOOK_QUIZ_MAP = {
+    '09_bjt_official_mock': '09_mock_quiz',
+    '11_bjt_practice_cd': '11_practice_quiz'
+  };
+
   async function selectBook(id) {
     selectedBookId = id;
     trackIdx = 0;
     secIdx = 0;
     loopA = null;
     loopB = null;
+    showFullSection = false;
+    trackQuizMap = new Map();
     container.innerHTML = renderSkeleton(3);
     const entry = audioBooks.find(b => b.id === id);
-    loadedBook = await loadBookByEntry(entry);
+    const quizId = BOOK_QUIZ_MAP[id];
+    const [bookData, quizData] = await Promise.all([
+      loadBookByEntry(entry),
+      quizId ? loadQuizById(data.manifest, quizId) : Promise.resolve(null)
+    ]);
+    loadedBook = bookData;
+    if (quizData?.questions) {
+      quizData.questions.forEach(q => {
+        if (q.audio_track) trackQuizMap.set(q.audio_track, q);
+      });
+    }
     draw();
   }
 
@@ -190,6 +209,73 @@ export function renderListening(container, data, params = {}, navigate) {
     stickyBarEl.querySelector('#ls-memo-btn')?.addEventListener('click', toggleVoiceMemo);
   }
 
+  function renderSingleTrackScript(q) {
+    const combinedRaw = [q.question, q.script, ...(q.options || [])].filter(Boolean).join('\n');
+    if (scriptTier === 'blind') {
+      return `<div class="empty-state" style="padding:36px 16px"><div>Đang bật chế độ <b>Nghe mù (ẩn chữ)</b> để tập trung 100% vào âm thanh.</div><button class="btn btn-sm" id="reveal-kw-btn">Hiện từ khóa &amp; bẫy kính ngữ</button></div>`;
+    }
+    if (scriptTier === 'keywords') {
+      const matches = [...new Set(combinedRaw.match(KEIGO_TRAP_RE) || [])];
+      if (!matches.length) return `<div class="empty-state">Không phát hiện cụm kính ngữ nổi bật ở bài nghe này. Chuyển sang <b>Lời thoại</b> để xem đầy đủ.</div>`;
+      return `
+        <div class="stat-label" style="margin-bottom:10px">Từ khóa &amp; bẫy kính ngữ trong bài này (${matches.length} cụm)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${matches.map(m => `<span class="pill pill-ocher" style="font-family:var(--font-jp);font-size:14px;padding:4px 12px">${esc(m)}</span>`).join('')}
+        </div>
+      `;
+    }
+    const hl = (txt) => {
+      let html = esc(reflowJapanese(txt || ''));
+      if (searchScript) {
+        const re = new RegExp(`(${searchScript.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        html = html.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');
+      }
+      return html;
+    };
+    return `
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${q.question ? `
+          <div style="padding:10px 12px;border-radius:8px;background:var(--bg-subtle);border-left:3px solid var(--indigo)">
+            <div style="font-size:11px;font-weight:700;color:var(--indigo);margin-bottom:4px">CÂU HỎI (質問)</div>
+            <div class="jp-prose" style="font-size:calc(14.5px * var(--font-scale))">${hl(q.question)}</div>
+          </div>
+        ` : ''}
+
+        ${q.script ? `
+          <div style="padding:12px 14px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border)">
+            <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px">LỜI THOẠI BĂNG ĐỌC (スクリプト)</div>
+            <div class="jp-prose" style="font-size:calc(14.8px * var(--font-scale))">${hl(q.script)}</div>
+          </div>
+        ` : ''}
+
+        ${(q.options || []).length ? `
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px">4 PHƯƠNG ÁN TRONG BÀI NGHE</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              ${(q.options || []).map((opt, oi) => {
+                const isAns = oi + 1 === Number(q.answer);
+                return `
+                  <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 11px;border-radius:8px;border:1px solid ${isAns ? 'var(--matcha-border)' : 'var(--border)'};background:${isAns ? 'var(--matcha-soft)' : 'var(--surface)'};font-family:var(--font-jp);font-size:calc(14.5px * var(--font-scale))">
+                    <span class="pill ${isAns ? 'pill-matcha' : ''}" style="flex-shrink:0">${oi + 1}</span>
+                    <span style="flex:1;line-height:1.6;font-weight:${isAns ? '700' : '400'}">${hl(opt)}</span>
+                    ${isAns ? `<span class="pill pill-matcha" style="flex-shrink:0">Đáp án đúng</span>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${q.explanation ? `
+          <details style="margin-top:2px">
+            <summary style="cursor:pointer;font-weight:600;color:var(--indigo);font-size:13px">Xem giải thích đáp án (解説)</summary>
+            <div class="explanation-box" style="margin-top:8px">${hl(q.explanation)}</div>
+          </details>
+        ` : ''}
+      </div>
+    `;
+  }
+
   function formatScriptByTier(rawText) {
     if (!rawText) return '<div class="empty-state" style="padding:28px 16px">Cuốn này học trực tiếp qua hình biểu đồ phía trên kết hợp âm thanh gốc.</div>';
     if (scriptTier === 'blind') {
@@ -225,6 +311,8 @@ export function renderListening(container, data, params = {}, navigate) {
     if (secIdx >= sections.length) secIdx = 0;
     const currentTrack = tracks[trackIdx] || '';
     const tMeta = loadedBook?.track_meta?.[currentTrack] || null;
+    const matchedQ = trackQuizMap.get(currentTrack) || null;
+    const useSingleTrack = Boolean(matchedQ && !showFullSection);
     const currentSec = sections[secIdx];
     const audioBase = localStorage.getItem(AUDIO_BASE_KEY) || '';
 
@@ -288,7 +376,7 @@ export function renderListening(container, data, params = {}, navigate) {
             </div>
           ` : ''}
 
-          ${sections.length ? `
+          ${(useSingleTrack || sections.length) ? `
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)">
               <div style="display:flex;gap:5px;flex-wrap:wrap">
                 <button class="tab-btn ${scriptTier === 'blind' ? 'active' : ''}" data-tier="blind">Ẩn chữ</button>
@@ -296,7 +384,12 @@ export function renderListening(container, data, params = {}, navigate) {
                 <button class="tab-btn ${scriptTier === 'full' ? 'active' : ''}" data-tier="full">Lời thoại</button>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-                ${sections.length > 1 ? `
+                ${matchedQ ? `
+                  <button class="btn btn-sm btn-ghost" id="ls-toggle-scope" title="Chuyển giữa đúng 1 bài hiện tại và toàn bộ chương">
+                    ${showFullSection ? 'Chỉ xem bài này' : 'Xem cả chương'}
+                  </button>
+                ` : ''}
+                ${!useSingleTrack && sections.length > 1 ? `
                   <select class="search-input" id="ls-sec-select" style="padding:4px 8px;font-size:12.5px;max-width:190px" aria-label="Chọn phần lời thoại">
                     ${sections.map((s, i) => `<option value="${i}" ${i === secIdx ? 'selected' : ''}>${esc(s.title.slice(0, 26))}</option>`).join('')}
                   </select>
@@ -304,7 +397,10 @@ export function renderListening(container, data, params = {}, navigate) {
                 <input class="search-input" id="ls-script-search" type="search" placeholder="Tìm trong lời thoại..." value="${esc(searchScript)}" style="max-width:170px;padding:4px 8px;font-size:12.5px">
               </div>
             </div>
-            <div class="jp-text">${formatScriptByTier(currentSec?.content)}</div>
+            ${useSingleTrack
+              ? renderSingleTrackScript(matchedQ)
+              : `<div class="jp-text">${formatScriptByTier(currentSec?.content)}</div>`
+            }
           ` : ''}
         </div>
       </div>
@@ -330,6 +426,7 @@ export function renderListening(container, data, params = {}, navigate) {
       draw();
     });
     container.querySelector('#reveal-kw-btn')?.addEventListener('click', () => { scriptTier = 'keywords'; draw(); });
+    container.querySelector('#ls-toggle-scope')?.addEventListener('click', () => { showFullSection = !showFullSection; draw(); });
     container.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => { scriptTier = b.dataset.tier; draw(); }));
     container.querySelectorAll('[data-track]').forEach(b => b.addEventListener('click', () => {
       trackIdx = Number(b.dataset.track); loopA = null; loopB = null; draw();
