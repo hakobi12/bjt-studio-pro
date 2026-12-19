@@ -26,7 +26,7 @@
       "answer_text": "売り上げを説明しています。",
       "script": "",
       "explanation": "グラフを見ながら話しているところから、説明している場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q001.webp"
     },
     {
       "id": "09_p067_q002",
@@ -47,7 +47,7 @@
       "answer_text": "上司に報告しています。",
       "script": "",
       "explanation": "年配の上司らしい人物のデスクの前で若手社員が立って話をしていることから、報告している場面と判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q002.webp"
     },
     {
       "id": "09_p067_q003",
@@ -68,7 +68,7 @@
       "answer_text": "資料作成を頼んでいます。",
       "script": "",
       "explanation": "男性社員が女性社員に書類を見せていることから、資料作成を頼んでいる場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q003.webp"
     },
     {
       "id": "09_p068_q004",
@@ -89,7 +89,7 @@
       "answer_text": "新製品を紹介しています。",
       "script": "",
       "explanation": "デスクの上に製品があり、男性がその1つを手に取って話していることから、新製品紹介の場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q004.webp"
     },
     {
       "id": "09_p068_q005",
@@ -110,7 +110,7 @@
       "answer_text": "取り次ぎを頼んでいます。",
       "script": "",
       "explanation": "デスクに上に書類などがなく、男性が女性に軽くおじぎをしているところから、取り次ぎを頼んでいる場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q005.webp"
     },
     {
       "id": "09_p068_q006",
@@ -131,7 +131,7 @@
       "answer_text": "打ち合わせをしています。",
       "script": "",
       "explanation": "各人が書類を見ながら話していることから、打ち合わせの場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q006.webp"
     },
     {
       "id": "09_p069_q007",
@@ -152,7 +152,7 @@
       "answer_text": "客を案内しています。",
       "script": "",
       "explanation": "女性が部屋の入り口でソファを指し、座るよう指示している様子から、客を案内している場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q007.webp"
     },
     {
       "id": "09_p069_q008",
@@ -173,7 +173,7 @@
       "answer_text": "企画会議をしています。",
       "script": "",
       "explanation": "デスクに製品がいくつか置かれ、社員が書類を見ながら話していることから、企画会議の場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q008.webp"
     },
     {
       "id": "09_p069_q009",
@@ -194,7 +194,7 @@
       "answer_text": "グループ面接を行っています。",
       "script": "",
       "explanation": "左手の3人のみが書類を持っていることから、グループ面接をしている場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q009.webp"
     },
     {
       "id": "09_p070_q010",
@@ -215,7 +215,7 @@
       "answer_text": "工場の案内をしています。",
       "script": "",
       "explanation": "機械が並び、1人の男性はヘルメットに作業服、もう1人の男性はヘルメットに背広であることから、工場を案内している場面であると判断できる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q010.webp"
     },
     {
       "id": "09_p072_q011",
@@ -236,7 +236,7 @@
       "answer_text": "申し訳ありません。返品はお受けいたしかねます。",
       "script": "",
       "explanation": "客（ソトの関係）への対応なので、フォーマルかつ丁寧な表現を用い、客の依頼、要望に応えられない場合の「～かねます」という定型表現を使っている[3]が正解。「わかりません」、「できません」の場合は「わかりかねます」、「できかねます」となる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q011.webp"
     },
     {
       "id": "09_p072_q012",
@@ -257,7 +257,7 @@
       "answer_text": "ご都合はいつがよろしいでしょうか。",
       "script": "",
       "explanation": "取引先（ソトの関係）を訪問する際には相手の都合を聞く[4]が正解。取引先の仕事中に訪問することを考えると、担当者から日時を指定するのは失礼。「行きたい」はソトの関係の人に使うのには丁寧ではない。「ご都合」は「いい・悪い・つく・つかない」が対応する表現であり「どう」は不適切。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q012.webp"
     },
     {
       "id": "09_p073_q013",
@@ -278,7 +278,7 @@
       "answer_text": "お客様、ご清算でしたらあちらのフロントでお願いいたします。",
       "script": "",
       "explanation": "客（ソトの関係）への対応なので、フォーマルかつ丁寧な表現を用い、依頼表現の「～お願いいたします」を使っている[3]が正解。「清算」は「ご清算」、「だったら」は「でしたら」、「あっち」は「あちら」になる。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q013.webp"
     },
     {
       "id": "09_p073_q014",
@@ -299,7 +299,7 @@
       "answer_text": "武蔵野商事の田中と申します。広報担当の山田様お願いします。",
       "script": "",
       "explanation": "取引先（ソトの関係）で、名乗る際に「会社名＋の＋自分の姓」、訪問相手の呼び方に「部署＋の＋姓＋様」を使っている[4]が正解。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q014.webp"
     },
     {
       "id": "09_p074_q015",
@@ -320,7 +320,7 @@
       "answer_text": "こちらの書類にお名前、ご住所をお願いいたします。",
       "script": "",
       "explanation": "客（ソトの関係）への対応なので、フォーマルかつ丁寧な表現で、依頼表現の「～お願いいたします」を使っている[2]が正解。「名前」は「お名前」、「住所」は「ご住所」となる。「お名前様」、「ご住所様」は不適切。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q015.webp"
     },
     {
       "id": "09_p074_q016",
@@ -341,7 +341,7 @@
       "answer_text": "部長、急ぎの電話が入っておりますが……。",
       "script": "",
       "explanation": "ソトの関係である取引先の人物が同席している場面では、ウチの関係である上司には尊敬語は使わない。また、電話の具体的内容に言及するのは禁物。[2]が正解。「問い合わせの電話」は、打ち合わせ後でも間に合うので、この場合は不適切。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q016.webp"
     },
     {
       "id": "09_p075_q017",
@@ -362,7 +362,7 @@
       "answer_text": "失礼ですが、お名前をちょうだいできますでしょうか。",
       "script": "",
       "explanation": "初対面の人に名前を聞く場合の言い出しは「失礼ですが」である。決まり文句として使われる[2]が正解。「うかがわせていただいてもよろしいですか」は名前を聞くだけの表現としてはへりくだりすぎる。「おっしゃってください」は尊敬語＋依頼で丁寧ではあるが命令することになってしまう。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q017.webp"
     },
     {
       "id": "09_p075_q018",
@@ -383,7 +383,7 @@
       "answer_text": "部長、課長から伝言を預かりました。",
       "script": "",
       "explanation": "フォーマルな場面では、「伝言」に対応する動詞は「もらう」ではなく「預かる」になる。話している相手が部長なので、下のランクの課長に対して、尊敬語の「ご伝言」という必要はない。「聞いてください」は部長に対して丁寧さに欠ける。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q018.webp"
     },
     {
       "id": "09_p076_q019",
@@ -404,7 +404,7 @@
       "answer_text": "9時にヤマダ商事の田中社長がおいでになります。",
       "script": "",
       "explanation": "ソトの関係の人物に対しては尊敬表現を使う。また呼び方は「会社名＋の＋相手の姓＋役職名」が一般的。[1]が正解。スケジュール報告では、予測を表す「～ようです」は使わない。「訪問いたします」は謙譲表現でソトの関係の人を低めてしまっているので不適切。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q019.webp"
     },
     {
       "id": "09_p076_q020",
@@ -425,7 +425,7 @@
       "answer_text": "本日は当社の新製品をご紹介いたします。",
       "script": "",
       "explanation": "取引先（ソトの関係）に対しての説明であるため、「紹介する」を謙譲で表現している[1]が正解。「拝見いたします」も謙譲表現であるが、これでは自分が新商品を「見る」ことになり、また「ご紹介いただきます」は取引先から新商品を紹介してもらうことになるため不適切。「ご覧に入れる」も「見せる」の謙譲語であり、主語は新製品を説明する写真の人物だが、「～ていただきます」は取引先の人の行動で、逆に写真の人物が恩恵を受ける側になってしまうので文として間違い。",
-      "image_url": null
+      "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q020.webp"
     },
     {
       "id": "09_p078_q021",
