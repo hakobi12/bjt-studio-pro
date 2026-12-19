@@ -312,6 +312,7 @@ export function renderListening(container, data, params = {}, navigate) {
     const currentTrack = tracks[trackIdx] || '';
     const tMeta = loadedBook?.track_meta?.[currentTrack] || null;
     const matchedQ = trackQuizMap.get(currentTrack) || null;
+    const imgUrl = tMeta?.image_url || matchedQ?.image_url || '';
     const useSingleTrack = Boolean(matchedQ && !showFullSection);
     const currentSec = sections[secIdx];
     const audioBase = localStorage.getItem(AUDIO_BASE_KEY) || '';
@@ -367,10 +368,10 @@ export function renderListening(container, data, params = {}, navigate) {
         </div>
 
         <div class="card split-pane-col" style="padding:14px">
-          ${tMeta?.image_url ? `
+          ${imgUrl ? `
             <div style="margin-bottom:12px">
               <div class="visual-frame">
-                <img data-zoomable data-caption="${esc(tMeta.label || `Bài ${trackIdx + 1}`)}" src="${esc(getCdnUrl(tMeta.image_url))}" alt="Hình đề bài nghe hiểu" onerror="const wrap=this.closest('.visual-frame')?.parentElement;if(wrap)wrap.style.display='none';">
+                <img data-zoomable data-caption="${esc(tMeta?.label || matchedQ?.part || `Bài ${trackIdx + 1}`)}" src="${esc(getCdnUrl(imgUrl))}" alt="Hình đề bài nghe hiểu" onerror="const wrap=this.closest('.visual-frame')?.parentElement;if(wrap)wrap.style.display='none';">
                 <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
               </div>
             </div>
