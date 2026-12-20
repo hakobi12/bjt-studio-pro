@@ -73,25 +73,38 @@ function shuffle(arr) {
   return a;
 }
 
-// Split an authentic Japanese sentence into 3–5 clean natural tiles for Duolingo-style assembly
+// Split an authentic Japanese sentence into 3–5 natural phrase tiles using Intl.Segmenter (never mid-word)
+const jpWordSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
+  ? new Intl.Segmenter('ja', { granularity: 'word' })
+  : null;
+
 function splitIntoTiles(sentence) {
   const clean = String(sentence || '').replace(/\s+/g, '').trim();
-  if (clean.length < 10) return null;
-  // Split after punctuation or natural particles while keeping chunks >= 3 chars
-  const rawParts = clean
-    .split(/(?<=[、。！？]|は|が|を|に|で|と|ので|から|まして|ですが)/)
-    .filter(Boolean);
+  if (clean.length < 8) return null;
 
-  const tiles = [];
-  for (const part of rawParts) {
-    if (tiles.length > 0 && (part.length <= 2 || tiles[tiles.length - 1].length <= 2)) {
-      tiles[tiles.length - 1] += part;
-    } else {
-      tiles.push(part);
+  let rawParts;
+  if (jpWordSegmenter) {
+    rawParts = Array.from(jpWordSegmenter.segment(clean), s => s.segment).filter(Boolean);
+    // Attach standalone punctuation & tiny particles/auxiliaries onto the preceding word
+    const merged = [];
+    for (const seg of rawParts) {
+      if (merged.length > 0 && (/^[、。！？）」』・]+$/.test(seg) || seg.length === 1)) {
+        merged[merged.length - 1] += seg;
+      } else {
+        merged.push(seg);
+      }
     }
+    rawParts = merged;
+  } else {
+    rawParts = clean
+      .split(/(?<=[、。！？]|は|が|を|に|で|と|ので|から|まして|ですが)/)
+      .filter(Boolean);
   }
-  // Merge down to at most 5 tiles so it stays fun & unambiguous
-  while (tiles.length > 5) {
+
+  const tiles = [...rawParts];
+  // Merge shortest adjacent pairs until we have 3–5 balanced natural tiles
+  const targetMax = clean.length <= 14 ? 3 : (clean.length <= 22 ? 4 : 5);
+  while (tiles.length > targetMax) {
     let minIdx = 0;
     let minLen = Infinity;
     for (let i = 0; i < tiles.length - 1; i++) {
@@ -100,12 +113,7 @@ function splitIntoTiles(sentence) {
     }
     tiles.splice(minIdx, 2, tiles[minIdx] + tiles[minIdx + 1]);
   }
-  if (tiles.length < 3) {
-    // Fallback even 3-way split if no particles split it
-    const step = Math.ceil(clean.length / 3);
-    return [clean.slice(0, step), clean.slice(step, step * 2), clean.slice(step * 2)].filter(Boolean);
-  }
-  return tiles;
+  return tiles.length >= 2 ? tiles : null;
 }
 
 function parseEmailSlots(group) {
@@ -426,7 +434,7 @@ export function renderQuest(container, data, navigate, opts = {}) {
           </div>
           <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px">
             <button class="btn" id="q-back-map">${ICONS.arrowLeft} Về Bản đồ 12 Màn</button>
-            <button class="btn" id="q-replay-lv">${ICONS.refresh} Chơi lại lấy 3 Sao</button>
+            <button class="btn" id="q-replay-lv">${ICONS.refresh} ${finishedResult.stars >= 3 ? 'Chơi lại màn này' : 'Chơi lại lấy 3 Sao'}</button>
             ${nextLv ? `<button class="btn btn-primary" id="q-next-lv">Màn ${nextLv.num}: ${esc(nextLv.title)} →</button>` : ''}
           </div>
         </div>
