@@ -36,7 +36,7 @@ let openGroups = (() => {
 function saveOpenGroups() {
   try { localStorage.setItem('bjt_open_groups', JSON.stringify(openGroups)); } catch {}
 }
-let lastKnowledgeTab = localStorage.getItem('bjt_last_kn_tab') || 'keigo';
+let lastKnowledgeTab = localStorage.getItem('bjt_last_kn_tab') || 'quest';
 let lastPracticeChild = localStorage.getItem('bjt_last_pr_child') || 'reading';
 
 const NAV_GROUPS = [
@@ -49,6 +49,7 @@ const NAV_GROUPS = [
         label: 'Kiến thức thực chiến',
         icon: 'layers',
         children: [
+          { id: 'kn_quest', label: 'Học qua màn (12 Màn)', icon: 'zap', route: 'knowledge', params: { tab: 'quest' }, key: 'quest' },
           { id: 'kn_keigo', label: 'Kính ngữ Công sở', icon: 'keigo', route: 'knowledge', params: { tab: 'keigo' }, key: 'keigo' },
           { id: 'kn_phone', label: 'Đối ứng Điện thoại', icon: 'phone', route: 'knowledge', params: { tab: 'phone' }, key: 'phone' },
           { id: 'kn_email', label: 'Email & Văn bản', icon: 'mail', route: 'knowledge', params: { tab: 'email' }, key: 'email' },
@@ -277,7 +278,7 @@ export function navigate(route, params = {}) {
 
   // Normalize parent-child tree & remember last-visited child + lastSession
   const p = { ...(params || {}) };
-  if (['knowledge', 'keigo', 'phone', 'email', 'expressions'].includes(route)) {
+  if (['knowledge', 'quest', 'keigo', 'phone', 'email', 'expressions'].includes(route)) {
     const tab = route === 'knowledge' ? (p.tab || lastKnowledgeTab) : route;
     lastKnowledgeTab = tab;
     try { localStorage.setItem('bjt_last_kn_tab', tab); } catch {}
@@ -286,6 +287,7 @@ export function navigate(route, params = {}) {
     route = 'knowledge';
     p.tab = tab;
     const knLabel = {
+      quest: 'Học qua màn 3 phút (12 Màn)',
       keigo: 'Kính ngữ Công sở',
       phone: 'Đối ứng Điện thoại (35 bài)',
       email: 'Email & Văn bản thương mại',

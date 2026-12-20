@@ -2,6 +2,7 @@
 import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
 import { exportMistakesToAnki } from '../core/ankiExport.js';
+import { QUEST_LEVELS, getQuestSummary } from './quest.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -197,35 +198,45 @@ export function renderDashboard(container, data, navigate, openSearch) {
       </div>
     </div>
 
-    <!-- Compact 4-Stage J2 -> J1+ Roadmap Strip -->
-    <div class="card roadmap-strip-card" style="margin-bottom:18px;padding:14px 16px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <span class="stat-label">Lộ trình 4 chặng chinh phục J1+ (Bấm chặng bất kỳ để học ngay)</span>
-        <span style="font-size:12px;color:var(--muted)">Đã thuộc ${(st.masteredUnits || []).length}/35 bài Điện thoại • Đã làm ${answeredTotal} câu</span>
-      </div>
-      <div class="roadmap-mini-grid">
-        <button class="roadmap-mini-step" data-kn="phone">
-          <span class="rm-badge">Chặng 1 • J2</span>
-          <strong>Điện thoại Chat 2 chiều</strong>
-          <small>35 bài hội thoại & nhập vai</small>
-        </button>
-        <button class="roadmap-mini-step" data-kn="keigo">
-          <span class="rm-badge">Chặng 2 • J2→J1</span>
-          <strong>Kính ngữ ×/◎ & Game</strong>
-          <small>Sơ đồ ウチ・ソト & 62 thẻ</small>
-        </button>
-        <button class="roadmap-mini-step" data-kn="email">
-          <span class="rm-badge">Chặng 3 • J1</span>
-          <strong>Giải phẫu & Lắp ráp Email</strong>
-          <small>5 vùng thư & Lego mẫu câu</small>
-        </button>
-        <button class="roadmap-mini-step" data-nav="exam">
-          <span class="rm-badge">Chặng 4 • J1+</span>
-          <strong>Luyện đề Nghe-Đọc & CBT</strong>
-          <small>Mô phỏng Pearson VUE 80 câu</small>
-        </button>
-      </div>
-    </div>
+    <!-- Interactive 12-Level 3-Minute Micro-Lesson Map Strip -->
+    ${(() => {
+      const qSum = getQuestSummary();
+      const prog = st.questProgress || {};
+      return `
+        <div class="card dash-quest-card" style="margin-bottom:18px;padding:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+                <span class="pill pill-indigo">Học nhanh 3 phút / màn</span>
+                <span class="pill pill-ocher tabular">${ICONS.zap} ${qSum.xp} XP</span>
+                <span class="pill pill-matcha tabular">${qSum.totalStars}/${qSum.maxStars} Sao</span>
+              </div>
+              <div style="font-weight:700;font-size:15.5px;color:var(--ink)">
+                Màn tiếp theo: Màn ${qSum.nextLevel.num} — ${esc(qSum.nextLevel.title)}
+              </div>
+              <div style="font-size:12.5px;color:var(--muted)">${esc(qSum.nextLevel.desc)}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" id="dash-open-map">Xem đủ 12 màn</button>
+              <button class="btn btn-primary btn-sm" id="dash-play-quest">${ICONS.zap} Bắt đầu Màn ${qSum.nextLevel.num} →</button>
+            </div>
+          </div>
+          <div class="dash-quest-dots">
+            ${QUEST_LEVELS.map(lv => {
+              const p = prog[lv.id];
+              const isDone = Boolean(p && p.stars > 0);
+              const isNext = qSum.nextLevel.id === lv.id;
+              return `
+                <button class="dash-lv-dot ${isDone ? 'done' : ''} ${isNext ? 'next' : ''}" data-lv="${lv.id}" title="Màn ${lv.num}: ${esc(lv.title)}">
+                  <span class="tabular">${lv.num}</span>
+                  ${isDone ? `<small>${'★'.repeat(p.stars)}</small>` : `<small>${isNext ? 'Tiếp' : ''}</small>`}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    })()}
 
     <!-- Main 2-Column Workspace -->
     <div class="split-pane" style="grid-template-columns:minmax(0,1.2fr) minmax(0,0.9fr);margin-bottom:22px">
@@ -351,6 +362,9 @@ export function renderDashboard(container, data, navigate, openSearch) {
     showToast('Đã cập nhật điểm mục tiêu.');
     renderDashboard(container, data, navigate, openSearch);
   });
+  container.querySelector('#dash-open-map')?.addEventListener('click', () => navigate('knowledge', { tab: 'quest' }));
+  container.querySelector('#dash-play-quest')?.addEventListener('click', () => navigate('knowledge', { tab: 'quest', levelId: getQuestSummary().nextLevel.id }));
+  container.querySelectorAll('[data-lv]').forEach(el => el.addEventListener('click', () => navigate('knowledge', { tab: 'quest', levelId: el.dataset.lv })));
   container.querySelectorAll('[data-kn]').forEach(el => el.addEventListener('click', () => navigate('knowledge', { tab: el.dataset.kn })));
   container.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.nav)));
 }

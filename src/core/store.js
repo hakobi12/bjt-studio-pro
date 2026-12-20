@@ -17,6 +17,9 @@ const defaultState = {
   examHistory: [],         // [{ date, mode, total, correct, estimatedScore, level, durationSec, pillarBreakdown }]
   notes: {},               // { [itemId]: "personal note" }
   lastSession: null,       // { route, params, title, subtitle, updatedAt }
+  xp: 0,                   // Total earned XP from 3-min micro-lessons
+  soundEnabled: true,      // Subtle Web Audio ping on correct/wrong
+  questProgress: {},       // { [levelId]: { stars: 1..3, bestPct: 0..100, completedAt } }
   activityLog: {},         // { 'YYYY-MM-DD': count }
   pillarStats: {
     choukai: { correct: 0, total: 0 },
@@ -162,6 +165,29 @@ export const store = {
     if (!trimmed) delete state.notes[itemId];
     else state.notes[itemId] = trimmed;
     saveState();
+  },
+
+  toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    saveState();
+    return state.soundEnabled;
+  },
+
+  recordQuestResult(levelId, correct, total) {
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const stars = pct >= 90 ? 3 : pct >= 65 ? 2 : 1;
+    const earnedXp = correct * 15 + (stars === 3 ? 25 : stars === 2 ? 15 : 5);
+    const prev = state.questProgress?.[levelId];
+    if (!state.questProgress) state.questProgress = {};
+    state.questProgress[levelId] = {
+      stars: Math.max(prev?.stars || 0, stars),
+      bestPct: Math.max(prev?.bestPct || 0, pct),
+      completedAt: Date.now()
+    };
+    state.xp = (state.xp || 0) + earnedXp;
+    state.activityLog[todayKey()] = (state.activityLog[todayKey()] || 0) + Math.max(3, total);
+    saveState();
+    return { pct, stars, earnedXp };
   },
 
   setLastSession(session) {
