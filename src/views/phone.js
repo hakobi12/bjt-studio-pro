@@ -4,7 +4,7 @@ import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { exportPhoneKeySentencesToAnki } from '../core/ankiExport.js';
 import { loadQuizById } from '../core/dataLoader.js';
-import { reflowJapanese } from '../core/formatJp.js';
+import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -424,7 +424,7 @@ export function renderPhone(container, data, navigate, opts = {}) {
                 }).join('')}
               </div>
               ${answered && uq.explanation ? `
-                <div class="explanation-box" style="margin-top:10px;font-family:var(--font-jp)">${esc(reflowJapanese(uq.explanation))}</div>
+                <div class="explanation-box" style="margin-top:10px;font-family:var(--font-jp)">${formatExplanationHtml(uq.explanation)}</div>
               ` : ''}
             </div>
           `;

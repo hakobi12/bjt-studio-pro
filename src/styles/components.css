@@ -2416,3 +2416,48 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
 .svg-click-node:hover rect {
   filter: brightness(0.97);
 }
+
+
+/* Explanation Answer-Keyword Highlights & Scannable Spacing */
+.exp-heading {
+  font-weight: 700;
+  color: var(--indigo);
+  margin: 8px 0 4px;
+  font-size: calc(13.5px * var(--font-scale));
+}
+.exp-bullet {
+  padding: 4px 0 4px 10px;
+  border-left: 2px solid var(--border-strong);
+  margin: 4px 0;
+  line-height: 1.68;
+}
+.exp-para {
+  margin: 4px 0;
+  line-height: 1.72;
+}
+.exp-kw-ok {
+  background: var(--matcha-soft);
+  color: var(--matcha);
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+.exp-kw-ng {
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+.exp-kw-reason {
+  background: var(--ocher-soft);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+.resume-session-card:hover {
+  border-color: var(--indigo);
+  box-shadow: var(--shadow-hover);
+}

@@ -2,7 +2,7 @@
 import { ICONS } from '../core/icons.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { store, showToast } from '../core/store.js';
-import { reflowJapanese } from '../core/formatJp.js';
+import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -759,8 +759,8 @@ export function renderKeigo(container, data, navigate, opts = {}) {
                   </button>
                   ${showWhy ? `
                     <div class="keigo-why-panel">
-                      <div class="why-row why-ng"><strong>Điểm sai:</strong> <span style="font-family:var(--font-jp)">${esc(reflowJapanese(curNg.reason))}</span></div>
-                      ${c.okNote ? `<div class="why-row why-ok"><strong>Ghi nhớ:</strong> <span style="font-family:var(--font-jp)">${esc(reflowJapanese(c.okNote))}</span></div>` : ''}
+                      <div class="why-row why-ng"><strong>Điểm sai:</strong> <span style="font-family:var(--font-jp)">${formatExplanationHtml(curNg.reason)}</span></div>
+                      ${c.okNote ? `<div class="why-row why-ok"><strong>Ghi nhớ:</strong> <span style="font-family:var(--font-jp)">${formatExplanationHtml(c.okNote)}</span></div>` : ''}
                     </div>
                   ` : ''}
                 </div>
@@ -854,7 +854,7 @@ export function renderKeigo(container, data, navigate, opts = {}) {
                   <button class="btn-tts-inline" data-tts="${esc(item.correctPhrase)}" title="Nghe câu chuẩn">${ICONS.audio}</button>
                 </div>
               ` : ''}
-              <p class="fb-reason" style="font-family:var(--font-jp)">${esc(reflowJapanese(item.reason))}</p>
+              <div class="fb-reason" style="font-family:var(--font-jp)">${formatExplanationHtml(item.reason)}</div>
               <div style="margin-top:12px;display:flex;justify-content:flex-end">
                 <button class="btn btn-primary" id="btn-game-next">
                   ${gameIdx + 1 >= gameDeck.length ? 'Xem tổng kết' : 'Câu tiếp theo →'} (Enter)

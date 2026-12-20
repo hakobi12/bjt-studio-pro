@@ -6,7 +6,19 @@ let currentAudio = new Audio();
 let playbackRate = 1.0;
 let voiceGender = localStorage.getItem('bjt_tts_voice') === 'male' ? 'male' : 'female';
 let dockEl = null;
+let audioUnlocked = false;
 const ttsBlobCache = new Map();
+const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+function unlockTtsAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  try {
+    currentAudio.src = SILENT_WAV;
+    const p = currentAudio.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  } catch {}
+}
 
 function ensureDock() {
   if (dockEl) return dockEl;
@@ -70,6 +82,7 @@ function speakFallbackWebSpeech(clean, dock) {
 }
 
 export async function speakJapanese(text, label = '日本語音声') {
+  unlockTtsAudio();
   stopAudio();
   const clean = (text || '').replace(/＿+/g, '、').replace(/\[p\.\d+\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 420);
   if (!clean) return;
@@ -81,8 +94,8 @@ export async function speakJapanese(text, label = '日本語音声') {
 
   const cacheKey = `${voiceGender}:${clean}`;
   try {
-    let blobUrl = ttsBlobCache.get(cacheKey);
-    if (!blobUrl) {
+    let cached = ttsBlobCache.get(cacheKey);
+    if (!cached) {
       // Use Vercel Serverless /api/tts (works on hoc-bjt.vercel.app; falls back cleanly on GitHub Pages/local)
       const apiBase = window.location.hostname.includes('vercel.app')
         ? ''
@@ -92,16 +105,22 @@ export async function speakJapanese(text, label = '日本語音声') {
       if (!res.ok || !res.headers.get('content-type')?.includes('audio')) {
         throw new Error(`HTTP ${res.status}`);
       }
+      const engine = res.headers.get('x-tts-engine') || 'edge-neural';
       const blob = await res.blob();
-      blobUrl = URL.createObjectURL(blob);
-      if (ttsBlobCache.size >= 80) {
+      const blobUrl = URL.createObjectURL(blob);
+      if (ttsBlobCache.size >= 100) {
         const firstKey = ttsBlobCache.keys().next().value;
-        URL.revokeObjectURL(ttsBlobCache.get(firstKey));
+        URL.revokeObjectURL(ttsBlobCache.get(firstKey).blobUrl);
         ttsBlobCache.delete(firstKey);
       }
-      ttsBlobCache.set(cacheKey, blobUrl);
+      cached = { blobUrl, engine };
+      ttsBlobCache.set(cacheKey, cached);
     }
-    currentAudio.src = blobUrl;
+    const voiceLabel = voiceGender === 'male' ? 'Keita' : 'Nanami';
+    dock.querySelector('#audio-dock-mode').textContent = cached.engine === 'edge-neural'
+      ? `Edge Neural JP (${voiceLabel})`
+      : `JP Voice (${voiceLabel})`;
+    currentAudio.src = cached.blobUrl;
     currentAudio.playbackRate = playbackRate;
     currentAudio.onended = () => dock.classList.add('hidden');
     currentAudio.onerror = () => speakFallbackWebSpeech(clean, dock);

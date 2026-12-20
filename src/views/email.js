@@ -1,6 +1,7 @@
 // Visual Business Email Studio — Interactive 5-Zone Email Anatomy + Email Lego Builder + Clean Phrase Cards
 import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
+import { loadBookByEntry } from '../core/dataLoader.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { reflowJapanese } from '../core/formatJp.js';
 
@@ -171,12 +172,23 @@ function parseChapterSubsections(content) {
 
 export function renderEmail(container, data, navigate, opts = {}) {
   const embedded = Boolean(opts.embedded);
-  let mode = 'anatomy'; // anatomy | builder | chapters
+  let mode = 'anatomy'; // anatomy | builder | templates | chapters
   let activeZoneId = 'subject';
   let activeGroupId = 1;
   const slotSelections = {}; // `${groupId}_${slotIdx}` -> chipIdx
   let activeChapter = data.email?.chapters?.[0]?.chapter || 1;
   let activeSubIdx = 0;
+  let handbookData = null;
+  let handbookSecIdx = 2; // default: 第2章 社内文書
+
+  async function ensureHandbookLoaded() {
+    if (handbookData) return;
+    const entry = (data.manifest?.datasets || []).find(b => b.id === '13_business_jp_handbook');
+    if (entry) {
+      handbookData = await loadBookByEntry(entry);
+      if (mode === 'templates') draw();
+    }
+  }
 
   function getSelectedSentence(groupId, slots) {
     return slots.map((sl, sIdx) => {
@@ -211,11 +223,17 @@ export function renderEmail(container, data, navigate, opts = {}) {
         <div class="submode-group">
           <button class="submode-btn ${mode === 'anatomy' ? 'active' : ''}" data-mode="anatomy">${ICONS.mail} Giải phẫu Email</button>
           <button class="submode-btn ${mode === 'builder' ? 'active' : ''}" data-mode="builder">${ICONS.layers} Lắp Ráp Câu</button>
+          <button class="submode-btn ${mode === 'templates' ? 'active' : ''}" data-mode="templates">${ICONS.dokkai} Biểu mẫu Nhật–Việt</button>
           <button class="submode-btn ${mode === 'chapters' ? 'active' : ''}" data-mode="chapters">${ICONS.book} 5 Chương sâu</button>
         </div>
         ${mode === 'builder' ? `
           <select class="search-input compact-select" id="email-group-select" aria-label="Chọn nhóm mẫu câu Email">
             ${groups.map(g => `<option value="${g.id}" ${curGroup && curGroup.id === g.id ? 'selected' : ''}>${esc(IDIOM_GROUP_VI[g.id] || `${g.id}. ${g.title}`)}</option>`).join('')}
+          </select>
+        ` : ''}
+        ${mode === 'templates' && handbookData?.sections?.length ? `
+          <select class="search-input compact-select" id="email-tpl-select" style="flex:1 1 250px" aria-label="Chọn chương biểu mẫu Nhật-Việt">
+            ${handbookData.sections.map((s, i) => `<option value="${i}" ${i === handbookSecIdx ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}
           </select>
         ` : ''}
         ${mode === 'chapters' ? `
@@ -227,6 +245,7 @@ export function renderEmail(container, data, navigate, opts = {}) {
 
       ${mode === 'anatomy' ? renderAnatomySection(zone) : ''}
       ${mode === 'builder' ? renderBuilderSection(groups, curGroup, parsedGroup) : ''}
+      ${mode === 'templates' ? renderTemplatesSection() : ''}
       ${mode === 'chapters' ? renderChaptersSection() : ''}
     `;
 
@@ -367,6 +386,37 @@ export function renderEmail(container, data, navigate, opts = {}) {
     `;
   }
 
+  function renderTemplatesSection() {
+    if (!handbookData) {
+      return `<div class="card" style="padding:24px;text-align:center;color:var(--muted)">Đang tải Biểu mẫu Nhật–Việt từ Sách #13...</div>`;
+    }
+    const sec = handbookData.sections?.[handbookSecIdx] || handbookData.sections?.[0];
+    if (!sec) return `<div class="empty-state">Chưa có dữ liệu biểu mẫu.</div>`;
+    // Clean simple Markdown formatting (headings, bold)
+    const raw = String(sec.content || '').replace(/\r\n?/g, '\n');
+    const lines = raw.split('\n').slice(0, 260);
+    const bodyHtml = lines.map(ln => {
+      const t = ln.trim();
+      if (!t) return '<div style="height:6px"></div>';
+      if (/^#{1,3}\s+/.test(t)) return `<h4 class="jp-md-h4" style="color:var(--indigo)">${esc(t.replace(/^#{1,3}\s+/, ''))}</h4>`;
+      if (/^■\s*/.test(t)) return `<h3 class="jp-md-h3">${esc(t.replace(/^■\s*/, ''))}</h3>`;
+      const bolded = esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      return `<div style="line-height:1.75;font-family:var(--font-jp-ui);font-size:calc(14px * var(--font-scale))">${bolded}</div>`;
+    }).join('');
+    return `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <div>
+            <span class="pill pill-indigo">Sách #13 • Sổ tay tiếng Nhật thương mại</span>
+            <h3 style="margin:6px 0 0;font-family:var(--font-jp);font-size:1.05rem">${esc(sec.title)}</h3>
+          </div>
+          <button class="btn btn-sm" id="tpl-copy-btn">${ICONS.copy} Sao chép mẫu</button>
+        </div>
+        <div style="max-width:74ch">${bodyHtml}</div>
+      </div>
+    `;
+  }
+
   function renderChaptersSection() {
     const chapters = data.email?.chapters || [];
     const curChap = chapters.find(c => c.chapter === activeChapter) || chapters[0];
@@ -398,8 +448,22 @@ export function renderEmail(container, data, navigate, opts = {}) {
     container.querySelectorAll('[data-mode]').forEach(b => {
       b.addEventListener('click', () => {
         mode = b.dataset.mode;
+        if (mode === 'templates') ensureHandbookLoaded();
         draw();
       });
+    });
+
+    container.querySelector('#email-tpl-select')?.addEventListener('change', e => {
+      handbookSecIdx = Number(e.target.value);
+      draw();
+    });
+
+    container.querySelector('#tpl-copy-btn')?.addEventListener('click', () => {
+      const sec = handbookData?.sections?.[handbookSecIdx];
+      if (sec) {
+        navigator.clipboard?.writeText(sec.content.slice(0, 4000));
+        showToast('Đã sao chép nội dung biểu mẫu Nhật–Việt');
+      }
     });
 
     container.querySelectorAll('[data-zone]').forEach(b => {

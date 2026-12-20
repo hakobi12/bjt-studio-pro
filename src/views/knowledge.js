@@ -3,9 +3,10 @@ import { ICONS } from '../core/icons.js';
 import { renderKeigo } from './keigo.js';
 import { renderPhone } from './phone.js';
 import { renderEmail } from './email.js';
+import { renderExpressions } from './expressions.js';
 
 export function renderKnowledge(container, data, navigate, params = {}) {
-  const activeTab = ['keigo', 'phone', 'email'].includes(params.tab) ? params.tab : 'keigo';
+  const activeTab = ['keigo', 'phone', 'email', 'expressions'].includes(params.tab) ? params.tab : 'keigo';
   let subCleanup = null;
 
   function clearSub() {
@@ -16,7 +17,7 @@ export function renderKnowledge(container, data, navigate, params = {}) {
   }
 
   container.innerHTML = `
-    <div class="parent-switcher-strip" role="tablist" aria-label="3 chuyên đề kiến thức thực chiến">
+    <div class="parent-switcher-strip" role="tablist" aria-label="4 chuyên đề kiến thức thực chiến">
       <button class="tab-btn ${activeTab === 'keigo' ? 'active' : ''}" data-ktab="keigo" role="tab">
         ${ICONS.keigo} Kính ngữ
       </button>
@@ -25,6 +26,9 @@ export function renderKnowledge(container, data, navigate, params = {}) {
       </button>
       <button class="tab-btn ${activeTab === 'email' ? 'active' : ''}" data-ktab="email" role="tab">
         ${ICONS.mail} Email
+      </button>
+      <button class="tab-btn ${activeTab === 'expressions' ? 'active' : ''}" data-ktab="expressions" role="tab">
+        ${ICONS.layers} Biểu đạt J1+
       </button>
     </div>
     <div id="knowledge-stage-body"></div>
@@ -44,6 +48,8 @@ export function renderKnowledge(container, data, navigate, params = {}) {
     subCleanup = renderPhone(bodyEl, data, navigate, { embedded: true });
   } else if (activeTab === 'email') {
     subCleanup = renderEmail(bodyEl, data, navigate, { embedded: true });
+  } else if (activeTab === 'expressions') {
+    subCleanup = renderExpressions(bodyEl, data, navigate, { embedded: true });
   }
 
   return () => {

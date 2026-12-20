@@ -53,3 +53,49 @@ export function reflowJapanese(raw) {
 
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Highlight answer-deciding keywords & split explanation text into crisp scannable lines
+export function formatExplanationHtml(raw, searchTerm = '') {
+  if (!raw) return '';
+  let text = reflowJapanese(String(raw));
+  // Insert clean line breaks before structural markers inside long single-line explanations
+  text = text
+    .replace(/\s*(?=【[^】]+】)/g, '\n')
+    .replace(/\s*(?=・×「)/g, '\n')
+    .replace(/\s*(?=◎\s)/g, '\n')
+    .replace(/。\s*(?=(?:なお|また|ただし|一方で|したがって|よって|選択肢[①②③④1-4]|※))/g, '。\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+
+  const highlightLine = (ln) => {
+    let h = escapeHtml(ln);
+    // Highlight OK cues
+    h = h.replace(/(正解|正答|適切|望ましい|正しい|OK|◎)/g, '<mark class="exp-kw-ok">$1</mark>');
+    // Highlight NG cues (avoid double-highlighting inside previous mark tags)
+    h = h.replace(/(?<![a-zA-Z\-="])(不適切|誤り|間違(?:い|った|え)|不可|失礼|NG|言わない|避ける|×)(?![a-zA-Z\-="])/g, '<mark class="exp-kw-ng">$1</mark>');
+    // Highlight reasoning / grammar trap keywords
+    h = h.replace(/(ポイント|理由|尊敬語|謙譲語[ⅠⅡ]?|丁重語|丁寧語|二重敬語|クッションワード|判断できる|特定する)/g, '<mark class="exp-kw-reason">$1</mark>');
+    // Optional user search term highlight
+    if (searchTerm) {
+      const re = new RegExp(`(${escapeHtml(searchTerm).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      h = h.replace(re, '<mark style="background:var(--ocher-soft);color:var(--ink);padding:0 2px;border-radius:3px">$1</mark>');
+    }
+    return h;
+  };
+
+  return lines.map(ln => {
+    if (/^【[^】]+】/.test(ln)) {
+      return `<div class="exp-heading">${highlightLine(ln)}</div>`;
+    }
+    if (/^(?:・|×|◎|※)/.test(ln)) {
+      return `<div class="exp-bullet">${highlightLine(ln)}</div>`;
+    }
+    return `<p class="exp-para">${highlightLine(ln)}</p>`;
+  }).join('');
+}

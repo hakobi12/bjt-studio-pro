@@ -2,7 +2,7 @@
 import { ICONS } from '../core/icons.js';
 import { loadBookByEntry, loadQuizById } from '../core/dataLoader.js';
 import { renderSkeleton, showToast, store } from '../core/store.js';
-import { reflowJapanese } from '../core/formatJp.js';
+import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
 import { bindLightboxImages } from '../core/lightbox.js';
 
 function esc(s) {
@@ -322,7 +322,7 @@ export function renderListening(container, data, params = {}, navigate) {
             <div style="font-weight:700;margin-bottom:${q.explanation ? '6px' : '0'};color:${isCorrect ? 'var(--matcha)' : 'var(--vermilion)'}">
               ${isCorrect ? 'Chính xác!' : `Chưa đúng — Đáp án đúng: ${q.answer}. ${esc(q.answer_text || (q.options || [])[Number(q.answer) - 1] || '')}`}
             </div>
-            ${q.explanation ? `<div>${hl(q.explanation)}</div>` : ''}
+            ${q.explanation ? `<div>${formatExplanationHtml(q.explanation, searchScript)}</div>` : ''}
           </div>
         ` : ''}
 

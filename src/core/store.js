@@ -16,6 +16,7 @@ const defaultState = {
   masteredUnits: [],       // [1, 2, ...]
   examHistory: [],         // [{ date, mode, total, correct, estimatedScore, level, durationSec, pillarBreakdown }]
   notes: {},               // { [itemId]: "personal note" }
+  lastSession: null,       // { route, params, title, subtitle, updatedAt }
   activityLog: {},         // { 'YYYY-MM-DD': count }
   pillarStats: {
     choukai: { correct: 0, total: 0 },
@@ -161,6 +162,20 @@ export const store = {
     if (!trimmed) delete state.notes[itemId];
     else state.notes[itemId] = trimmed;
     saveState();
+  },
+
+  setLastSession(session) {
+    if (!session || !session.route) return;
+    state.lastSession = {
+      route: session.route,
+      params: session.params || {},
+      title: String(session.title || 'Bài học gần nhất'),
+      subtitle: String(session.subtitle || ''),
+      updatedAt: Date.now()
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
   },
 
   recordPillarAttempt(pillarLabel, isCorrect) {

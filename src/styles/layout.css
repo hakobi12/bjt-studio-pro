@@ -477,3 +477,35 @@ body.sidebar-collapsed .parent-switcher-strip {
     display: flex;
   }
 }
+
+
+/* Independent Parent Row + Chevron Toggle Button */
+.nav-parent-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-parent-row .nav-item {
+  flex: 1;
+  min-width: 0;
+}
+.nav-chevron-btn {
+  width: 28px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.nav-chevron-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--indigo);
+}
+body.sidebar-collapsed .nav-chevron-btn {
+  display: none !important;
+}

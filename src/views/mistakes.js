@@ -1,6 +1,6 @@
 // Mistake Bank & SM-2 SRS Review Queue + Bookmarks + Anki CSV Export (Vietnamese-First)
 import { ICONS } from '../core/icons.js';
-import { reflowJapanese } from '../core/formatJp.js';
+import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
 import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { exportMistakesToAnki, exportBookmarksToAnki } from '../core/ankiExport.js';
@@ -110,7 +110,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
                   </div>`
                 : `<div class="explanation-box" style="margin-top:14px">
                     ${cur.answer_text ? `<div style="font-weight:700;color:var(--matcha);margin-bottom:4px">Đáp án ${cur.answer}: ${esc(cur.answer_text)}</div>` : ''}
-                    <div>${esc(reflowJapanese(cur.explanation || cur.back || cur.note || cur.vi || ''))}</div>
+                    <div>${formatExplanationHtml(cur.explanation || cur.back || cur.note || cur.vi || '')}</div>
                   </div>
                   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px">
                     <button class="btn btn-vermilion" data-rate="1">1. Quên</button>
@@ -149,7 +149,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
                       </div>
                     </div>
                     <div class="jp-prompt">${esc(reflowJapanese(m.question))}</div>
-                    ${showAns ? `<div class="explanation-box"><b>Đáp án ${m.answer}: ${esc(m.answer_text)}</b><br>${esc(reflowJapanese(m.explanation || ''))}</div>` : ''}
+                    ${showAns ? `<div class="explanation-box"><b>Đáp án ${m.answer}: ${esc(m.answer_text)}</b>${formatExplanationHtml(m.explanation || '')}</div>` : ''}
                   </div>
                 `;
               }).join('')}

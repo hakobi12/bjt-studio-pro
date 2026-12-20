@@ -24,7 +24,18 @@ let activeRoute = 'dashboard';
 let activeParams = {};
 let activeCleanup = null;
 let omni = null;
-let openAccordion = null; // 'knowledge' | 'practice' | null
+let openGroups = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('bjt_open_groups') || 'null');
+    if (saved && typeof saved === 'object') {
+      return { knowledge: saved.knowledge !== false, practice: saved.practice !== false };
+    }
+  } catch {}
+  return { knowledge: true, practice: true };
+})();
+function saveOpenGroups() {
+  try { localStorage.setItem('bjt_open_groups', JSON.stringify(openGroups)); } catch {}
+}
 let lastKnowledgeTab = localStorage.getItem('bjt_last_kn_tab') || 'keigo';
 let lastPracticeChild = localStorage.getItem('bjt_last_pr_child') || 'reading';
 
@@ -40,7 +51,8 @@ const NAV_GROUPS = [
         children: [
           { id: 'kn_keigo', label: 'Kính ngữ Công sở', icon: 'keigo', route: 'knowledge', params: { tab: 'keigo' }, key: 'keigo' },
           { id: 'kn_phone', label: 'Đối ứng Điện thoại', icon: 'phone', route: 'knowledge', params: { tab: 'phone' }, key: 'phone' },
-          { id: 'kn_email', label: 'Viết Email Thương mại', icon: 'mail', route: 'knowledge', params: { tab: 'email' }, key: 'email' }
+          { id: 'kn_email', label: 'Email & Văn bản', icon: 'mail', route: 'knowledge', params: { tab: 'email' }, key: 'email' },
+          { id: 'kn_expr', label: 'Biểu đạt J1+', icon: 'layers', route: 'knowledge', params: { tab: 'expressions' }, key: 'expressions' }
         ]
       },
       {
@@ -134,14 +146,21 @@ function renderSidebar() {
       <div class="nav-list">
         ${g.items.map(n => {
           const hasKids = Array.isArray(n.children) && n.children.length > 0;
-          const isOpen = hasKids && openAccordion === n.id;
+          const isOpen = hasKids && Boolean(openGroups[n.id]);
           const isAct = isNavActive(n);
           return `
             <div class="nav-acc-wrap ${isOpen ? 'open' : ''}">
-              <button class="nav-item ${isAct ? 'active' : ''} ${hasKids ? 'nav-parent' : ''}" data-nav-id="${n.id}" aria-expanded="${isOpen}" title="${n.label}">
-                <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
-                ${hasKids ? `<span class="nav-chevron">${ICONS.chevron}</span>` : badgeFor(n)}
-              </button>
+              <div class="nav-parent-row ${isAct ? 'active' : ''}">
+                <button class="nav-item ${isAct ? 'active' : ''} ${hasKids ? 'nav-parent' : ''}" data-nav-id="${n.id}" title="${n.label}">
+                  <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
+                  ${hasKids ? '' : badgeFor(n)}
+                </button>
+                ${hasKids ? `
+                  <button class="nav-chevron-btn" data-toggle-group="${n.id}" aria-expanded="${isOpen}" title="${isOpen ? 'Thu gọn nhóm' : 'Mở rộng nhóm'}">
+                    <span class="nav-chevron">${ICONS.chevron}</span>
+                  </button>
+                ` : ''}
+              </div>
               ${hasKids && isOpen ? `
                 <div class="nav-sublist">
                   ${n.children.map(c => `
@@ -173,17 +192,28 @@ function renderSidebar() {
       const n = itemLookup[btn.dataset.navId];
       if (!n) return;
       if (n.id === 'knowledge') {
-        openAccordion = 'knowledge';
+        openGroups.knowledge = true;
+        saveOpenGroups();
         navigate('knowledge', { tab: lastKnowledgeTab });
       } else if (n.id === 'practice') {
-        openAccordion = 'practice';
+        openGroups.practice = true;
+        saveOpenGroups();
         if (lastPracticeChild === 'shadowing') navigate('listening');
         else navigate('practice', { skill: lastPracticeChild });
       } else {
-        openAccordion = null;
         navigate(n.route || n.id, n.params || {});
       }
       closeDrawer();
+    });
+  });
+
+  sb.querySelectorAll('[data-toggle-group]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const gid = btn.dataset.toggleGroup;
+      openGroups[gid] = !openGroups[gid];
+      saveOpenGroups();
+      renderSidebar();
     });
   });
 
@@ -196,7 +226,6 @@ function renderSidebar() {
   });
 
   sb.querySelector('#sb-open-refs')?.addEventListener('click', () => {
-    openAccordion = null;
     navigate('references');
     closeDrawer();
   });
@@ -246,19 +275,29 @@ export function navigate(route, params = {}) {
   stopAudio();
   closeSettingsPopover();
 
-  // Normalize parent-child accordion & remember last-visited child
+  // Normalize parent-child tree & remember last-visited child + lastSession
   const p = { ...(params || {}) };
-  if (['knowledge', 'keigo', 'phone', 'email'].includes(route)) {
+  if (['knowledge', 'keigo', 'phone', 'email', 'expressions'].includes(route)) {
     const tab = route === 'knowledge' ? (p.tab || lastKnowledgeTab) : route;
     lastKnowledgeTab = tab;
     try { localStorage.setItem('bjt_last_kn_tab', tab); } catch {}
-    openAccordion = 'knowledge';
+    openGroups.knowledge = true;
+    saveOpenGroups();
     route = 'knowledge';
     p.tab = tab;
+    const knLabel = {
+      keigo: 'Kính ngữ Công sở',
+      phone: 'Đối ứng Điện thoại (35 bài)',
+      email: 'Email & Văn bản thương mại',
+      expressions: 'Biểu đạt J1+ (Sách #14)'
+    }[tab] || 'Kiến thức thực chiến';
+    store.setLastSession({ route: 'knowledge', params: p, title: knLabel, subtitle: 'Kiến thức thực chiến' });
   } else if (route === 'listening') {
     lastPracticeChild = 'shadowing';
     try { localStorage.setItem('bjt_last_pr_child', 'shadowing'); } catch {}
-    openAccordion = 'practice';
+    openGroups.practice = true;
+    saveOpenGroups();
+    store.setLastSession({ route: 'listening', params: p, title: 'Phòng Nghe & Shadowing (334 bài)', subtitle: 'Luyện đề & Nghe' });
   } else if (route === 'practice') {
     const inferredSkill = p.skill || (
       p.bankId === '04_dokkai_yellow' ? 'reading'
@@ -268,10 +307,22 @@ export function navigate(route, params = {}) {
     );
     lastPracticeChild = inferredSkill;
     try { localStorage.setItem('bjt_last_pr_child', inferredSkill); } catch {}
-    openAccordion = 'practice';
+    openGroups.practice = true;
+    saveOpenGroups();
     p.skill = inferredSkill;
-  } else if (route !== 'dokkai') {
-    openAccordion = null;
+    const prLabel = {
+      reading: 'Đọc hiểu Quyển Vàng (90 câu)',
+      listening_mix: 'Nghe & Đề tổng hợp (309 bài)',
+      phone: 'Kính ngữ & Điện thoại (225 câu)'
+    }[inferredSkill] || 'Luyện đề & Nghe';
+    store.setLastSession({ route: 'practice', params: p, title: prLabel, subtitle: 'Luyện đề & Nghe' });
+  } else if (route === 'exam') {
+    store.setLastSession({ route: 'exam', params: p, title: 'Thi thử CBT Pearson VUE', subtitle: 'Luyện thi bấm giờ' });
+  } else if (route === 'dokkai') {
+    store.setLastSession({ route: 'dokkai', params: p, title: 'Đọc hiểu Quyển Vàng (Part 3)', subtitle: 'Luyện đề & Nghe' });
+  } else if (route === 'library' && p.bookId) {
+    const found = appData?.manifest?.datasets?.find(b => b.id === p.bookId);
+    store.setLastSession({ route: 'library', params: p, title: found ? found.title : 'Đọc sách tham khảo', subtitle: 'Tra cứu sách gốc' });
   }
 
   activeRoute = route;

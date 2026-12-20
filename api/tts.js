@@ -35,6 +35,9 @@ async function synthEdge(text, voiceName) {
   for await (const chunk of audioStream) {
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   }
+  if (typeof tts.close === 'function') {
+    try { tts.close(); } catch {}
+  }
   return Buffer.concat(chunks);
 }
 

@@ -4,7 +4,7 @@ import { ICONS } from '../core/icons.js';
 import { loadQuizById, loadBookByEntry } from '../core/dataLoader.js';
 import { store, renderSkeleton, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
-import { reflowJapanese } from '../core/formatJp.js';
+import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
 import { bindLightboxImages } from '../core/lightbox.js';
 
 function esc(s) {
@@ -297,10 +297,10 @@ export function renderPractice(container, data, params = {}, navigate) {
 
                       ${saved ? `
                         <div class="explanation-box" style="margin-top:10px">
-                          <div style="font-weight:700;margin-bottom:4px;color:${saved.correct ? 'var(--matcha)' : 'var(--vermilion)'}">
+                          <div style="font-weight:700;margin-bottom:6px;color:${saved.correct ? 'var(--matcha)' : 'var(--vermilion)'}">
                             ${saved.correct ? 'Chính xác' : `Chưa đúng — Đáp án đúng: ${cur.answer}. ${esc(cur.answer_text)}`}
                           </div>
-                          <div>${esc(cur.explanation || 'Chưa có giải thích.')}</div>
+                          <div>${formatExplanationHtml(cur.explanation || 'Chưa có giải thích.')}</div>
                         </div>
                       ` : ''}
 

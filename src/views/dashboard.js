@@ -128,6 +128,17 @@ export function renderDashboard(container, data, navigate, openSearch) {
   const targetBand = targetScore >= 600 ? 'J1+' : targetScore >= 530 ? 'J1' : 'J2';
   const daysLeft = st.examDate ? Math.max(0, Math.ceil((new Date(st.examDate).getTime() - Date.now()) / 86400000)) : null;
 
+  const lastSes = st.lastSession;
+  const relTime = (ts) => {
+    if (!ts) return '';
+    const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+    if (mins < 2) return 'Vừa học';
+    if (mins < 60) return `${mins} phút trước`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs} giờ trước`;
+    return `${Math.floor(hrs / 24)} ngày trước`;
+  };
+
   container.innerHTML = `
     <!-- Compact Vietnamese Action Header -->
     <section class="dash-header">
@@ -148,6 +159,19 @@ export function renderDashboard(container, data, navigate, openSearch) {
         <button class="btn" id="dash-start-exam">${ICONS.exam} Thi thử CBT</button>
       </div>
     </section>
+
+    ${lastSes ? `
+      <div class="card resume-session-card" id="dash-resume-btn" style="margin-bottom:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;border-left:4px solid var(--indigo)">
+        <div style="min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap">
+            <span class="pill pill-indigo">Tiếp tục đúng chỗ đang học dở</span>
+            <span style="font-size:12px;color:var(--muted)">${esc(lastSes.subtitle)} • ${relTime(lastSes.updatedAt)}</span>
+          </div>
+          <div style="font-weight:700;font-size:15px;color:var(--ink)">${esc(lastSes.title)}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button">Tiếp tục học →</button>
+      </div>
+    ` : ''}
 
     <!-- 4 Crisp KPI Cards -->
     <div class="grid-4" style="margin-bottom:20px">
@@ -303,6 +327,9 @@ export function renderDashboard(container, data, navigate, openSearch) {
     </div>
   `;
 
+  container.querySelector('#dash-resume-btn')?.addEventListener('click', () => {
+    if (lastSes) navigate(lastSes.route, lastSes.params || {});
+  });
   container.querySelector('#dash-smart-cta').addEventListener('click', () => {
     if (dueSrs.length > 0) {
       navigate('mistakes', { tab: 'srs' });
