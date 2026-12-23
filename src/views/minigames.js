@@ -7,7 +7,7 @@
 import { ICONS } from '../core/icons.js';
 import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
-import { loadBookById, loadQuizById } from '../core/dataLoader.js';
+import { loadBookByEntry, loadQuizById } from '../core/dataLoader.js';
 import { playCorrectSfx, playWrongSfx, playLevelClearSfx } from '../core/sfx.js';
 
 function esc(s) {
@@ -27,7 +27,8 @@ function shuffle(arr) {
 let cachedBook07Pairs = null;
 async function getBook07Pairs(manifest) {
   if (cachedBook07Pairs) return cachedBook07Pairs;
-  const book = await loadBookById(manifest, '07_keigo_1min_master');
+  const entry = (manifest?.datasets || []).find(b => b.id === '07_keigo_1min_master');
+  const book = entry ? await loadBookByEntry(entry) : null;
   const items = [];
   let currentScene = 'Giao tiếp công sở';
   for (const sec of (book?.sections || [])) {
