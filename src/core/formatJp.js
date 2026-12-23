@@ -99,3 +99,16 @@ export function formatExplanationHtml(raw, searchTerm = '') {
     return `<p class="exp-para">${highlightLine(ln)}</p>`;
   }).join('');
 }
+
+// Highlight Japanese BJT discourse connectors in Reading passages (toggleable, default OFF)
+export function highlightReadingConnectorsHtml(rawText) {
+  const safe = escapeHtml(reflowJapanese(rawText || ''));
+  return safe
+    .replace(/(しかし|ところが|一方で|にもかかわらず|ただし|もっとも|とはいえ|それに対して|反対に|逆に|むしろ|けれども|ですが)/g,
+      '<mark class="rd-conn rd-conn-twist" title="Từ nối đảo ý / tương phản">$1</mark>')
+    .replace(/(したがって|そのため|つまり|要するに|すなわち|なぜなら|というのも|その結果|ゆえに|よって|そこで|このため)/g,
+      '<mark class="rd-conn rd-conn-result" title="Từ nối kết luận / nguyên nhân">$1</mark>')
+    .replace(/(さらに|しかも|なお|また|特に|とりわけ|そもそも|ちなみに)/g,
+      '<mark class="rd-conn rd-conn-add" title="Từ nối bổ sung / nhấn mạnh">$1</mark>')
+    .replace(/\n/g, '<br>');
+}

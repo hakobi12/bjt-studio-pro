@@ -211,6 +211,7 @@ export function renderPhone(container, data, navigate, opts = {}) {
           ${categories.map(c => `<option value="${esc(c)}" ${activeCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
         </select>
         <input class="search-input compact-search" id="phone-search" type="search" placeholder="Tìm bài (1–35) hoặc mẫu câu..." value="${esc(search)}">
+        <button class="btn btn-sm btn-primary" id="phone-launch-sim">${ICONS.phone} Giả lập Nhấc máy</button>
       </div>
 
       <div class="phone-studio-grid">
@@ -457,6 +458,9 @@ export function renderPhone(container, data, navigate, opts = {}) {
 
   function bindEvents(current, unitQs) {
     container.querySelector('#phone-anki-btn')?.addEventListener('click', () => exportPhoneKeySentencesToAnki(units));
+    container.querySelector('#phone-launch-sim')?.addEventListener('click', () => {
+      navigate?.('knowledge', { tab: 'quest', subMode: 'minigames', gameId: 'phone_sim' });
+    });
     container.querySelector('#phone-cat-select')?.addEventListener('change', e => {
       activeCat = e.target.value;
       draw();

@@ -198,25 +198,42 @@ export function renderDashboard(container, data, navigate, openSearch) {
       </div>
     </div>
 
-    <!-- Interactive 12-Level 3-Minute Micro-Lesson Map Strip -->
+    <!-- Interactive 12-Level 3-Minute Micro-Lesson Map Strip + Minimalist +50 XP Daily Ring -->
     ${(() => {
       const qSum = getQuestSummary();
       const prog = st.questProgress || {};
+      const todayXp = store.getTodayXp();
+      const dailyGoal = 50;
+      const xpPct = Math.min(100, Math.round((todayXp / dailyGoal) * 100));
+      const ringR = 20;
+      const ringC = Math.round(2 * Math.PI * ringR);
+      const ringOffset = Math.round(ringC * (1 - xpPct / 100));
       return `
         <div class="card dash-quest-card" style="margin-bottom:18px;padding:16px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-            <div>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
-                <span class="pill pill-indigo">Học nhanh 3 phút / màn</span>
-                <span class="pill pill-ocher tabular">${ICONS.zap} ${qSum.xp} XP</span>
-                <span class="pill pill-matcha tabular">${qSum.totalStars}/${qSum.maxStars} Sao</span>
+            <div style="display:flex;align-items:center;gap:14px;min-width:0">
+              <div class="daily-xp-ring" title="Mục tiêu tối giản hôm nay: ${todayXp} / ${dailyGoal} XP">
+                <svg viewBox="0 0 48 48" width="48" height="48">
+                  <circle cx="24" cy="24" r="${ringR}" fill="none" stroke="var(--border)" stroke-width="4"/>
+                  <circle cx="24" cy="24" r="${ringR}" fill="none" stroke="${todayXp >= dailyGoal ? 'var(--matcha)' : 'var(--indigo)'}" stroke-width="4"
+                    stroke-dasharray="${ringC}" stroke-dashoffset="${ringOffset}" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+                </svg>
+                <span class="daily-xp-ring-val tabular">${Math.min(todayXp, 999)}</span>
               </div>
-              <div style="font-weight:700;font-size:15.5px;color:var(--ink)">
-                Màn tiếp theo: Màn ${qSum.nextLevel.num} — ${esc(qSum.nextLevel.title)}
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+                  <span class="pill ${todayXp >= dailyGoal ? 'pill-matcha' : 'pill-indigo'}">Hôm nay: ${todayXp}/${dailyGoal} XP</span>
+                  <span class="pill pill-ocher tabular">${ICONS.zap} Tổng ${qSum.xp} XP</span>
+                  <span class="pill pill-matcha tabular">${qSum.totalStars}/${qSum.maxStars} Sao</span>
+                </div>
+                <div style="font-weight:700;font-size:15.5px;color:var(--ink)">
+                  Màn tiếp theo: Màn ${qSum.nextLevel.num} — ${esc(qSum.nextLevel.title)}
+                </div>
+                <div style="font-size:12.5px;color:var(--muted)">${esc(qSum.nextLevel.desc)}</div>
               </div>
-              <div style="font-size:12.5px;color:var(--muted)">${esc(qSum.nextLevel.desc)}</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" id="dash-open-minigames">${ICONS.zap} 4 Mini-game</button>
               <button class="btn btn-sm" id="dash-open-map">Xem đủ 12 màn</button>
               <button class="btn btn-primary btn-sm" id="dash-play-quest">${ICONS.zap} Bắt đầu Màn ${qSum.nextLevel.num} →</button>
             </div>
@@ -362,6 +379,7 @@ export function renderDashboard(container, data, navigate, openSearch) {
     showToast('Đã cập nhật điểm mục tiêu.');
     renderDashboard(container, data, navigate, openSearch);
   });
+  container.querySelector('#dash-open-minigames')?.addEventListener('click', () => navigate('knowledge', { tab: 'quest', subMode: 'minigames' }));
   container.querySelector('#dash-open-map')?.addEventListener('click', () => navigate('knowledge', { tab: 'quest' }));
   container.querySelector('#dash-play-quest')?.addEventListener('click', () => navigate('knowledge', { tab: 'quest', levelId: getQuestSummary().nextLevel.id }));
   container.querySelectorAll('[data-lv]').forEach(el => el.addEventListener('click', () => navigate('knowledge', { tab: 'quest', levelId: el.dataset.lv })));

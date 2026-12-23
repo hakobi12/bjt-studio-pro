@@ -1,0 +1,1022 @@
+// 4 Interactive BJT Mini-games powered by authentic BJT datasets (Book 01, 02, 06, 07)
+// 1) Phone Call Simulator (TTS + optional 8s timer)
+// 2) Visual Manner SVG Puzzle (上座・下座 clickable scenes)
+// 3) Email Red-Pen Proofreader (click & fix NG business phrases before sending)
+// 4) 60s Keigo Blitz Combo (496 authentic GOOD/BAD items parsed from Book 07)
+
+import { ICONS } from '../core/icons.js';
+import { store, showToast } from '../core/store.js';
+import { speakJapanese } from '../core/audioPlayer.js';
+import { loadBookById, loadQuizById } from '../core/dataLoader.js';
+import { playCorrectSfx, playWrongSfx, playLevelClearSfx } from '../core/sfx.js';
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Parse all ~496 authentic GOOD/BAD pairs directly from Book 07 (仕事に使う順 毎日1分間 敬語マスターBOOK)
+let cachedBook07Pairs = null;
+async function getBook07Pairs(manifest) {
+  if (cachedBook07Pairs) return cachedBook07Pairs;
+  const book = await loadBookById(manifest, '07_keigo_1min_master');
+  const items = [];
+  let currentScene = 'Giao tiếp công sở';
+  for (const sec of (book?.sections || [])) {
+    const lines = String(sec.content || '').split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      if (line.startsWith('■')) {
+        currentScene = line.replace(/^■\s*/, '').trim();
+        continue;
+      }
+      const goodM = line.match(/^[◎○]\s*(?:VERY\s+)?GOOD(?:\s*\([^)]*\))?[｜|]\s*(.+)$/);
+      const badM = line.match(/^[×✕]\s*BAD[｜|]\s*(.+)$/);
+      if (goodM || badM) {
+        const phrase = (goodM ? goodM[1] : badM[1]).trim();
+        let note = '';
+        if (i + 1 < lines.length && lines[i + 1].trim().startsWith('→')) {
+          note = lines[i + 1].trim().replace(/^→\s*/, '');
+        }
+        if (phrase.length >= 4) {
+          items.push({
+            id: `b7_${items.length}`,
+            scene: currentScene,
+            chapter: sec.title || '',
+            phrase,
+            isOk: Boolean(goodM),
+            note
+          });
+        }
+      }
+    }
+  }
+  cachedBook07Pairs = items;
+  return items;
+}
+
+// 5 Interactive SVG Seating & Etiquette Puzzles (上座・下座 — Book 06 勝つ！！ビジネスマナーと仕事術)
+const MANNER_PUZZLES = [
+  {
+    id: 'meeting_room',
+    title: 'Phòng họp công ty (会議室)',
+    prompt: 'Bấm chọn vị trí 上座 (Chỗ trang trọng #1) dành cho Khách VIP!',
+    correctSpot: 'A',
+    ruleVi: 'Nguyên tắc vàng: Ghế xa cửa ra vào nhất và ngồi ở giữa bàn (quay mặt ra cửa) là 上座 #1 cho Khách VIP. Ghế gần cửa nhất là 下座 cho người chủ nhà tiếp đón.',
+    spots: [
+      { id: 'A', label: 'Ghế A', x: 120, y: 62, rank: '1番上座 (Khách VIP)' },
+      { id: 'B', label: 'Ghế B', x: 240, y: 62, rank: '2番目 (Khách phụ)' },
+      { id: 'C', label: 'Ghế C', x: 120, y: 174, rank: '3番目 (Sếp bên mình)' },
+      { id: 'D', label: 'Ghế D', x: 240, y: 174, rank: '下座 (Nhân viên bên mình)' }
+    ],
+    renderBg: () => `
+      <rect x="24" y="20" width="352" height="196" rx="12" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="78" y="88" width="204" height="60" rx="8" fill="var(--surface)" stroke="var(--indigo)" stroke-width="1.5"/>
+      <text x="180" y="122" text-anchor="middle" font-size="12" fill="var(--ink-2)" font-weight="600">Bàn họp (テーブル)</text>
+      <rect x="366" y="138" width="14" height="58" rx="3" fill="var(--ocher)"/>
+      <text x="358" y="132" text-anchor="end" font-size="11" fill="var(--ocher)" font-weight="700">Cửa ra vào (入口)</text>
+    `
+  },
+  {
+    id: 'elevator',
+    title: 'Thang máy công ty (エレベーター)',
+    prompt: 'Bạn đi cùng Khách hàng: bấm chọn vị trí đứng của BẠN (下座 — đứng giữ bảng nút)!',
+    correctSpot: 'D',
+    ruleVi: 'Trong thang máy, 2 góc trong cùng (A, B) là 上座 cho Khách/Sếp. Người hướng dẫn (下座) đứng ngay trước bảng điều khiển (D) để bấm nút mở/đóng cửa và chọn tầng.',
+    spots: [
+      { id: 'A', label: 'Góc trái trong', x: 122, y: 64, rank: '1番上座 (Khách VIP)' },
+      { id: 'B', label: 'Góc phải trong', x: 278, y: 64, rank: '2番目 (Sếp/Khách)' },
+      { id: 'C', label: 'Trước cửa trái', x: 122, y: 162, rank: '3番目 (Nhân viên)' },
+      { id: 'D', label: 'Trước bảng nút', x: 278, y: 162, rank: '下座 (Bạn — Giữ nút)' }
+    ],
+    renderBg: () => `
+      <rect x="64" y="22" width="272" height="186" rx="10" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <line x1="145" y1="208" x2="255" y2="208" stroke="var(--indigo)" stroke-width="4"/>
+      <text x="200" y="226" text-anchor="middle" font-size="11" fill="var(--indigo)" font-weight="700">Cửa thang máy (ドア)</text>
+      <rect x="318" y="132" width="14" height="54" rx="3" fill="var(--ocher)"/>
+      <text x="342" y="162" text-anchor="start" font-size="10" fill="var(--ocher)" font-weight="700">Nút</text>
+    `
+  },
+  {
+    id: 'taxi',
+    title: 'Đi xe Taxi cùng đối tác (タクシー)',
+    prompt: 'Bấm chọn ghế 上座 #1 (an toàn & thoải mái nhất) dành cho Khách VIP!',
+    correctSpot: 'A',
+    ruleVi: 'Trên xe Taxi có tài xế: Ghế sau lưng tài xế (A) là 上座 #1 vì lên xuống an toàn từ phía lề đường (ở Nhật chạy làn trái) và rộng rãi. Ghế phụ cạnh tài xế (D) là 下座 cho người thanh toán tiền xe.',
+    spots: [
+      { id: 'A', label: 'Sau tài xế', x: 266, y: 158, rank: '1番上座 (Khách VIP)' },
+      { id: 'B', label: 'Sau bên trái', x: 134, y: 158, rank: '2番目 (Khách phụ)' },
+      { id: 'C', label: 'Giữa hàng sau', x: 200, y: 158, rank: '3番目 (Hẹp nhất)' },
+      { id: 'D', label: 'Ghế phụ trước', x: 134, y: 74, rank: '下座 (Bạn — Trả tiền)' }
+    ],
+    renderBg: () => `
+      <rect x="86" y="22" width="228" height="190" rx="28" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="234" y="48" width="60" height="42" rx="8" fill="var(--surface)" stroke="var(--ink-3)" stroke-dasharray="3 2"/>
+      <text x="264" y="73" text-anchor="middle" font-size="11" fill="var(--ink-2)" font-weight="700">Tài xế</text>
+      <text x="200" y="38" text-anchor="middle" font-size="10" fill="var(--ink-3)">▲ Đầu xe (Nhật lái tay phải)</text>
+    `
+  },
+  {
+    id: 'reception_sofa',
+    title: 'Phòng tiếp khách (応接室 — Sofa)',
+    prompt: 'Bấm chọn chỗ ngồi 上座 #1 dành cho Khách chính!',
+    correctSpot: 'A',
+    ruleVi: 'Trong phòng tiếp khách có ghế Sofa dài và ghế đơn: Ghế Sofa dài đặt xa cửa luôn là 上座 dành cho Khách (chính giữa hoặc phía xa cửa nhất). Ghế đơn gần cửa dành cho bên chủ nhà.',
+    spots: [
+      { id: 'A', label: 'Sofa xa cửa', x: 126, y: 60, rank: '1番上座 (Khách VIP)' },
+      { id: 'B', label: 'Sofa gần cửa', x: 236, y: 60, rank: '2番目 (Khách đi cùng)' },
+      { id: 'C', label: 'Ghế đơn trong', x: 126, y: 176, rank: '3番目 (Sếp bên mình)' },
+      { id: 'D', label: 'Ghế đơn cửa', x: 236, y: 176, rank: '下座 (Người rót trà)' }
+    ],
+    renderBg: () => `
+      <rect x="24" y="20" width="352" height="196" rx="12" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="74" y="42" width="212" height="36" rx="10" fill="var(--surface)" stroke="var(--matcha)" stroke-width="1.5"/>
+      <rect x="92" y="96" width="176" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+      <text x="180" y="122" text-anchor="middle" font-size="11" fill="var(--ink-2)">Bàn trà (ローテーブル)</text>
+      <rect x="366" y="138" width="14" height="58" rx="3" fill="var(--ocher)"/>
+      <text x="358" y="132" text-anchor="end" font-size="11" fill="var(--ocher)" font-weight="700">Cửa vào</text>
+    `
+  },
+  {
+    id: 'washitsu',
+    title: 'Phòng kiểu Nhật / Tiệc công ty (和室)',
+    prompt: 'Phòng có hốc tường trang trí 床の間 (Tokonoma) ở phía trên. Bấm chọn vị trí 上座 #1!',
+    correctSpot: 'A',
+    ruleVi: 'Trong phòng kiểu Nhật (和室), chỗ ngồi ngay trước hốc tường nghệ thuật 床の間 (Tokonoma — quay lưng vào tranh/hoa) luôn là 上座 #1 dành cho nhân vật quan trọng nhất.',
+    spots: [
+      { id: 'A', label: 'Trước 床の間', x: 200, y: 72, rank: '1番上座 (Khách VIP)' },
+      { id: 'B', label: 'Cạnh trái', x: 96, y: 124, rank: '2番目 (Khách/Sếp)' },
+      { id: 'C', label: 'Cạnh phải', x: 304, y: 124, rank: '3番目 (Chủ nhà)' },
+      { id: 'D', label: 'Gần cửa 襖', x: 200, y: 178, rank: '下座 (Người điều phối)' }
+    ],
+    renderBg: () => `
+      <rect x="36" y="20" width="328" height="196" rx="10" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="128" y="20" width="144" height="24" rx="4" fill="var(--vermilion-soft)" stroke="var(--vermilion)"/>
+      <text x="200" y="36" text-anchor="middle" font-size="11" fill="var(--vermilion)" font-weight="700">床の間 (Hốc tranh / hoa)</text>
+      <rect x="132" y="102" width="136" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+      <line x1="146" y1="216" x2="254" y2="216" stroke="var(--ocher)" stroke-width="4"/>
+      <text x="200" y="232" text-anchor="middle" font-size="10" fill="var(--ocher)" font-weight="700">Cửa trượt (襖 / 入口)</text>
+    `
+  }
+];
+
+// 4 Authentic Workplace Emails with planted real NG phrases from Book 02 & Book 07
+const EMAIL_REDPEN_CASES = [
+  {
+    id: 'email_1',
+    title: 'Gửi tài liệu báo giá cho đối tác',
+    to: '株式会社山田商事 営業部 佐藤様',
+    subject: 'お見積書送付のご案内',
+    segments: [
+      { type: 'text', text: '株式会社山田商事 営業部 佐藤様\n\n' },
+      {
+        type: 'bug', id: 'b1',
+        ng: 'いつもお世話様です。',
+        ok: 'いつも大変お世話になっております。',
+        choices: ['いつも大変お世話になっております。', 'いつもご苦労様です。', 'いつもお世話様です。'],
+        tipVi: '「お世話様です」 là cách nói của cấp trên nói với cấp dưới/nhân viên giao hàng — với đối tác bắt buộc dùng 「お世話になっております」.'
+      },
+      { type: 'text', text: '\nABC商事の田中です。先ほどお電話でお話ししたお見積書を添付いたします。\nご確認のほど、' },
+      {
+        type: 'bug', id: 'b2',
+        ng: '了解しましたらご返信ください。',
+        ok: 'ご査収のうえご返信いただけますと幸いです。',
+        choices: ['ご査収のうえご返信いただけますと幸いです。', '了解しましたらご返信ください。', '見たら返事してください。'],
+        tipVi: '「了解しました」 không dùng với cấp trên/khách hàng; khi gửi file đính kèm, từ chuẩn BJT là 「ご査収 (nhận và kiểm tra)」.'
+      },
+      { type: 'text', text: '\n\n引き続き、' },
+      {
+        type: 'bug', id: 'b3',
+        ng: 'よろしくお願いします！',
+        ok: '何卒よろしくお願い申し上げます。',
+        choices: ['何卒よろしくお願い申し上げます。', 'よろしくお願いします！', 'よろしくね。'],
+        tipVi: 'Email thương mại Nhật tuyệt đối KHÔNG dùng dấu chấm than 「！」; kết thư chuẩn dùng 「何卒よろしくお願い申し上げます。」.'
+      }
+    ]
+  },
+  {
+    id: 'email_2',
+    title: 'Xác nhận lịch họp với cấp trên nội bộ',
+    to: '鈴木部長',
+    subject: '明日の企画会議の件',
+    segments: [
+      { type: 'text', text: '鈴木部長\n\n' },
+      {
+        type: 'bug', id: 'b1',
+        ng: 'ご苦労様です。',
+        ok: 'お疲れ様です。',
+        choices: ['お疲れ様です。', 'ご苦労様です。', 'こんにちは。'],
+        tipVi: 'Bẫy kinh điển BJT: 「ご苦労様」 chỉ dùng từ cấp trên xuống cấp dưới. Nhân viên chào sếp bắt buộc dùng 「お疲れ様です」.'
+      },
+      { type: 'text', text: '営業部の田中です。\n明日の会議資料の準備につきまして、' },
+      {
+        type: 'bug', id: 'b2',
+        ng: '了解いたしました。',
+        ok: '承知いたしました。',
+        choices: ['承知いたしました。', '了解いたしました。', 'わかりました。'],
+        tipVi: 'Với sếp và khách hàng, luôn thay 「了解」 bằng 「承知いたしました」 hoặc 「かしこまりました」.'
+      },
+      { type: 'text', text: '\n資料が完成次第、部長のデスクに' },
+      {
+        type: 'bug', id: 'b3',
+        ng: '持っていかせていただきます。',
+        ok: 'お持ちいたします。',
+        choices: ['お持ちいたします。', '持っていかせていただきます。', '持っていきます。'],
+        tipVi: 'Tránh lạm dụng 「〜させていただく」 khi không cần xin phép — dùng khiêm nhường ngữ gọn chuẩn 「お持ちいたします」.'
+      }
+    ]
+  },
+  {
+    id: 'email_3',
+    title: 'Xin lỗi giao hàng chậm cho khách hàng',
+    to: '株式会社グローバル 購買部 高橋様',
+    subject: '【お詫び】ご注文商品の納期遅延について',
+    segments: [
+      { type: 'text', text: '株式会社グローバル 購買部 高橋様\n\n平素は格別のご高配を賜り、厚く御礼申し上げます。\nこのたびは商品の納品が遅れ、' },
+      {
+        type: 'bug', id: 'b1',
+        ng: '大変すみませんでした。',
+        ok: '大変申し訳ございません。',
+        choices: ['大変申し訳ございません。', '大変すみませんでした。', 'ごめんなさい。'],
+        tipVi: '「すみません」 quá nhẹ trong văn bản xin lỗi đối tác; chuẩn thương mại là 「大変申し訳ございません」 hoặc 「深くお詫び申し上げます」.'
+      },
+      { type: 'text', text: '\n配送状況を確認しましたところ、明日午前中には' },
+      {
+        type: 'bug', id: 'b2',
+        ng: 'お届けできますので安心してください。',
+        ok: 'お届けできる見込みでございます。',
+        choices: ['お届けできる見込みでございます。', 'お届けできますので安心してください。', '届くと思います。'],
+        tipVi: 'Tránh mệnh lệnh 「安心してください」 với khách đang bực; dùng 「〜見込みでございます」 lịch sự & khách quan.'
+      },
+      { type: 'text', text: '\n今後はこのようなことがないよう徹底いたしますので、' },
+      {
+        type: 'bug', id: 'b3',
+        ng: '許してください。',
+        ok: '何卒ご容赦くださいますようお願い申し上げます。',
+        choices: ['何卒ご容赦くださいますようお願い申し上げます。', '許してください。', '勘弁してください。'],
+        tipVi: 'Cụm từ vàng J1 khi xin khách bỏ qua lỗi: 「何卒ご容赦くださいますようお願い申し上げます」.'
+      }
+    ]
+  },
+  {
+    id: 'email_4',
+    title: 'Nhờ khách hàng xác nhận thông tin hợp đồng',
+    to: '株式会社ネクスト 企画部 渡辺様',
+    subject: 'ご契約内容ご確認のお願い',
+    segments: [
+      { type: 'text', text: '株式会社ネクスト 企画部 渡辺様\n\nいつも大変お世話になっております。ABC商事の田中です。\nお送りした契約書案は' },
+      {
+        type: 'bug', id: 'b1',
+        ng: '見ましたか。',
+        ok: 'ご覧いただけましたでしょうか。',
+        choices: ['ご覧いただけましたでしょうか。', '見ましたか。', '拝見しましたか。'],
+        tipVi: '「拝見する」 là khiêm nhường ngữ (mình xem); hỏi khách đã xem chưa phải dùng tôn kính ngữ 「ご覧いただけましたでしょうか」.'
+      },
+      { type: 'text', text: '\nもしご不明な点がございましたら、' },
+      {
+        type: 'bug', id: 'b2',
+        ng: 'いつでも言ってください。',
+        ok: '遠慮なくお申し付けくださいませ。',
+        choices: ['遠慮なくお申し付けくださいませ。', 'いつでも言ってください。', 'なんでも聞いてください。'],
+        tipVi: '「お申し付けください」 là tôn kính ngữ chuẩn mực khi nói với khách "xin cứ yêu cầu / cho biết".'
+      },
+      { type: 'text', text: '\nお忙しいところ' },
+      {
+        type: 'bug', id: 'b3',
+        ng: 'ごめいわくですが、',
+        ok: '恐縮ではございますが、',
+        choices: ['恐縮ではございますが、', 'ごめいわくですが、', '悪いですが、'],
+        tipVi: 'Cushion word cực kỳ hay gặp trong BJT Email: 「お忙しいところ恐縮ではございますが、」(Rất ngại khi làm phiền lúc anh/chị bận...).'
+      },
+      { type: 'text', text: '今週金曜日までにご返信いただけますと幸いです。' }
+    ]
+  }
+];
+
+export const MINIGAME_CATALOG = [
+  {
+    id: 'keigo_blitz',
+    title: 'Phản xạ 60s Kính ngữ Combo',
+    badge: '496 mẫu Sách 07',
+    desc: 'Phân biệt nhanh Chuẩn / Thất lễ với giọng Nhật tự phát & nhân điểm Combo x2–x5.',
+    icon: 'zap',
+    statKey: 'blitzBest',
+    unit: 'điểm'
+  },
+  {
+    id: 'phone_sim',
+    title: 'Giả lập Nhấc máy Điện thoại',
+    badge: '35 bài Sách 01',
+    desc: 'Điện thoại công ty đổ chuông — nghe khách nói bằng TTS bản xứ & chọn câu đáp trong 8 giây.',
+    icon: 'phone',
+    statKey: 'phoneBest',
+    unit: 'điểm'
+  },
+  {
+    id: 'manner_svg',
+    title: 'Bấm chọn Chỗ ngồi 上座・下座',
+    badge: '5 Sơ đồ SVG',
+    desc: 'Phòng họp, thang máy, taxi, sofa tiếp khách & phòng Nhật — bấm trực tiếp lên ghế chuẩn.',
+    icon: 'compass',
+    statKey: 'mannerBest',
+    unit: '/5'
+  },
+  {
+    id: 'email_redpen',
+    title: 'Bút đỏ Soi lỗi Email',
+    badge: '4 Thư thực chiến',
+    desc: 'Tìm & bấm sửa 3 lỗi kính ngữ cài sẵn trong khung Email công sở trước khi bấm Gửi.',
+    icon: 'mail',
+    statKey: 'emailBest',
+    unit: '/4 thư'
+  }
+];
+
+export function renderMinigames(container, data, navigate, opts = {}) {
+  let activeGame = opts.gameId || null; // 'keigo_blitz' | 'phone_sim' | 'manner_svg' | 'email_redpen' | null
+  let activeTimer = null;
+  let activeKeyHandler = null;
+
+  function clearRuntime() {
+    if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+    if (activeKeyHandler) { window.removeEventListener('keydown', activeKeyHandler); activeKeyHandler = null; }
+  }
+
+  function renderHub() {
+    clearRuntime();
+    const st = store.getState();
+    const stats = st.minigameStats || {};
+    container.innerHTML = `
+      <div class="card quest-hero-banner" style="margin-bottom:16px">
+        <div class="quest-hero-main">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="pill pill-indigo">4 Mini-game Phản xạ</span>
+            <span class="pill pill-ocher">${ICONS.zap} ${st.xp || 0} XP</span>
+            <span class="pill pill-matcha">Hôm nay: ${store.getTodayXp()} / 50 XP</span>
+          </div>
+          <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:22px">Phòng chơi Phản xạ Công sở Nhật</h2>
+          <p style="margin:0;color:var(--ink-2);font-size:13.5px">
+            Chơi 1–2 phút mỗi lượt để luyện phản xạ Kính ngữ, Điện thoại, Email và Chỗ ngồi <strong>上座・下座</strong> — 100% từ dữ liệu thật của 15 đầu sách.
+          </p>
+        </div>
+        <div class="quest-hero-actions">
+          <button class="btn btn-sm" id="mg-sound-toggle">
+            ${st.soundEnabled !== false ? ICONS.volume : ICONS.volumeOff}
+            Âm thanh: ${st.soundEnabled !== false ? 'Bật' : 'Tắt'}
+          </button>
+          <button class="btn btn-sm" id="mg-timer-toggle">
+            ${ICONS.clock}
+            Đồng hồ: ${st.gameTimerEnabled !== false ? 'Phản xạ nhanh' : 'Học chậm'}
+          </button>
+        </div>
+      </div>
+
+      <div class="mg-hub-grid">
+        ${MINIGAME_CATALOG.map(g => {
+          const best = stats[g.statKey] || 0;
+          return `
+            <button class="card mg-hub-card" data-launch-mg="${g.id}">
+              <div class="mg-hub-top">
+                <span class="mg-hub-icon">${ICONS[g.icon] || ICONS.zap}</span>
+                <span class="pill">${esc(g.badge)}</span>
+              </div>
+              <h3 class="mg-hub-title">${esc(g.title)}</h3>
+              <p class="mg-hub-desc">${esc(g.desc)}</p>
+              <div class="mg-hub-foot">
+                <span>${best > 0 ? `Kỷ lục: <strong>${best} ${g.unit}</strong>` : 'Chưa chơi'}</span>
+                <span class="quest-node-cta">Chơi ngay →</span>
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    container.querySelector('#mg-sound-toggle')?.addEventListener('click', () => {
+      const on = store.toggleSound();
+      showToast(on ? 'Đã bật âm thanh phản hồi' : 'Đã tắt âm thanh phản hồi');
+      renderHub();
+    });
+    container.querySelector('#mg-timer-toggle')?.addEventListener('click', () => {
+      const on = store.toggleGameTimer();
+      showToast(on ? 'Chế độ Phản xạ nhanh (có đồng hồ)' : 'Chế độ Học chậm (tắt đồng hồ)');
+      renderHub();
+    });
+    container.querySelectorAll('[data-launch-mg]').forEach(btn => {
+      btn.addEventListener('click', () => launchGame(btn.dataset.launchMg));
+    });
+  }
+
+  // =========================================================================
+  // GAME 1: 60s KEIGO BLITZ COMBO (496 authentic GOOD/BAD items from Book 07)
+  // =========================================================================
+  async function launchKeigoBlitz() {
+    clearRuntime();
+    container.innerHTML = `<div class="card" style="padding:28px;text-align:center">Đang nạp 496 mẫu câu Kính ngữ từ Sách 07...</div>`;
+    const allItems = await getBook07Pairs(data.manifest);
+    const deck = shuffle(allItems);
+    let idx = 0;
+    let score = 0;
+    let combo = 0;
+    let maxCombo = 0;
+    let correct = 0;
+    let total = 0;
+    let timeLeft = 60;
+    let locked = false;
+    let lastFeedback = null;
+    let finished = false;
+    const timed = store.getState().gameTimerEnabled !== false;
+
+    function finishBlitz() {
+      clearRuntime();
+      finished = true;
+      playLevelClearSfx();
+      const xpEarned = Math.max(10, Math.min(80, Math.round(score / 4)));
+      const res = store.recordMinigameScore('blitzBest', score, xpEarned);
+      container.innerHTML = `
+        <div class="card quest-clear-card">
+          <span class="pill pill-matcha">KẾT THÚC LƯỢT PHẢN XẠ</span>
+          <h2 style="margin:12px 0 4px;font-family:var(--font-serif);font-size:26px">${score} điểm ${res.isNewBest ? '• Kỷ lục mới!' : ''}</h2>
+          <p style="margin:0 0 16px;color:var(--ink-2)">
+            Đúng <strong>${correct}/${total}</strong> câu • Combo cao nhất <strong>x${Math.max(1, maxCombo)}</strong> • Nhận <strong style="color:var(--ocher)">+${xpEarned} XP</strong>
+          </p>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+            <button class="btn" id="mg-back">${ICONS.arrowLeft} Về 4 Mini-game</button>
+            <button class="btn btn-primary" id="mg-retry">${ICONS.refresh} Chơi lượt mới</button>
+          </div>
+        </div>
+      `;
+      container.querySelector('#mg-back')?.addEventListener('click', () => { activeGame = null; renderHub(); });
+      container.querySelector('#mg-retry')?.addEventListener('click', () => launchKeigoBlitz());
+    }
+
+    function drawCard(autoSpeak = true) {
+      if (finished) return;
+      const item = deck[idx % deck.length];
+      const mult = combo >= 8 ? 5 : combo >= 5 ? 3 : combo >= 3 ? 2 : 1;
+      const st = store.getState();
+
+      container.innerHTML = `
+        <div class="quest-player-shell">
+          <div class="quest-player-top">
+            <button class="btn btn-sm" id="mg-exit">${ICONS.arrowLeft} Thoát</button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="pill pill-indigo">${score} điểm</span>
+              <span class="pill ${mult > 1 ? 'pill-ocher' : ''}">Combo x${mult} (${combo})</span>
+              ${timed ? `<span class="pill ${timeLeft <= 10 ? 'pill-vermilion' : ''}" id="blitz-timer">${ICONS.clock} ${timeLeft}s</span>` : `<span class="pill">Học chậm</span>`}
+            </div>
+            <button class="btn btn-sm" id="mg-end-now">Kết thúc</button>
+          </div>
+
+          <div class="card quest-step-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+              <span class="pill pill-indigo">Phản xạ 496 mẫu Sách 07</span>
+              <span style="font-size:12.5px;color:var(--ink-2)">Tình huống: <strong>${esc(item.scene)}</strong></span>
+            </div>
+
+            <div class="quest-phrase-box">
+              <div class="jp-text" style="font-family:var(--font-serif);font-size:21px;line-height:1.65;flex:1">${esc(item.phrase)}</div>
+              <button class="btn btn-sm" id="blitz-tts" title="Nghe lại giọng Nhật">${ICONS.volume} Nghe</button>
+            </div>
+
+            <div class="quest-judge-grid">
+              <button class="btn quest-judge-btn ng" id="blitz-ng" ${locked ? 'disabled' : ''}>
+                ${ICONS.x} Thất lễ / Sai <kbd style="margin-left:6px;opacity:.6">←</kbd>
+              </button>
+              <button class="btn quest-judge-btn ok" id="blitz-ok" ${locked ? 'disabled' : ''}>
+                ${ICONS.check} Chuẩn công sở <kbd style="margin-left:6px;opacity:.6">→</kbd>
+              </button>
+            </div>
+
+            ${lastFeedback ? `
+              <div class="quest-feedback-bar ${lastFeedback.ok ? 'is-ok' : 'is-ng'}" style="margin-top:16px">
+                <div style="flex:1">
+                  <strong>${lastFeedback.ok ? `Chính xác! +${lastFeedback.pts} điểm` : `Chưa đúng — Câu này là ${item.isOk ? 'CHUẨN CÔNG SỞ' : 'THẤT LỄ (NG)'}`}</strong>
+                  ${item.note ? `<div class="jp-text" style="font-size:13px;margin-top:4px;color:var(--ink-2)">${esc(item.note)}</div>` : ''}
+                </div>
+                ${!timed ? `<button class="btn btn-primary btn-sm" id="blitz-next">Câu tiếp →</button>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      if (autoSpeak && !locked && st.soundEnabled !== false) {
+        speakJapanese(item.phrase);
+      }
+
+      container.querySelector('#mg-exit')?.addEventListener('click', () => { clearRuntime(); activeGame = null; renderHub(); });
+      container.querySelector('#mg-end-now')?.addEventListener('click', () => finishBlitz());
+      container.querySelector('#blitz-tts')?.addEventListener('click', () => speakJapanese(item.phrase));
+      container.querySelector('#blitz-ng')?.addEventListener('click', () => submit(false));
+      container.querySelector('#blitz-ok')?.addEventListener('click', () => submit(true));
+      container.querySelector('#blitz-next')?.addEventListener('click', () => {
+        idx += 1; locked = false; lastFeedback = null; drawCard(true);
+      });
+    }
+
+    function submit(guessOk) {
+      if (locked || finished) return;
+      const item = deck[idx % deck.length];
+      locked = true;
+      total += 1;
+      const isRight = guessOk === item.isOk;
+      if (isRight) {
+        combo += 1;
+        maxCombo = Math.max(maxCombo, combo);
+        const mult = combo >= 8 ? 5 : combo >= 5 ? 3 : combo >= 3 ? 2 : 1;
+        const pts = 10 * mult;
+        score += pts;
+        correct += 1;
+        lastFeedback = { ok: true, pts };
+        playCorrectSfx();
+      } else {
+        combo = 0;
+        lastFeedback = { ok: false, pts: 0 };
+        playWrongSfx();
+        store.toggleBookmark({
+          id: `blitz_${item.id}`,
+          type: 'Kính ngữ Sách 07',
+          front: `[${item.scene}] ${item.phrase}`,
+          back: `${item.isOk ? 'CHUẨN CÔNG SỞ' : 'THẤT LỄ (NG)'} — ${item.note || ''}`
+        });
+      }
+      drawCard(false);
+      if (timed) {
+        setTimeout(() => {
+          if (finished) return;
+          idx += 1;
+          locked = false;
+          lastFeedback = null;
+          drawCard(true);
+        }, isRight ? 650 : 1400);
+      }
+    }
+
+    activeKeyHandler = (e) => {
+      if (finished) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); submit(false); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); submit(true); }
+      else if (!timed && locked && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        idx += 1; locked = false; lastFeedback = null; drawCard(true);
+      }
+    };
+    window.addEventListener('keydown', activeKeyHandler);
+
+    if (timed) {
+      activeTimer = setInterval(() => {
+        timeLeft -= 1;
+        const el = container.querySelector('#blitz-timer');
+        if (el) el.innerHTML = `${ICONS.clock} ${timeLeft}s`;
+        if (timeLeft <= 0) finishBlitz();
+      }, 1000);
+    }
+
+    drawCard(true);
+  }
+
+  // =========================================================================
+  // GAME 2: PHONE CALL SIMULATOR (Book 01 — Ringing -> Pick Up -> 3 Turns TTS)
+  // =========================================================================
+  async function launchPhoneSim() {
+    clearRuntime();
+    container.innerHTML = `<div class="card" style="padding:28px;text-align:center">Đang kết nối đường dây giả lập từ Sách 01...</div>`;
+    const quiz = await loadQuizById(data.manifest, '01_phone_quiz');
+    const validQs = (quiz?.questions || []).filter(q => (q.options || []).length >= 3 && q.question && q.question.length >= 10);
+    const callTurns = shuffle(validQs).slice(0, 3);
+    const callers = [
+      { company: '株式会社山田商事', name: '佐藤 様', dept: '営業部' },
+      { company: 'ABC証券株式会社', name: '河上 様', dept: '企画課' },
+      { company: '株式会社グローバル', name: '高橋 様', dept: '総務部' }
+    ];
+    const caller = callers[Math.floor(Math.random() * callers.length)];
+    const timed = store.getState().gameTimerEnabled !== false;
+
+    let phase = 'ringing'; // 'ringing' | 'call' | 'done'
+    let turnIdx = 0;
+    let turnTime = 12;
+    let answered = false;
+    let selectedOpt = null;
+    let correctCount = 0;
+
+    function startTurnTimer() {
+      if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+      if (!timed || phase !== 'call') return;
+      turnTime = 12;
+      activeTimer = setInterval(() => {
+        turnTime -= 1;
+        const el = container.querySelector('#phone-turn-timer');
+        if (el) el.innerHTML = `${ICONS.clock} ${turnTime}s`;
+        if (turnTime <= 0) {
+          clearInterval(activeTimer); activeTimer = null;
+          if (!answered) pickOption(-1);
+        }
+      }, 1000);
+    }
+
+    function pickOption(optNum) {
+      if (answered) return;
+      if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+      answered = true;
+      selectedOpt = optNum;
+      const q = callTurns[turnIdx];
+      const ok = optNum === Number(q.answer);
+      if (ok) {
+        correctCount += 1;
+        playCorrectSfx();
+      } else {
+        playWrongSfx();
+        store.recordDokkaiAnswer(`phone_sim_${q.id}`, optNum > 0 ? optNum : 0, q);
+      }
+      draw();
+    }
+
+    function draw() {
+      if (phase === 'ringing') {
+        container.innerHTML = `
+          <div class="card phone-sim-ring-card">
+            <div class="phone-ring-pulse">${ICONS.phone}</div>
+            <span class="pill pill-ocher" style="margin-bottom:8px">CUỘC GỌI ĐẾN • ĐƯỜNG DÂY NGOÀI</span>
+            <h2 class="jp-text" style="margin:4px 0;font-family:var(--font-serif);font-size:24px">${esc(caller.company)}</h2>
+            <p class="jp-text" style="margin:0 0 20px;color:var(--ink-2);font-size:15px">${esc(caller.dept)} • ${esc(caller.name)}</p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+              <button class="btn" id="mg-exit">${ICONS.arrowLeft} Quay lại</button>
+              <button class="btn btn-primary" id="phone-pickup">${ICONS.phone} Nhấc máy (応答する)</button>
+            </div>
+          </div>
+        `;
+        container.querySelector('#mg-exit')?.addEventListener('click', () => { clearRuntime(); activeGame = null; renderHub(); });
+        container.querySelector('#phone-pickup')?.addEventListener('click', () => {
+          phase = 'call';
+          turnIdx = 0;
+          answered = false;
+          selectedOpt = null;
+          draw();
+          startTurnTimer();
+        });
+        return;
+      }
+
+      if (phase === 'done') {
+        clearRuntime();
+        const score = correctCount * 35;
+        const xpEarned = Math.max(15, correctCount * 20);
+        const res = store.recordMinigameScore('phoneBest', score, xpEarned);
+        playLevelClearSfx();
+        container.innerHTML = `
+          <div class="card quest-clear-card">
+            <span class="pill pill-matcha">KẾT THÚC CUỘC GỌI</span>
+            <h2 style="margin:10px 0 4px;font-family:var(--font-serif);font-size:24px">Xử lý đúng ${correctCount} / ${callTurns.length} lượt thoại</h2>
+            <p style="margin:0 0 18px;color:var(--ink-2)">
+              Điểm đối ứng: <strong>${score}</strong> ${res.isNewBest ? '• Kỷ lục mới!' : ''} • Nhận <strong style="color:var(--ocher)">+${xpEarned} XP</strong>
+            </p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+              <button class="btn" id="mg-back">${ICONS.arrowLeft} Về 4 Mini-game</button>
+              <button class="btn btn-primary" id="mg-retry">${ICONS.phone} Nhận cuộc gọi tiếp theo</button>
+            </div>
+          </div>
+        `;
+        container.querySelector('#mg-back')?.addEventListener('click', () => { activeGame = null; renderHub(); });
+        container.querySelector('#mg-retry')?.addEventListener('click', () => launchPhoneSim());
+        return;
+      }
+
+      const q = callTurns[turnIdx];
+      const callerLine = String(q.question || '').replace(/^\[[^\]]+\]\s*/, '').trim();
+      const st = store.getState();
+
+      container.innerHTML = `
+        <div class="quest-player-shell">
+          <div class="quest-player-top">
+            <button class="btn btn-sm" id="mg-exit">${ICONS.arrowLeft} Cúp máy</button>
+            <span class="pill pill-indigo">Lượt ${turnIdx + 1} / ${callTurns.length} • ${esc(caller.company)}</span>
+            ${timed ? `<span class="pill ${turnTime <= 4 ? 'pill-vermilion' : ''}" id="phone-turn-timer">${ICONS.clock} ${turnTime}s</span>` : `<span class="pill">Học chậm</span>`}
+          </div>
+
+          <div class="card quest-step-card">
+            <div class="phone-caller-bubble">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                <strong style="font-size:12px;color:var(--indigo);text-transform:uppercase">Khách hàng (${esc(caller.name)}) nói:</strong>
+                <button class="btn btn-sm" id="phone-tts">${ICONS.volume} Nghe lại</button>
+              </div>
+              <div class="jp-text" style="font-family:var(--font-serif);font-size:18px;line-height:1.7">${esc(callerLine)}</div>
+            </div>
+
+            <div style="font-size:12.5px;color:var(--ink-2);margin:14px 0 8px;font-weight:600">Chọn câu đáp lại lịch sự nhất:</div>
+            <div class="quest-mcq-list">
+              ${(q.options || []).map((opt, i) => {
+                const n = i + 1;
+                let cls = 'quest-mcq-opt';
+                if (answered) {
+                  if (n === Number(q.answer)) cls += ' is-correct';
+                  else if (n === selectedOpt) cls += ' is-wrong';
+                }
+                return `
+                  <button class="${cls}" data-p-opt="${n}" ${answered ? 'disabled' : ''}>
+                    <span class="opt-idx">${n}</span>
+                    <span class="jp-text">${esc(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${answered ? `
+              <div class="quest-feedback-bar ${selectedOpt === Number(q.answer) ? 'is-ok' : 'is-ng'}" style="margin-top:16px">
+                <div style="flex:1">
+                  <strong>${selectedOpt === Number(q.answer) ? 'Đối ứng chuẩn xác!' : (selectedOpt === -1 ? 'Hết giờ phản xạ!' : 'Chưa tự nhiên — Đáp án chuẩn:')}</strong>
+                  <div class="jp-text" style="font-size:13.5px;margin-top:4px">${esc(q.answer_text || (q.options || [])[q.answer - 1] || '')}</div>
+                  ${q.explanation ? `<div class="jp-text" style="font-size:12.5px;color:var(--ink-2);margin-top:4px">${esc(q.explanation)}</div>` : ''}
+                </div>
+                <button class="btn btn-primary" id="phone-next">${turnIdx + 1 >= callTurns.length ? 'Hoàn thành →' : 'Lượt tiếp →'}</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      if (!answered && st.soundEnabled !== false) {
+        speakJapanese(callerLine);
+      }
+
+      container.querySelector('#mg-exit')?.addEventListener('click', () => { clearRuntime(); activeGame = null; renderHub(); });
+      container.querySelector('#phone-tts')?.addEventListener('click', () => speakJapanese(callerLine));
+      container.querySelectorAll('[data-p-opt]').forEach(b => {
+        b.addEventListener('click', () => pickOption(Number(b.dataset.pOpt)));
+      });
+      container.querySelector('#phone-next')?.addEventListener('click', () => {
+        if (turnIdx + 1 >= callTurns.length) {
+          phase = 'done';
+          draw();
+        } else {
+          turnIdx += 1;
+          answered = false;
+          selectedOpt = null;
+          draw();
+          startTurnTimer();
+        }
+      });
+    }
+
+    draw();
+  }
+
+  // =========================================================================
+  // GAME 3: VISUAL MANNER SVG PUZZLE (上座・下座 5 Interactive Clickable Scenes)
+  // =========================================================================
+  function launchMannerSvg() {
+    clearRuntime();
+    let idx = 0;
+    let picked = null;
+    let correctCount = 0;
+
+    function draw() {
+      if (idx >= MANNER_PUZZLES.length) {
+        playLevelClearSfx();
+        const xpEarned = Math.max(15, correctCount * 15);
+        const res = store.recordMinigameScore('mannerBest', correctCount, xpEarned);
+        container.innerHTML = `
+          <div class="card quest-clear-card">
+            <span class="pill pill-matcha">HOÀN THÀNH 5 SƠ ĐỒ TÁC PHONG</span>
+            <h2 style="margin:10px 0 4px;font-family:var(--font-serif);font-size:24px">Đúng ${correctCount} / ${MANNER_PUZZLES.length} sơ đồ 上座・下座</h2>
+            <p style="margin:0 0 18px;color:var(--ink-2)">
+              ${res.isNewBest ? 'Kỷ lục mới! • ' : ''}Nhận <strong style="color:var(--ocher)">+${xpEarned} XP</strong>
+            </p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+              <button class="btn" id="mg-back">${ICONS.arrowLeft} Về 4 Mini-game</button>
+              <button class="btn btn-primary" id="mg-retry">${ICONS.refresh} Chơi lại 5 sơ đồ</button>
+            </div>
+          </div>
+        `;
+        container.querySelector('#mg-back')?.addEventListener('click', () => { activeGame = null; renderHub(); });
+        container.querySelector('#mg-retry')?.addEventListener('click', () => launchMannerSvg());
+        return;
+      }
+
+      const pz = MANNER_PUZZLES[idx];
+      const isCorrect = picked === pz.correctSpot;
+
+      container.innerHTML = `
+        <div class="quest-player-shell">
+          <div class="quest-player-top">
+            <button class="btn btn-sm" id="mg-exit">${ICONS.arrowLeft} Thoát</button>
+            <span class="pill pill-indigo">Sơ đồ ${idx + 1} / ${MANNER_PUZZLES.length} • ${esc(pz.title)}</span>
+            <span class="pill pill-matcha">Đúng: ${correctCount}</span>
+          </div>
+
+          <div class="card quest-step-card">
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:19px">${esc(pz.prompt)}</h3>
+            <p style="margin:0 0 14px;font-size:12.5px;color:var(--ink-2)">Bấm trực tiếp vào một vị trí trên sơ đồ bên dưới:</p>
+
+            <div class="manner-svg-stage">
+              <svg viewBox="0 0 400 242" class="manner-svg-canvas" role="img" aria-label="${esc(pz.title)}">
+                ${pz.renderBg()}
+                ${pz.spots.map(sp => {
+                  let fill = 'var(--surface)';
+                  let stroke = 'var(--indigo)';
+                  let textColor = 'var(--ink)';
+                  if (picked) {
+                    if (sp.id === pz.correctSpot) {
+                      fill = 'var(--matcha)'; stroke = 'var(--matcha)'; textColor = '#fff';
+                    } else if (sp.id === picked) {
+                      fill = 'var(--vermilion)'; stroke = 'var(--vermilion)'; textColor = '#fff';
+                    }
+                  }
+                  return `
+                    <g class="manner-spot ${picked ? 'is-locked' : ''}" data-spot="${sp.id}" style="cursor:${picked ? 'default' : 'pointer'}">
+                      <circle cx="${sp.x}" cy="${sp.y}" r="22" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+                      <text x="${sp.x}" y="${sp.y + 4}" text-anchor="middle" font-size="13" font-weight="700" fill="${textColor}">${esc(sp.id)}</text>
+                      <text x="${sp.x}" y="${sp.y + 34}" text-anchor="middle" font-size="10" fill="var(--ink-2)">${esc(picked ? sp.rank : sp.label)}</text>
+                    </g>
+                  `;
+                }).join('')}
+              </svg>
+            </div>
+
+            ${picked ? `
+              <div class="quest-feedback-bar ${isCorrect ? 'is-ok' : 'is-ng'}" style="margin-top:16px">
+                <div style="flex:1">
+                  <strong>${isCorrect ? 'Chính xác! Bạn nắm vững phép lịch sự Nhật.' : `Chưa đúng — Vị trí chuẩn là ${pz.correctSpot}!`}</strong>
+                  <div style="font-size:13px;margin-top:4px">${esc(pz.ruleVi)}</div>
+                </div>
+                <button class="btn btn-primary" id="manner-next">${idx + 1 >= MANNER_PUZZLES.length ? 'Xem kết quả →' : 'Sơ đồ tiếp →'}</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      container.querySelector('#mg-exit')?.addEventListener('click', () => { activeGame = null; renderHub(); });
+      if (!picked) {
+        container.querySelectorAll('[data-spot]').forEach(g => {
+          g.addEventListener('click', () => {
+            picked = g.dataset.spot;
+            if (picked === pz.correctSpot) {
+              correctCount += 1;
+              playCorrectSfx();
+            } else {
+              playWrongSfx();
+            }
+            draw();
+          });
+        });
+      }
+      container.querySelector('#manner-next')?.addEventListener('click', () => {
+        idx += 1;
+        picked = null;
+        draw();
+      });
+    }
+
+    draw();
+  }
+
+  // =========================================================================
+  // GAME 4: EMAIL RED-PEN PROOFREADER (Click & Fix 3 NG phrases before Send)
+  // =========================================================================
+  function launchEmailRedpen() {
+    clearRuntime();
+    let caseIdx = 0;
+    let fixedMap = {}; // { [bugId]: true }
+    let activeBugId = null;
+    let completedEmails = 0;
+
+    function draw() {
+      if (caseIdx >= EMAIL_REDPEN_CASES.length) {
+        playLevelClearSfx();
+        const xpEarned = Math.max(20, completedEmails * 20);
+        const res = store.recordMinigameScore('emailBest', completedEmails, xpEarned);
+        container.innerHTML = `
+          <div class="card quest-clear-card">
+            <span class="pill pill-matcha">HOÀN THÀNH SOI LỖI EMAIL</span>
+            <h2 style="margin:10px 0 4px;font-family:var(--font-serif);font-size:24px">Đã sửa chuẩn ${completedEmails} / ${EMAIL_REDPEN_CASES.length} bức thư công sở</h2>
+            <p style="margin:0 0 18px;color:var(--ink-2)">
+              ${res.isNewBest ? 'Kỷ lục mới! • ' : ''}Nhận <strong style="color:var(--ocher)">+${xpEarned} XP</strong>
+            </p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+              <button class="btn" id="mg-back">${ICONS.arrowLeft} Về 4 Mini-game</button>
+              <button class="btn btn-primary" id="mg-retry">${ICONS.refresh} Chơi lại 4 Email</button>
+            </div>
+          </div>
+        `;
+        container.querySelector('#mg-back')?.addEventListener('click', () => { activeGame = null; renderHub(); });
+        container.querySelector('#mg-retry')?.addEventListener('click', () => launchEmailRedpen());
+        return;
+      }
+
+      const item = EMAIL_REDPEN_CASES[caseIdx];
+      const bugs = item.segments.filter(s => s.type === 'bug');
+      const fixedCount = bugs.filter(b => fixedMap[b.id]).length;
+      const allFixed = fixedCount === bugs.length;
+      const activeBug = bugs.find(b => b.id === activeBugId) || null;
+
+      container.innerHTML = `
+        <div class="quest-player-shell">
+          <div class="quest-player-top">
+            <button class="btn btn-sm" id="mg-exit">${ICONS.arrowLeft} Thoát</button>
+            <span class="pill pill-indigo">Email ${caseIdx + 1} / ${EMAIL_REDPEN_CASES.length} • ${esc(item.title)}</span>
+            <span class="pill ${allFixed ? 'pill-matcha' : 'pill-ocher'}">Đã sửa: ${fixedCount} / ${bugs.length} lỗi</span>
+          </div>
+
+          <div class="card email-redpen-card">
+            <div class="email-redpen-header">
+              <div><span class="email-field-lbl">宛先:</span> <span class="jp-text">${esc(item.to)}</span></div>
+              <div><span class="email-field-lbl">件名:</span> <strong class="jp-text">${esc(item.subject)}</strong></div>
+            </div>
+
+            <div class="email-redpen-body jp-text">
+              ${item.segments.map(seg => {
+                if (seg.type === 'text') return esc(seg.text).replace(/\n/g, '<br>');
+                if (fixedMap[seg.id]) {
+                  return `<span class="redpen-fixed"><del>${esc(seg.ng)}</del> <strong>${esc(seg.ok)}</strong></span>`;
+                }
+                return `<button class="redpen-bug ${activeBugId === seg.id ? 'is-selected' : ''}" data-bug="${seg.id}">${esc(seg.ng)}</button>`;
+              }).join('')}
+            </div>
+
+            ${activeBug && !fixedMap[activeBug.id] ? `
+              <div class="redpen-picker">
+                <div style="font-size:12.5px;font-weight:700;color:var(--vermilion);margin-bottom:8px">
+                  Chọn cụm chuẩn thay cho 「${esc(activeBug.ng)}」:
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  ${shuffle(activeBug.choices).map(ch => `
+                    <button class="btn redpen-choice-btn jp-text" data-fix-choice="${esc(ch)}">${esc(ch)}</button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <div style="margin-top:14px;font-size:13px;color:var(--ink-2)">
+                ${allFixed
+                  ? '<strong style="color:var(--matcha)">Tuyệt vời! Bức thư đã chuẩn 100% kính ngữ BJT — bạn có thể bấm Gửi thư.</strong>'
+                  : 'Bấm vào các cụm được gạch đỏ trong nội dung Email ở trên để sửa cho đúng chuẩn BJT.'}
+              </div>
+            `}
+
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+              <button class="btn btn-primary" id="redpen-send" ${allFixed ? '' : 'disabled'}>
+                ${ICONS.mail} 送信 (Gửi thư chuẩn) →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelector('#mg-exit')?.addEventListener('click', () => { activeGame = null; renderHub(); });
+      container.querySelectorAll('[data-bug]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBugId = btn.dataset.bug;
+          draw();
+        });
+      });
+      container.querySelectorAll('[data-fix-choice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!activeBug) return;
+          if (btn.dataset.fixChoice === activeBug.ok) {
+            fixedMap[activeBug.id] = true;
+            activeBugId = null;
+            playCorrectSfx();
+            showToast(`Chuẩn! ${activeBug.tipVi}`);
+            draw();
+          } else {
+            playWrongSfx();
+            showToast('Cụm này vẫn chưa đủ trang trọng cho Email công sở — thử chọn lại nhé!');
+          }
+        });
+      });
+      container.querySelector('#redpen-send')?.addEventListener('click', () => {
+        completedEmails += 1;
+        caseIdx += 1;
+        fixedMap = {};
+        activeBugId = null;
+        playCorrectSfx();
+        draw();
+      });
+    }
+
+    draw();
+  }
+
+  function launchGame(id) {
+    activeGame = id;
+    if (id === 'keigo_blitz') launchKeigoBlitz();
+    else if (id === 'phone_sim') launchPhoneSim();
+    else if (id === 'manner_svg') launchMannerSvg();
+    else if (id === 'email_redpen') launchEmailRedpen();
+    else renderHub();
+  }
+
+  if (activeGame) launchGame(activeGame);
+  else renderHub();
+
+  return () => clearRuntime();
+}

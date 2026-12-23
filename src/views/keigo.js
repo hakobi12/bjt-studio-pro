@@ -425,6 +425,7 @@ export function renderKeigo(container, data, navigate, opts = {}) {
   let mode = opts.initialSubTab || 'cards'; // cards | game | cheat
   let diagramTab = 'uchi_soto'; // uchi_soto | five_types | double_keigo | kamiza
   let diagramCollapsed = localStorage.getItem('bjt_keigo_diag_collapsed') === '1';
+  let activeVerbIdx = 0; // Cỗ máy Đổi vai Kính ngữ 1 chạm
   let scenarioIdx = 0;
   let fiveTypeId = 'sonkei';
   let doubleCaseIdx = 0;
@@ -692,8 +693,12 @@ export function renderKeigo(container, data, navigate, opts = {}) {
       <div class="compact-control-bar">
         <div class="submode-group">
           <button class="submode-btn ${mode === 'cards' ? 'active' : ''}" data-mode="cards">${ICONS.layers} Thẻ ×/◎ (${cards.length})</button>
-          <button class="submode-btn ${mode === 'game' ? 'active' : ''}" data-mode="game">${ICONS.zap} Mini-Game</button>
-          <button class="submode-btn ${mode === 'cheat' ? 'active' : ''}" data-mode="cheat">${ICONS.book} Bảng động từ</button>
+          <button class="submode-btn ${mode === 'game' ? 'active' : ''}" data-mode="game">${ICONS.zap} Bắt lỗi nhanh</button>
+          <button class="submode-btn ${mode === 'cheat' ? 'active' : ''}" data-mode="cheat">${ICONS.book} Đổi vai & Bảng từ</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-sm" id="keigo-launch-blitz">${ICONS.zap} 60s Blitz (496 mẫu)</button>
+          <button class="btn btn-sm" id="keigo-launch-manner">${ICONS.compass} Sơ đồ 上座・下座</button>
         </div>
         ${mode === 'cards' ? `
           <select class="search-input compact-select" id="keigo-chap-select" aria-label="Chọn chủ đề Kính ngữ">
@@ -869,9 +874,52 @@ export function renderKeigo(container, data, navigate, opts = {}) {
 
   function renderCheatSection() {
     const qas = data.keigo?.chapter3_qas || [];
+    const VERB_TRANSFORMER = [
+      { base: '行く・来る', meaning: 'Đi / Đến', sonkei: 'いらっしゃる・お越しになる', sonkeiEx: '社長は明日、東京へいらっしゃいます。', kenjo: '伺う（うかがう）', kenjoEx: '明日、御社へ伺います。', teicho: '参る（まいる）', teichoEx: 'ただいま参ります。' },
+      { base: 'いる', meaning: 'Ở / Có mặt', sonkei: 'いらっしゃる', sonkeiEx: '部長はただいま会議室にいらっしゃいます。', kenjo: '（Không dùng trực tiếp）', kenjoEx: '— Dùng 丁重語 おります bên cạnh.', teicho: 'おる（おります）', teichoEx: '田中は席におります。' },
+      { base: '見る', meaning: 'Xem / Đọc', sonkei: 'ご覧になる', sonkeiEx: 'こちらの資料をご覧になりましたか。', kenjo: '拝見する', kenjoEx: 'メールを拝見いたしました。', teicho: '見る（見ます）', teichoEx: '後ほど確認いたします。' },
+      { base: '言う', meaning: 'Nói', sonkei: 'おっしゃる', sonkeiEx: '課長がおっしゃった通りです。', kenjo: '申し上げる', kenjoEx: '改めてお礼申し上げます。', teicho: '申す（申します）', teichoEx: 'ABC商事の田中と申します。' },
+      { base: '食べる・飲む', meaning: 'Ăn / Uống', sonkei: '召し上がる', sonkeiEx: 'どうぞお召し上がりください。', kenjo: 'いただく', kenjoEx: 'コーヒーをいただきます。', teicho: 'いただく', teichoEx: 'おいしくいただきました。' },
+      { base: '知る', meaning: 'Biết', sonkei: 'ご存じだ', sonkeiEx: '佐藤様をご存じでしょうか。', kenjo: '存じ上げる', kenjoEx: 'お名前は以前より存じ上げております。', teicho: '存じる（存じます）', teichoEx: '私もその件は存じております。' },
+      { base: 'する', meaning: 'Làm', sonkei: 'なさる', sonkeiEx: 'ご出張はいつなさいますか。', kenjo: 'いたす', kenjoEx: '私がご案内いたします。', teicho: 'いたす（いたします）', teichoEx: 'すぐに対応いたします。' },
+      { base: '会う', meaning: 'Gặp gỡ', sonkei: 'お会いになる', sonkeiEx: '社長は来客とお会いになっています。', kenjo: 'お目にかかる', kenjoEx: '初めてお目にかかります。', teicho: '会う（お会いします）', teichoEx: '来週またお会いいたします。' }
+    ];
+    const v = VERB_TRANSFORMER[activeVerbIdx] || VERB_TRANSFORMER[0];
     return `
       <div class="card" style="margin-bottom:16px">
-        <h3 style="font-size:1.05rem;margin-bottom:4px">Bảng quy đổi 8 động từ Kính ngữ hay ra thi nhất</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h3 style="font-size:1.05rem;margin:0 0 2px">Cỗ máy "Đổi vai Kính ngữ" 1 chạm</h3>
+            <p style="font-size:0.83rem;color:var(--text-secondary);margin:0">Chọn 1 trong 8 động từ hay thi BJT nhất để xem ngay 3 sắc thái kèm câu mẫu có giọng đọc Nhật.</p>
+          </div>
+          <span class="pill pill-indigo">${esc(v.base)} • ${esc(v.meaning)}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+          ${VERB_TRANSFORMER.map((item, idx) => `
+            <button class="btn btn-sm ${idx === activeVerbIdx ? 'btn-primary' : ''}" data-verb-idx="${idx}">${esc(item.base)}</button>
+          `).join('')}
+        </div>
+        <div class="keigo-transformer-grid">
+          <div class="kt-box kt-sonkei">
+            <div class="kt-head"><span>尊敬語 (Nâng Khách ↑)</span><button class="btn-tts-inline" data-tts="${esc(v.sonkeiEx)}" title="Nghe câu mẫu">${ICONS.audio}</button></div>
+            <div class="kt-form jp-text">${esc(v.sonkei)}</div>
+            <div class="kt-ex jp-text">${esc(v.sonkeiEx)}</div>
+          </div>
+          <div class="kt-box kt-kenjo">
+            <div class="kt-head"><span>謙譲語Ⅰ (Hạ mình trước Khách ↓)</span><button class="btn-tts-inline" data-tts="${esc(v.kenjoEx)}" title="Nghe câu mẫu">${ICONS.audio}</button></div>
+            <div class="kt-form jp-text">${esc(v.kenjo)}</div>
+            <div class="kt-ex jp-text">${esc(v.kenjoEx)}</div>
+          </div>
+          <div class="kt-box kt-teicho">
+            <div class="kt-head"><span>丁重語 (Lịch sự về mình)</span><button class="btn-tts-inline" data-tts="${esc(v.teichoEx)}" title="Nghe câu mẫu">${ICONS.audio}</button></div>
+            <div class="kt-form jp-text">${esc(v.teicho)}</div>
+            <div class="kt-ex jp-text">${esc(v.teichoEx)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="font-size:1.05rem;margin-bottom:4px">Bảng tổng hợp nhanh 8 động từ Kính ngữ</h3>
         <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:12px">Nắm chắc 8 cặp biến đổi đặc biệt này sẽ giải quyết được hơn 70% câu ngữ pháp kính ngữ trong BJT.</p>
         <div class="clean-table-wrap">
           <table class="clean-table">
@@ -935,6 +983,15 @@ export function renderKeigo(container, data, navigate, opts = {}) {
       });
     });
 
+    container.querySelector('#keigo-launch-blitz')?.addEventListener('click', () => {
+      navigate?.('knowledge', { tab: 'quest', subMode: 'minigames', gameId: 'keigo_blitz' });
+    });
+    container.querySelector('#keigo-launch-manner')?.addEventListener('click', () => {
+      navigate?.('knowledge', { tab: 'quest', subMode: 'minigames', gameId: 'manner_svg' });
+    });
+    container.querySelectorAll('[data-verb-idx]').forEach(btn => {
+      btn.addEventListener('click', () => { activeVerbIdx = Number(btn.dataset.verbIdx); draw(); });
+    });
     container.querySelector('#keigo-toggle-diag')?.addEventListener('click', () => {
       diagramCollapsed = !diagramCollapsed;
       try { localStorage.setItem('bjt_keigo_diag_collapsed', diagramCollapsed ? '1' : '0'); } catch {}

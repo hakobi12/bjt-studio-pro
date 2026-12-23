@@ -2779,3 +2779,279 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
   .dash-quest-dots { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .quest-nodes-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ==========================================================================
+   PACKAGE 3 (v32): 4 Mini-Games, Keigo Transformer, Reading Connectors,
+   3D Flashcard Flip & Minimalist +50 XP Daily Ring
+   ========================================================================== */
+.daily-xp-ring {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.daily-xp-ring-val {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.mg-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.mg-hub-card {
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.mg-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo);
+}
+.mg-hub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.mg-hub-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mg-hub-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink);
+}
+.mg-hub-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  flex: 1;
+}
+.mg-hub-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Phone Simulator */
+.phone-sim-ring-card {
+  max-width: 520px;
+  margin: 24px auto;
+  text-align: center;
+  padding: 32px 24px;
+}
+.phone-ring-pulse {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: phonePulse 1.4s ease-in-out infinite;
+}
+@keyframes phonePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30, 58, 95, 0.35); }
+  50% { box-shadow: 0 0 0 14px rgba(30, 58, 95, 0); }
+}
+.phone-caller-bubble {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--indigo);
+}
+
+/* Visual Manner SVG Puzzle */
+.manner-svg-stage {
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.manner-svg-canvas {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+}
+.manner-spot:not(.is-locked):hover circle {
+  fill: var(--indigo-soft);
+  stroke-width: 2.8;
+}
+
+/* Email Red-Pen Proofreader */
+.email-redpen-card {
+  padding: 20px;
+}
+.email-redpen-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.email-field-lbl {
+  display: inline-block;
+  min-width: 46px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.email-redpen-body {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 2;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.redpen-bug {
+  display: inline;
+  font: inherit;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1.5px dashed var(--vermilion);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  cursor: pointer;
+  transition: background .12s;
+}
+.redpen-bug.is-selected,
+.redpen-bug:hover {
+  background: var(--vermilion);
+  color: #fff;
+}
+.redpen-fixed {
+  display: inline;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--matcha-soft);
+  color: var(--matcha);
+}
+.redpen-fixed del {
+  color: var(--muted);
+  opacity: 0.7;
+  margin-right: 4px;
+}
+.redpen-picker {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--vermilion-border);
+  background: var(--surface);
+}
+.redpen-choice-btn {
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 14.5px;
+}
+
+/* Keigo 1-Tap Verb Transformer */
+.keigo-transformer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.kt-box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.kt-sonkei { border-top: 3px solid var(--indigo); }
+.kt-kenjo { border-top: 3px solid var(--matcha); }
+.kt-teicho { border-top: 3px solid var(--ocher); }
+.kt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.kt-form {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.kt-ex {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+/* Reading Discourse Connector Spotlight */
+.rd-conn {
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.rd-conn-twist { background: var(--vermilion-soft); color: var(--vermilion); }
+.rd-conn-result { background: var(--matcha-soft); color: var(--matcha); }
+.rd-conn-add { background: var(--indigo-soft); color: var(--indigo); }
+
+/* 3D Flashcard Flip (Mistake Bank SRS) */
+.fc3d-shell {
+  max-width: 760px;
+}
+.fc3d-scene {
+  perspective: 1200px;
+  cursor: pointer;
+}
+.fc3d-card {
+  position: relative;
+  transition: transform 0.45s cubic-bezier(.22, .61, .36, 1);
+  transform-style: preserve-3d;
+}
+.fc3d-card.is-flipped .fc3d-front {
+  display: none;
+}
+.fc3d-card:not(.is-flipped) .fc3d-back {
+  display: none;
+}
+.fc3d-corner-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--indigo);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 860px) {
+  .mg-hub-grid,
+  .keigo-transformer-grid {
+    grid-template-columns: 1fr;
+  }
+}

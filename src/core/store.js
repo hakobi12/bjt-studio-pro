@@ -17,9 +17,17 @@ const defaultState = {
   examHistory: [],         // [{ date, mode, total, correct, estimatedScore, level, durationSec, pillarBreakdown }]
   notes: {},               // { [itemId]: "personal note" }
   lastSession: null,       // { route, params, title, subtitle, updatedAt }
-  xp: 0,                   // Total earned XP from 3-min micro-lessons
+  xp: 0,                   // Total earned XP from 3-min micro-lessons & mini-games
+  dailyXpLog: {},          // { 'YYYY-MM-DD': xpEarnedToday }
   soundEnabled: true,      // Subtle Web Audio ping on correct/wrong
+  gameTimerEnabled: true,  // Countdown timer toggle in Phone Sim & 60s Blitz
   questProgress: {},       // { [levelId]: { stars: 1..3, bestPct: 0..100, completedAt } }
+  minigameStats: {         // Personal best scores across 4 interactive mini-games
+    blitzBest: 0,
+    phoneBest: 0,
+    mannerBest: 0,
+    emailBest: 0
+  },
   activityLog: {},         // { 'YYYY-MM-DD': count }
   pillarStats: {
     choukai: { correct: 0, total: 0 },
@@ -173,6 +181,60 @@ export const store = {
     return state.soundEnabled;
   },
 
+  toggleGameTimer() {
+    state.gameTimerEnabled = !state.gameTimerEnabled;
+    saveState();
+    return state.gameTimerEnabled;
+  },
+
+  getTodayXp() {
+    return (state.dailyXpLog && state.dailyXpLog[todayKey()]) || 0;
+  },
+
+  getStreakDays() {
+    const log = state.activityLog || {};
+    let streak = 0;
+    const d = new Date();
+    // Count today if active, otherwise start checking from yesterday
+    const todayActive = (log[todayKey(d)] || 0) > 0;
+    if (!todayActive) d.setDate(d.getDate() - 1);
+    while (true) {
+      const k = todayKey(d);
+      if ((log[k] || 0) > 0) {
+        streak += 1;
+        d.setDate(d.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  },
+
+  addDailyXp(amount = 5) {
+    const add = Math.max(0, Number(amount) || 0);
+    if (!add) return 0;
+    const k = todayKey();
+    if (!state.dailyXpLog) state.dailyXpLog = {};
+    state.xp = (state.xp || 0) + add;
+    state.dailyXpLog[k] = (state.dailyXpLog[k] || 0) + add;
+    saveState();
+    return state.dailyXpLog[k];
+  },
+
+  recordMinigameScore(gameKey, score, xpEarned = 15) {
+    if (!state.minigameStats) state.minigameStats = { blitzBest: 0, phoneBest: 0, mannerBest: 0, emailBest: 0 };
+    const prevBest = state.minigameStats[gameKey] || 0;
+    const isNewBest = score > prevBest;
+    if (isNewBest) state.minigameStats[gameKey] = score;
+    const k = todayKey();
+    if (!state.dailyXpLog) state.dailyXpLog = {};
+    state.xp = (state.xp || 0) + xpEarned;
+    state.dailyXpLog[k] = (state.dailyXpLog[k] || 0) + xpEarned;
+    state.activityLog[k] = (state.activityLog[k] || 0) + Math.max(2, Math.round(xpEarned / 5));
+    saveState();
+    return { isNewBest, best: state.minigameStats[gameKey], xpEarned };
+  },
+
   recordQuestResult(levelId, correct, total) {
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
     const stars = pct >= 90 ? 3 : pct >= 65 ? 2 : 1;
@@ -184,8 +246,11 @@ export const store = {
       bestPct: Math.max(prev?.bestPct || 0, pct),
       completedAt: Date.now()
     };
+    const k = todayKey();
+    if (!state.dailyXpLog) state.dailyXpLog = {};
     state.xp = (state.xp || 0) + earnedXp;
-    state.activityLog[todayKey()] = (state.activityLog[todayKey()] || 0) + Math.max(3, total);
+    state.dailyXpLog[k] = (state.dailyXpLog[k] || 0) + earnedXp;
+    state.activityLog[k] = (state.activityLog[k] || 0) + Math.max(3, total);
     saveState();
     return { pct, stars, earnedXp };
   },
@@ -217,7 +282,12 @@ export const store = {
     state.dokkaiAnswers[qKey] = { selected, correct: isCorrect, timestamp: Date.now() };
     this.recordPillarAttempt(questionObj.pillar || questionObj.section || 'dokkai', isCorrect);
 
-    if (!isCorrect) {
+    if (isCorrect) {
+      const k = todayKey();
+      if (!state.dailyXpLog) state.dailyXpLog = {};
+      state.xp = (state.xp || 0) + 5;
+      state.dailyXpLog[k] = (state.dailyXpLog[k] || 0) + 5;
+    } else {
       const existing = state.mistakeBank[qKey];
       state.mistakeBank[qKey] = ensureSrsFields({
         ...(existing || {}),

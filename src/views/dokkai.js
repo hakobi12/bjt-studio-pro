@@ -1,6 +1,6 @@
 // Dokkai Practice View — Washi Editorial 2.0 Independent Split-Pane Layout
 import { ICONS } from '../core/icons.js';
-import { reflowJapanese } from '../core/formatJp.js';
+import { reflowJapanese, highlightReadingConnectorsHtml } from '../core/formatJp.js';
 import { store, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { attachSelectionPopover } from '../core/selectionPopover.js';
@@ -15,6 +15,7 @@ export function renderDokkai(container, data, openOmniSearch) {
   let filterMode = 'all'; // all | unanswered | wrong | flagged
   let search = '';
   let activeIdx = 0;
+  let spotlightOn = false; // Soi mạch văn (tắt mặc định)
 
   function draw() {
     const st = store.getState();
@@ -86,10 +87,20 @@ export function renderDokkai(container, data, openOmniSearch) {
                 </div>
 
                 ${q.passage
-                  ? `<div class="stat-label" style="margin-bottom:8px">Văn bản / Tài liệu thương mại</div>
-                     <div class="jp-prompt">${esc(reflowJapanese(q.passage))}</div>`
-                  : `<div class="stat-label" style="margin-bottom:8px">Câu hỏi</div>
-                     <div class="jp-prompt">${esc(reflowJapanese(q.question))}</div>`
+                  ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+                       <div class="stat-label" style="margin:0">Văn bản / Tài liệu thương mại</div>
+                       <button class="btn btn-sm ${spotlightOn ? 'btn-primary' : 'btn-ghost'}" id="dokkai-spotlight-btn" title="Tô màu từ nối đảo ý & kết luận">
+                         ${ICONS.zap} Soi mạch văn: ${spotlightOn ? 'Bật' : 'Tắt'}
+                       </button>
+                     </div>
+                     <div class="jp-prompt">${spotlightOn ? highlightReadingConnectorsHtml(q.passage) : esc(reflowJapanese(q.passage))}</div>`
+                  : `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+                       <div class="stat-label" style="margin:0">Câu hỏi</div>
+                       <button class="btn btn-sm ${spotlightOn ? 'btn-primary' : 'btn-ghost'}" id="dokkai-spotlight-btn" title="Tô màu từ nối đảo ý & kết luận">
+                         ${ICONS.zap} Soi mạch văn: ${spotlightOn ? 'Bật' : 'Tắt'}
+                       </button>
+                     </div>
+                     <div class="jp-prompt">${spotlightOn ? highlightReadingConnectorsHtml(q.question) : esc(reflowJapanese(q.question))}</div>`
                 }
               </div>
 
@@ -203,6 +214,7 @@ export function renderDokkai(container, data, openOmniSearch) {
     });
 
     if (q) {
+      container.querySelector('#dokkai-spotlight-btn')?.addEventListener('click', () => { spotlightOn = !spotlightOn; draw(); });
       container.querySelector('#dokkai-prev')?.addEventListener('click', () => { if (activeIdx > 0) { activeIdx--; draw(); } });
       container.querySelector('#dokkai-next')?.addEventListener('click', () => { if (activeIdx < filtered.length - 1) { activeIdx++; draw(); } });
 

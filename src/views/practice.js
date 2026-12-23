@@ -4,7 +4,7 @@ import { ICONS } from '../core/icons.js';
 import { loadQuizById, loadBookByEntry } from '../core/dataLoader.js';
 import { store, renderSkeleton, showToast } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
-import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
+import { reflowJapanese, formatExplanationHtml, highlightReadingConnectorsHtml } from '../core/formatJp.js';
 import { bindLightboxImages } from '../core/lightbox.js';
 
 function esc(s) {
@@ -81,6 +81,7 @@ export function renderPractice(container, data, params = {}, navigate) {
   let limitCount = 10; // Default 10 questions for compact, focused sessions
   let activeIdx = 0;
   let drawerOpen = false;
+  let spotlightOn = false; // Soi mạch văn (tắt mặc định)
   const SELF_KEY = 'bjt_self_audio_choices_v1';
   let selfChoices = (() => {
     try { return JSON.parse(localStorage.getItem(SELF_KEY) || '{}') || {}; } catch { return {}; }
@@ -257,7 +258,15 @@ export function renderPractice(container, data, params = {}, navigate) {
                           <div class="visual-zoom-hint">${ICONS.search} Bấm vào ảnh để phóng to</div>
                         </div>
                       ` : ''}
-                      ${cur.passage ? `<div class="jp-prompt">${esc(reflowJapanese(cur.passage))}</div>` : ''}
+                      ${cur.passage ? `
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                          <span class="stat-label" style="margin:0">Đoạn văn / Tình huống</span>
+                          <button class="btn btn-sm ${spotlightOn ? 'btn-primary' : 'btn-ghost'}" id="ph-spotlight-btn" title="Tô màu từ nối đảo ý & kết luận">
+                            ${ICONS.zap} Soi mạch văn: ${spotlightOn ? 'Bật' : 'Tắt'}
+                          </button>
+                        </div>
+                        <div class="jp-prompt">${spotlightOn ? highlightReadingConnectorsHtml(cur.passage) : esc(reflowJapanese(cur.passage))}</div>
+                      ` : ''}
                     </div>
                   ` : ''}
 
@@ -385,6 +394,7 @@ export function renderPractice(container, data, params = {}, navigate) {
     container.querySelector('#ph-shuffle-btn')?.addEventListener('click', () => { items = shuffleList(items); activeIdx = 0; showToast('Đã trộn ngẫu nhiên thứ tự câu hỏi.'); draw(); });
     container.querySelector('#ph-switch-11')?.addEventListener('click', () => { activeSkillId = 'listening_mix'; loadBank('11_practice_quiz'); });
 
+    container.querySelector('#ph-spotlight-btn')?.addEventListener('click', () => { spotlightOn = !spotlightOn; draw(); });
     container.querySelector('#ph-open-drawer')?.addEventListener('click', () => { drawerOpen = true; draw(); });
     container.querySelector('#ph-close-drawer')?.addEventListener('click', () => { drawerOpen = false; draw(); });
     container.querySelector('#ph-drawer-backdrop')?.addEventListener('click', e => {

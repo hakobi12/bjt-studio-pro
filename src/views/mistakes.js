@@ -82,43 +82,51 @@ export function renderMistakes(container, _data, navigate, params = {}) {
                 <button class="btn btn-sm" id="mb-go-exam">${ICONS.exam} Làm đề Thi thử CBT</button>
               </div>
             </div>`
-          : `<div class="card" style="max-width:760px">
+          : `<div class="fc3d-shell">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
                 <div style="display:flex;gap:6px;align-items:center">
-                  <span class="pill pill-indigo">Còn ${due.length} câu cần ôn</span>
+                  <span class="pill pill-indigo">Còn ${due.length} thẻ đến hạn</span>
                   <span class="pill">${esc(cur.section || cur.title || 'Ôn tập')}</span>
                 </div>
-                <span style="font-size:12px;color:var(--muted)">Space: Xem đáp án • 1–4: Đánh giá</span>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <button class="btn btn-sm btn-ghost" id="srs-tts-btn">${ICONS.audio} Nghe tiếng Nhật</button>
+                  <span style="font-size:12px;color:var(--muted)">Space: Lật thẻ • 1–4: Chấm nhớ</span>
+                </div>
               </div>
 
-              ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:12px">${esc(reflowJapanese(cur.passage))}</div>` : ''}
-              <div class="jp-prompt">${esc(reflowJapanese(cur.question || cur.front || cur.jp || cur.title))}</div>
-
-              ${Array.isArray(cur.options) && cur.options.length ? `
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;font-family:var(--font-jp-ui);font-size:14px">
-                  ${cur.options.map((o, i) => `
-                    <div style="padding:8px 12px;border-radius:6px;border:1px solid ${srsRevealed && i + 1 === Number(cur.answer) ? 'var(--matcha)' : 'var(--border)'};background:${srsRevealed && i + 1 === Number(cur.answer) ? 'var(--matcha-soft)' : 'var(--bg-subtle)'}">
-                      <b>${i + 1}.</b> ${esc(o)}
+              <div class="fc3d-scene" id="srs-flip-card" role="button" tabindex="0" aria-label="Bấm để lật thẻ Flashcard">
+                <div class="fc3d-card ${srsRevealed ? 'is-flipped' : ''}">
+                  <div class="fc3d-face fc3d-front card">
+                    <div class="fc3d-corner-tag">MẶT TRƯỚC • Bấm để lật thẻ</div>
+                    ${cur.passage ? `<div class="jp-prompt" style="margin-bottom:10px;font-size:14.5px">${esc(reflowJapanese(cur.passage))}</div>` : ''}
+                    <div class="jp-prompt" style="font-size:17px">${esc(reflowJapanese(cur.question || cur.front || cur.jp || cur.title))}</div>
+                    ${Array.isArray(cur.options) && cur.options.length ? `
+                      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;font-family:var(--font-jp-ui);font-size:13.5px">
+                        ${cur.options.map((o, i) => `
+                          <div style="padding:8px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg-subtle)">
+                            <b>${i + 1}.</b> ${esc(o)}
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                    <div style="margin-top:18px;text-align:center">
+                      <button class="btn btn-primary" id="srs-reveal-btn" type="button">Lật xem đáp án &amp; giải thích (Space)</button>
                     </div>
-                  `).join('')}
-                </div>
-              ` : ''}
-
-              ${!srsRevealed
-                ? `<div style="margin-top:18px;text-align:center">
-                    <button class="btn btn-primary" id="srs-reveal-btn">Xem đáp án & giải thích (Space)</button>
-                  </div>`
-                : `<div class="explanation-box" style="margin-top:14px">
-                    ${cur.answer_text ? `<div style="font-weight:700;color:var(--matcha);margin-bottom:4px">Đáp án ${cur.answer}: ${esc(cur.answer_text)}</div>` : ''}
-                    <div>${formatExplanationHtml(cur.explanation || cur.back || cur.note || cur.vi || '')}</div>
                   </div>
-                  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px">
-                    <button class="btn btn-vermilion" data-rate="1">1. Quên</button>
-                    <button class="btn btn-ocher" data-rate="2">2. Khó</button>
-                    <button class="btn btn-matcha" data-rate="3">3. Tốt</button>
-                    <button class="btn btn-primary" data-rate="4">4. Dễ</button>
-                  </div>`
-              }
+
+                  <div class="fc3d-face fc3d-back card">
+                    <div class="fc3d-corner-tag" style="color:var(--matcha)">MẶT SAU • ĐÁP ÁN &amp; GIẢI THÍCH</div>
+                    ${cur.answer_text ? `<div style="font-weight:700;color:var(--matcha);font-size:16px;margin-bottom:8px;font-family:var(--font-jp)">◎ Đáp án ${cur.answer}: ${esc(cur.answer_text)}</div>` : ''}
+                    <div class="explanation-box" style="margin-top:0">${formatExplanationHtml(cur.explanation || cur.back || cur.note || cur.vi || '')}</div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px">
+                      <button class="btn btn-vermilion" data-rate="1" type="button">1. Quên</button>
+                      <button class="btn btn-ocher" data-rate="2" type="button">2. Khó</button>
+                      <button class="btn btn-matcha" data-rate="3" type="button">3. Tốt</button>
+                      <button class="btn btn-primary" data-rate="4" type="button">4. Dễ</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>`
         }
       ` : ''}
@@ -194,8 +202,17 @@ export function renderMistakes(container, _data, navigate, params = {}) {
     container.querySelector('#mb-go-practice')?.addEventListener('click', () => navigate?.('practice'));
     container.querySelector('#mb-go-exam')?.addEventListener('click', () => navigate?.('exam'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; srsRevealed = false; draw(); }));
-    container.querySelector('#srs-reveal-btn')?.addEventListener('click', () => { srsRevealed = true; draw(); });
-    container.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => cur && rateCurrent(cur, Number(b.dataset.rate))));
+    container.querySelector('#srs-reveal-btn')?.addEventListener('click', (e) => { e.stopPropagation(); srsRevealed = true; draw(); });
+    container.querySelector('#srs-flip-card')?.addEventListener('click', (e) => {
+      if (e.target.closest('[data-rate]')) return;
+      srsRevealed = !srsRevealed;
+      draw();
+    });
+    container.querySelector('#srs-tts-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (cur) speakJapanese(cur.question || cur.front || cur.jp || cur.answer_text || '');
+    });
+    container.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); cur && rateCurrent(cur, Number(b.dataset.rate)); }));
     container.querySelectorAll('[data-toggle-ans]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.toggleAns;
       if (revealed.has(k)) revealed.delete(k); else revealed.add(k);

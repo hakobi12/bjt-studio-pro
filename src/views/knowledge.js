@@ -47,7 +47,12 @@ export function renderKnowledge(container, data, navigate, params = {}) {
 
   const bodyEl = container.querySelector('#knowledge-stage-body');
   if (activeTab === 'quest') {
-    subCleanup = renderQuest(bodyEl, data, navigate, { embedded: true, levelId: params.levelId });
+    subCleanup = renderQuest(bodyEl, data, navigate, {
+      embedded: true,
+      levelId: params.levelId,
+      subMode: params.subMode,
+      gameId: params.gameId
+    });
   } else if (activeTab === 'keigo') {
     subCleanup = renderKeigo(bodyEl, data, navigate, { embedded: true, initialSubTab: params.subTab });
   } else if (activeTab === 'phone') {

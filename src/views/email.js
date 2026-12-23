@@ -241,6 +241,7 @@ export function renderEmail(container, data, navigate, opts = {}) {
             ${(data.email?.chapters || []).map(c => `<option value="${c.chapter}" ${activeChapter === c.chapter ? 'selected' : ''}>Chương ${c.chapter}: ${esc(c.title.replace(/^第[1-5１-５]章\s*/, ''))}</option>`).join('')}
           </select>
         ` : ''}
+        <button class="btn btn-sm btn-primary" id="email-launch-redpen">${ICONS.zap} Bút đỏ Soi lỗi Email</button>
       </div>
 
       ${mode === 'anatomy' ? renderAnatomySection(zone) : ''}
@@ -445,6 +446,9 @@ export function renderEmail(container, data, navigate, opts = {}) {
   }
 
   function bindEvents(curGroup, parsedGroup) {
+    container.querySelector('#email-launch-redpen')?.addEventListener('click', () => {
+      navigate?.('knowledge', { tab: 'quest', subMode: 'minigames', gameId: 'email_redpen' });
+    });
     container.querySelectorAll('[data-mode]').forEach(b => {
       b.addEventListener('click', () => {
         mode = b.dataset.mode;

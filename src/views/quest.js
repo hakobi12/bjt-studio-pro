@@ -5,6 +5,7 @@ import { loadQuizById } from '../core/dataLoader.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { playCorrectSfx, playWrongSfx, playLevelClearSfx } from '../core/sfx.js';
 import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
+import { renderMinigames } from './minigames.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -269,6 +270,9 @@ function renderStarsHtml(count = 0, max = 3) {
 }
 
 export function renderQuest(container, data, navigate, opts = {}) {
+  let subMode = opts.subMode === 'minigames' || opts.gameId ? 'minigames' : 'map';
+  let initialGameId = opts.gameId || null;
+  let mgCleanup = null;
   let phoneQuizQs = null;
   let activeLevel = null;
   let steps = [];
@@ -277,6 +281,10 @@ export function renderQuest(container, data, navigate, opts = {}) {
   let stepAnswered = null; // { isCorrect, userChoice }
   let selectedTileIds = []; // for 'assemble'
   let finishedResult = null;
+
+  function clearMg() {
+    if (typeof mgCleanup === 'function') { mgCleanup(); mgCleanup = null; }
+  }
 
   const quizPromise = loadQuizById(data.manifest, '01_phone_quiz').then(q => {
     phoneQuizQs = q?.questions || [];
@@ -332,10 +340,42 @@ export function renderQuest(container, data, navigate, opts = {}) {
     draw();
   }
 
+  function renderModeTabs() {
+    return `
+      <div class="compact-control-bar" style="margin-bottom:14px">
+        <div class="submode-group">
+          <button class="submode-btn ${subMode === 'map' ? 'active' : ''}" data-qsub="map">${ICONS.compass} Bản đồ 12 Màn</button>
+          <button class="submode-btn ${subMode === 'minigames' ? 'active' : ''}" data-qsub="minigames">${ICONS.zap} 4 Mini-game Phản xạ</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindModeTabs() {
+    container.querySelectorAll('[data-qsub]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (subMode === btn.dataset.qsub) return;
+        clearMg();
+        subMode = btn.dataset.qsub;
+        initialGameId = null;
+        draw();
+      });
+    });
+  }
+
   function draw() {
     if (activeLevel) {
+      clearMg();
       drawPlayer();
+    } else if (subMode === 'minigames') {
+      clearMg();
+      container.innerHTML = `${renderModeTabs()}<div id="quest-mg-stage"></div>`;
+      bindModeTabs();
+      const stage = container.querySelector('#quest-mg-stage');
+      mgCleanup = renderMinigames(stage, data, navigate, { gameId: initialGameId });
+      initialGameId = null;
     } else {
+      clearMg();
       drawMap();
     }
   }
@@ -346,6 +386,7 @@ export function renderQuest(container, data, navigate, opts = {}) {
     const prog = st.questProgress || {};
 
     container.innerHTML = `
+      ${renderModeTabs()}
       <div class="card quest-hero-banner">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
@@ -404,6 +445,7 @@ export function renderQuest(container, data, navigate, opts = {}) {
       </div>
     `;
 
+    bindModeTabs();
     container.querySelector('#quest-sound-btn')?.addEventListener('click', () => {
       const on = store.toggleSound();
       showToast(on ? 'Đã bật âm thanh phản hồi nhẹ' : 'Đã tắt âm thanh phản hồi');
@@ -631,4 +673,6 @@ export function renderQuest(container, data, navigate, opts = {}) {
   } else {
     draw();
   }
+
+  return () => clearMg();
 }
