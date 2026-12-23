@@ -80,7 +80,7 @@ const MANNER_PUZZLES = [
       { id: 'D', label: 'Ghế D', x: 240, y: 174, rank: '下座 (Nhân viên bên mình)' }
     ],
     renderBg: () => `
-      <rect x="24" y="20" width="352" height="196" rx="12" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="24" y="20" width="352" height="196" rx="12" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5"/>
       <rect x="78" y="88" width="204" height="60" rx="8" fill="var(--surface)" stroke="var(--indigo)" stroke-width="1.5"/>
       <text x="180" y="122" text-anchor="middle" font-size="12" fill="var(--ink-2)" font-weight="600">Bàn họp (テーブル)</text>
       <rect x="366" y="138" width="14" height="58" rx="3" fill="var(--ocher)"/>
@@ -100,7 +100,7 @@ const MANNER_PUZZLES = [
       { id: 'D', label: 'Trước bảng nút', x: 278, y: 162, rank: '下座 (Bạn — Giữ nút)' }
     ],
     renderBg: () => `
-      <rect x="64" y="22" width="272" height="186" rx="10" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="64" y="22" width="272" height="186" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5"/>
       <line x1="145" y1="208" x2="255" y2="208" stroke="var(--indigo)" stroke-width="4"/>
       <text x="200" y="226" text-anchor="middle" font-size="11" fill="var(--indigo)" font-weight="700">Cửa thang máy (ドア)</text>
       <rect x="318" y="132" width="14" height="54" rx="3" fill="var(--ocher)"/>
@@ -120,7 +120,7 @@ const MANNER_PUZZLES = [
       { id: 'D', label: 'Ghế phụ trước', x: 134, y: 74, rank: '下座 (Bạn — Trả tiền)' }
     ],
     renderBg: () => `
-      <rect x="86" y="22" width="228" height="190" rx="28" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="86" y="22" width="228" height="190" rx="28" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5"/>
       <rect x="234" y="48" width="60" height="42" rx="8" fill="var(--surface)" stroke="var(--ink-3)" stroke-dasharray="3 2"/>
       <text x="264" y="73" text-anchor="middle" font-size="11" fill="var(--ink-2)" font-weight="700">Tài xế</text>
       <text x="200" y="38" text-anchor="middle" font-size="10" fill="var(--ink-3)">▲ Đầu xe (Nhật lái tay phải)</text>
@@ -139,7 +139,7 @@ const MANNER_PUZZLES = [
       { id: 'D', label: 'Ghế đơn cửa', x: 236, y: 176, rank: '下座 (Người rót trà)' }
     ],
     renderBg: () => `
-      <rect x="24" y="20" width="352" height="196" rx="12" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="24" y="20" width="352" height="196" rx="12" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5"/>
       <rect x="74" y="42" width="212" height="36" rx="10" fill="var(--surface)" stroke="var(--matcha)" stroke-width="1.5"/>
       <rect x="92" y="96" width="176" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/>
       <text x="180" y="122" text-anchor="middle" font-size="11" fill="var(--ink-2)">Bàn trà (ローテーブル)</text>
@@ -160,7 +160,7 @@ const MANNER_PUZZLES = [
       { id: 'D', label: 'Gần cửa 襖', x: 200, y: 178, rank: '下座 (Người điều phối)' }
     ],
     renderBg: () => `
-      <rect x="36" y="20" width="328" height="196" rx="10" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <rect x="36" y="20" width="328" height="196" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5"/>
       <rect x="128" y="20" width="144" height="24" rx="4" fill="var(--vermilion-soft)" stroke="var(--vermilion)"/>
       <text x="200" y="36" text-anchor="middle" font-size="11" fill="var(--vermilion)" font-weight="700">床の間 (Hốc tranh / hoa)</text>
       <rect x="132" y="102" width="136" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/>
