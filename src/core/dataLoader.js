@@ -13,7 +13,7 @@ async function fetchJsonSafe(url) {
 }
 
 function normalizeDokkai(raw) {
-  if (!raw) return { book_title: 'BJT 読解 (Quyển Vàng)', sections: [], allQuestions: [] };
+  if (!raw) return { book_title: 'Đọc hiểu Thương mại (Part 3)', sections: [], allQuestions: [] };
   if (Array.isArray(raw.sections)) {
     const allQuestions = [];
     raw.sections.forEach((sec, sIdx) => {
@@ -23,7 +23,7 @@ function normalizeDokkai(raw) {
           qKey: `dokkai_s${sIdx + 1}_q${q.id || qIdx + 1}`,
           sectionIndex: sIdx + 1,
           section: sec.name || sec.section || `Section ${sIdx + 1}`,
-          source: raw.book_title || 'BJT 読解 (Quyển Vàng)'
+          source: 'Đọc hiểu Thương mại (Part 3)'
         });
       });
     });
@@ -35,10 +35,10 @@ function normalizeDokkai(raw) {
     qKey: `dokkai_s1_q${q.id || idx + 1}`,
     sectionIndex: 1,
     section: secName,
-    source: raw.book_title || 'BJT 読解 (Quyển Vàng)'
+    source: 'Đọc hiểu Thương mại (Part 3)'
   }));
   return {
-    book_title: raw.book_title || 'BJT 読解 (Quyển Vàng)',
+    book_title: 'Đọc hiểu Thương mại (Part 3)',
     authors: raw.authors || '',
     publisher: raw.publisher || '',
     sections: [{ name: secName, questions: qs }],

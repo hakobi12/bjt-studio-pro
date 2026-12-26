@@ -3,8 +3,17 @@ const STORAGE_KEY = 'bjt_studio_pro_v1';
 const BACKUP_SCHEMA = 'bjt_studio_backup_v2';
 const DAY_MS = 86400000;
 
+const VALID_PALETTES = ['obsidian', 'iris', 'kyoto', 'royal'];
+const PALETTE_META_COLOR = {
+  obsidian: '#18181B',
+  iris: '#312E81',
+  kyoto: '#064E3B',
+  royal: '#1E40AF'
+};
+
 const defaultState = {
   theme: 'light',
+  palette: 'obsidian',
   fontScale: 1,
   sidebarCollapsed: false,
   examDate: '',            // 'YYYY-MM-DD'
@@ -145,6 +154,15 @@ export const store = {
     state.theme = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', state.theme);
     saveState();
+  },
+
+  setPalette(palette) {
+    state.palette = VALID_PALETTES.includes(palette) ? palette : 'obsidian';
+    document.documentElement.setAttribute('data-palette', state.palette);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', PALETTE_META_COLOR[state.palette] || '#18181B');
+    saveState();
+    return state.palette;
   },
 
   setFontScale(scale) {
@@ -292,7 +310,7 @@ export const store = {
       state.mistakeBank[qKey] = ensureSrsFields({
         ...(existing || {}),
         qKey,
-        source: questionObj.source || questionObj.book_id || 'BJT 読解 (Quyển Vàng)',
+        source: questionObj.source || questionObj.book_id || 'Đọc hiểu Thương mại',
         section: questionObj.section || questionObj.part || 'Section 1',
         pillar: questionObj.pillar || 'Đọc hiểu (Part 3)',
         question: questionObj.question,
@@ -433,6 +451,7 @@ export const store = {
       ...candidate,
       pillarStats: { ...structuredClone(defaultState.pillarStats), ...(candidate.pillarStats || {}) },
       theme: candidate.theme === 'dark' ? 'dark' : 'light',
+      palette: VALID_PALETTES.includes(candidate.palette) ? candidate.palette : 'obsidian',
       fontScale: typeof candidate.fontScale === 'number' ? Math.max(0.85, Math.min(1.3, candidate.fontScale)) : 1,
       sidebarCollapsed: Boolean(candidate.sidebarCollapsed)
     };

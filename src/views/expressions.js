@@ -61,7 +61,7 @@ export function renderExpressions(container, data, navigate, opts = {}) {
   function draw() {
     const sections = bookData?.sections || [];
     if (!sections.length) {
-      container.innerHTML = `<div class="empty-state">Chưa tải được dữ liệu Sách #14 (日本語表現文型５００).</div>`;
+      container.innerHTML = `<div class="empty-state">Chưa tải được dữ liệu Biểu đạt Công sở Cao cấp (J1+).</div>`;
       return;
     }
 
@@ -89,7 +89,7 @@ export function renderExpressions(container, data, navigate, opts = {}) {
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px">
           <div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
-              <span class="pill pill-indigo">Sách #14 • Biểu đạt J1+</span>
+              <span class="pill pill-indigo">Biểu đạt Công sở J1+ • 500 mẫu câu</span>
               <span class="pill">${filteredSecs.length} / ${sections.length} nhóm</span>
             </div>
             <h2 style="margin:0;font-family:var(--font-jp);font-size:1.15rem">${esc(curSec.title)}</h2>

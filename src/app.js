@@ -1,5 +1,5 @@
-// BJT Studio Pro — Modern Crisp Studio Router (v36)
-// 5 Collapsed-by-Default Parents • Single Accordion • Focus Theater Support
+// BJT Studio Pro — Commercial-Clean Executive Router (v37)
+// 4 Luxury Themes • 5 Collapsed Parents • Pure Interactive Modules (Zero Raw Book Library)
 import { ICONS } from './core/icons.js';
 import { store, renderSkeleton, showToast, setFocusTheater } from './core/store.js';
 import { loadAllDatasets } from './core/dataLoader.js';
@@ -12,9 +12,7 @@ import { renderEmail } from './views/email.js';
 import { renderKeigo } from './views/keigo.js';
 import { renderExam } from './views/exam.js';
 import { renderMistakes } from './views/mistakes.js';
-import { renderReferences } from './views/references.js';
 import { renderListening } from './views/listening.js';
-import { renderLibrary } from './views/library.js';
 import { renderPractice } from './views/practice.js';
 import { renderRoadmap } from './views/roadmap.js';
 import { renderKnowledge } from './views/knowledge.js';
@@ -32,7 +30,7 @@ let openGroupId = null;
 let lastQuestSub = localStorage.getItem('bjt_last_quest_sub') || 'map';
 let lastKnowledgeTab = (() => {
   const saved = localStorage.getItem('bjt_last_kn_tab');
-  return ['keigo', 'phone', 'email', 'expressions'].includes(saved) ? saved : 'keigo';
+  return ['keigo', 'phone', 'email', 'manner', 'expressions'].includes(saved) ? saved : 'keigo';
 })();
 let lastPracticeChild = localStorage.getItem('bjt_last_pr_child') || 'reading';
 
@@ -59,6 +57,7 @@ const NAV_GROUPS = [
           { id: 'kn_keigo', label: 'Kính ngữ Công sở', route: 'knowledge', params: { tab: 'keigo' }, key: 'keigo' },
           { id: 'kn_phone', label: 'Đối ứng Điện thoại', route: 'knowledge', params: { tab: 'phone' }, key: 'phone' },
           { id: 'kn_email', label: 'Email & Văn bản', route: 'knowledge', params: { tab: 'email' }, key: 'email' },
+          { id: 'kn_manner', label: 'Tác phong & Tình huống', route: 'knowledge', params: { tab: 'manner' }, key: 'manner' },
           { id: 'kn_expr', label: 'Biểu đạt J1+', route: 'knowledge', params: { tab: 'expressions' }, key: 'expressions' }
         ]
       },
@@ -69,38 +68,39 @@ const NAV_GROUPS = [
         children: [
           { id: 'pr_reading', label: 'Đọc hiểu (90)', route: 'practice', params: { skill: 'reading' }, key: 'reading' },
           { id: 'pr_mix', label: 'Nghe & Đề tổng hợp', route: 'practice', params: { skill: 'listening_mix' }, key: 'listening_mix' },
+          { id: 'pr_comm', label: 'Kính ngữ & Giao tiếp', route: 'practice', params: { skill: 'phone' }, key: 'phone' },
           { id: 'pr_shadow', label: 'Shadowing (334 bài)', route: 'listening', params: {}, key: 'shadowing' },
           { id: 'pr_exam', label: 'Thi thử CBT', route: 'exam', params: {}, key: 'exam' }
         ]
       },
       {
         id: 'mistakes',
-        label: 'Sổ tay & 15 Sách',
+        label: 'Sổ tay Ôn tập',
         icon: 'bookmark',
         children: [
           { id: 'nb_srs', label: 'Ôn thẻ đến hạn', route: 'mistakes', params: { tab: 'srs' }, key: 'srs' },
-          { id: 'nb_saved', label: 'Câu sai & Đã lưu', route: 'mistakes', params: { tab: 'mistakes' }, key: 'saved' },
-          { id: 'nb_refs', label: 'Tủ 15 sách gốc', route: 'references', params: {}, key: 'refs' }
+          { id: 'nb_mistakes', label: 'Danh sách câu sai', route: 'mistakes', params: { tab: 'mistakes' }, key: 'mistakes' },
+          { id: 'nb_bookmarks', label: 'Mẫu câu đã lưu', route: 'mistakes', params: { tab: 'bookmarks' }, key: 'bookmarks' }
         ]
       }
     ]
   }
 ];
 
-const BOOK_SUBROUTES = {
-  dokkai: 'Sách #04 • Đọc hiểu Quyển Vàng (90 câu)',
-  library: 'Trình đọc sách tham khảo'
-};
-
 function applyPreferences() {
   const st = store.getState();
+  const palette = ['obsidian', 'iris', 'kyoto', 'royal'].includes(st.palette) ? st.palette : 'obsidian';
   document.documentElement.setAttribute('data-theme', st.theme || 'light');
+  document.documentElement.setAttribute('data-palette', palette);
   document.documentElement.style.setProperty('--font-scale', String(st.fontScale || 1));
   document.body.classList.toggle('sidebar-collapsed', Boolean(st.sidebarCollapsed));
   const themeBtn = document.getElementById('theme-toggle-btn');
   if (themeBtn) themeBtn.innerHTML = st.theme === 'dark' ? ICONS.sun : ICONS.moon;
   const fv = document.getElementById('font-scale-val');
   if (fv) fv.textContent = `${Math.round((st.fontScale || 1) * 100)}%`;
+  document.querySelectorAll('[data-set-palette]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.setPalette === palette);
+  });
 }
 
 function closeDrawer() {
@@ -127,9 +127,9 @@ function renderSidebar() {
   const isNavActive = (n) => {
     if (n.id === 'dashboard') return ['dashboard', 'roadmap'].includes(activeRoute);
     if (n.id === 'quest') return activeRoute === 'quest';
-    if (n.id === 'knowledge') return ['knowledge', 'keigo', 'phone', 'email'].includes(activeRoute);
+    if (n.id === 'knowledge') return ['knowledge', 'keigo', 'phone', 'email', 'manner'].includes(activeRoute);
     if (n.id === 'practice') return ['practice', 'listening', 'dokkai', 'exam'].includes(activeRoute);
-    if (n.id === 'mistakes') return ['mistakes', 'bookmarks', 'references', 'library'].includes(activeRoute);
+    if (n.id === 'mistakes') return ['mistakes', 'bookmarks'].includes(activeRoute);
     return activeRoute === n.id;
   };
 
@@ -146,9 +146,8 @@ function renderSidebar() {
       return activeRoute === 'practice' && (activeParams?.skill || lastPracticeChild) === child.key;
     }
     if (parentId === 'mistakes') {
-      if (child.key === 'refs') return ['references', 'library'].includes(activeRoute);
-      if (child.key === 'srs') return activeRoute === 'mistakes' && (activeParams?.tab || 'srs') === 'srs';
-      if (child.key === 'saved') return ['bookmarks'].includes(activeRoute) || (activeRoute === 'mistakes' && ['mistakes', 'bookmarks'].includes(activeParams?.tab));
+      const curTab = activeRoute === 'bookmarks' ? 'bookmarks' : (activeParams?.tab || 'srs');
+      return ['mistakes', 'bookmarks'].includes(activeRoute) && curTab === child.key;
     }
     return false;
   };
@@ -199,7 +198,6 @@ function renderSidebar() {
     </div>
   `).join('');
 
-  // Clicking parent label navigates directly WITHOUT forcing the accordion tree open
   sb.querySelectorAll('[data-nav-id]').forEach(btn => {
     btn.addEventListener('click', () => {
       const n = itemLookup[btn.dataset.navId];
@@ -221,7 +219,6 @@ function renderSidebar() {
     });
   });
 
-  // Small chevron toggle beside parent: expands this group and auto-closes any other group
   sb.querySelectorAll('[data-toggle-group]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -239,13 +236,12 @@ function renderSidebar() {
     });
   });
 
-  // Mobile 5-Tab Bottom Navigation (< 768px) — exact match to 5 parent pillars
   const mobileTabs = [
     { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', match: ['dashboard', 'roadmap'] },
     { id: 'quest', label: 'Qua màn', icon: 'zap', match: ['quest'] },
-    { id: 'knowledge', label: 'Cẩm nang', icon: 'layers', match: ['knowledge', 'keigo', 'phone', 'email'] },
+    { id: 'knowledge', label: 'Cẩm nang', icon: 'layers', match: ['knowledge', 'keigo', 'phone', 'email', 'manner'] },
     { id: 'practice', label: 'Luyện đề', icon: 'check', match: ['practice', 'dokkai', 'listening', 'exam'] },
-    { id: 'mistakes', label: 'Sổ tay', icon: 'bookmark', match: ['mistakes', 'bookmarks', 'references', 'library'] }
+    { id: 'mistakes', label: 'Sổ tay', icon: 'bookmark', match: ['mistakes', 'bookmarks'] }
   ];
   const bn = document.getElementById('bottom-nav');
   bn.innerHTML = mobileTabs.map(t => `
@@ -255,25 +251,6 @@ function renderSidebar() {
     </button>
   `).join('');
   bn.querySelectorAll('[data-route]').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.route)));
-}
-
-function attachBookBreadcrumb(stage, route, params) {
-  if (!BOOK_SUBROUTES[route]) return;
-  let label = BOOK_SUBROUTES[route];
-  if (route === 'library' && params?.bookId && appData?.manifest?.datasets) {
-    const found = appData.manifest.datasets.find(b => b.id === params.bookId);
-    if (found) label = found.title;
-  }
-  const nav = document.createElement('nav');
-  nav.className = 'breadcrumb';
-  nav.setAttribute('aria-label', 'Đường dẫn thư viện');
-  nav.innerHTML = `
-    <button class="breadcrumb-btn" id="bc-back-refs">${ICONS.arrowLeft} Tủ 15 sách gốc</button>
-    <span class="breadcrumb-sep">/</span>
-    <span class="breadcrumb-cur">${label}</span>
-  `;
-  stage.prepend(nav);
-  nav.querySelector('#bc-back-refs')?.addEventListener('click', () => navigate('references'));
 }
 
 export function navigate(route, params = {}) {
@@ -287,7 +264,17 @@ export function navigate(route, params = {}) {
 
   const p = { ...(params || {}) };
 
-  // Backwards compatibility: promote legacy knowledge?tab=quest to top-level 'quest'
+  // Redirect legacy book-library routes cleanly to interactive studios
+  if (route === 'references') {
+    route = 'mistakes';
+    p.tab = 'srs';
+  } else if (route === 'library') {
+    if (p.bookId === '16_workplace_manner') { route = 'knowledge'; p.tab = 'manner'; }
+    else if (p.bookId === '14_jp_expression_500') { route = 'knowledge'; p.tab = 'expressions'; }
+    else if (p.bookId === '13_business_jp_handbook') { route = 'knowledge'; p.tab = 'email'; }
+    else { route = 'knowledge'; p.tab = 'manner'; }
+  }
+
   if (route === 'quest' || (route === 'knowledge' && p.tab === 'quest')) {
     route = 'quest';
     const sub = p.subMode === 'minigames' || p.gameId ? 'minigames' : 'map';
@@ -301,9 +288,9 @@ export function navigate(route, params = {}) {
       title: sub === 'minigames' ? '4 Mini-game Phản xạ' : 'Lộ trình 12 Màn học (3 phút)',
       subtitle: 'Học qua màn & Game'
     });
-  } else if (['knowledge', 'keigo', 'phone', 'email', 'expressions'].includes(route)) {
+  } else if (['knowledge', 'keigo', 'phone', 'email', 'manner', 'expressions'].includes(route)) {
     const rawTab = route === 'knowledge' ? (p.tab || lastKnowledgeTab) : route;
-    const tab = ['keigo', 'phone', 'email', 'expressions'].includes(rawTab) ? rawTab : 'keigo';
+    const tab = ['keigo', 'phone', 'email', 'manner', 'expressions'].includes(rawTab) ? rawTab : 'keigo';
     lastKnowledgeTab = tab;
     try { localStorage.setItem('bjt_last_kn_tab', tab); } catch {}
     route = 'knowledge';
@@ -312,7 +299,8 @@ export function navigate(route, params = {}) {
       keigo: 'Kính ngữ Công sở',
       phone: 'Đối ứng Điện thoại (35 bài)',
       email: 'Email & Văn bản thương mại',
-      expressions: 'Biểu đạt J1+ (Sách #14)'
+      manner: 'Tác phong & 45 Tình huống Công sở',
+      expressions: 'Biểu đạt Công sở Cao cấp (J1+)'
     }[tab] || 'Cẩm nang Công sở';
     store.setLastSession({ route: 'knowledge', params: p, title: knLabel, subtitle: 'Cẩm nang Công sở' });
   } else if (route === 'listening') {
@@ -323,16 +311,16 @@ export function navigate(route, params = {}) {
     const inferredSkill = p.skill || (
       p.bankId === '04_dokkai_yellow' ? 'reading'
       : ['09_mock_quiz', '11_practice_quiz', '10_choukai_visual'].includes(p.bankId) ? 'listening_mix'
-      : ['07_keigo_1min_quiz', '01_phone_quiz'].includes(p.bankId) ? 'phone'
+      : ['07_keigo_1min_quiz', '05_keigo_drills_quiz', '15_workplace_scenes_quiz', '01_phone_quiz'].includes(p.bankId) ? 'phone'
       : (['shadowing', 'exam'].includes(lastPracticeChild) ? 'reading' : lastPracticeChild)
     );
     lastPracticeChild = inferredSkill;
     try { localStorage.setItem('bjt_last_pr_child', inferredSkill); } catch {}
     p.skill = inferredSkill;
     const prLabel = {
-      reading: 'Đọc hiểu Quyển Vàng (90 câu)',
+      reading: 'Đọc hiểu Thương mại (90 câu)',
       listening_mix: 'Nghe & Đề tổng hợp (309 bài)',
-      phone: 'Kính ngữ & Điện thoại (225 câu)'
+      phone: 'Kính ngữ & Giao tiếp Công sở'
     }[inferredSkill] || 'Luyện đề & Thi thử';
     store.setLastSession({ route: 'practice', params: p, title: prLabel, subtitle: 'Luyện đề & Thi thử' });
   } else if (route === 'exam') {
@@ -340,10 +328,7 @@ export function navigate(route, params = {}) {
     try { localStorage.setItem('bjt_last_pr_child', 'exam'); } catch {}
     store.setLastSession({ route: 'exam', params: p, title: 'Thi thử CBT Pearson VUE', subtitle: 'Luyện đề & Thi thử' });
   } else if (route === 'dokkai') {
-    store.setLastSession({ route: 'dokkai', params: p, title: 'Đọc hiểu Quyển Vàng (Part 3)', subtitle: 'Luyện đề & Thi thử' });
-  } else if (route === 'library' && p.bookId) {
-    const found = appData?.manifest?.datasets?.find(b => b.id === p.bookId);
-    store.setLastSession({ route: 'library', params: p, title: found ? found.title : 'Đọc sách tham khảo', subtitle: 'Sổ tay & 15 Sách' });
+    store.setLastSession({ route: 'dokkai', params: p, title: 'Đọc hiểu Thương mại (Part 3)', subtitle: 'Luyện đề & Thi thử' });
   }
 
   activeRoute = route;
@@ -351,25 +336,21 @@ export function navigate(route, params = {}) {
   renderSidebar();
 
   const stage = document.getElementById('stage');
-  stage.className = ['exam', 'quest', 'knowledge', 'phone', 'keigo', 'email', 'listening', 'library', 'references', 'dokkai', 'practice', 'roadmap'].includes(route) ? 'stage wide' : 'stage';
+  stage.className = ['exam', 'quest', 'knowledge', 'phone', 'keigo', 'email', 'manner', 'listening', 'dokkai', 'practice', 'roadmap'].includes(route) ? 'stage wide' : 'stage';
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   switch (route) {
     case 'quest': activeCleanup = renderQuest(stage, appData, navigate, p); break;
     case 'knowledge': activeCleanup = renderKnowledge(stage, appData, navigate, p); break;
     case 'practice': renderPractice(stage, appData, p, navigate); break;
-    case 'references': renderReferences(stage, appData, navigate); break;
     case 'dokkai': activeCleanup = renderDokkai(stage, appData, (q) => omni?.open(q)); break;
     case 'listening': activeCleanup = renderListening(stage, appData, p, navigate); break;
     case 'roadmap': renderRoadmap(stage, appData, navigate); break;
     case 'bookmarks': activeCleanup = renderMistakes(stage, appData, navigate, { ...p, tab: 'bookmarks' }); break;
-    case 'library': activeCleanup = renderLibrary(stage, appData, p, (q) => omni?.open(q)); break;
     case 'exam': activeCleanup = renderExam(stage, appData, p); break;
     case 'mistakes': activeCleanup = renderMistakes(stage, appData, navigate, p); break;
     default: renderDashboard(stage, appData, navigate, (q) => omni?.open(q || '')); break;
   }
-
-  attachBookBreadcrumb(stage, route, p);
 }
 
 async function init() {
@@ -396,6 +377,20 @@ async function init() {
     const next = store.getState().theme === 'dark' ? 'light' : 'dark';
     store.setTheme(next);
     applyPreferences();
+  });
+
+  document.querySelectorAll('[data-set-palette]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      store.setPalette(btn.dataset.setPalette);
+      applyPreferences();
+      const labels = {
+        obsidian: 'Executive Obsidian & Gold',
+        iris: 'Midnight Iris',
+        kyoto: 'Kyoto Pine & Bronze',
+        royal: 'Royal Crisp Blue'
+      };
+      showToast(`Đã đổi bộ màu: ${labels[btn.dataset.setPalette] || btn.dataset.setPalette}`);
+    });
   });
 
   document.getElementById('settings-toggle-btn').addEventListener('click', (e) => {

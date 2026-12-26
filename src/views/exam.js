@@ -119,6 +119,14 @@ export function renderExam(container, data, params = {}) {
       const q07 = await loadQuizById(data.manifest, '07_keigo_1min_quiz');
       return (q07?.questions || []).map(q => ({ ...q, qKey: q.id }));
     }
+    if (sourceId === '05_keigo_drills') {
+      const q05 = await loadQuizById(data.manifest, '05_keigo_drills_quiz');
+      return (q05?.questions || []).map(q => ({ ...q, qKey: q.id }));
+    }
+    if (sourceId === '15_workplace') {
+      const q15 = await loadQuizById(data.manifest, '15_workplace_scenes_quiz');
+      return (q15?.questions || []).map(q => ({ ...q, qKey: q.id }));
+    }
     if (sourceId === '09_mock') {
       const q09 = await loadQuizById(data.manifest, '09_mock_quiz');
       return (q09?.questions || []).map(q => ({ ...q, qKey: q.id }));
@@ -233,11 +241,13 @@ export function renderExam(container, data, params = {}) {
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
             <select id="custom-source" class="search-input" style="max-width:300px">
               <option value="combined_80">Đề tổng hợp đa kỹ năng (Part 1 + 2 + 3)</option>
-              <option value="09_mock">Đề chính thức BJT trọn bộ kèm Audio &amp; Ảnh (99 câu)</option>
-              <option value="11_practice">Đề trải nghiệm BJT kèm Audio &amp; Ảnh (83 câu)</option>
-              <option value="04_dokkai">Đọc hiểu Quyển Vàng (90 câu)</option>
-              <option value="07_keigo">Kính ngữ thực chiến NG/OK (62 câu)</option>
-              <option value="01_phone">Đối ứng điện thoại — 35 Units (163 câu)</option>
+              <option value="09_mock">Đề Mô phỏng Chuẩn BJT (Audio &amp; Ảnh — 99 câu)</option>
+              <option value="11_practice">Đề Tổng hợp Kèm Audio &amp; Ảnh (83 câu)</option>
+              <option value="04_dokkai">Đọc hiểu Thương mại (Part 3 — 90 câu)</option>
+              <option value="07_keigo">Phản xạ Kính ngữ Đối chiếu (62 câu)</option>
+              <option value="05_keigo_drills">Bài tập Chia &amp; Chọn Kính ngữ (95 câu)</option>
+              <option value="15_workplace">Tình huống Giao tiếp Công sở (39 câu)</option>
+              <option value="01_phone">Đối ứng Điện thoại Doanh nghiệp (163 câu)</option>
             </select>
             <div style="display:flex;align-items:center;gap:6px">
               <label for="custom-count" style="font-size:13px;font-weight:600">Số câu:</label>
@@ -266,9 +276,9 @@ export function renderExam(container, data, params = {}) {
               <span class="pill pill-indigo">Kèm âm thanh &amp; hình</span>
               <span class="pill pill-matcha">83 câu</span>
             </div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Đề trải nghiệm BJT (CD-1 &amp; CD-2)</h3>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:18px">Đề Tổng hợp Đầy đủ (CD-1 &amp; CD-2)</h3>
             <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Gồm 35 câu Nghe hiểu, 13 câu Nghe-Đọc và 35 câu Đọc hiểu có hình biểu đồ phóng to trực tiếp.</p>
-            <button class="btn btn-primary" style="width:100%" id="start-11">${ICONS.audio} Thi đề trải nghiệm (83 câu)</button>
+            <button class="btn btn-primary" style="width:100%" id="start-11">${ICONS.audio} Thi đề tổng hợp (83 câu)</button>
           </div>
 
           <div class="card">
@@ -307,7 +317,7 @@ export function renderExam(container, data, params = {}) {
         startExam(src, cnt, mins, `Tự chọn (${cnt} câu / ${mins}p)`);
       });
       container.querySelector('#start-combined').addEventListener('click', () => startExam('combined_80', 80, 120, 'BJT Full CBT (80 câu / 120p)'));
-      container.querySelector('#start-11').addEventListener('click', () => startExam('11_practice', 83, 120, 'BJT 体験テスト (Sách 11)'));
+      container.querySelector('#start-11').addEventListener('click', () => startExam('11_practice', 83, 120, 'Đề Tổng hợp BJT (83 câu / 120p)'));
       container.querySelector('#start-sprint').addEventListener('click', () => startExam('04_dokkai', 15, 20, 'Daily Dokkai Sprint (15 câu / 20p)'));
       container.querySelector('#start-01').addEventListener('click', () => startExam('01_phone', 30, 20, '電話応対 Drill (30 câu / 20p)'));
       return;

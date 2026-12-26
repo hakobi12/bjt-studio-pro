@@ -389,7 +389,7 @@ export function renderEmail(container, data, navigate, opts = {}) {
 
   function renderTemplatesSection() {
     if (!handbookData) {
-      return `<div class="card" style="padding:24px;text-align:center;color:var(--muted)">Đang tải Biểu mẫu Nhật–Việt từ Sách #13...</div>`;
+      return `<div class="card" style="padding:24px;text-align:center;color:var(--muted)">Đang tải Biểu mẫu Nhật–Việt...</div>`;
     }
     const sec = handbookData.sections?.[handbookSecIdx] || handbookData.sections?.[0];
     if (!sec) return `<div class="empty-state">Chưa có dữ liệu biểu mẫu.</div>`;
@@ -408,7 +408,7 @@ export function renderEmail(container, data, navigate, opts = {}) {
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
           <div>
-            <span class="pill pill-indigo">Sách #13 • Sổ tay tiếng Nhật thương mại</span>
+            <span class="pill pill-indigo">Biểu mẫu Thương mại Nhật–Việt</span>
             <h3 style="margin:6px 0 0;font-family:var(--font-jp);font-size:1.05rem">${esc(sec.title)}</h3>
           </div>
           <button class="btn btn-sm" id="tpl-copy-btn">${ICONS.copy} Sao chép mẫu</button>

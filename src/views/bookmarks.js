@@ -50,7 +50,7 @@ export function renderBookmarks(container, data, navigate) {
     if (item._type === 'question') {
       navigate('practice');
     } else {
-      navigate('references');
+      navigate('knowledge', { tab: 'manner' });
     }
   }
 

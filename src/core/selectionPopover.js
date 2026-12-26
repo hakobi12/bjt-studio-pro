@@ -33,7 +33,7 @@ export function attachSelectionPopover(container, openOmniSearch, sourceLabel = 
       popEl = document.createElement('div');
       popEl.style.cssText = `position:fixed;z-index:75;top:${Math.max(60, rect.top - 46)}px;left:${Math.min(window.innerWidth - 340, Math.max(12, rect.left))}px;background:var(--surface-elevated);border:1px solid var(--indigo-border);border-radius:8px;padding:4px 6px;display:flex;gap:4px;align-items:center;box-shadow:var(--shadow-hover);flex-wrap:wrap;max-width:calc(100vw - 24px);`;
       popEl.innerHTML = `
-        <button class="btn btn-sm btn-ghost" data-act="search">${ICONS.search} Tra 15 sách</button>
+        <button class="btn btn-sm btn-ghost" data-act="search">${ICONS.search} Tra nhanh</button>
         <button class="btn btn-sm btn-ghost" data-act="mazii">${ICONS.dokkai} Mazii</button>
         <button class="btn btn-sm btn-ghost" data-act="tts">${ICONS.audio} Đọc</button>
         <button class="btn btn-sm btn-ghost" data-act="note">${ICONS.bookmark} Lưu</button>

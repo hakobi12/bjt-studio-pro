@@ -31,9 +31,9 @@ export function renderRoadmap(container, data, navigate) {
       progress: phonePct,
       progressLabel: `${phoneMastered}/35 Unit điện thoại đã thuộc`,
       books: [
-        { label: 'Sách #01 • Điện thoại (35 Units)', route: 'phone' },
-        { label: 'Sách #12 • Giao tiếp 30 giờ', route: 'library', params: { bookId: '12_business_jp_30hours' } },
-        { label: 'Sách #05 • Kính ngữ thực chiến', route: 'library', params: { bookId: '05_keigo_training' } }
+        { label: 'Điện thoại Doanh nghiệp (35 tình huống)', route: 'phone' },
+        { label: 'Giao tiếp Thương mại (57 audio)', route: 'listening', params: { bookId: '12_business_jp_30hours' } },
+        { label: 'Bài tập Chia & Chọn Kính ngữ (95 câu)', route: 'practice', params: { bankId: '05_keigo_drills_quiz' } }
       ],
       primaryCta: { label: 'Học Unit tiếp theo', route: 'phone' },
       quizCta: { label: 'Luyện 163 câu Điện thoại', route: 'practice', params: { bankId: '01_phone_quiz' } }
@@ -46,10 +46,10 @@ export function renderRoadmap(container, data, navigate) {
       progress: keigoPct,
       progressLabel: `${keigoStats.total || 0}/62 câu kính ngữ NG/OK đã luyện`,
       books: [
-        { label: 'Sách #03 • Kính ngữ chuẩn (36 Q&A)', route: 'keigo' },
-        { label: 'Sách #02 • Email thương mại', route: 'email' },
-        { label: 'Sách #07 • Kính ngữ 1 phút', route: 'library', params: { bookId: '07_keigo_1min_master' } },
-        { label: 'Sách #13 • Sổ tay Văn bản', route: 'library', params: { bookId: '13_business_jp_handbook' } }
+        { label: 'Chuẩn mực Kính ngữ (36 giải đáp)', route: 'keigo' },
+        { label: 'Email Thương mại', route: 'email' },
+        { label: 'Phản xạ Kính ngữ Nhanh (496 mẫu)', route: 'knowledge', params: { tab: 'keigo' } },
+        { label: 'Biểu mẫu Văn bản Nhật–Việt', route: 'knowledge', params: { tab: 'email' } }
       ],
       primaryCta: { label: 'Vào học Kính ngữ & Email', route: 'keigo' },
       quizCta: { label: 'Luyện 62 câu Kính ngữ NG/OK', route: 'practice', params: { bankId: '07_keigo_1min_quiz' } }
@@ -60,26 +60,26 @@ export function renderRoadmap(container, data, navigate) {
       title: 'Kỹ năng Nghe – Đọc BJT & Biểu đạt Cao cấp',
       desc: 'Tăng tốc đọc hiểu biểu đồ/email/thông báo (Part 3), luyện Nghe-Đọc tổng hợp (Part 1–2) và nạp 500 mẫu câu biểu đạt trình độ N1–J1+.',
       progress: dokkaiPct,
-      progressLabel: `${dokkaiDone}/${dokkaiTotal} câu Đọc hiểu Quyển Vàng đã làm`,
+      progressLabel: `${dokkaiDone}/${dokkaiTotal} câu Đọc hiểu Thương mại đã làm`,
       books: [
-        { label: 'Sách #04 • Đọc hiểu Quyển Vàng (90 câu)', route: 'dokkai' },
-        { label: 'Sách #10 • Nghe-Đọc Quyển Vàng (127 bài)', route: 'practice', params: { bankId: '10_choukai_visual' } },
-        { label: 'Sách #14 • 500 Mẫu câu J1+', route: 'library', params: { bookId: '14_jp_expression_500' } },
-        { label: 'Sách #15 • Văn hóa doanh nghiệp', route: 'library', params: { bookId: '15_wakaru_business_jp' } }
+        { label: 'Đọc hiểu Thương mại (90 câu)', route: 'dokkai' },
+        { label: 'Nghe-Đọc Biểu đồ (127 bài)', route: 'practice', params: { bankId: '10_choukai_visual' } },
+        { label: '500 Mẫu Biểu đạt J1+', route: 'knowledge', params: { tab: 'expressions' } },
+        { label: 'Tác phong & 45 Tình huống Công sở', route: 'knowledge', params: { tab: 'manner' } }
       ],
-      primaryCta: { label: 'Luyện Đọc hiểu Quyển Vàng', route: 'dokkai' },
+      primaryCta: { label: 'Luyện Đọc hiểu Thương mại', route: 'dokkai' },
       quizCta: { label: 'Mở Phòng Nghe & Shadowing', route: 'listening' }
     },
     {
       step: 'Chặng 4',
       level: 'Về đích • J1+ (600–800đ)',
       title: 'Tổng ôn Đề thật, Thi thử CBT & Vá lỗ hổng',
-      desc: 'Giải trọn bộ đề chính thức Sách 09 & đề trải nghiệm Sách 11 kèm audio, thi thử bấm giờ 80 câu / 120 phút và ôn lặp lại câu sai.',
+      desc: 'Giải trọn bộ đề mô phỏng & tổng hợp kèm audio, thi thử bấm giờ 80 câu / 120 phút và ôn lặp lại câu sai.',
       progress: examPct,
       progressLabel: examCount ? `Đã thi ${examCount} lượt • Cao nhất: ${bestScore}đ` : 'Chưa làm bài thi thử CBT nào',
       books: [
-        { label: 'Sách #09 • Đề chính thức BJT (99 câu)', route: 'practice', params: { bankId: '09_mock_quiz' } },
-        { label: 'Sách #11 • Đề trải nghiệm (83 câu)', route: 'practice', params: { bankId: '11_practice_quiz' } },
+        { label: 'Đề Mô phỏng Chuẩn BJT (99 câu)', route: 'practice', params: { bankId: '09_mock_quiz' } },
+        { label: 'Đề Tổng hợp Kèm Audio (83 câu)', route: 'practice', params: { bankId: '11_practice_quiz' } },
         { label: 'Bookmark & Ôn câu sai (SRS)', route: 'bookmarks' }
       ],
       primaryCta: { label: 'Vào Thi thử CBT', route: 'exam' },
@@ -91,7 +91,7 @@ export function renderRoadmap(container, data, navigate) {
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px">
       <div>
         <h1 class="page-title">Lộ trình học BJT: Cơ bản (J2) → Đỉnh cao (J1+)</h1>
-        <p class="page-subtitle">Sắp xếp 15 đầu sách và ngân hàng bài tập theo đúng 4 chặng từ dễ đến khó — học chắc lý thuyết rồi luyện ngay bài tập đi kèm.</p>
+        <p class="page-subtitle">Sắp xếp toàn bộ chuyên đề và ngân hàng bài tập theo đúng 4 chặng từ dễ đến khó — học chắc nền tảng rồi luyện ngay bài tập đi kèm.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-sm" id="rm-go-bookmarks">${ICONS.bookmark} Bookmark (${Object.keys(st.bookmarks || {}).length})</button>

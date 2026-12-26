@@ -38,8 +38,8 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--indigo) 100%);
-  color: #FFFFFF;
+  background: var(--hanko-bg, linear-gradient(135deg, #09090B 0%, #27272A 100%));
+  color: var(--hanko-ink, #FACC15);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 12px;
@@ -47,7 +47,7 @@
   place-items: center;
   letter-spacing: -0.02em;
   flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
 }
 
 .brand-text {
@@ -257,7 +257,7 @@ body.sidebar-collapsed .sidebar .nav-item {
 
 .nav-item.active .nav-badge {
   background: var(--indigo);
-  color: #FFFFFF;
+  color: var(--btn-primary-ink, #FFFFFF);
 }
 
 .nav-badge.danger {
@@ -543,4 +543,41 @@ body.focus-theater .stage.wide {
     display: flex;
     width: 100%;
   }
+}
+
+/* 4-Palette Theme Picker inside Settings Popover */
+.palette-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.palette-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+.palette-opt:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+.palette-opt.active {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+.palette-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
 }

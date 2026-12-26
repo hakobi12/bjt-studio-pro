@@ -1,0 +1,760 @@
+{
+  "quiz_id": "15_workplace_scenes_quiz",
+  "book_id": "15_workplace_scenes",
+  "title": "Tình huống Giao tiếp Công sở Nhật Bản",
+  "schema_version": "question_bank_v3",
+  "total_items": 39,
+  "questions": [
+    {
+      "id": "wp_sc_01",
+      "book_id": "15_workplace_scenes",
+      "part": "1. Giới thiệu & Làm quen",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが取引先の女の人と話しています。\nスミスさんは取引先の人に何をあげますか。\n登場人物：スミス、中川（他社）\n\nスミス：はじめまして。ABC商事のスミスと申します。よろしくお願いします。\n中川：中川です。こちらこそよろしくお願いします。\nスミス：あの、これ、カナダのお菓子です。みなさんでどうぞ。\n中川：あ、すみません。",
+      "question": "スミスさんは取引先の人に何をあげましたか。",
+      "options": [
+        "カナダの食べ物",
+        "日本の食べ物",
+        "カナダの飲み物",
+        "日本の飲み物"
+      ],
+      "answer": 1,
+      "answer_text": "カナダの食べ物",
+      "script": "スミス：はじめまして。ABC商事のスミスと申します。よろしくお願いします。\n中川：中川です。こちらこそよろしくお願いします。\nスミス：あの、これ、カナダのお菓子です。みなさんでどうぞ。\n中川：あ、すみません。",
+      "explanation": "Đáp án đúng là 1.「カナダの食べ物」."
+    },
+    {
+      "id": "wp_sc_02",
+      "book_id": "15_workplace_scenes",
+      "part": "1. Giới thiệu & Làm quen",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが上司と取引先に行きました。\n取引先の人の名前は何ですか。\n登場人物：渡辺・ヤン（社内）、佐藤（他社）\n\n渡辺：ああ、佐藤さん。\n佐藤：あ、渡辺さん、どうも。 (-p: 目上には使えない表現)\n渡辺：今度、うちの営業部に配属されたヤンです。\nヤン：ヤンと申します。\n渡辺：こちら、山川物産の佐藤課長です。\n佐藤：佐藤です。よろしくお願いします。\nヤン：こちらこそよろしくお願いします。",
+      "question": "取引先の人の名前は何ですか。",
+      "options": [
+        "渡辺さん",
+        "山川さん",
+        "佐藤さん"
+      ],
+      "answer": 3,
+      "answer_text": "佐藤さん",
+      "script": "渡辺：ああ、佐藤さん。\n佐藤：あ、渡辺さん、どうも。 (-p: 目上には使えない表現)\n渡辺：今度、うちの営業部に配属されたヤンです。\nヤン：ヤンと申します。\n渡辺：こちら、山川物産の佐藤課長です。\n佐藤：佐藤です。よろしくお願いします。\nヤン：こちらこそよろしくお願いします。",
+      "explanation": "Đáp án đúng là 3.「佐藤さん」."
+    },
+    {
+      "id": "wp_sc_03",
+      "book_id": "15_workplace_scenes",
+      "part": "1. Giới thiệu & Làm quen",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんがオフィスでスピーチをしています。\nヤンさんはどこから来ましたか。\n登場人物：ヤン\n\nヤン：総務部から参りましたヤンです。マレーシア人です。入社してからずっと総務部にいました。営業の仕事は初めてですが、がんばりたいと思います。どうぞよろしくお願いいたします。",
+      "question": "ヤンさんはどこから来ましたか。",
+      "options": [
+        "営業部",
+        "総務部",
+        "マレーシア支社"
+      ],
+      "answer": 2,
+      "answer_text": "総務部",
+      "script": "ヤン：総務部から参りましたヤンです。マレーシア人です。入社してからずっと総務部にいました。営業の仕事は初めてですが、がんばりたいと思います。どうぞよろしくお願いいたします。",
+      "explanation": "Đáp án đúng là 2.「総務部」."
+    },
+    {
+      "id": "wp_sc_04",
+      "book_id": "15_workplace_scenes",
+      "part": "2. Bày tỏ Ý định",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが取引先に電話をしています。\nスミスさんはこれからどうしますか。\n登場人物：取引先（他社）、スミス\n\n取引先：はい、ヤマト物産でございます。\nスミス：ABC商事のスミスと申しますが、小林さんは、いらっしゃいますか。\n取引先：申し訳ございません。ただいま別の電話に出ておりますが。\nスミス：そうですか。それでは、またかけます。",
+      "question": "スミスさんはこれからどうしますか。",
+      "options": [
+        "小林さんが電話に出るのを待つ",
+        "小林さんから電話がかかってくるのを待つ",
+        "後でもう一度小林さんに電話する"
+      ],
+      "answer": 3,
+      "answer_text": "後でもう一度小林さんに電話する",
+      "script": "取引先：はい、ヤマト物産でございます。\nスミス：ABC商事のスミスと申しますが、小林さんは、いらっしゃいますか。\n取引先：申し訳ございません。ただいま別の電話に出ておりますが。\nスミス：そうですか。それでは、またかけます。",
+      "explanation": "Đáp án đúng là 3.「後でもう一度小林さんに電話する」."
+    },
+    {
+      "id": "wp_sc_05",
+      "book_id": "15_workplace_scenes",
+      "part": "2. Bày tỏ Ý định",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "社内で会議をしています。\nヤンさんはどの資料から説明を始めますか。\n登場人物：同僚、ヤン\n\n同僚：まず、来月の展示会について検討したいと思います。お手許の資料をご覧ください。えーと、スケジュールが書いてあるものです。では、ヤンさん、説明をお願いします。\nヤン：はい。では、説明させていただきます。",
+      "question": "ヤンさんはどの資料から説明を始めますか。",
+      "options": [
+        "展示会の報告",
+        "展示会のスケジュール",
+        "展示会の時の注意事項"
+      ],
+      "answer": 2,
+      "answer_text": "展示会のスケジュール",
+      "script": "同僚：まず、来月の展示会について検討したいと思います。お手許の資料をご覧ください。えーと、スケジュールが書いてあるものです。では、ヤンさん、説明をお願いします。\nヤン：はい。では、説明させていただきます。",
+      "explanation": "Điểm cần nhớ: 名刺（めいし）1 【Business Card】 — Q: I have seen people place business cards on the table during a meeting. Why do they do so?\nA: When receiving business cards, the recipient places them on the table in accordance to the position of the people around him/her, in order to be able to see their names and positions at a glance."
+    },
+    {
+      "id": "wp_sc_06",
+      "book_id": "15_workplace_scenes",
+      "part": "2. Bày tỏ Ý định",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが上司とアンケート調査について話しています。\nヤンさんは、この後最初に何をしますか。\n登場人物：上司、ヤン\n\n上司：例のアンケート調査、どうなってますか。\nヤン：はい、質問項目の案はできましたので、明日の会議でみなさんに意見を聞くつもりです。その後、パイロット調査をしようと思っています。\n上司：そうですか。で、本調査の実施はいつごろになりそうですか。\nヤン：5月に実施するつもりです。\n上司：そうですか。それ以上遅れないようにお願いしますよ。\nヤン：はい。",
+      "question": "ヤンさんは、この後最初に何をしますか。",
+      "options": [
+        "アンケートの案を作る",
+        "会議で意見を聞く",
+        "パイロット調査をする",
+        "本調査をする"
+      ],
+      "answer": 2,
+      "answer_text": "会議で意見を聞く",
+      "script": "上司：例のアンケート調査、どうなってますか。\nヤン：はい、質問項目の案はできましたので、明日の会議でみなさんに意見を聞くつもりです。その後、パイロット調査をしようと思っています。\n上司：そうですか。で、本調査の実施はいつごろになりそうですか。\nヤン：5月に実施するつもりです。\n上司：そうですか。それ以上遅れないようにお願いしますよ。\nヤン：はい。",
+      "explanation": "Điểm cần nhớ: 紹介（しょうかい）【Introduction】 — When introducing two acquaintances, the relatively subordinate person, or an in-group member, is introduced first. Thus, when a colleague and somebody from another company are introduced, the former is introduced first, and then the latter. Respect is demonstrated to a superior or somebody bel"
+    },
+    {
+      "id": "wp_sc_07",
+      "book_id": "15_workplace_scenes",
+      "part": "3. Đặt Câu hỏi",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが同じ会社の女の人と話しています。\nスミスさんは休暇届を最初にどうしますか。\n登場人物：スミス、佐藤（社内）\n\nスミス：佐藤さん。\n佐藤：はい。\nスミス：休みをとるには、どうすればいいですか。\n佐藤：休暇届に記入して、人事課に提出してください。\nスミス：人事課ですね。\n佐藤：あ、その前に上司に印鑑をもらってくださいね。\nスミス：で、休暇届はどこにありますか。\n佐藤：そのキャビネットの一番上です。",
+      "question": "スミスさんは休暇届を最初にどうしますか。",
+      "options": [
+        "人事課に出す",
+        "上司に印鑑をもらう",
+        "キャビネットに入れる"
+      ],
+      "answer": 2,
+      "answer_text": "上司に印鑑をもらう",
+      "script": "スミス：佐藤さん。\n佐藤：はい。\nスミス：休みをとるには、どうすればいいですか。\n佐藤：休暇届に記入して、人事課に提出してください。\nスミス：人事課ですね。\n佐藤：あ、その前に上司に印鑑をもらってくださいね。\nスミス：で、休暇届はどこにありますか。\n佐藤：そのキャビネットの一番上です。",
+      "explanation": "Điểm cần nhớ: 印鑑（いんかん）【Seals】 — “いんかん” is also called “はんこ”. In Japan, each person has their own “いんかん” which shows their name, (usually family name). The “いんかん” is equivalent to a signature in western societies. People from outside of Japan can use their signature if they do not possess an “いんかん”."
+    },
+    {
+      "id": "wp_sc_08",
+      "book_id": "15_workplace_scenes",
+      "part": "3. Đặt Câu hỏi",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが同じ会社の女の人と話しています。\n新しい店は何を売っていますか。\n\nスミス：今、隣のビルで行列ができてたんですけど、何かあったんですか。\n同僚：ああ、あれ？野菜ジュースの店がオープンしたんですよ。\nスミス：野菜ジュース。\n同僚：そう。私も今日行ったんですけど、体調を言ったら、症状に合わせて野菜を選んでくれましたよ。\nスミス：へえ。味はどうでしたか。\n同僚：おいしかったですよ。効果があるかどうかわからないけど。",
+      "question": "新しい店は何を売っていますか。",
+      "options": [
+        "野菜",
+        "ジュース",
+        "薬"
+      ],
+      "answer": 2,
+      "answer_text": "ジュース",
+      "script": "スミス：今、隣のビルで行列ができてたんですけど、何かあったんですか。\n同僚：ああ、あれ？野菜ジュースの店がオープンしたんですよ。\nスミス：野菜ジュース。\n同僚：そう。私も今日行ったんですけど、体調を言ったら、症状に合わせて野菜を選んでくれましたよ。\nスミス：へえ。味はどうでしたか。\n同僚：おいしかったですよ。効果があるかどうかわからないけど。",
+      "explanation": "Đáp án đúng là 2.「ジュース」."
+    },
+    {
+      "id": "wp_sc_09",
+      "book_id": "15_workplace_scenes",
+      "part": "3. Đặt Câu hỏi",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが電話をしています。\nどのようなメモを書きますか。\n\n取引先：はい、みどり銀行でございます。\nヤン：あの、恐れ入りますが、そちらのファックス番号を教えていただけますか。\n取引先：はい。よろしいですか。\nヤン：はい、お願いします。\n取引先：0091－1234－5678です。\nヤン：どうもありがとうございます。",
+      "question": "どのようなメモを書きますか。",
+      "options": [
+        "0091-1234-5678",
+        "0091-1234-7856",
+        "0091-3412-5678",
+        "0091-3412-7856"
+      ],
+      "answer": 1,
+      "answer_text": "0091-1234-5678",
+      "script": "取引先：はい、みどり銀行でございます。\nヤン：あの、恐れ入りますが、そちらのファックス番号を教えていただけますか。\n取引先：はい。よろしいですか。\nヤン：はい、お願いします。\n取引先：0091－1234－5678です。\nヤン：どうもありがとうございます。",
+      "explanation": "Đáp án đúng là 1.「0091-1234-5678」."
+    },
+    {
+      "id": "wp_sc_11",
+      "book_id": "15_workplace_scenes",
+      "part": "3. Đặt Câu hỏi",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが電話をしています。\nスミスさんは何を聞かれていますか。\n\nスミス：小林さんは、いらっしゃいますか。\n取引先：失礼ですが……。\nスミス：あ、スミスと申します。\n取引先：どちらのスミス様でしょうか。\nスミス：ABC商事のスミスと申します。\n取引先：ABC商事のスミス様ですね。少々お待ちください。",
+      "question": "スミスさんは何を聞かれていますか。",
+      "options": [
+        "スミスさんが誰か",
+        "スミスさんが誰と話したいか",
+        "スミスさんがどこから電話しているか"
+      ],
+      "answer": 1,
+      "answer_text": "スミスさんが誰か",
+      "script": "スミス：小林さんは、いらっしゃいますか。\n取引先：失礼ですが……。\nスミス：あ、スミスと申します。\n取引先：どちらのスミス様でしょうか。\nスミス：ABC商事のスミスと申します。\n取引先：ABC商事のスミス様ですね。少々お待ちください。",
+      "explanation": "Đáp án đúng là 1.「スミスさんが誰か」."
+    },
+    {
+      "id": "wp_sc_14",
+      "book_id": "15_workplace_scenes",
+      "part": "4. Bắt chuyện Công sở",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが同じ会社の男の人と話しています。\nヤンさんはどれをクリックしますか。\n\nヤン：ねえ。\n同僚：何？\nヤン：山田さんからのメール、みんなにも送りたいんだけど、どうすればいいの？\n同僚：ああ、転送をクリックすればいいんだよ。\nヤン：転送？\n同僚：そう。左から2番目。\nヤン：2番目ね。どうも。",
+      "question": "ヤンさんはどれをクリックしますか。",
+      "options": [
+        "返信",
+        "転送",
+        "削除",
+        "印刷"
+      ],
+      "answer": 2,
+      "answer_text": "転送",
+      "script": "ヤン：ねえ。\n同僚：何？\nヤン：山田さんからのメール、みんなにも送りたいんだけど、どうすればいいの？\n同僚：ああ、転送をクリックすればいいんだよ。\nヤン：転送？\n同僚：そう。左から2番目。\nヤン：2番目ね。どうも。",
+      "explanation": "Đáp án đúng là 2.「転送」."
+    },
+    {
+      "id": "wp_sc_15",
+      "book_id": "15_workplace_scenes",
+      "part": "4. Bắt chuyện Công sở",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんと同じ会社の女の人が話しています。\nこの後スミスさんはどのボタンを押しますか。\n\nスミス：ちょっとよろしいですか。\n同僚：はい。\nスミス：あのう、縮小コピーは、どうすればいいですか。\n同僚：縮小コピーは、左から2番目のボタンです。\nスミス：左から2番目。\n同僚：縮小は、下向きの矢印、拡大は上向きの矢印です。\nスミス：ああ。ありがとうございます。",
+      "question": "この後スミスさんはどのボタンを押しますか。",
+      "options": [
+        "等倍",
+        "縮小",
+        "拡大",
+        "用紙選択"
+      ],
+      "answer": 2,
+      "answer_text": "縮小",
+      "script": "スミス：ちょっとよろしいですか。\n同僚：はい。\nスミス：あのう、縮小コピーは、どうすればいいですか。\n同僚：縮小コピーは、左から2番目のボタンです。\nスミス：左から2番目。\n同僚：縮小は、下向きの矢印、拡大は上向きの矢印です。\nスミス：ああ。ありがとうございます。",
+      "explanation": "Đáp án đúng là 2.「縮小」."
+    },
+    {
+      "id": "wp_sc_17",
+      "book_id": "15_workplace_scenes",
+      "part": "5. Nhờ vả & Yêu cầu",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが取引先に電話しています。\nスミスさんはどうしますか。\n\n取引先：はい、ヤマト物産でございます。\nスミス：あのう、ABC商事のスミスと申しますが、小林さんはいらっしゃいますか。\n取引先：申し訳ございません。小林はお休みをいただいておりますが。\nスミス：そうですか。\n取引先：明日こちらからお電話さしあげましょうか。\nスミス：すみません。では、お願いします。",
+      "question": "スミスさんはどうしますか。",
+      "options": [
+        "今日もう一度電話する",
+        "明日もう一度電話する",
+        "今日小林さんから電話がかかってくるのを待つ",
+        "明日小林さんから電話がかかってくるのを待つ"
+      ],
+      "answer": 4,
+      "answer_text": "明日小林さんから電話がかかってくるのを待つ",
+      "script": "取引先：はい、ヤマト物産でございます。\nスミス：あのう、ABC商事のスミスと申しますが、小林さんはいらっしゃいますか。\n取引先：申し訳ございません。小林はお休みをいただいておりますが。\nスミス：そうですか。\n取引先：明日こちらからお電話さしあげましょうか。\nスミス：すみません。では、お願いします。",
+      "explanation": "Đáp án đúng là 4.「明日小林さんから電話がかかってくるのを待つ」."
+    },
+    {
+      "id": "wp_sc_18",
+      "book_id": "15_workplace_scenes",
+      "part": "5. Nhờ vả & Yêu cầu",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが同じ会社の女の人と話しています。\n女の人は今から何をしますか。\n\nスミス：佐藤さん、今、ちょっといいですか。\n佐藤：はい。\nスミス：昨日コピーしてもらった資料に変更があって……。このデータでグラフを作りなおしてくれませんか。\n佐藤：はい。いいですよ。\nスミス：すみません。お願いします。",
+      "question": "女の人は今から何をしますか。",
+      "options": [
+        "資料をコピーする",
+        "会議に出る",
+        "資料のグラフをなおす"
+      ],
+      "answer": 3,
+      "answer_text": "資料のグラフをなおす",
+      "script": "スミス：佐藤さん、今、ちょっといいですか。\n佐藤：はい。\nスミス：昨日コピーしてもらった資料に変更があって……。このデータでグラフを作りなおしてくれませんか。\n佐藤：はい。いいですよ。\nスミス：すみません。お願いします。",
+      "explanation": "Đáp án đúng là 3.「資料のグラフをなおす」."
+    },
+    {
+      "id": "wp_sc_19",
+      "book_id": "15_workplace_scenes",
+      "part": "5. Nhờ vả & Yêu cầu",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが同じ会社の男の人と話しています。\n男の人は何をしますか。\n\nヤン：小川さん、明日から大阪支店に出張ですよね。\n小川：ええ、そうですよ。\nヤン：すみませんが、これを支店長にわたしていただけませんか。\n小川：いいですよ。何ですか。\nヤン：お茶なんですけど……。この間お世話になったので。\n小川：あ、はい。\nヤン：すみません。どうぞよろしくお伝えください。\n小川：はい。伝えます。",
+      "question": "男の人は何をしますか。",
+      "options": [
+        "大阪支店長にあげるお茶を買う",
+        "ヤンさんといっしょに大阪支店長に会う",
+        "大阪支店長にお茶をわたす"
+      ],
+      "answer": 3,
+      "answer_text": "大阪支店長にお茶をわたす",
+      "script": "ヤン：小川さん、明日から大阪支店に出張ですよね。\n小川：ええ、そうですよ。\nヤン：すみませんが、これを支店長にわたしていただけませんか。\n小川：いいですよ。何ですか。\nヤン：お茶なんですけど……。この間お世話になったので。\n小川：あ、はい。\nヤン：すみません。どうぞよろしくお伝えください。\n小川：はい。伝えます。",
+      "explanation": "Đáp án đúng là 3.「大阪支店長にお茶をわたす」."
+    },
+    {
+      "id": "wp_sc_20",
+      "book_id": "15_workplace_scenes",
+      "part": "5. Nhờ vả & Yêu cầu",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが同じ会社の女の人と話しています。\n女の人は今から何をしますか。\n\nスミス：佐藤さん、悪いけど、この日本語の書類、見てくれる？\n佐藤：いつまでに？\nスミス：できれば、今すぐお願いしたいんだけど。\n佐藤：え？今すぐ？これから外出なんだけど。\nスミス：急いでるんだ。頼むよ。\n佐藤：しょうがないわね。じゃ、ちょっと見せて。",
+      "question": "女の人は今から何をしますか。",
+      "options": [
+        "外出する",
+        "手紙を書く",
+        "書類をチェックする"
+      ],
+      "answer": 3,
+      "answer_text": "書類をチェックする",
+      "script": "スミス：佐藤さん、悪いけど、この日本語の書類、見てくれる？\n佐藤：いつまでに？\nスミス：できれば、今すぐお願いしたいんだけど。\n佐藤：え？今すぐ？これから外出なんだけど。\nスミス：急いでるんだ。頼むよ。\n佐藤：しょうがないわね。じゃ、ちょっと見せて。",
+      "explanation": "Đáp án đúng là 3.「書類をチェックする」."
+    },
+    {
+      "id": "wp_sc_22",
+      "book_id": "15_workplace_scenes",
+      "part": "6. Tiếp nhận & Đồng ý",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが会社の電話をとりました。\nヤンさんはこれからどうしますか。\n(登場人物: ヤン、渡辺)\n\nヤン：はい、ABC商事でございます。\n渡辺：あ、渡辺ですけど。\nヤン：あ、課長、お疲れさまです。\n渡辺：あ、ヤンさん。えーと、今日作ってもらった書類だけど、フジ食品さんにファックスしておいてください。\nヤン：はい、かしこまりました。",
+      "question": "What will Ms.Yan do afterwards?",
+      "options": [
+        "receive a fax from Fuji Foods",
+        "prepare a report to fax to Fuji Foods",
+        "fax the report to Fuji Foods"
+      ],
+      "answer": 3,
+      "answer_text": "fax the report to Fuji Foods",
+      "script": "ヤン：はい、ABC商事でございます。\n渡辺：あ、渡辺ですけど。\nヤン：あ、課長、お疲れさまです。\n渡辺：あ、ヤンさん。えーと、今日作ってもらった書類だけど、フジ食品さんにファックスしておいてください。\nヤン：はい、かしこまりました。",
+      "explanation": "Đáp án đúng là 3.「fax the report to Fuji Foods」."
+    },
+    {
+      "id": "wp_sc_23",
+      "book_id": "15_workplace_scenes",
+      "part": "6. Tiếp nhận & Đồng ý",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんと上司が話しています。\nヤンさんは来週何をしますか。\n(登場人物: 上司、ヤン)\n\n上司：ヤンさん、ちょっと。\nヤン：はい、何でしょうか。\n上司：来週の火曜日、フィリピンからお客さんが来るんだけど、アテンド、頼めないかな。\nヤン：はい、私でよろしければ。\n上司：ああ、助かるよ。 -f\nヤン：では、詳しいことを教えてください。\n上司：うん、山田くんが資料を持っているから、後でコピーをとってもらうよ。 -f\nヤン：ありがとうございます。",
+      "question": "What will Ms.Yan do next week?",
+      "options": [
+        "go to the Philippines",
+        "show a client from the Philippines around",
+        "take copies of references",
+        "gather references on the Philippines"
+      ],
+      "answer": 2,
+      "answer_text": "show a client from the Philippines around",
+      "script": "上司：ヤンさん、ちょっと。\nヤン：はい、何でしょうか。\n上司：来週の火曜日、フィリピンからお客さんが来るんだけど、アテンド、頼めないかな。\nヤン：はい、私でよろしければ。\n上司：ああ、助かるよ。 -f\nヤン：では、詳しいことを教えてください。\n上司：うん、山田くんが資料を持っているから、後でコピーをとってもらうよ。 -f\nヤン：ありがとうございます。",
+      "explanation": "Đáp án đúng là 2.「show a client from the Philippines around」."
+    },
+    {
+      "id": "wp_sc_24",
+      "book_id": "15_workplace_scenes",
+      "part": "7. Từ chối Khéo léo",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんと上司が話しています。\nヤンさんはどんな仕事を頼まれましたか。\n(登場人物: 上司、ヤン)\n\n上司：ヤンさん。\nヤン：はい。\n上司：悪いけど、明日の会議の資料、コピーしてくれる？\nヤン：はい。\n上司：それから、明日は議事録をとってほしいんだけど。\nヤン：すみません。明日は大阪出張なんですが。\n上司：あ、そうだったね。 じゃあ、議事録は他の人に頼もう。",
+      "question": "What kind of job was Ms.Yan asked to do?",
+      "options": [
+        "making copies of the documents",
+        "taking the minutes of the meeting",
+        "business trip to Osaka"
+      ],
+      "answer": 1,
+      "answer_text": "making copies of the documents",
+      "script": "上司：ヤンさん。\nヤン：はい。\n上司：悪いけど、明日の会議の資料、コピーしてくれる？\nヤン：はい。\n上司：それから、明日は議事録をとってほしいんだけど。\nヤン：すみません。明日は大阪出張なんですが。\n上司：あ、そうだったね。 じゃあ、議事録は他の人に頼もう。",
+      "explanation": "Đáp án đúng là 1.「making copies of the documents」."
+    },
+    {
+      "id": "wp_sc_25",
+      "book_id": "15_workplace_scenes",
+      "part": "7. Từ chối Khéo léo",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが上司と話しています。\nヤンさんはいつ会社を出ますか。\n(登場人物: 上司、ヤン)\n\n上司：ヤンさん、もう帰りますか。\nヤン：はい。何でしょうか。\n上司：さっきアメリカからファックスが届いたんで、ちょっと内容を確認してほしいんだけど。\nヤン：今からですか。\n上司：何かある？\nヤン：実は、人と会うことになっていまして……。6時半ごろまでなら大丈夫ですが。\n上司：そうか。 じゃあ、それまで、ということで。\nヤン：はい。すみません。",
+      "question": "When will Ms.Yan leave the office?",
+      "options": [
+        "immediately",
+        "after she receives the fax",
+        "around six thirty"
+      ],
+      "answer": 3,
+      "answer_text": "around six thirty",
+      "script": "上司：ヤンさん、もう帰りますか。\nヤン：はい。何でしょうか。\n上司：さっきアメリカからファックスが届いたんで、ちょっと内容を確認してほしいんだけど。\nヤン：今からですか。\n上司：何かある？\nヤン：実は、人と会うことになっていまして……。6時半ごろまでなら大丈夫ですが。\n上司：そうか。 じゃあ、それまで、ということで。\nヤン：はい。すみません。",
+      "explanation": "Đáp án đúng là 3.「around six thirty」."
+    },
+    {
+      "id": "wp_sc_26",
+      "book_id": "15_workplace_scenes",
+      "part": "7. Từ chối Khéo léo",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが同じ会社の男の人と話しています。\n男の人はどうしてヤンさんを誘っていますか。\n(登場人物: 同僚、ヤン)\n\n同僚：ヤンさん、今日、給料日ですね。\nヤン：あ、そうですね。\n同僚：帰りに一杯どうですか。この間の店で。\nヤン：今日はちょっと……。\n同僚：冷たいなあ。 一杯ぐらいつきあってくださいよ。\nヤン：残念ですが、今日は……。\n同僚：そうですか。今日だから誘ったのに。\nヤン：すみません。また今度誘ってください。",
+      "question": "Why is he inviting Ms.Yan out?",
+      "options": [
+        "because he wanted to go home with her",
+        "because he wanted to show her a nice restaurant",
+        "because it was payday"
+      ],
+      "answer": 3,
+      "answer_text": "because it was payday",
+      "script": "同僚：ヤンさん、今日、給料日ですね。\nヤン：あ、そうですね。\n同僚：帰りに一杯どうですか。この間の店で。\nヤン：今日はちょっと……。\n同僚：冷たいなあ。 一杯ぐらいつきあってくださいよ。\nヤン：残念ですが、今日は……。\n同僚：そうですか。今日だから誘ったのに。\nヤン：すみません。また今度誘ってください。",
+      "explanation": "Đáp án đúng là 3.「because it was payday」."
+    },
+    {
+      "id": "wp_sc_27",
+      "book_id": "15_workplace_scenes",
+      "part": "7. Từ chối Khéo léo",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんがレストランで同じ会社の男の人と話しています。\nヤンさんはどうしてお酒を断わりましたか。\n(登場人物: 同僚、ヤン)\n\n同僚：ヤンさん、飲んでますか。\nヤン：はい。十分いただいています。\n同僚：じゃあ、もう一杯。\nヤン：いえ、もう……。\n同僚：そう言わずに。今日はプロジェクト成功のお祝いなんですから。\nヤン：たくさんいただきましたから。もう、結構です。\n同僚：そう？ じゃあ、お茶にしますか。\nヤン：すみません。ありがとうございます。",
+      "question": "Why did Ms.Yan decline the drink?",
+      "options": [
+        "because she likes tea",
+        "because she did not think the project was interesting",
+        "because she'd had enough to drink"
+      ],
+      "answer": 3,
+      "answer_text": "because she'd had enough to drink",
+      "script": "同僚：ヤンさん、飲んでますか。\nヤン：はい。十分いただいています。\n同僚：じゃあ、もう一杯。\nヤン：いえ、もう……。\n同僚：そう言わずに。今日はプロジェクト成功のお祝いなんですから。\nヤン：たくさんいただきましたから。もう、結構です。\n同僚：そう？ じゃあ、お茶にしますか。\nヤン：すみません。ありがとうございます。",
+      "explanation": "Đáp án đúng là 3.「because she'd had enough to drink」."
+    },
+    {
+      "id": "wp_sc_28",
+      "book_id": "15_workplace_scenes",
+      "part": "7. Từ chối Khéo léo",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが同じ会社の男の人と話しています。\nスミスさんはなぜゴルフに行きませんか。\n(登場人物: 同僚、スミス)\n\n同僚：スミスさん、今週の土曜日、時間ありますか。\nスミス：今週の土曜。 何ですか。\n同僚：ゴルフコンペがあるんです。で、ぜひ、スミスさんにも来てほしいと思って。\nスミス：ゴルフは苦手なんですよ。見るのは好きなんですけど。\n同僚：そう言わずに、お願いしますよ。\nスミス：実は、やったことがないんですよ。\n同僚：え？ 本当ですか。\nスミス：これから練習しようと思っています。",
+      "question": "Why won't Mr.Smith go to the golf competition?",
+      "options": [
+        "because he doesn't like to watch golf",
+        "because he has never played golf before",
+        "because he has plans to take golf lessons"
+      ],
+      "answer": 2,
+      "answer_text": "because he has never played golf before",
+      "script": "同僚：スミスさん、今週の土曜日、時間ありますか。\nスミス：今週の土曜。 何ですか。\n同僚：ゴルフコンペがあるんです。で、ぜひ、スミスさんにも来てほしいと思って。\nスミス：ゴルフは苦手なんですよ。見るのは好きなんですけど。\n同僚：そう言わずに、お願いしますよ。\nスミス：実は、やったことがないんですよ。\n同僚：え？ 本当ですか。\nスミス：これから練習しようと思っています。",
+      "explanation": "Đáp án đúng là 2.「because he has never played golf before」."
+    },
+    {
+      "id": "wp_sc_30",
+      "book_id": "15_workplace_scenes",
+      "part": "8. Tham vấn & Báo cáo (ホウレンソウ)",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんと上司が話しています。\nヤンさんは最初に何をしますか。\n(登場人物: ヤン、課長)\n\nヤン：課長、このレポート、いかがいたしましょうか。\n課長：そうだね。\nヤン：課員に回覧いたしますか。\n課長：いや、その前に部長に見せたほうがいいだろう。 -f\nヤン：はい。\n課長：あ、まずコピーを忘れずにとっておいて。",
+      "question": "What will Ms.Yan do first?",
+      "options": [
+        "show the report to other section staff",
+        "show the report to Department Director",
+        "make copies of the report"
+      ],
+      "answer": 3,
+      "answer_text": "make copies of the report",
+      "script": "ヤン：課長、このレポート、いかがいたしましょうか。\n課長：そうだね。\nヤン：課員に回覧いたしますか。\n課長：いや、その前に部長に見せたほうがいいだろう。 -f\nヤン：はい。\n課長：あ、まずコピーを忘れずにとっておいて。",
+      "explanation": "Điểm cần nhớ: 回覧（かいらん） 【Circulation】 — Documents that should be seen by everyone are labelled kairan (circulation) and are handed round to everybody in order, so that they may read them. A “circulation” has the members' names written on it. When a person has read it, he/she signs or stamps his/her seal below their name and hands the"
+    },
+    {
+      "id": "wp_sc_31",
+      "book_id": "15_workplace_scenes",
+      "part": "8. Tham vấn & Báo cáo (ホウレンソウ)",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが課長に相談しています。\n講師の先生は何人になりますか。\n(登場人物: ヤン、課長)\n\nヤン：課長、ちょっとご相談したいことがあるんですが、よろしいでしょうか。\n課長：はい。\nヤン：実は、明日のシンポジウムのことなんですが、講師の林先生が急病だそうです。\n課長：え？ 来られないの？\nヤン：はい。どうしましょうか。\n課長：今回の講師は2人の予定でしたね。\nヤン：はい。\n課長：だったら、今回は1人でいいんじゃないかな。\nヤン：はい、では、そのように進めます。",
+      "question": "How many lecturers will there be?",
+      "options": [
+        "one lecturer",
+        "two lecturers",
+        "three lecturers"
+      ],
+      "answer": 1,
+      "answer_text": "one lecturer",
+      "script": "ヤン：課長、ちょっとご相談したいことがあるんですが、よろしいでしょうか。\n課長：はい。\nヤン：実は、明日のシンポジウムのことなんですが、講師の林先生が急病だそうです。\n課長：え？ 来られないの？\nヤン：はい。どうしましょうか。\n課長：今回の講師は2人の予定でしたね。\nヤン：はい。\n課長：だったら、今回は1人でいいんじゃないかな。\nヤン：はい、では、そのように進めます。",
+      "explanation": "Điểm cần nhớ: あなた — Q : I was told not to say “あなた” when addressing a senior, but I thought “あなた” was the English equivalent of “you”.\nA : “あなた” should not be used to address somebody in business situations. It is recommended that you use titles when talking to your seniors, and family names when talking to your co-workers."
+    },
+    {
+      "id": "wp_sc_32",
+      "book_id": "15_workplace_scenes",
+      "part": "9. Xin phép Cấp trên",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが上司と話しています。\nスミスさんは来週の金曜日、どうしますか。\n（話者：スミス、課長）\n\nスミス：あのう、課長、申し訳ないんですが、来週の金曜日、休ませていただきたいんですが。\n課長：どうしたの。\nスミス：実は、カナダから知人が来るので、空港まで迎えに行きたいと思いまして。\n課長：そうか。 -f 来週の金曜はアメリカからの来客があるから、君にいてほしかったんだけどね。 -f\nスミス：そうですか……。\n課長：どうしても無理なら、いいよ。 -f\nスミス：いえ、わかりました。大丈夫です。",
+      "question": "スミスさんは来週の金曜日、どうしますか。",
+      "options": [
+        "会社を休む",
+        "カナダに出張する",
+        "お客さんを空港に迎えに行く",
+        "会社でお客さんに会う"
+      ],
+      "answer": 4,
+      "answer_text": "会社でお客さんに会う",
+      "script": "スミス：あのう、課長、申し訳ないんですが、来週の金曜日、休ませていただきたいんですが。\n課長：どうしたの。\nスミス：実は、カナダから知人が来るので、空港まで迎えに行きたいと思いまして。\n課長：そうか。 -f 来週の金曜はアメリカからの来客があるから、君にいてほしかったんだけどね。 -f\nスミス：そうですか……。\n課長：どうしても無理なら、いいよ。 -f\nスミス：いえ、わかりました。大丈夫です。",
+      "explanation": "Đáp án đúng là 4.「会社でお客さんに会う」."
+    },
+    {
+      "id": "wp_sc_33",
+      "book_id": "15_workplace_scenes",
+      "part": "9. Xin phép Cấp trên",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "会議でヤンさんが質問しています。\n契約はいつまとまりますか。\n（話者：ヤン、同僚）\n\nヤン：すみません。質問してもよろしいでしょうか。\n同僚：はい、どうぞ。\nヤン：契約は、年内にまとまるんでしょうか。\n同僚：年内は難しいと思います。年明け、遅くとも今年度中に、と考えています。",
+      "question": "契約はいつまとまりますか。",
+      "options": [
+        "今年中",
+        "今年度中",
+        "来年度中"
+      ],
+      "answer": 2,
+      "answer_text": "今年度中",
+      "script": "ヤン：すみません。質問してもよろしいでしょうか。\n同僚：はい、どうぞ。\nヤン：契約は、年内にまとまるんでしょうか。\n同僚：年内は難しいと思います。年明け、遅くとも今年度中に、と考えています。",
+      "explanation": "Đáp án đúng là 2.「今年度中」."
+    },
+    {
+      "id": "wp_sc_34",
+      "book_id": "15_workplace_scenes",
+      "part": "9. Xin phép Cấp trên",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが上司と話しています。\nスミスさんは何を頼んでいますか。\n（話者：スミス、上司）\n\nスミス：2時から会議室を使いたいんですけど、よろしいですか。\n上司：2時？ 部内会議があるんじゃない？\nスミス：部内会議は、4時に変更になったので、打ち合わせに使いたいと思いまして。\n上司：そうなの。 じゃ、いいですよ。",
+      "question": "スミスさんは何を頼んでいますか。",
+      "options": [
+        "上司に会議に出てほしい",
+        "会議室を使いたい",
+        "会議の時間を変えてほしい"
+      ],
+      "answer": 2,
+      "answer_text": "会議室を使いたい",
+      "script": "スミス：2時から会議室を使いたいんですけど、よろしいですか。\n上司：2時？ 部内会議があるんじゃない？\nスミス：部内会議は、4時に変更になったので、打ち合わせに使いたいと思いまして。\n上司：そうなの。 じゃ、いいですよ。",
+      "explanation": "Đáp án đúng là 2.「会議室を使いたい」."
+    },
+    {
+      "id": "wp_sc_35",
+      "book_id": "15_workplace_scenes",
+      "part": "10. Xác nhận Thông tin",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが同じ会社の男の人と話しています。\n会議はいつ始まりますか。\n（話者：同僚、ヤン）\n\n同僚：あ、ヤンさん。\nヤン：はい？\n同僚：例の会議なんですけど、今日午後2時からになりましたんで。\nヤン：え？ 会議は明日じゃなかったんですか。\n同僚：そうなんですけど、部長が急に明日出張になってしまって……。\nヤン：わかりました。確か、第3会議室でしたよね？\n同僚：おそらく。今から確認して、すぐにご連絡します。",
+      "question": "会議はいつ始まりますか。",
+      "options": [
+        "今すぐ",
+        "今日の2時",
+        "今日の3時",
+        "明日の2時"
+      ],
+      "answer": 2,
+      "answer_text": "今日の2時",
+      "script": "同僚：あ、ヤンさん。\nヤン：はい？\n同僚：例の会議なんですけど、今日午後2時からになりましたんで。\nヤン：え？ 会議は明日じゃなかったんですか。\n同僚：そうなんですけど、部長が急に明日出張になってしまって……。\nヤン：わかりました。確か、第3会議室でしたよね？\n同僚：おそらく。今から確認して、すぐにご連絡します。",
+      "explanation": "Đáp án đúng là 2.「今日の2時」."
+    },
+    {
+      "id": "wp_sc_36",
+      "book_id": "15_workplace_scenes",
+      "part": "10. Xác nhận Thông tin",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが同じ会社の男の人と話しています。\nさくら商事はいつまでにホンコンに支社を出しますか。\n（話者：同僚、ヤン）\n\n同僚：今度、さくら商事さんがホンコンに進出するそうですが、ご存知ですか。\nヤン：え？ いつですか。\n同僚：今年度内に支社を出すそうですよ。\nヤン：というと、来年の3月までということですよね？\n同僚：ええ。……早くても来年度中かと思ってたんですけどね。",
+      "question": "さくら商事はいつまでにホンコンに支社を出しますか。",
+      "options": [
+        "今年の3月",
+        "今年の12月",
+        "来年の3月",
+        "来年の12月"
+      ],
+      "answer": 3,
+      "answer_text": "来年の3月",
+      "script": "同僚：今度、さくら商事さんがホンコンに進出するそうですが、ご存知ですか。\nヤン：え？ いつですか。\n同僚：今年度内に支社を出すそうですよ。\nヤン：というと、来年の3月までということですよね？\n同僚：ええ。……早くても来年度中かと思ってたんですけどね。",
+      "explanation": "Đáp án đúng là 3.「来年の3月」."
+    },
+    {
+      "id": "wp_sc_37",
+      "book_id": "15_workplace_scenes",
+      "part": "10. Xác nhận Thông tin",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが上司と話しています。\nスミスさんは、この後何をしますか。\n（話者：スミス、課長）\n\nスミス：課長、明日の会議の資料はこれでよろしいでしょうか。\n課長：んー。データのこの部分がわかりにくいんじゃないかな。\nスミス：と言いますと……。\n課長：数字が並んでいるだけじゃ、わかりにくいでしょ？\nスミス：つまり、グラフ化するということですね。\n課長：そうだね。",
+      "question": "スミスさんは、この後何をしますか。",
+      "options": [
+        "このまま会議に出す",
+        "データをなおす",
+        "グラフを作る"
+      ],
+      "answer": 3,
+      "answer_text": "グラフを作る",
+      "script": "スミス：課長、明日の会議の資料はこれでよろしいでしょうか。\n課長：んー。データのこの部分がわかりにくいんじゃないかな。\nスミス：と言いますと……。\n課長：数字が並んでいるだけじゃ、わかりにくいでしょ？\nスミス：つまり、グラフ化するということですね。\n課長：そうだね。",
+      "explanation": "Đáp án đúng là 3.「グラフを作る」."
+    },
+    {
+      "id": "wp_sc_38",
+      "book_id": "15_workplace_scenes",
+      "part": "11. Góp ý & Khuyên nhủ",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが同じ会社の女の人と話しています。\n女の人はなぜスミスさんのことを心配していますか。\n（話者：同僚、スミス）\n\n同僚：スミスさん、午後、外出ですよね？\nスミス：そう。あさひ物産に行ってきます。\n同僚：今日は時間に遅れないでくださいね。\nスミス：この間は道が込んでたから……。\n同僚：それでも間に合うように、早めに出ないとだめですよ。 この間は日本にまだ慣れてないってことで許されたけど、今日はね……。\nスミス：はい。",
+      "question": "女の人はなぜスミスさんのことを心配していますか。",
+      "options": [
+        "道が込んでいるから",
+        "日本にまだ慣れていないから",
+        "遅刻したことがあるから"
+      ],
+      "answer": 3,
+      "answer_text": "遅刻したことがあるから",
+      "script": "同僚：スミスさん、午後、外出ですよね？\nスミス：そう。あさひ物産に行ってきます。\n同僚：今日は時間に遅れないでくださいね。\nスミス：この間は道が込んでたから……。\n同僚：それでも間に合うように、早めに出ないとだめですよ。 この間は日本にまだ慣れてないってことで許されたけど、今日はね……。\nスミス：はい。",
+      "explanation": "Đáp án đúng là 3.「遅刻したことがあるから」."
+    },
+    {
+      "id": "wp_sc_39",
+      "book_id": "15_workplace_scenes",
+      "part": "11. Góp ý & Khuyên nhủ",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが同じ会社の女の人と話しています。\nスミスさんはこれから、どうしたほうがいいですか。\n（話者：同僚、スミス）\n\n同僚：スミスさん、さっき、片手で名刺をもらってたでしょう。\nスミス：え？ そうですか。\n同僚：あれはよくないですよ。両手でもらったほうがいいですよ。\nスミス：はあ。\n同僚：名刺は、丁寧に扱ってください。その人の顔ですからね。\nスミス：すみません。気をつけます。",
+      "question": "スミスさんはこれから、どうしたほうがいいですか。",
+      "options": [
+        "相手の顔を覚える",
+        "名刺を丁寧に出す",
+        "名刺を両手で受け取る"
+      ],
+      "answer": 3,
+      "answer_text": "名刺を両手で受け取る",
+      "script": "同僚：スミスさん、さっき、片手で名刺をもらってたでしょう。\nスミス：え？ そうですか。\n同僚：あれはよくないですよ。両手でもらったほうがいいですよ。\nスミス：はあ。\n同僚：名刺は、丁寧に扱ってください。その人の顔ですからね。\nスミス：すみません。気をつけます。",
+      "explanation": "Đáp án đúng là 3.「名刺を両手で受け取る」."
+    },
+    {
+      "id": "wp_sc_40",
+      "book_id": "15_workplace_scenes",
+      "part": "11. Góp ý & Khuyên nhủ",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが同じ会社の男の人と話しています。\n男の人はヤンさんにどうしたほうがいいと言っていますか。\n（話者：同僚、ヤン）\n\n同僚：ヤンさん、昨日の忘年会、来なかったんですね。\nヤン：ええ。私、あまりお酒は飲めないので。\n同僚：でも、たまには飲み会にも来たほうがいいんじゃないかな。 会社の人と仕事を離れてつきあうのも、大切ですよ。\nヤン：はあ。\n同僚：普段聞けないいろんな話も聞けますしね。悪くないですよ。\nヤン：そうですね。すみませんでした。",
+      "question": "男の人はヤンさんにどうしたほうがいいと言っていますか。",
+      "options": [
+        "あまりお酒を飲まない",
+        "飲み会に行く",
+        "少し仕事から離れる"
+      ],
+      "answer": 2,
+      "answer_text": "飲み会に行く",
+      "script": "同僚：ヤンさん、昨日の忘年会、来なかったんですね。\nヤン：ええ。私、あまりお酒は飲めないので。\n同僚：でも、たまには飲み会にも来たほうがいいんじゃないかな。 会社の人と仕事を離れてつきあうのも、大切ですよ。\nヤン：はあ。\n同僚：普段聞けないいろんな話も聞けますしね。悪くないですよ。\nヤン：そうですね。すみませんでした。",
+      "explanation": "Đáp án đúng là 2.「飲み会に行く」."
+    },
+    {
+      "id": "wp_sc_41",
+      "book_id": "15_workplace_scenes",
+      "part": "11. Góp ý & Khuyên nhủ",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが同じ会社の女の人と話しています。\n女の人はどうして明日の会議に出さないほうがいいと言っていますか。\n（話者：同僚、スミス）\n\n同僚：明日の会議に、この件は出さないほうがいいと思いますよ。\nスミス：どうしてですか。\n同僚：まだ十分根回しも終わってないし。\nスミス：じゃあ、会議で話し合えばいいじゃないですか。\n同僚：事前にみんなの合意を得てからのほうがいいと思いますよ。次回にしたらどうですか。\nスミス：そうですか……。",
+      "question": "女の人はどうして明日の会議に出さないほうがいいと言っていますか。",
+      "options": [
+        "話し合う時間がないから",
+        "まだみんなが賛成していないから",
+        "会議で話し合う必要がないから"
+      ],
+      "answer": 2,
+      "answer_text": "まだみんなが賛成していないから",
+      "script": "同僚：明日の会議に、この件は出さないほうがいいと思いますよ。\nスミス：どうしてですか。\n同僚：まだ十分根回しも終わってないし。\nスミス：じゃあ、会議で話し合えばいいじゃないですか。\n同僚：事前にみんなの合意を得てからのほうがいいと思いますよ。次回にしたらどうですか。\nスミス：そうですか……。",
+      "explanation": "Đáp án đúng là 2.「まだみんなが賛成していないから」."
+    },
+    {
+      "id": "wp_sc_42",
+      "book_id": "15_workplace_scenes",
+      "part": "12. Chào hỏi & Xã giao",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "ヤンさんが電話をとりました。\nヤンさんはどのようなメモを書きますか。\n（話者：ヤン、取引先）\n\nヤン：はい、ABC商事でございます。\n取引先：みどり銀行の田中と申しますが。\nヤン：いつもお世話になっております。\n取引先：いえ、こちらこそ、お世話になっております。あのう、スミスさんはいらっしゃいますか。\nヤン：申し訳ございません。スミスは席をはずしておりますが、戻りましたら、お電話させましょうか。\n取引先：では、お願いします。",
+      "question": "ヤンさんはどのようなメモを書きますか。",
+      "options": [
+        "スミスさんへ／みどり銀行の田中様に電話してください。／8/14 ヤン",
+        "スミスさんへ／みどり銀行の田中様からお電話がありました。／8/14 ヤン",
+        "スミスさんへ／みどり銀行の田中様からお電話がありました。またかけるとのことです。／8/14 ヤン"
+      ],
+      "answer": 1,
+      "answer_text": "スミスさんへ／みどり銀行の田中様に電話してください。／8/14 ヤン",
+      "script": "ヤン：はい、ABC商事でございます。\n取引先：みどり銀行の田中と申しますが。\nヤン：いつもお世話になっております。\n取引先：いえ、こちらこそ、お世話になっております。あのう、スミスさんはいらっしゃいますか。\nヤン：申し訳ございません。スミスは席をはずしておりますが、戻りましたら、お電話させましょうか。\n取引先：では、お願いします。",
+      "explanation": "Đáp án đúng là 1.「スミスさんへ／みどり銀行の田中様に電話してください。／8/14 ヤン」."
+    },
+    {
+      "id": "wp_sc_43",
+      "book_id": "15_workplace_scenes",
+      "part": "12. Chào hỏi & Xã giao",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんが取引先の人と話しています。\nスミスさんはどうやって会社にもどりますか。\n（話者：中川、スミス）\n\n中川：それでは、資料、お待ちしていますので。よろしくお願いします。\nスミス：はい、早速お送りいたします。今日はありがとうございました。\n中川：いえ、こちらこそ。お帰りは、タクシーですか。\nスミス：いえ、タクシーで来ましたが、込んでいましたので、帰りは地下鉄にします。\n中川：そうですか。歩くには、ちょっと遠いですからね。\nスミス：はい。では、失礼します。\n中川：失礼します。",
+      "question": "スミスさんはどうやって会社にもどりますか。",
+      "options": [
+        "タクシーで",
+        "地下鉄で",
+        "歩いて"
+      ],
+      "answer": 2,
+      "answer_text": "地下鉄で",
+      "script": "中川：それでは、資料、お待ちしていますので。よろしくお願いします。\nスミス：はい、早速お送りいたします。今日はありがとうございました。\n中川：いえ、こちらこそ。お帰りは、タクシーですか。\nスミス：いえ、タクシーで来ましたが、込んでいましたので、帰りは地下鉄にします。\n中川：そうですか。歩くには、ちょっと遠いですからね。\nスミス：はい。では、失礼します。\n中川：失礼します。",
+      "explanation": "Đáp án đúng là 2.「地下鉄で」."
+    },
+    {
+      "id": "wp_sc_44",
+      "book_id": "15_workplace_scenes",
+      "part": "12. Chào hỏi & Xã giao",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "スミスさんがオフィスでスピーチしています。\nスミスさんは、この後どうしますか。\n\nスミス：1年の研修を終え、このたび、カナダ支社に戻ることになりました。",
+      "question": "スミスさんは、この後どうしますか。",
+      "options": [
+        "研修を受ける",
+        "カナダ支社に戻る",
+        "大阪へ出張する"
+      ],
+      "answer": 2,
+      "answer_text": "カナダ支社に戻る",
+      "script": "スミス：1年の研修を終え、このたび、カナダ支社に戻ることになりました。",
+      "explanation": "Đáp án đúng là 2.「カナダ支社に戻る」."
+    },
+    {
+      "id": "wp_sc_45",
+      "book_id": "15_workplace_scenes",
+      "part": "12. Chào hỏi & Xã giao",
+      "pillar": "Tác phong & Giao tiếp",
+      "level": "J2–J1+",
+      "audio_track": null,
+      "passage": "女の人がオフィスでスピーチをしています。\nスミスさんはどんな人だと言っていますか。\n\n佐藤：では、一言ご挨拶させていただきます。",
+      "question": "スミスさんはどんな人だと言っていますか。",
+      "options": [
+        "体が弱い人",
+        "明るい人",
+        "寂しい人"
+      ],
+      "answer": 2,
+      "answer_text": "明るい人",
+      "script": "佐藤：では、一言ご挨拶させていただきます。",
+      "explanation": "Đáp án đúng là 2.「明るい人」."
+    }
+  ]
+}

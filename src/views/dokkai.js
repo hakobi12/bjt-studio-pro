@@ -10,7 +10,7 @@ function esc(s) {
 }
 
 export function renderDokkai(container, data, openOmniSearch) {
-  const detachPop = attachSelectionPopover(container, openOmniSearch, 'Dokkai Quyển Vàng');
+  const detachPop = attachSelectionPopover(container, openOmniSearch, 'Đọc hiểu Thương mại');
   let activeSection = 'all';
   let filterMode = 'all'; // all | unanswered | wrong | flagged
   let search = '';
@@ -43,7 +43,7 @@ export function renderDokkai(container, data, openOmniSearch) {
     container.innerHTML = `
       <div class="page-header">
         <div>
-          <h1 class="page-title">Đọc hiểu Quyển Vàng (${allQs.length} câu)</h1>
+          <h1 class="page-title">Đọc hiểu Thương mại (${allQs.length} câu)</h1>
           <p class="page-desc">Bố cục 2 cột cuộn độc lập — cột trái: đoạn văn đọc hiểu &amp; bảng chọn câu, cột phải: chọn đáp án &amp; giải thích chi tiết.</p>
         </div>
         <button class="btn btn-sm" id="dokkai-reset-btn">Làm lại đáp án</button>

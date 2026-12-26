@@ -1,12 +1,5 @@
-/audio/
-/tmp_downloads/
-/scripts/*
-!/scripts/validate-data.mjs
-!/scripts/build_quizzes.py
-/serve.py
-*.py
-*.ps1
-/01_phone_35_units_full.json
-/02_email_full.json
-/03_keigo_guide_full.json
-/04_bjt_dokkai_yellow_section1.json
+﻿data_archive
+audio
+tmp_downloads
+scripts
+*.patch

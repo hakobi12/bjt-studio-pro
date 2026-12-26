@@ -1,0 +1,1814 @@
+{
+  "quiz_id": "05_keigo_drills_quiz",
+  "book_id": "05_keigo_drills",
+  "title": "Bài tập Chia & Chọn Kính ngữ Thực chiến",
+  "schema_version": "question_bank_v3",
+  "total_items": 95,
+  "questions": [
+    {
+      "id": "k05_l02_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 2: 簡単にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "A：お先に失礼します。 B：（　　　）。",
+      "options": [
+        "おつかれさまでした",
+        "しつれいしました",
+        "おさきに"
+      ],
+      "answer": 1,
+      "answer_text": "おつかれさまでした",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「おつかれさまでした」— chủ đề tình huống: 簡単にあいさつする."
+    },
+    {
+      "id": "k05_l02_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 2: 簡単にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "田中課長、あした何時に会社に（　　　）。",
+      "options": [
+        "きられますか",
+        "こられますか",
+        "きれますか"
+      ],
+      "answer": 2,
+      "answer_text": "こられますか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「こられますか」— chủ đề tình huống: 簡単にあいさつする."
+    },
+    {
+      "id": "k05_l02_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 2: 簡単にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "課長、会議の資料はもう（　　　）。",
+      "options": [
+        "よまれましたか",
+        "よまれますか",
+        "よまられましたか"
+      ],
+      "answer": 1,
+      "answer_text": "よまれましたか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「よまれましたか」— chủ đề tình huống: 簡単にあいさつする."
+    },
+    {
+      "id": "k05_l02_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 2: 簡単にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "忙しそうですね。（　　　）。",
+      "options": [
+        "おてつだってましょうか",
+        "おてつだいになりましょうか",
+        "おてつだいしましょうか"
+      ],
+      "answer": 3,
+      "answer_text": "おてつだいしましょうか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「おてつだいしましょうか」— chủ đề tình huống: 簡単にあいさつする."
+    },
+    {
+      "id": "k05_l02_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 2: 簡単にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "課長、きのう社長に新しいプロジェクトについて（　　　）。",
+      "options": [
+        "おはなされましたか",
+        "はなれましたか",
+        "はなされましたか"
+      ],
+      "answer": 3,
+      "answer_text": "はなされましたか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「はなされましたか」— chủ đề tình huống: 簡単にあいさつする."
+    },
+    {
+      "id": "k05_l03_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 3: 誘う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "A：すみません、上がってもよろしいでしょうか。 B：どうぞ（　　　）。",
+      "options": [
+        "ごえんりょなく",
+        "おえんりょなく",
+        "おかまいなく"
+      ],
+      "answer": 3,
+      "answer_text": "おかまいなく",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「おかまいなく」— chủ đề tình huống: 誘う."
+    },
+    {
+      "id": "k05_l03_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 3: 誘う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "【留守番電話で】ただいま（　　　）。",
+      "options": [
+        "でかけております",
+        "おでかけおります",
+        "でかけおります"
+      ],
+      "answer": 1,
+      "answer_text": "でかけております",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「でかけております」— chủ đề tình huống: 誘う."
+    },
+    {
+      "id": "k05_l03_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 3: 誘う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "お帰りになるとき、どうぞ傘を（　　　）。",
+      "options": [
+        "おわすれてなく",
+        "おわすれなく",
+        "ごわすれなく"
+      ],
+      "answer": 2,
+      "answer_text": "おわすれなく",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「おわすれなく」— chủ đề tình huống: 誘う."
+    },
+    {
+      "id": "k05_l03_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 3: 誘う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "よろしかったら、今度の土曜日のパーティーに（　　　）……。",
+      "options": [
+        "おいでいただきたいと思いまして",
+        "おいでなさいませんかと思いまして",
+        "おいでいただけませんかと思って"
+      ],
+      "answer": 1,
+      "answer_text": "おいでいただきたいと思いまして",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「おいでいただきたいと思いまして」— chủ đề tình huống: 誘う."
+    },
+    {
+      "id": "k05_l03_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 3: 誘う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "社長、それでは午後2時に空港で（　　　）。",
+      "options": [
+        "おまちしております",
+        "おまっております",
+        "まっております"
+      ],
+      "answer": 1,
+      "answer_text": "おまちしております",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「おまちしております」— chủ đề tình huống: 誘う."
+    },
+    {
+      "id": "k05_l04_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 4: 断る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "きょうは早めに失礼してもよろしいでしょうか。6時から友人の結婚式があり（　　　）……。",
+      "options": [
+        "まして",
+        "でして",
+        "ですて"
+      ],
+      "answer": 2,
+      "answer_text": "でして",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「でして」— chủ đề tình huống: 断る."
+    },
+    {
+      "id": "k05_l04_q3_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 4: 断る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "【友達を誘う】 A：ねえ、（　★　）、今度の日曜日、一緒に美術館に行かない？ B：ごめん、その日はちょっと……。 A：え、だめなの？ B：その日は日曜日だけど、会議が（…）……。 A：あ、そう……。じゃあ、もし（…）言ってよ。 B：わかった。",
+      "options": [
+        "よかったら",
+        "よろしかったら",
+        "よかたら"
+      ],
+      "answer": 1,
+      "answer_text": "よかったら",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 1.「よかったら」— chủ đề tình huống: 断る."
+    },
+    {
+      "id": "k05_l04_q3_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 4: 断る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "【友達を誘う】 A：ねえ、（…）、今度の日曜日、一緒に美術館に行かない？ B：ごめん、その日はちょっと……。 A：え、だめなの？ B：その日は日曜日だけど、会議が（　★　）……。 A：あ、そう……。じゃあ、もし（…）言ってよ。 B：わかった。",
+      "options": [
+        "ありまして",
+        "でして",
+        "あって"
+      ],
+      "answer": 3,
+      "answer_text": "あって",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「あって」— chủ đề tình huống: 断る."
+    },
+    {
+      "id": "k05_l04_q3_3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 4: 断る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "【友達を誘う】 A：ねえ、（…）、今度の日曜日、一緒に美術館に行かない？ B：ごめん、その日はちょっと……。 A：え、だめなの？ B：その日は日曜日だけど、会議が（…）……。 A：あ、そう……。じゃあ、もし（　★　）言ってよ。 B：わかった。",
+      "options": [
+        "ひまになると",
+        "ひまになったら",
+        "ひまになれば"
+      ],
+      "answer": 2,
+      "answer_text": "ひまになったら",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「ひまになったら」— chủ đề tình huống: 断る."
+    },
+    {
+      "id": "k05_l04_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 4: 断る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "【友達にお願いをする】 A：ちょっとてつだって（　　　）？ B：いいよ。でも、ちょっと待って。",
+      "options": [
+        "もらえない",
+        "いただけませんか",
+        "もらう"
+      ],
+      "answer": 1,
+      "answer_text": "もらえない",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「もらえない」— chủ đề tình huống: 断る."
+    },
+    {
+      "id": "k05_l05_q1_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 5: お願いする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "ボランティア日本語教室の山田さんにお願いします。 あなた：1（　★　）？　2（…）きのう、新聞を読んでいたら、面白そうな記事を見つけたんです。 山田：そうですか。 あなた：3（…）、よろしかったら、読むのを手伝って　4（…）。 山田：いいですよ。",
+      "options": [
+        "あのう、いま、ちょっといいのでしょうか",
+        "あのう、いま、ちょっといい",
+        "あのう、いま、ちょっとよろしいでしょうか"
+      ],
+      "answer": 3,
+      "answer_text": "あのう、いま、ちょっとよろしいでしょうか",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「あのう、いま、ちょっとよろしいでしょうか」— chủ đề tình huống: お願いする."
+    },
+    {
+      "id": "k05_l05_q1_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 5: お願いする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "ボランティア日本語教室の山田さんにお願いします。 あなた：1（…）？　2（　★　）きのう、新聞を読んでいたら、面白そうな記事を見つけたんです。 山田：そうですか。 あなた：3（…）、よろしかったら、読むのを手伝って　4（…）。 山田：いいですよ。",
+      "options": [
+        "それは",
+        "実は",
+        "実には"
+      ],
+      "answer": 2,
+      "answer_text": "実は",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「実は」— chủ đề tình huống: お願いする."
+    },
+    {
+      "id": "k05_l05_q1_3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 5: お願いする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "ボランティア日本語教室の山田さんにお願いします。 あなた：1（…）？　2（…）きのう、新聞を読んでいたら、面白そうな記事を見つけたんです。 山田：そうですか。 あなた：3（　★　）、よろしかったら、読むのを手伝って　4（…）。 山田：いいですよ。",
+      "options": [
+        "それから",
+        "そして",
+        "それで"
+      ],
+      "answer": 3,
+      "answer_text": "それで",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「それで」— chủ đề tình huống: お願いする."
+    },
+    {
+      "id": "k05_l05_q1_4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 5: お願いする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "ボランティア日本語教室の山田さんにお願いします。 あなた：1（…）？　2（…）きのう、新聞を読んでいたら、面白そうな記事を見つけたんです。 山田：そうですか。 あなた：3（…）、よろしかったら、読むのを手伝って　4（　★　）。 山田：いいですよ。",
+      "options": [
+        "ほしいと思います",
+        "いただくように思いました",
+        "いただければと思いまして……"
+      ],
+      "answer": 3,
+      "answer_text": "いただければと思いまして……",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「いただければと思いまして……」— chủ đề tình huống: お願いする."
+    },
+    {
+      "id": "k05_l05_q2_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 5: お願いする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "クラスの友達に頼みます。きのうの授業のプリントを借りてください。 あなた：1（　★　）？ 友達：いいよ。 あなた：2（…）？ 友達：はい、どうぞ。",
+      "options": [
+        "あのう、いま、いいでしょうか",
+        "あのう、いま、いい",
+        "あのう、いま、いいの"
+      ],
+      "answer": 2,
+      "answer_text": "あのう、いま、いい",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「あのう、いま、いい」— chủ đề tình huống: お願いする."
+    },
+    {
+      "id": "k05_l05_q2_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 5: お願いする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "クラスの友達に頼みます。きのうの授業のプリントを借りてください。 あなた：1（…）？ 友達：いいよ。 あなた：2（　★　）？ 友達：はい、どうぞ。",
+      "options": [
+        "悪いんだけど、きのうのプリント、貸してくれない",
+        "よろしかったら、きのうのプリント、貸していただけませんか",
+        "すみませんが、きのうのプリント、貸して"
+      ],
+      "answer": 1,
+      "answer_text": "悪いんだけど、きのうのプリント、貸してくれない",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 1.「悪いんだけど、きのうのプリント、貸してくれない」— chủ đề tình huống: お願いする."
+    },
+    {
+      "id": "k05_l06_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 6: 反対の意見・批判的な意見を言う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）と思っているんですが……。どこの温泉がいいでしょうか。 B：",
+      "options": [
+        "いけばどうか",
+        "いったらどうか",
+        "いくならどうか"
+      ],
+      "answer": 2,
+      "answer_text": "いったらどうか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「いったらどうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+    },
+    {
+      "id": "k05_l06_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 6: 反対の意見・批判的な意見を言う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）。みんなで温泉に行くのは",
+      "options": [
+        "ちょっとよろしいでしょうか",
+        "ちょっとよろしいのでしょうか",
+        "ちょっとよろしいです？"
+      ],
+      "answer": 1,
+      "answer_text": "ちょっとよろしいでしょうか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「ちょっとよろしいでしょうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+    },
+    {
+      "id": "k05_l06_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 6: 反対の意見・批判的な意見を言う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）が、せっかくなので、何かスポーツができたほうがいい",
+      "options": [
+        "いいだとおもいます",
+        "いいとおもいます",
+        "そうだとおもいます"
+      ],
+      "answer": 2,
+      "answer_text": "いいとおもいます",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「いいとおもいます」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+    },
+    {
+      "id": "k05_l06_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 6: 反対の意見・批判的な意見を言う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）。うちは若い社員が多いですから、スキーができるところが",
+      "options": [
+        "のではないでしょうか",
+        "のではないでしょう",
+        "ではないでしょうか"
+      ],
+      "answer": 1,
+      "answer_text": "のではないでしょうか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「のではないでしょうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+    },
+    {
+      "id": "k05_l06_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 6: 反対の意見・批判的な意見を言う",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）と思いますが、いかがでしょうか。",
+      "options": [
+        "いいか",
+        "いいですか",
+        "いいでしょうか"
+      ],
+      "answer": 1,
+      "answer_text": "いいか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「いいか」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+    },
+    {
+      "id": "k05_l07_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 7: 申し出る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "先生、（　　　）。",
+      "options": [
+        "おてつだいいたしましょうか",
+        "てつだいいたしますか",
+        "おてつだいますか"
+      ],
+      "answer": 1,
+      "answer_text": "おてつだいいたしましょうか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「おてつだいいたしましょうか」— chủ đề tình huống: 申し出る."
+    },
+    {
+      "id": "k05_l07_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 7: 申し出る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "あす（　　　）いただけませんか。",
+      "options": [
+        "やすまさせて",
+        "やすませて",
+        "やすみさせて"
+      ],
+      "answer": 2,
+      "answer_text": "やすませて",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「やすませて」— chủ đề tình huống: 申し出る."
+    },
+    {
+      "id": "k05_l07_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 7: 申し出る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "大事なお話ですので、ちょっと（　　　）いただけませんか。",
+      "options": [
+        "かんがえせて",
+        "かんがえさせて",
+        "かんがえて"
+      ],
+      "answer": 2,
+      "answer_text": "かんがえさせて",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「かんがえさせて」— chủ đề tình huống: 申し出る."
+    },
+    {
+      "id": "k05_l07_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 7: 申し出る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "このパソコンを（　　　）いただいてもよろしいでしょうか。",
+      "options": [
+        "つかわさせて",
+        "つかわって",
+        "つかわせて"
+      ],
+      "answer": 3,
+      "answer_text": "つかわせて",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「つかわせて」— chủ đề tình huống: 申し出る."
+    },
+    {
+      "id": "k05_l07_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 7: 申し出る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "あすもう一度、私の方から（　　　）いただいてもよろしいでしょうか。",
+      "options": [
+        "ごれんらくさせて",
+        "ごれんらくして",
+        "ごれんらく"
+      ],
+      "answer": 1,
+      "answer_text": "ごれんらくさせて",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「ごれんらくさせて」— chủ đề tình huống: 申し出る."
+    },
+    {
+      "id": "k05_l07_q6",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 7: 申し出る",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "写真を（　　　）いただいてもよろしいでしょうか。",
+      "options": [
+        "とりさせて",
+        "とらさせて",
+        "とらせて"
+      ],
+      "answer": 3,
+      "answer_text": "とらせて",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「とらせて」— chủ đề tình huống: 申し出る."
+    },
+    {
+      "id": "k05_l08_q1_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 8: おわびをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "昨日（さくじつ）は1（　★　）ませんでした。実は時間を2（…）しまいました。",
+      "options": [
+        "もしわけあり",
+        "もうしわけあり",
+        "すみ"
+      ],
+      "answer": 2,
+      "answer_text": "もうしわけあり",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「もうしわけあり」— chủ đề tình huống: おわびをする."
+    },
+    {
+      "id": "k05_l08_q1_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 8: おわびをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "昨日（さくじつ）は1（…）ませんでした。実は時間を2（　★　）しまいました。",
+      "options": [
+        "ききまちがえて",
+        "きいてまちがえて",
+        "ききとって"
+      ],
+      "answer": 1,
+      "answer_text": "ききまちがえて",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 1.「ききまちがえて」— chủ đề tình huống: おわびをする."
+    },
+    {
+      "id": "k05_l08_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 8: おわびをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "お約束の時間に（　　　）ませんで、申し訳ございませんでした。",
+      "options": [
+        "うかがい",
+        "うかがえ",
+        "うかがわ"
+      ],
+      "answer": 2,
+      "answer_text": "うかがえ",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「うかがえ」— chủ đề tình huống: おわびをする."
+    },
+    {
+      "id": "k05_l08_q3_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 8: おわびをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "1（　★　）を2（…）。3（…）ください。",
+      "options": [
+        "ごめいわく",
+        "めいわく",
+        "ごまいわく"
+      ],
+      "answer": 1,
+      "answer_text": "ごめいわく",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 1.「ごめいわく」— chủ đề tình huống: おわびをする."
+    },
+    {
+      "id": "k05_l08_q3_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 8: おわびをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "1（…）を2（　★　）。3（…）ください。",
+      "options": [
+        "いたしました",
+        "いたしております",
+        "おかけしました"
+      ],
+      "answer": 3,
+      "answer_text": "おかけしました",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「おかけしました」— chủ đề tình huống: おわびをする."
+    },
+    {
+      "id": "k05_l08_q3_3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 8: おわびをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "1（…）を2（…）。3（　★　）ください。",
+      "options": [
+        "ゆるし",
+        "おゆるし",
+        "ゆるす"
+      ],
+      "answer": 2,
+      "answer_text": "おゆるし",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「おゆるし」— chủ đề tình huống: おわびをする."
+    },
+    {
+      "id": "k05_l09_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 9: 予約を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "A：では、そういうことで、この仕事をお願いします。 　B：はい、（　　　）。",
+      "options": [
+        "うけたまりました",
+        "うけたまわりました",
+        "うけためわりました"
+      ],
+      "answer": 2,
+      "answer_text": "うけたまわりました",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「うけたまわりました」— chủ đề tình huống: 予約を受ける."
+    },
+    {
+      "id": "k05_l09_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 9: 予約を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "部長、メールはいつもどおり（　　　）。",
+      "options": [
+        "おつかいになれますか",
+        "おつかえになりますか",
+        "おつかってなれますか"
+      ],
+      "answer": 1,
+      "answer_text": "おつかいになれますか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「おつかいになれますか」— chủ đề tình huống: 予約を受ける."
+    },
+    {
+      "id": "k05_l09_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 9: 予約を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "先生、お酒は（　　　）。",
+      "options": [
+        "のませますか",
+        "おのみになりますか",
+        "おのまされますか"
+      ],
+      "answer": 2,
+      "answer_text": "おのみになりますか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「おのみになりますか」— chủ đề tình huống: 予約を受ける."
+    },
+    {
+      "id": "k05_l09_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 9: 予約を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "ご注文を（　　　）。",
+      "options": [
+        "くりかえさせていただきます",
+        "くりかえさせます",
+        "くりかえしていただきます"
+      ],
+      "answer": 3,
+      "answer_text": "くりかえしていただきます",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「くりかえしていただきます」— chủ đề tình huống: 予約を受ける."
+    },
+    {
+      "id": "k05_l10_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 10: サービスの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "ご質問がおありでしたら、（　　　）。",
+      "options": [
+        "おこたえになります",
+        "おこたえします",
+        "こたえてあげます"
+      ],
+      "answer": 2,
+      "answer_text": "おこたえします",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「おこたえします」— chủ đề tình huống: サービスの敬語."
+    },
+    {
+      "id": "k05_l10_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 10: サービスの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "ご指定の場所に（　　　）。",
+      "options": [
+        "まいります",
+        "いらっしゃいます",
+        "いかれます"
+      ],
+      "answer": 1,
+      "answer_text": "まいります",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「まいります」— chủ đề tình huống: サービスの敬語."
+    },
+    {
+      "id": "k05_l10_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 10: サービスの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "ご連絡くださったら、必要なものを（　　　）。",
+      "options": [
+        "じゅんびなさいます",
+        "ごじゅんびいたします",
+        "おじゅんびします"
+      ],
+      "answer": 2,
+      "answer_text": "ごじゅんびいたします",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「ごじゅんびいたします」— chủ đề tình huống: サービスの敬語."
+    },
+    {
+      "id": "k05_l10_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 10: サービスの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）申し訳ありませんでした。電車が遅れたものですから。",
+      "options": [
+        "おまたさせして",
+        "おまちして",
+        "おまたせして"
+      ],
+      "answer": 3,
+      "answer_text": "おまたせして",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「おまたせして」— chủ đề tình huống: サービスの敬語."
+    },
+    {
+      "id": "k05_l10_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 10: サービスの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "「コーヒーとサンドイッチをお願いします」 　「はい、（　　　）」",
+      "options": [
+        "かましこりました",
+        "かこしまりました",
+        "かしこまりました"
+      ],
+      "answer": 3,
+      "answer_text": "かしこまりました",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「かしこまりました」— chủ đề tình huống: サービスの敬語."
+    },
+    {
+      "id": "k05_l10_q6",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 10: サービスの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "きょう伺ったお話は、社に帰りまして、もう一度（　　　）。",
+      "options": [
+        "けんとうさせていただきます",
+        "けんとうさせます",
+        "けんとうされます"
+      ],
+      "answer": 1,
+      "answer_text": "けんとうさせていただきます",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「けんとうさせていただきます」— chủ đề tình huống: サービスの敬語."
+    },
+    {
+      "id": "k05_l11_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 11: 相談を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "課長、お子さんのお誕生日には、どんなものを（　　　）。",
+      "options": [
+        "おかいますか",
+        "おかいしますか",
+        "おかいになりますか"
+      ],
+      "answer": 2,
+      "answer_text": "おかいしますか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「おかいしますか」— chủ đề tình huống: 相談を受ける."
+    },
+    {
+      "id": "k05_l11_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 11: 相談を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "休みに温泉に行きたいんですが、（　　　）。",
+      "options": [
+        "どこかいいところはないでしょうか",
+        "どこがいいところでしょうか",
+        "どこがいいところになりますでしょうか"
+      ],
+      "answer": 1,
+      "answer_text": "どこかいいところはないでしょうか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「どこかいいところはないでしょうか」— chủ đề tình huống: 相談を受ける."
+    },
+    {
+      "id": "k05_l11_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 11: 相談を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "電気製品を安く（　　　）、秋葉原がいいでしょう。",
+      "options": [
+        "買うなら",
+        "買ったら",
+        "買うと"
+      ],
+      "answer": 1,
+      "answer_text": "買うなら",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「買うなら」— chủ đề tình huống: 相談を受ける."
+    },
+    {
+      "id": "k05_l11_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 11: 相談を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "課長、出張先のホテルを（　　　）、ここはいかがでしょうか。",
+      "options": [
+        "予約されたら",
+        "予約されるなら",
+        "ご予約になると"
+      ],
+      "answer": 2,
+      "answer_text": "予約されるなら",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「予約されるなら」— chủ đề tình huống: 相談を受ける."
+    },
+    {
+      "id": "k05_l11_q5_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 11: 相談を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "「先生の下の名前を（　★　）」 　「はい、（…）」。",
+      "options": [
+        "ぞんじていますか",
+        "ごぞんじますか",
+        "ごぞんじですか"
+      ],
+      "answer": 3,
+      "answer_text": "ごぞんじですか",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「ごぞんじですか」— chủ đề tình huống: 相談を受ける."
+    },
+    {
+      "id": "k05_l11_q5_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 11: 相談を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "「先生の下の名前を（…）」 　「はい、（　★　）」。",
+      "options": [
+        "ごぞんじです",
+        "ぞんじあげます",
+        "ぞんじております"
+      ],
+      "answer": 3,
+      "answer_text": "ぞんじております",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「ぞんじております」— chủ đề tình huống: 相談を受ける."
+    },
+    {
+      "id": "k05_l12_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 12: 電話の敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "日本ムービー営業部のスミス（　　　）。",
+      "options": [
+        "でおります",
+        "でいらっしゃいます",
+        "でございます"
+      ],
+      "answer": 3,
+      "answer_text": "でございます",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「でございます」— chủ đề tình huống: 電話の敬語."
+    },
+    {
+      "id": "k05_l12_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 12: 電話の敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "いつも（　　　）おります。東洋映画の木村と申しますが、田中課長いらっしゃいますか。",
+      "options": [
+        "おわせになって",
+        "おせわさまになって",
+        "おせわをして"
+      ],
+      "answer": 2,
+      "answer_text": "おせわさまになって",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「おせわさまになって」— chủ đề tình huống: 電話の敬語."
+    },
+    {
+      "id": "k05_l12_q3_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 12: 電話の敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　★　）ただいま会議中でございまして……。よろしかったら、（…）。",
+      "options": [
+        "たなかさんは",
+        "たなかは",
+        "たなかかちょうは"
+      ],
+      "answer": 2,
+      "answer_text": "たなかは",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「たなかは」— chủ đề tình huống: 電話の敬語."
+    },
+    {
+      "id": "k05_l12_q3_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 12: 電話の敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（…）ただいま会議中でございまして……。よろしかったら、（　★　）。",
+      "options": [
+        "ごれんらくをいたしますが……",
+        "ごようけんをうけたまわりますが……",
+        "ごきぼうをおききしますが……"
+      ],
+      "answer": 2,
+      "answer_text": "ごようけんをうけたまわりますが……",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「ごようけんをうけたまわりますが……」— chủ đề tình huống: 電話の敬語."
+    },
+    {
+      "id": "k05_l12_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 12: 電話の敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "それでは、（　　　）できますでしょうか。",
+      "options": [
+        "ごでんごんおねがい",
+        "おつたえ",
+        "ごれんらく"
+      ],
+      "answer": 1,
+      "answer_text": "ごでんごんおねがい",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「ごでんごんおねがい」— chủ đề tình huống: 電話の敬語."
+    },
+    {
+      "id": "k05_l13_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 13: 正式にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "大学で学生たちに文学を（　　　）大山と申します。",
+      "options": [
+        "おしえおります",
+        "おおしえております",
+        "おしえております"
+      ],
+      "answer": 3,
+      "answer_text": "おしえております",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「おしえております」— chủ đề tình huống: 正式にあいさつする."
+    },
+    {
+      "id": "k05_l13_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 13: 正式にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "営業を（　　　）林と申します。",
+      "options": [
+        "たんとうしております",
+        "ごたんとうおります",
+        "ごたんとうしております"
+      ],
+      "answer": 1,
+      "answer_text": "たんとうしております",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「たんとうしております」— chủ đề tình huống: 正式にあいさつする."
+    },
+    {
+      "id": "k05_l13_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 13: 正式にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "先日（　　　）林でございます。",
+      "options": [
+        "ごれんらくいたしました",
+        "ごれんらくいたしましたの",
+        "れんらくの"
+      ],
+      "answer": 1,
+      "answer_text": "ごれんらくいたしました",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「ごれんらくいたしました」— chủ đề tình huống: 正式にあいさつする."
+    },
+    {
+      "id": "k05_l13_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 13: 正式にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "本日は新製品の（　　　）。",
+      "options": [
+        "ごしょうかいにまりました",
+        "ごしょうかいまいりました",
+        "ごしょうかいにまいりました"
+      ],
+      "answer": 3,
+      "answer_text": "ごしょうかいにまいりました",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「ごしょうかいにまいりました」— chủ đề tình huống: 正式にあいさつする."
+    },
+    {
+      "id": "k05_l13_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 13: 正式にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "きょうは先生のお仕事の（　　　）。",
+      "options": [
+        "てつだいまいります",
+        "おてつだいまいりました",
+        "おてつだいにまいりました"
+      ],
+      "answer": 3,
+      "answer_text": "おてつだいにまいりました",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「おてつだいにまいりました」— chủ đề tình huống: 正式にあいさつする."
+    },
+    {
+      "id": "k05_l13_q6_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 13: 正式にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "これはわたくしども（　★　）作成いたしました報告書でございます。どうぞ（…）。",
+      "options": [
+        "を",
+        "は",
+        "が"
+      ],
+      "answer": 3,
+      "answer_text": "が",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「が」— chủ đề tình huống: 正式にあいさつする."
+    },
+    {
+      "id": "k05_l13_q6_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 13: 正式にあいさつする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "これはわたくしども（…）作成いたしました報告書でございます。どうぞ（　★　）。",
+      "options": [
+        "おみください",
+        "ごらんしてください",
+        "ごらんください"
+      ],
+      "answer": 3,
+      "answer_text": "ごらんください",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「ごらんください」— chủ đề tình huống: 正式にあいさつする."
+    },
+    {
+      "id": "k05_l14_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 14: スピーチをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）いただきまして、ありがとうございました。",
+      "options": [
+        "ごれんらく",
+        "ごれんらくして",
+        "れんらくされて"
+      ],
+      "answer": 1,
+      "answer_text": "ごれんらく",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「ごれんらく」— chủ đề tình huống: スピーチをする."
+    },
+    {
+      "id": "k05_l14_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 14: スピーチをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "いろいろ（　　　）いただきまして、ありがとうございました。",
+      "options": [
+        "おしえ",
+        "おおしえ",
+        "おおしえて"
+      ],
+      "answer": 2,
+      "answer_text": "おおしえ",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「おおしえ」— chủ đề tình huống: スピーチをする."
+    },
+    {
+      "id": "k05_l14_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 14: スピーチをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "いろいろ（　　　）いただきまして、ありがとうございました。",
+      "options": [
+        "おせわ",
+        "おせわになって",
+        "せわ"
+      ],
+      "answer": 1,
+      "answer_text": "おせわ",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「おせわ」— chủ đề tình huống: スピーチをする."
+    },
+    {
+      "id": "k05_l14_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 14: スピーチをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）いただきまして、ありがとうございました。",
+      "options": [
+        "あつまり",
+        "おあつまり",
+        "あつまって"
+      ],
+      "answer": 2,
+      "answer_text": "おあつまり",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「おあつまり」— chủ đề tình huống: スピーチをする."
+    },
+    {
+      "id": "k05_l14_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 14: スピーチをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）いただきまして、ありがとうございました。",
+      "options": [
+        "利用",
+        "ご利用",
+        "利用し"
+      ],
+      "answer": 2,
+      "answer_text": "ご利用",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「ご利用」— chủ đề tình huống: スピーチをする."
+    },
+    {
+      "id": "k05_l14_q6",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 14: スピーチをする",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "以前（　　　）会社は、新宿にございました。  ## どんどん覚えましょう（CD 42）  敬語を使って言ってください。  1. 友達として親しく付き合ってもらっています。 2. それでは、二人の健康と今後の活躍を祈って、乾杯！ 3. きのう出したので、きょう届くと思います。  ## やってみましょう  ### ロールプレイ",
+      "options": [
+        "勤めておりました",
+        "勤めています",
+        "勤めていたの"
+      ],
+      "answer": 1,
+      "answer_text": "勤めておりました",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「勤めておりました」— chủ đề tình huống: スピーチをする."
+    },
+    {
+      "id": "k05_l15_q1_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 15: 面接試験を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "本日は面接の機会を設けてくださいまして、ありがとうございます。 　1（　★　）、自己紹介を 2（…）。わたくしは、アレックス・スミスと 3（…）。・・・・",
+      "options": [
+        "そうそくですが",
+        "さっそくですが",
+        "そっそくですが"
+      ],
+      "answer": 2,
+      "answer_text": "さっそくですが",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「さっそくですが」— chủ đề tình huống: 面接試験を受ける."
+    },
+    {
+      "id": "k05_l15_q1_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 15: 面接試験を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "本日は面接の機会を設けてくださいまして、ありがとうございます。 　1（…）、自己紹介を 2（　★　）。わたくしは、アレックス・スミスと 3（…）。・・・・",
+      "options": [
+        "します",
+        "させていただけます",
+        "させていただきます"
+      ],
+      "answer": 3,
+      "answer_text": "させていただきます",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「させていただきます」— chủ đề tình huống: 面接試験を受ける."
+    },
+    {
+      "id": "k05_l15_q1_3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 15: 面接試験を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "本日は面接の機会を設けてくださいまして、ありがとうございます。 　1（…）、自己紹介を 2（…）。わたくしは、アレックス・スミスと 3（　★　）。・・・・",
+      "options": [
+        "おっしゃいます",
+        "いいます",
+        "もうします"
+      ],
+      "answer": 3,
+      "answer_text": "もうします",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「もうします」— chủ đề tình huống: 面接試験を受ける."
+    },
+    {
+      "id": "k05_l15_q2_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 15: 面接試験を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "昨年、日本に 1（　★　）から、日本ムービー株式会社、営業部 2（…）勤務しております。どうぞよろしくお願いいたします。",
+      "options": [
+        "きて",
+        "きまして",
+        "まいりまして"
+      ],
+      "answer": 3,
+      "answer_text": "まいりまして",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 3.「まいりまして」— chủ đề tình huống: 面接試験を受ける."
+    },
+    {
+      "id": "k05_l15_q2_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 15: 面接試験を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "昨年、日本に 1（…）から、日本ムービー株式会社、営業部 2（　★　）勤務しております。どうぞよろしくお願いいたします。",
+      "options": [
+        "を",
+        "に",
+        "へ"
+      ],
+      "answer": 2,
+      "answer_text": "に",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「に」— chủ đề tình huống: 面接試験を受ける."
+    },
+    {
+      "id": "k05_l15_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 15: 面接試験を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "どのようなテーマ（　　　）研究されていましたか。",
+      "options": [
+        "が",
+        "を",
+        "に"
+      ],
+      "answer": 2,
+      "answer_text": "を",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「を」— chủ đề tình huống: 面接試験を受ける."
+    },
+    {
+      "id": "k05_l15_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 15: 面接試験を受ける",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "主に日本の教育をテーマにいたして（　　　）ました。  ## どんどん覚えましょう（CD 45）  敬語を使って言ってください  1. 日本へ来たとき、若者のファッションがすごく面白かったです。 2. 子どものとき、電車などの乗り物がすごく好きでした。 3. 日本に来て5年、日本のきもの文化がすごく面白いです。 4. 少しでも困っている人々の役に立ちたいです。 5. 日本語が上手になるように、毎日少しでも勉強を続けていきたいです。  ## やってみましょう  ### ロールプレイ",
+      "options": [
+        "あり",
+        "おり",
+        "なり"
+      ],
+      "answer": 1,
+      "answer_text": "あり",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「あり」— chủ đề tình huống: 面接試験を受ける."
+    },
+    {
+      "id": "k05_l16_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 16: 取材する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "A：きのう新宿に行きました。 　B：そうですか。新宿に（　　　）。",
+      "options": [
+        "いかれたんですか",
+        "うかがったんですか",
+        "まいったんですか"
+      ],
+      "answer": 1,
+      "answer_text": "いかれたんですか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「いかれたんですか」— chủ đề tình huống: 取材する."
+    },
+    {
+      "id": "k05_l16_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 16: 取材する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "A：で、有名な店で、てんぷらを食べたんですよ。 　B：そうですか。てんぷらを（　　　）",
+      "options": [
+        "いただいたんですね",
+        "めしあがったんですね",
+        "めしあげたんですね"
+      ],
+      "answer": 2,
+      "answer_text": "めしあがったんですね",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「めしあがったんですね」— chủ đề tình huống: 取材する."
+    },
+    {
+      "id": "k05_l16_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 16: 取材する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "A：会場では中村さんにも会ったんです。 　B：そうですか。中村さんに（　　　）。",
+      "options": [
+        "おあいしたんですか",
+        "おあいになったんですか",
+        "おあわれたんですか"
+      ],
+      "answer": 2,
+      "answer_text": "おあいになったんですか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「おあいになったんですか」— chủ đề tình huống: 取材する."
+    },
+    {
+      "id": "k05_l16_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 16: 取材する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "A：結局、最後までいて、うちに帰ったんです。 　B：何時ごろ（　　　）。 　A：10時頃です。",
+      "options": [
+        "かえされたんですか",
+        "かえられたんですか",
+        "かえさせたんですか"
+      ],
+      "answer": 2,
+      "answer_text": "かえられたんですか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「かえられたんですか」— chủ đề tình huống: 取材する."
+    },
+    {
+      "id": "k05_l16_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 16: 取材する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "A：その後、11時からDVDを見たんですよ。 　B：え？　ずい分遅い時間に（　　　）。  ## どんどん覚えましょう（CD 48）  1～5は敬語の表現として文を作ってください。6～10は復唱しながら答えてください。  1. 「寒い」「わざわざ」「おいでいただきまして」 2. 「忙しい」「お手伝いいただきまして」 3. 「急ぐ」「アンケートにご協力」「ありがとうございました」 4. 「至急」「確認したい」「電話しました」「日曜日でお休みのところ」「申し訳ありません」 5. 「お帰りなさい」「旅行はいかが？」「ところで」「お疲れのところ」「仕事の話」 6. 毎朝ジョギングしているんですよ。 7. 毎朝ご飯じゃなくて、パンを食べるんです。 8. たまに着物を着るんですよ。 9. スーツはたまにしか着ないんですよ。 10. 毎日どうやって通勤されていますか。（車で） 11. 毎日どこで買い物されていますか。（近所のスーパーで）  ## やってみましょう  ### ロールプレイ",
+      "options": [
+        "はいけんしたんですね",
+        "ごらんになったんですね",
+        "おみになったんですね"
+      ],
+      "answer": 2,
+      "answer_text": "ごらんになったんですね",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「ごらんになったんですね」— chủ đề tình huống: 取材する."
+    },
+    {
+      "id": "k05_l17_q1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 17: 発表する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "この番組は、（　　　）スポンサーの提供でお送りしました。",
+      "options": [
+        "ごらんの",
+        "ごらんになる",
+        "ごらんな"
+      ],
+      "answer": 1,
+      "answer_text": "ごらんの",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「ごらんの」— chủ đề tình huống: 発表する."
+    },
+    {
+      "id": "k05_l17_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 17: 発表する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "どんな商品を（　　　）ですか。",
+      "options": [
+        "おさがして",
+        "さがし",
+        "おさがし"
+      ],
+      "answer": 3,
+      "answer_text": "おさがし",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「おさがし」— chủ đề tình huống: 発表する."
+    },
+    {
+      "id": "k05_l17_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 17: 発表する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "到着されたら、お電話くださる（　　　）。",
+      "options": [
+        "とそうです",
+        "のことです",
+        "とのことです"
+      ],
+      "answer": 3,
+      "answer_text": "とのことです",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「とのことです」— chủ đề tình huống: 発表する."
+    },
+    {
+      "id": "k05_l17_q4",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 17: 発表する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "比べていただくと（　　　）、こちらの商品の方がお安くなっております。",
+      "options": [
+        "おわかりのように",
+        "わかりますように",
+        "わかっていただくように"
+      ],
+      "answer": 1,
+      "answer_text": "おわかりのように",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「おわかりのように」— chủ đề tình huống: 発表する."
+    },
+    {
+      "id": "k05_l17_q5_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 17: 発表する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "しばらく（　★　）いただくと、この商品の長所がおわかり（…）と思います。  ## どんどん覚えましょう（CD 51）  案内の表現として適当な文にしてください。  1. 「窓の外」「ご覧ください」。「美しい海の景色」「ご覧いただけます」 2. 「ご覧の番組」「ご覧のスポンサーの提供で」 3. 「野菜」「ご覧のように」「細かく」 4. お客様の席は3階です。 5. 毎週木曜日はお休みです。 6. お値段は、あちらより少し高くなっています。  ## やってみましょう  ### ロールプレイ",
+      "options": [
+        "使い",
+        "お使い",
+        "お使いして"
+      ],
+      "answer": 2,
+      "answer_text": "お使い",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「お使い」— chủ đề tình huống: 発表する."
+    },
+    {
+      "id": "k05_l17_q5_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 17: 発表する",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "しばらく（…）いただくと、この商品の長所がおわかり（　★　）と思います。  ## どんどん覚えましょう（CD 51）  案内の表現として適当な文にしてください。  1. 「窓の外」「ご覧ください」。「美しい海の景色」「ご覧いただけます」 2. 「ご覧の番組」「ご覧のスポンサーの提供で」 3. 「野菜」「ご覧のように」「細かく」 4. お客様の席は3階です。 5. 毎週木曜日はお休みです。 6. お値段は、あちらより少し高くなっています。  ## やってみましょう  ### ロールプレイ",
+      "options": [
+        "いただける",
+        "できる",
+        "もらえる"
+      ],
+      "answer": 1,
+      "answer_text": "いただける",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 1.「いただける」— chủ đề tình huống: 発表する."
+    },
+    {
+      "id": "k05_l18_q2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 18: メールの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "毎日寒い日が続きますが、お元気（　　　）。",
+      "options": [
+        "でございますか",
+        "でいらっしゃいますか",
+        "いらっしゃいますか"
+      ],
+      "answer": 2,
+      "answer_text": "でいらっしゃいますか",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 2.「でいらっしゃいますか」— chủ đề tình huống: メールの敬語."
+    },
+    {
+      "id": "k05_l18_q3",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 18: メールの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "先日はお招き（　　　）ありがとうございました。",
+      "options": [
+        "なさいまして",
+        "くれまして",
+        "いただきまして"
+      ],
+      "answer": 3,
+      "answer_text": "いただきまして",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 3.「いただきまして」— chủ đề tình huống: メールの敬語."
+    },
+    {
+      "id": "k05_l18_q4_1",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 18: メールの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "1（　★　）ご家族の皆様にいろいろなお話をお聞かせ 2（…）、楽しかったです。国の家族を思い出しました。 　またお邪魔させていただきたいと思います。お元気でお過ごしください。",
+      "options": [
+        "おかげさまで",
+        "おかげさまに",
+        "おせわさまで"
+      ],
+      "answer": 1,
+      "answer_text": "おかげさまで",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 1.「おかげさまで」— chủ đề tình huống: メールの敬語."
+    },
+    {
+      "id": "k05_l18_q4_2",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 18: メールの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "1（…）ご家族の皆様にいろいろなお話をお聞かせ 2（　★　）、楽しかったです。国の家族を思い出しました。 　またお邪魔させていただきたいと思います。お元気でお過ごしください。",
+      "options": [
+        "いただき",
+        "うかがい",
+        "なさり"
+      ],
+      "answer": 2,
+      "answer_text": "うかがい",
+      "script": "",
+      "explanation": "Đáp án chỗ trống (★) là 2.「うかがい」— chủ đề tình huống: メールの敬語."
+    },
+    {
+      "id": "k05_l18_q5",
+      "book_id": "05_keigo_drills",
+      "part": "Bài 18: メールの敬語",
+      "pillar": "Kính ngữ thực chiến",
+      "level": "J2–J1",
+      "audio_track": null,
+      "passage": "",
+      "question": "（　　　）  ## やってみましょう  ※この課では、ロールカードではなく、タスクカードになります。  ### タスク1 先週の日曜日、田中課長に招待されました。お礼の手紙を書きましょう。次の内容を含めてください。 - 今は8月で、毎日暑いです。 - 田中さんの家族と楽しく話しました。 - 奥さんの料理をごちそうになりました。  ### タスク2 あなた自身のお礼の手紙を書きましょう。  ### タスク3 東洋映画の木村さんにお礼の手紙を書いてください。次の内容を含めてください。 - イベント報告会に出席してくれたことに対して、お礼を言う。 - イベントが成功したのは、東洋映画のスタッフのおかげだ。 - 次の機会にも、またお願いしたい。  ### タスク4 会社のメールアドレスが変わりました。お知らせのメールを書いてください。  ## 新しいことば - お邪魔する：相手がいる場所に行ったり入ったりすること - ごちそうになる：be treated　被请吃饭　요리를 대접받다",
+      "options": [
+        "草々",
+        "敬具",
+        "早々"
+      ],
+      "answer": 1,
+      "answer_text": "草々",
+      "script": "",
+      "explanation": "Đáp án chuẩn là 1.「草々」— chủ đề tình huống: メールの敬語."
+    }
+  ]
+}

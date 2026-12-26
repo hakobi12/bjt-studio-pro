@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="light" data-palette="obsidian">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1E40AF">
+  <meta name="theme-color" content="#18181B">
   <link rel="manifest" href="manifest.webmanifest">
   <title>BJT Studio Pro — Luyện thi BJT (J1–J1+)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,28 @@
       <div class="settings-wrap">
         <button class="btn btn-icon" id="settings-toggle-btn" title="Cài đặt & Sao lưu" aria-label="Cài đặt & Sao lưu"></button>
         <div class="settings-popover" id="settings-popover" aria-hidden="true">
+          <div class="settings-section">
+            <div class="settings-label">Bộ màu giao diện</div>
+            <div class="palette-picker" role="group" aria-label="Chọn bộ màu giao diện">
+              <button class="palette-opt" data-set-palette="obsidian" title="Executive Obsidian &amp; Gold">
+                <span class="palette-swatch" style="background:linear-gradient(135deg,#09090B 55%,#EAB308 55%)"></span>
+                <span>Obsidian</span>
+              </button>
+              <button class="palette-opt" data-set-palette="iris" title="Midnight Iris">
+                <span class="palette-swatch" style="background:linear-gradient(135deg,#1E1B4B 55%,#4F46E5 55%)"></span>
+                <span>Midnight</span>
+              </button>
+              <button class="palette-opt" data-set-palette="kyoto" title="Kyoto Pine &amp; Bronze">
+                <span class="palette-swatch" style="background:linear-gradient(135deg,#064E3B 55%,#B45309 55%)"></span>
+                <span>Kyoto</span>
+              </button>
+              <button class="palette-opt" data-set-palette="royal" title="Royal Crisp Blue">
+                <span class="palette-swatch" style="background:linear-gradient(135deg,#1E3A8A 55%,#2563EB 55%)"></span>
+                <span>Royal</span>
+              </button>
+            </div>
+          </div>
+          <div class="settings-divider"></div>
           <div class="settings-section">
             <div class="settings-label">Cỡ chữ tiếng Nhật</div>
             <div class="font-stepper" aria-label="Chỉnh cỡ chữ tiếng Nhật">

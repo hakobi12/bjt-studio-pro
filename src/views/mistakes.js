@@ -70,8 +70,7 @@ export function renderMistakes(container, _data, navigate, params = {}) {
       <div class="tab-bar">
         <button class="tab-btn ${tab === 'srs' ? 'active' : ''}" data-tab="srs">Cần ôn hôm nay (${due.length})</button>
         <button class="tab-btn ${tab === 'mistakes' ? 'active' : ''}" data-tab="mistakes">Danh sách câu sai (${mistakes.length})</button>
-        <button class="tab-btn ${tab === 'bookmarks' ? 'active' : ''}" data-tab="bookmarks">Đã đánh dấu (${bookmarks.length})</button>
-        <button class="tab-btn" id="mb-open-refs">${ICONS.book} Tủ 15 sách gốc</button>
+        <button class="tab-btn ${tab === 'bookmarks' ? 'active' : ''}" data-tab="bookmarks">Mẫu câu đã lưu (${bookmarks.length})</button>
       </div>
 
       ${tab === 'srs' ? `
@@ -202,7 +201,6 @@ export function renderMistakes(container, _data, navigate, params = {}) {
     container.querySelector('#mb-export-bm').addEventListener('click', () => exportBookmarksToAnki(store.getState().bookmarks));
     container.querySelector('#mb-go-practice')?.addEventListener('click', () => navigate?.('practice'));
     container.querySelector('#mb-go-exam')?.addEventListener('click', () => navigate?.('exam'));
-    container.querySelector('#mb-open-refs')?.addEventListener('click', () => navigate?.('references'));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; srsRevealed = false; draw(); }));
     container.querySelector('#srs-reveal-btn')?.addEventListener('click', (e) => { e.stopPropagation(); srsRevealed = true; draw(); });
     container.querySelector('#srs-flip-card')?.addEventListener('click', (e) => {

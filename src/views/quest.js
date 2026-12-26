@@ -31,7 +31,7 @@ export const QUEST_LEVELS = [
   { id: 'lv08', num: 8, chapter: 'ch3', title: 'Kết thư, Xin lỗi & Chúc phát triển', desc: 'Ghép câu kết thư & kính ngữ Email/Xin lỗi khách hàng', source: 'email_keigo', idiomIds: [10, 11], parts: ['Chapter 7 ビジネスメールと就職・転職活動の敬語', 'Chapter 10 お詫びの敬語'], tipVi: 'Xin lỗi khách dùng「大変申し訳ございません」, không dùng「すみません」.' },
   { id: 'lv09', num: 9, chapter: 'ch3', title: 'Tiếp khách, Tiệc & Điện thoại nâng cao', desc: 'Tác phong dẫn khách, tiệc công sở và đối ứng khó', source: 'keigo', parts: ['Chapter 6 電話応対の敬語', 'Chapter 8 接客での敬語', 'Chapter 9 酒席・パーティ等での敬語'], tipVi: 'Dẫn khách vào phòng luôn mời ngồi vị trí 上座 (xa cửa nhất).' },
 
-  { id: 'lv10', num: 10, chapter: 'ch4', title: 'Bẫy Ngữ pháp & Từ vựng BJT', desc: 'Săn điểm nhanh phần Đọc hiểu Section 1 (Quyển Vàng)', source: 'dokkai', sectionIndex: 1, tipVi: 'Đọc kỹ chủ ngữ và quan hệ nhân quả (ため・ことから・によって) trước khi chọn.' },
+  { id: 'lv10', num: 10, chapter: 'ch4', title: 'Bẫy Ngữ pháp & Từ vựng BJT', desc: 'Săn điểm nhanh phần Đọc hiểu Ngữ pháp–Từ vựng', source: 'dokkai', sectionIndex: 1, tipVi: 'Đọc kỹ chủ ngữ và quan hệ nhân quả (ため・ことから・によって) trước khi chọn.' },
   { id: 'lv11', num: 11, chapter: 'ch4', title: 'Biểu đạt sắc thái công sở J1', desc: 'Chọn câu diễn đạt đúng ý & đúng thái độ doanh nghiệp', source: 'dokkai', sectionIndex: 2, tipVi: 'Loại trừ ngay các phương án quá trực diện, áp đặt hoặc sai chủ thể hành động.' },
   { id: 'lv12', num: 12, chapter: 'ch4', title: 'Thử thách Tổng hợp J1+', desc: 'Tổng ôn hỗn hợp Kính ngữ + Điện thoại + Email + Đọc hiểu', source: 'mix', tipVi: 'Giữ nhịp bình tĩnh: xác định phe ウチ/ソト trước rồi mới chọn cấu trúc câu.' }
 ];

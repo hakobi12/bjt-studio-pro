@@ -323,7 +323,7 @@ export const MINIGAME_CATALOG = [
   {
     id: 'keigo_blitz',
     title: 'Phản xạ 60s Kính ngữ Combo',
-    badge: '496 mẫu Sách 07',
+    badge: '496 mẫu đối chiếu',
     desc: 'Phân biệt nhanh Chuẩn / Thất lễ với giọng Nhật tự phát, đồng hồ tự tạm dừng khi đọc giải thích & nhân Combo x5.',
     icon: 'zap',
     accent: 'ocher',
@@ -333,7 +333,7 @@ export const MINIGAME_CATALOG = [
   {
     id: 'phone_sim',
     title: 'Giả lập Nhấc máy Điện thoại',
-    badge: '35 bài Sách 01',
+    badge: '35 tình huống',
     desc: 'Màn hình điện thoại công ty đổ chuông — nghe khách nói bằng TTS bản xứ & chọn câu đáp chuẩn công sở.',
     icon: 'phone',
     accent: 'indigo',
@@ -443,7 +443,7 @@ export function renderMinigames(container, data, navigate, opts = {}) {
   // =========================================================================
   async function launchKeigoBlitz() {
     clearRuntime();
-    container.innerHTML = `<div class="card" style="padding:36px;text-align:center">Đang nạp 496 mẫu câu Kính ngữ từ Sách 07...</div>`;
+    container.innerHTML = `<div class="card" style="padding:36px;text-align:center">Đang nạp 496 mẫu câu Kính ngữ đối chiếu...</div>`;
     const allItems = await getBook07Pairs(data.manifest);
     const deck = shuffle(allItems);
     let idx = 0;
@@ -530,7 +530,7 @@ export function renderMinigames(container, data, navigate, opts = {}) {
             ${timed ? `<div class="mg-liquid-bar"><div class="mg-liquid-fill tone-${timerTone}" id="blitz-bar" style="width:${timePct}%"></div></div>` : ''}
 
             <div class="mg-stage-meta">
-              <span class="pill pill-indigo">Câu ${total + (locked ? 0 : 1)} • 496 mẫu Sách 07</span>
+              <span class="pill pill-indigo">Câu ${total + (locked ? 0 : 1)} • 496 mẫu đối chiếu</span>
               <span class="mg-scene-tag">Tình huống: <strong>${esc(item.scene)}</strong></span>
             </div>
 
@@ -613,7 +613,7 @@ export function renderMinigames(container, data, navigate, opts = {}) {
         playWrongSfx();
         store.toggleBookmark({
           id: `blitz_${item.id}`,
-          type: 'Kính ngữ Sách 07',
+          type: 'Kính ngữ đối chiếu',
           front: `[${item.scene}] ${item.phrase}`,
           back: `${item.isOk ? 'CHUẨN CÔNG SỞ' : 'THẤT LỄ (NG)'} — ${item.note || ''}`
         });
@@ -652,7 +652,7 @@ export function renderMinigames(container, data, navigate, opts = {}) {
   // =========================================================================
   async function launchPhoneSim() {
     clearRuntime();
-    container.innerHTML = `<div class="card" style="padding:36px;text-align:center">Đang kết nối đường dây giả lập từ Sách 01...</div>`;
+    container.innerHTML = `<div class="card" style="padding:36px;text-align:center">Đang kết nối đường dây giả lập...</div>`;
     const quiz = await loadQuizById(data.manifest, '01_phone_quiz');
     const validQs = (quiz?.questions || []).filter(q => (q.options || []).length >= 3 && q.question && q.question.length >= 10);
     const callTurns = shuffle(validQs).slice(0, 3);

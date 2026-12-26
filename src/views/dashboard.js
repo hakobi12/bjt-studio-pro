@@ -288,7 +288,7 @@ export function renderDashboard(container, data, navigate, openSearch) {
             </div>
             <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-sm" id="dash-go-exam">${ICONS.exam} Mở Thi thử CBT</button>
-              <button class="btn btn-sm" id="dash-go-refs">${ICONS.book} Tủ 15 sách gốc</button>
+              <button class="btn btn-sm" id="dash-go-manner">${ICONS.building} Tác phong &amp; Tình huống</button>
             </div>
           </div>
         </div>
@@ -311,7 +311,7 @@ export function renderDashboard(container, data, navigate, openSearch) {
   container.querySelector('#bento-shadowing')?.addEventListener('click', () => navigate('listening'));
   container.querySelector('#dash-open-map')?.addEventListener('click', () => navigate('quest', { subMode: 'map' }));
   container.querySelector('#dash-go-exam')?.addEventListener('click', () => navigate('exam'));
-  container.querySelector('#dash-go-refs')?.addEventListener('click', () => navigate('references'));
+  container.querySelector('#dash-go-manner')?.addEventListener('click', () => navigate('knowledge', { tab: 'manner' }));
   container.querySelector('#dash-export-anki')?.addEventListener('click', () => exportMistakesToAnki(store.getState().mistakeBank));
 
   container.querySelectorAll('[data-lv]').forEach(el => {

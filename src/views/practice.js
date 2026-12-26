@@ -27,6 +27,8 @@ export function renderPractice(container, data, params = {}, navigate) {
   const dokkaiCount = data.dokkai.allQuestions.length;
   const mockCount = getQuizCount('09_mock_quiz') || 99;
   const keigoMcqCount = getQuizCount('07_keigo_1min_quiz') || 62;
+  const keigoDrillsCount = getQuizCount('05_keigo_drills_quiz') || 95;
+  const workplaceCount = getQuizCount('15_workplace_scenes_quiz') || 39;
   const phoneCount = getQuizCount('01_phone_quiz') || 163;
 
   const SKILL_GROUPS = [
@@ -35,7 +37,7 @@ export function renderPractice(container, data, params = {}, navigate) {
       label: 'Đọc hiểu',
       totalBadge: dokkaiCount,
       banks: [
-        { id: '04_dokkai_yellow', label: 'Đọc hiểu Quyển Vàng (Part 3 — S1–S3)', type: 'mcq', count: dokkaiCount }
+        { id: '04_dokkai_yellow', label: 'Đọc hiểu Thương mại (Part 3 — S1–S3)', type: 'mcq', count: dokkaiCount }
       ]
     },
     {
@@ -43,18 +45,20 @@ export function renderPractice(container, data, params = {}, navigate) {
       label: 'Nghe & Đề tổng hợp',
       totalBadge: 83 + mockCount + 127,
       banks: [
-        { id: '09_mock_quiz', label: 'Đề chính thức BJT — Part 1–3 (Audio & Ảnh)', type: 'mcq', count: mockCount },
-        { id: '11_practice_quiz', label: 'Đề trải nghiệm BJT (Chấm điểm • Audio & Ảnh)', type: 'mcq', count: getQuizCount('11_practice_quiz') || 83 },
-        { id: '10_choukai_visual', label: 'Nghe-Đọc Quyển Vàng (127 bài • Ảnh biểu đồ)', type: 'self_audio', count: 127, datasetId: '10_bjt_choukai_yellow' }
+        { id: '09_mock_quiz', label: 'Đề Mô phỏng Chuẩn BJT — Part 1–3 (Audio & Ảnh)', type: 'mcq', count: mockCount },
+        { id: '11_practice_quiz', label: 'Đề Tổng hợp Chấm điểm (Audio & Ảnh)', type: 'mcq', count: getQuizCount('11_practice_quiz') || 83 },
+        { id: '10_choukai_visual', label: 'Luyện Nghe Biểu đồ (127 bài • Ảnh biểu đồ)', type: 'self_audio', count: 127, datasetId: '10_bjt_choukai_yellow' }
       ]
     },
     {
       id: 'phone',
-      label: 'Kính ngữ & Điện thoại',
-      totalBadge: keigoMcqCount + phoneCount,
+      label: 'Kính ngữ & Giao tiếp',
+      totalBadge: keigoMcqCount + keigoDrillsCount + workplaceCount + phoneCount,
       banks: [
-        { id: '07_keigo_1min_quiz', label: 'Kính ngữ thực chiến NG/OK (62 câu • Sách 07)', type: 'mcq', count: keigoMcqCount },
-        { id: '01_phone_quiz', label: 'Đối ứng điện thoại — 35 Units', type: 'mcq', count: phoneCount }
+        { id: '07_keigo_1min_quiz', label: 'Phản xạ Kính ngữ Đối chiếu (NG/OK)', type: 'mcq', count: keigoMcqCount },
+        { id: '05_keigo_drills_quiz', label: 'Bài tập Chia & Chọn Kính ngữ', type: 'mcq', count: keigoDrillsCount },
+        { id: '15_workplace_scenes_quiz', label: 'Tình huống Giao tiếp Công sở', type: 'mcq', count: workplaceCount },
+        { id: '01_phone_quiz', label: 'Đối ứng Điện thoại Doanh nghiệp', type: 'mcq', count: phoneCount }
       ]
     },
     {
@@ -223,7 +227,7 @@ export function renderPractice(container, data, params = {}, navigate) {
         ${!cur
           ? `<div class="empty-state">
               <div>Không có câu hỏi trong mục này.</div>
-              <button class="btn btn-primary btn-sm" id="ph-switch-11">Mở Đề trải nghiệm (83 câu)</button>
+              <button class="btn btn-primary btn-sm" id="ph-switch-11">Mở Đề Tổng hợp (83 câu)</button>
             </div>`
           : `<div class="practice-progress-bar" style="margin-bottom:10px">
                 <div class="practice-progress-fill" style="width:${progressPct}%"></div>

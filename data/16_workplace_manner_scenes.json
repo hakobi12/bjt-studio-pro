@@ -1,0 +1,3124 @@
+{
+  "module_id": "16_workplace_manner",
+  "title": "Tác phong & Tình huống Văn hóa Công sở Nhật",
+  "total_scenes": 45,
+  "total_rules": 21,
+  "scenes": [
+    {
+      "id": "sc_01",
+      "num": 1,
+      "title": "はじめまして",
+      "categoryJp": "紹介する",
+      "categoryVi": "1. Giới thiệu & Làm quen",
+      "context": "スミスさんが取引先の女の人と話しています。\nスミスさんは取引先の人に何をあげますか。\n登場人物：スミス、中川（他社）",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "はじめまして。ABC商事のスミスと申します。よろしくお願いします。"
+        },
+        {
+          "speaker": "中川",
+          "text": "中川です。こちらこそよろしくお願いします。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "あの、これ、カナダのお菓子です。みなさんでどうぞ。"
+        },
+        {
+          "speaker": "中川",
+          "text": "あ、すみません。"
+        }
+      ],
+      "question": "スミスさんは取引先の人に何をあげましたか。",
+      "options": [
+        "カナダの食べ物",
+        "日本の食べ物",
+        "カナダの飲み物",
+        "日本の飲み物"
+      ],
+      "answer": 1,
+      "answer_text": "カナダの食べ物",
+      "vocab": [
+        {
+          "jp": "取引先",
+          "meaning": "clients"
+        },
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "（お）菓子",
+          "meaning": "sweets (polite form)"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_02",
+      "num": 2,
+      "title": "よろしくお願いします",
+      "categoryJp": "紹介する",
+      "categoryVi": "1. Giới thiệu & Làm quen",
+      "context": "ヤンさんが上司と取引先に行きました。\n取引先の人の名前は何ですか。\n登場人物：渡辺・ヤン（社内）、佐藤（他社）",
+      "turns": [
+        {
+          "speaker": "渡辺",
+          "text": "ああ、佐藤さん。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "あ、渡辺さん、どうも。 (-p: 目上には使えない表現)"
+        },
+        {
+          "speaker": "渡辺",
+          "text": "今度、うちの営業部に配属されたヤンです。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "ヤンと申します。"
+        },
+        {
+          "speaker": "渡辺",
+          "text": "こちら、山川物産の佐藤課長です。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "佐藤です。よろしくお願いします。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "こちらこそよろしくお願いします。"
+        }
+      ],
+      "question": "取引先の人の名前は何ですか。",
+      "options": [
+        "渡辺さん",
+        "山川さん",
+        "佐藤さん"
+      ],
+      "answer": 3,
+      "answer_text": "佐藤さん",
+      "vocab": [
+        {
+          "jp": "上司",
+          "meaning": "superior"
+        },
+        {
+          "jp": "取引先",
+          "meaning": "clients"
+        },
+        {
+          "jp": "営業部",
+          "meaning": "Sales Department"
+        },
+        {
+          "jp": "配属",
+          "meaning": "assignment"
+        },
+        {
+          "jp": "物産",
+          "meaning": "a manufacturing trade company"
+        },
+        {
+          "jp": "課長",
+          "meaning": "Section Manager"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_03",
+      "num": 3,
+      "title": "がんばりたいと思います",
+      "categoryJp": "紹介する",
+      "categoryVi": "1. Giới thiệu & Làm quen",
+      "context": "ヤンさんがオフィスでスピーチをしています。\nヤンさんはどこから来ましたか。\n登場人物：ヤン",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "総務部から参りましたヤンです。マレーシア人です。入社してからずっと総務部にいました。営業の仕事は初めてですが、がんばりたいと思います。どうぞよろしくお願いいたします。"
+        }
+      ],
+      "question": "ヤンさんはどこから来ましたか。",
+      "options": [
+        "営業部",
+        "総務部",
+        "マレーシア支社"
+      ],
+      "answer": 2,
+      "answer_text": "総務部",
+      "vocab": [
+        {
+          "jp": "オフィス",
+          "meaning": "office"
+        },
+        {
+          "jp": "スピーチ",
+          "meaning": "speech"
+        },
+        {
+          "jp": "総務部",
+          "meaning": "General Affairs Department"
+        },
+        {
+          "jp": "入社",
+          "meaning": "join a company"
+        },
+        {
+          "jp": "営業",
+          "meaning": "Sales"
+        },
+        {
+          "jp": "営業部",
+          "meaning": "Sales Department"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_04",
+      "num": 4,
+      "title": "またかけます",
+      "categoryJp": "意思を表明する",
+      "categoryVi": "2. Bày tỏ Ý định",
+      "context": "スミスさんが取引先に電話をしています。\nスミスさんはこれからどうしますか。\n登場人物：取引先（他社）、スミス",
+      "turns": [
+        {
+          "speaker": "取引先",
+          "text": "はい、ヤマト物産でございます。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "ABC商事のスミスと申しますが、小林さんは、いらっしゃいますか。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "申し訳ございません。ただいま別の電話に出ておりますが。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "そうですか。それでは、またかけます。"
+        }
+      ],
+      "question": "スミスさんはこれからどうしますか。",
+      "options": [
+        "小林さんが電話に出るのを待つ",
+        "小林さんから電話がかかってくるのを待つ",
+        "後でもう一度小林さんに電話する"
+      ],
+      "answer": 3,
+      "answer_text": "後でもう一度小林さんに電話する",
+      "vocab": [
+        {
+          "jp": "取引先",
+          "meaning": "clients"
+        },
+        {
+          "jp": "物産",
+          "meaning": "a manufacturing trade company"
+        },
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "ただいま",
+          "meaning": "at the moment"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_05",
+      "num": 5,
+      "title": "説明させていただきます",
+      "categoryJp": "意思を表明する",
+      "categoryVi": "2. Bày tỏ Ý định",
+      "context": "社内で会議をしています。\nヤンさんはどの資料から説明を始めますか。\n登場人物：同僚、ヤン",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "まず、来月の展示会について検討したいと思います。お手許の資料をご覧ください。えーと、スケジュールが書いてあるものです。では、ヤンさん、説明をお願いします。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。では、説明させていただきます。"
+        }
+      ],
+      "question": "ヤンさんはどの資料から説明を始めますか。",
+      "options": [
+        "展示会の報告",
+        "展示会のスケジュール",
+        "展示会の時の注意事項"
+      ],
+      "answer": 2,
+      "answer_text": "展示会のスケジュール",
+      "vocab": [
+        {
+          "jp": "社内",
+          "meaning": "in-house"
+        },
+        {
+          "jp": "資料",
+          "meaning": "agenda"
+        },
+        {
+          "jp": "展示会",
+          "meaning": "exhibition"
+        },
+        {
+          "jp": "検討する",
+          "meaning": "discuss"
+        },
+        {
+          "jp": "スケジュール",
+          "meaning": "schedule"
+        },
+        {
+          "jp": "報告書",
+          "meaning": "report"
+        }
+      ],
+      "tip": "名刺（めいし）1 【Business Card】 — Q: I have seen people place business cards on the table during a meeting. Why do they do so?\nA: When receiving business cards, the recipient places them on the table in accordance to the position of the people around him/her, in order to be able to see their names and positions at a glance."
+    },
+    {
+      "id": "sc_06",
+      "num": 6,
+      "title": "聞くつもりです",
+      "categoryJp": "意思を表明する",
+      "categoryVi": "2. Bày tỏ Ý định",
+      "context": "ヤンさんが上司とアンケート調査について話しています。\nヤンさんは、この後最初に何をしますか。\n登場人物：上司、ヤン",
+      "turns": [
+        {
+          "speaker": "上司",
+          "text": "例のアンケート調査、どうなってますか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい、質問項目の案はできましたので、明日の会議でみなさんに意見を聞くつもりです。その後、パイロット調査をしようと思っています。"
+        },
+        {
+          "speaker": "上司",
+          "text": "そうですか。で、本調査の実施はいつごろになりそうですか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "5月に実施するつもりです。"
+        },
+        {
+          "speaker": "上司",
+          "text": "そうですか。それ以上遅れないようにお願いしますよ。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。"
+        }
+      ],
+      "question": "ヤンさんは、この後最初に何をしますか。",
+      "options": [
+        "アンケートの案を作る",
+        "会議で意見を聞く",
+        "パイロット調査をする",
+        "本調査をする"
+      ],
+      "answer": 2,
+      "answer_text": "会議で意見を聞く",
+      "vocab": [
+        {
+          "jp": "アンケート",
+          "meaning": "questionnaire"
+        },
+        {
+          "jp": "調査",
+          "meaning": "survey"
+        },
+        {
+          "jp": "例の",
+          "meaning": "in question"
+        },
+        {
+          "jp": "質問項目",
+          "meaning": "query (items)"
+        },
+        {
+          "jp": "案",
+          "meaning": "draft"
+        },
+        {
+          "jp": "会議",
+          "meaning": "meeting"
+        }
+      ],
+      "tip": "紹介（しょうかい）【Introduction】 — When introducing two acquaintances, the relatively subordinate person, or an in-group member, is introduced first. Thus, when a colleague and somebody from another company are introduced, the former is introduced first, and then the latter. Respect is demonstrated to a superior or somebody bel"
+    },
+    {
+      "id": "sc_07",
+      "num": 7,
+      "title": "どうすればいいですか",
+      "categoryJp": "質問する",
+      "categoryVi": "3. Đặt Câu hỏi",
+      "context": "スミスさんが同じ会社の女の人と話しています。\nスミスさんは休暇届を最初にどうしますか。\n登場人物：スミス、佐藤（社内）",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "佐藤さん。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "はい。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "休みをとるには、どうすればいいですか。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "休暇届に記入して、人事課に提出してください。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "人事課ですね。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "あ、その前に上司に印鑑をもらってくださいね。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "で、休暇届はどこにありますか。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "そのキャビネットの一番上です。"
+        }
+      ],
+      "question": "スミスさんは休暇届を最初にどうしますか。",
+      "options": [
+        "人事課に出す",
+        "上司に印鑑をもらう",
+        "キャビネットに入れる"
+      ],
+      "answer": 2,
+      "answer_text": "上司に印鑑をもらう",
+      "vocab": [
+        {
+          "jp": "休暇届",
+          "meaning": "notification of leave"
+        },
+        {
+          "jp": "休みをとる",
+          "meaning": "take leave from work"
+        },
+        {
+          "jp": "記入する",
+          "meaning": "fill out"
+        },
+        {
+          "jp": "人事課",
+          "meaning": "Personnel Section"
+        },
+        {
+          "jp": "提出する",
+          "meaning": "submit"
+        },
+        {
+          "jp": "上司",
+          "meaning": "superior"
+        }
+      ],
+      "tip": "印鑑（いんかん）【Seals】 — “いんかん” is also called “はんこ”. In Japan, each person has their own “いんかん” which shows their name, (usually family name). The “いんかん” is equivalent to a signature in western societies. People from outside of Japan can use their signature if they do not possess an “いんかん”."
+    },
+    {
+      "id": "sc_08",
+      "num": 8,
+      "title": "何かあったんですか",
+      "categoryJp": "質問する",
+      "categoryVi": "3. Đặt Câu hỏi",
+      "context": "スミスさんが同じ会社の女の人と話しています。\n新しい店は何を売っていますか。",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "今、隣のビルで行列ができてたんですけど、何かあったんですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "ああ、あれ？野菜ジュースの店がオープンしたんですよ。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "野菜ジュース。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "そう。私も今日行ったんですけど、体調を言ったら、症状に合わせて野菜を選んでくれましたよ。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "へえ。味はどうでしたか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "おいしかったですよ。効果があるかどうかわからないけど。"
+        }
+      ],
+      "question": "新しい店は何を売っていますか。",
+      "options": [
+        "野菜",
+        "ジュース",
+        "薬"
+      ],
+      "answer": 2,
+      "answer_text": "ジュース",
+      "vocab": [
+        {
+          "jp": "行列",
+          "meaning": "a line"
+        },
+        {
+          "jp": "オープンする",
+          "meaning": "open"
+        },
+        {
+          "jp": "体調",
+          "meaning": "(one's) state of health"
+        },
+        {
+          "jp": "症状",
+          "meaning": "condition, symptoms"
+        },
+        {
+          "jp": "効果",
+          "meaning": "effect"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_09",
+      "num": 9,
+      "title": "教えていただけますか",
+      "categoryJp": "質問する",
+      "categoryVi": "3. Đặt Câu hỏi",
+      "context": "ヤンさんが電話をしています。\nどのようなメモを書きますか。",
+      "turns": [
+        {
+          "speaker": "取引先",
+          "text": "はい、みどり銀行でございます。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "あの、恐れ入りますが、そちらのファックス番号を教えていただけますか。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "はい。よろしいですか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい、お願いします。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "0091－1234－5678です。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "どうもありがとうございます。"
+        }
+      ],
+      "question": "どのようなメモを書きますか。",
+      "options": [
+        "0091-1234-5678",
+        "0091-1234-7856",
+        "0091-3412-5678",
+        "0091-3412-7856"
+      ],
+      "answer": 1,
+      "answer_text": "0091-1234-5678",
+      "vocab": [
+        {
+          "jp": "ファックス",
+          "meaning": "fax"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_10",
+      "num": 10,
+      "title": "ご都合はいかがでしょうか",
+      "categoryJp": "質問する",
+      "categoryVi": "3. Đặt Câu hỏi",
+      "context": "スミスさんが電話しています。\nスミスさんはいつ取引先に行きますか。",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "一度お目にかかりたいんですが、今週のご都合はいかがでしょうか。"
+        },
+        {
+          "speaker": "中川",
+          "text": "では、明日はいかがでしょうか。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はい、結構です。お時間は？"
+        },
+        {
+          "speaker": "中川",
+          "text": "そうですね。3時ごろはいかがですか。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はい。では、明日の3時に伺います。"
+        },
+        {
+          "speaker": "中川",
+          "text": "お待ちしています。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "では、失礼します。"
+        }
+      ],
+      "question": "",
+      "options": [],
+      "answer": null,
+      "answer_text": "",
+      "vocab": [
+        {
+          "jp": "取引先",
+          "meaning": "clients"
+        },
+        {
+          "jp": "お目にかかる",
+          "meaning": "see (polite form)"
+        },
+        {
+          "jp": "(ご)都合",
+          "meaning": "(one's) availability"
+        },
+        {
+          "jp": "伺う",
+          "meaning": "visit (polite form)"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_11",
+      "num": 11,
+      "title": "失礼ですが",
+      "categoryJp": "質問する",
+      "categoryVi": "3. Đặt Câu hỏi",
+      "context": "スミスさんが電話をしています。\nスミスさんは何を聞かれていますか。",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "小林さんは、いらっしゃいますか。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "失礼ですが……。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "あ、スミスと申します。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "どちらのスミス様でしょうか。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "ABC商事のスミスと申します。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "ABC商事のスミス様ですね。少々お待ちください。"
+        }
+      ],
+      "question": "スミスさんは何を聞かれていますか。",
+      "options": [
+        "スミスさんが誰か",
+        "スミスさんが誰と話したいか",
+        "スミスさんがどこから電話しているか"
+      ],
+      "answer": 1,
+      "answer_text": "スミスさんが誰か",
+      "vocab": [
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "少々",
+          "meaning": "just a moment"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_12",
+      "num": 12,
+      "title": "すみません",
+      "categoryJp": "話しかける",
+      "categoryVi": "4. Bắt chuyện Công sở",
+      "context": "スミスさんが取引先を訪問しています。\nスミスさんはこれからどうしますか。",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "すみません。"
+        },
+        {
+          "speaker": "受付",
+          "text": "はい。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "ABC商事のスミスと申します。3時に中川様とお約束しているんですが。"
+        },
+        {
+          "speaker": "受付",
+          "text": "はい、では、こちらへどうぞ。（応接室に通される）"
+        },
+        {
+          "speaker": "スミス",
+          "text": "失礼します。"
+        },
+        {
+          "speaker": "受付",
+          "text": "中川はすぐに参りますので、少々お待ちください。"
+        }
+      ],
+      "question": "",
+      "options": [],
+      "answer": null,
+      "answer_text": "",
+      "vocab": [
+        {
+          "jp": "取引先",
+          "meaning": "clients"
+        },
+        {
+          "jp": "訪問する",
+          "meaning": "visit"
+        },
+        {
+          "jp": "受付",
+          "meaning": "receptionist"
+        },
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "参る",
+          "meaning": "come (polite form)"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_13",
+      "num": 13,
+      "title": "あのう",
+      "categoryJp": "話しかける",
+      "categoryVi": "4. Bắt chuyện Công sở",
+      "context": "ヤンさんが同じ会社の男の人と話しています。\nヤンさんがほしいフロッピーはどこにありますか。",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "あのう、フロッピーはどこですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "フロッピー。初期化されたものですか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "初期化されたものでしたら、そこのキャビネットの一番下です。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "で、初期化されていないものは、その上です。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい、ありがとうございます。"
+        }
+      ],
+      "question": "",
+      "options": [],
+      "answer": null,
+      "answer_text": "",
+      "vocab": [
+        {
+          "jp": "フロッピー",
+          "meaning": "floppy disk"
+        },
+        {
+          "jp": "初期化する",
+          "meaning": "initialize"
+        },
+        {
+          "jp": "キャビネット",
+          "meaning": "cabinet"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_14",
+      "num": 14,
+      "title": "ねえ",
+      "categoryJp": "話しかける",
+      "categoryVi": "4. Bắt chuyện Công sở",
+      "context": "ヤンさんが同じ会社の男の人と話しています。\nヤンさんはどれをクリックしますか。",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "ねえ。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "何？"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "山田さんからのメール、みんなにも送りたいんだけど、どうすればいいの？"
+        },
+        {
+          "speaker": "同僚",
+          "text": "ああ、転送をクリックすればいいんだよ。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "転送？"
+        },
+        {
+          "speaker": "同僚",
+          "text": "そう。左から2番目。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "2番目ね。どうも。"
+        }
+      ],
+      "question": "ヤンさんはどれをクリックしますか。",
+      "options": [
+        "返信",
+        "転送",
+        "削除",
+        "印刷"
+      ],
+      "answer": 2,
+      "answer_text": "転送",
+      "vocab": [
+        {
+          "jp": "クリック",
+          "meaning": "click"
+        },
+        {
+          "jp": "メール",
+          "meaning": "e-mail"
+        },
+        {
+          "jp": "転送",
+          "meaning": "forward"
+        },
+        {
+          "jp": "返信",
+          "meaning": "reply"
+        },
+        {
+          "jp": "削除",
+          "meaning": "delete"
+        },
+        {
+          "jp": "印刷",
+          "meaning": "print"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_15",
+      "num": 15,
+      "title": "ちょっとよろしいですか",
+      "categoryJp": "話しかける",
+      "categoryVi": "4. Bắt chuyện Công sở",
+      "context": "スミスさんと同じ会社の女の人が話しています。\nこの後スミスさんはどのボタンを押しますか。",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "ちょっとよろしいですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "はい。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "あのう、縮小コピーは、どうすればいいですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "縮小コピーは、左から2番目のボタンです。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "左から2番目。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "縮小は、下向きの矢印、拡大は上向きの矢印です。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "ああ。ありがとうございます。"
+        }
+      ],
+      "question": "この後スミスさんはどのボタンを押しますか。",
+      "options": [
+        "等倍",
+        "縮小",
+        "拡大",
+        "用紙選択"
+      ],
+      "answer": 2,
+      "answer_text": "縮小",
+      "vocab": [
+        {
+          "jp": "ボタン",
+          "meaning": "button"
+        },
+        {
+          "jp": "縮小",
+          "meaning": "reduce, reduction"
+        },
+        {
+          "jp": "下向き",
+          "meaning": "downwards"
+        },
+        {
+          "jp": "矢印",
+          "meaning": "arrow"
+        },
+        {
+          "jp": "拡大",
+          "meaning": "enlarge"
+        },
+        {
+          "jp": "上向き",
+          "meaning": "upwards"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_16",
+      "num": 16,
+      "title": "小林さん、お願いします",
+      "categoryJp": "依頼する",
+      "categoryVi": "5. Nhờ vả & Yêu cầu",
+      "context": "スミスさんが電話しています。\nスミスさんはこの後どうしますか。",
+      "turns": [
+        {
+          "speaker": "取引先",
+          "text": "はい、ヤマト物産です。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "ABC商事のスミスと申しますが、小林さん、お願いします。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "はい、少々お待ちください。"
+        }
+      ],
+      "question": "",
+      "options": [],
+      "answer": null,
+      "answer_text": "",
+      "vocab": [
+        {
+          "jp": "物産",
+          "meaning": "a manufacturing trade company"
+        },
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "電話を切る",
+          "meaning": "hang up the phone"
+        }
+      ],
+      "tip": "もしもし — Q : Don't I say “もしもし” when I answer a phone call?\nA : When you answer a phone call, you state your company's name saying: “はい、～でございます” or “はい、～です”. However, when you have made the call, you may use “もしもし” saying for example: “もしもし、ABCしょうじのスミスともうします” (“Hello, this is Mr.Smith from ABC trading company”)."
+    },
+    {
+      "id": "sc_17",
+      "num": 17,
+      "title": "では、お願いします",
+      "categoryJp": "依頼する",
+      "categoryVi": "5. Nhờ vả & Yêu cầu",
+      "context": "スミスさんが取引先に電話しています。\nスミスさんはどうしますか。",
+      "turns": [
+        {
+          "speaker": "取引先",
+          "text": "はい、ヤマト物産でございます。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "あのう、ABC商事のスミスと申しますが、小林さんはいらっしゃいますか。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "申し訳ございません。小林はお休みをいただいておりますが。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "そうですか。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "明日こちらからお電話さしあげましょうか。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "すみません。では、お願いします。"
+        }
+      ],
+      "question": "スミスさんはどうしますか。",
+      "options": [
+        "今日もう一度電話する",
+        "明日もう一度電話する",
+        "今日小林さんから電話がかかってくるのを待つ",
+        "明日小林さんから電話がかかってくるのを待つ"
+      ],
+      "answer": 4,
+      "answer_text": "明日小林さんから電話がかかってくるのを待つ",
+      "vocab": [
+        {
+          "jp": "取引先",
+          "meaning": "clients"
+        },
+        {
+          "jp": "物産",
+          "meaning": "a manufacturing trade company"
+        },
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "さしあげる",
+          "meaning": "give (polite form)"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_18",
+      "num": 18,
+      "title": "グラフを作りなおしてくれませんか",
+      "categoryJp": "依頼する",
+      "categoryVi": "5. Nhờ vả & Yêu cầu",
+      "context": "スミスさんが同じ会社の女の人と話しています。\n女の人は今から何をしますか。",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "佐藤さん、今、ちょっといいですか。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "はい。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "昨日コピーしてもらった資料に変更があって……。このデータでグラフを作りなおしてくれませんか。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "はい。いいですよ。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "すみません。お願いします。"
+        }
+      ],
+      "question": "女の人は今から何をしますか。",
+      "options": [
+        "資料をコピーする",
+        "会議に出る",
+        "資料のグラフをなおす"
+      ],
+      "answer": 3,
+      "answer_text": "資料のグラフをなおす",
+      "vocab": [
+        {
+          "jp": "資料",
+          "meaning": "documents, material"
+        },
+        {
+          "jp": "変更",
+          "meaning": "change"
+        },
+        {
+          "jp": "データ",
+          "meaning": "data"
+        },
+        {
+          "jp": "グラフ",
+          "meaning": "graph"
+        },
+        {
+          "jp": "作りなおす",
+          "meaning": "remake"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_19",
+      "num": 19,
+      "title": "支店長にわたしていただけませんか",
+      "categoryJp": "依頼する",
+      "categoryVi": "5. Nhờ vả & Yêu cầu",
+      "context": "ヤンさんが同じ会社の男の人と話しています。\n男の人は何をしますか。",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "小川さん、明日から大阪支店に出張ですよね。"
+        },
+        {
+          "speaker": "小川",
+          "text": "ええ、そうですよ。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "すみませんが、これを支店長にわたしていただけませんか。"
+        },
+        {
+          "speaker": "小川",
+          "text": "いいですよ。何ですか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "お茶なんですけど……。この間お世話になったので。"
+        },
+        {
+          "speaker": "小川",
+          "text": "あ、はい。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "すみません。どうぞよろしくお伝えください。"
+        },
+        {
+          "speaker": "小川",
+          "text": "はい。伝えます。"
+        }
+      ],
+      "question": "男の人は何をしますか。",
+      "options": [
+        "大阪支店長にあげるお茶を買う",
+        "ヤンさんといっしょに大阪支店長に会う",
+        "大阪支店長にお茶をわたす"
+      ],
+      "answer": 3,
+      "answer_text": "大阪支店長にお茶をわたす",
+      "vocab": [
+        {
+          "jp": "支店",
+          "meaning": "branch"
+        },
+        {
+          "jp": "出張",
+          "meaning": "business trip"
+        },
+        {
+          "jp": "支店長",
+          "meaning": "branch manager"
+        },
+        {
+          "jp": "お世話になる",
+          "meaning": "be indebted to someone"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_20",
+      "num": 20,
+      "title": "この日本語の書類、見てくれる？",
+      "categoryJp": "依頼する",
+      "categoryVi": "5. Nhờ vả & Yêu cầu",
+      "context": "スミスさんが同じ会社の女の人と話しています。\n女の人は今から何をしますか。",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "佐藤さん、悪いけど、この日本語の書類、見てくれる？"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "いつまでに？"
+        },
+        {
+          "speaker": "スミス",
+          "text": "できれば、今すぐお願いしたいんだけど。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "え？今すぐ？これから外出なんだけど。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "急いでるんだ。頼むよ。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "しょうがないわね。じゃ、ちょっと見せて。"
+        }
+      ],
+      "question": "女の人は今から何をしますか。",
+      "options": [
+        "外出する",
+        "手紙を書く",
+        "書類をチェックする"
+      ],
+      "answer": 3,
+      "answer_text": "書類をチェックする",
+      "vocab": [
+        {
+          "jp": "書類",
+          "meaning": "documents, papers"
+        },
+        {
+          "jp": "外出",
+          "meaning": "go out"
+        },
+        {
+          "jp": "しょうがない",
+          "meaning": "it can't be helped, be obliged to (do something)"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_21",
+      "num": 21,
+      "title": "わかりました",
+      "categoryJp": "了解する",
+      "categoryVi": "6. Tiếp nhận & Đồng ý",
+      "context": "スミスさんが同じ会社の女の人と話しています。\nスミスさんはいつまでに仕事をしますか。\n(登場人物: 同僚、スミス)",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "スミスさん。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はい。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "この書類、入力してくれる？"
+        },
+        {
+          "speaker": "スミス",
+          "text": "急ぎですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "そうね。 あさっての会議で報告したいから、明日中にできる？"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はい、がんばります。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "じゃ、お願いします。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はい、わかりました。"
+        }
+      ],
+      "question": "",
+      "options": [],
+      "answer": null,
+      "answer_text": "",
+      "vocab": [
+        {
+          "jp": "書類",
+          "meaning": "documents, papers"
+        },
+        {
+          "jp": "入力",
+          "meaning": "input"
+        },
+        {
+          "jp": "会議",
+          "meaning": "meeting"
+        },
+        {
+          "jp": "報告",
+          "meaning": "report"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_22",
+      "num": 22,
+      "title": "かしこまりました",
+      "categoryJp": "了解する",
+      "categoryVi": "6. Tiếp nhận & Đồng ý",
+      "context": "ヤンさんが会社の電話をとりました。\nヤンさんはこれからどうしますか。\n(登場人物: ヤン、渡辺)",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "はい、ABC商事でございます。"
+        },
+        {
+          "speaker": "渡辺",
+          "text": "あ、渡辺ですけど。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "あ、課長、お疲れさまです。"
+        },
+        {
+          "speaker": "渡辺",
+          "text": "あ、ヤンさん。えーと、今日作ってもらった書類だけど、フジ食品さんにファックスしておいてください。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい、かしこまりました。"
+        }
+      ],
+      "question": "What will Ms.Yan do afterwards?",
+      "options": [
+        "receive a fax from Fuji Foods",
+        "prepare a report to fax to Fuji Foods",
+        "fax the report to Fuji Foods"
+      ],
+      "answer": 3,
+      "answer_text": "fax the report to Fuji Foods",
+      "vocab": [
+        {
+          "jp": "(電話を)とる",
+          "meaning": "answer (the telephone)"
+        },
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "課長",
+          "meaning": "Section Manager"
+        },
+        {
+          "jp": "書類",
+          "meaning": "documents, papers"
+        },
+        {
+          "jp": "食品",
+          "meaning": "foods"
+        },
+        {
+          "jp": "ファックス",
+          "meaning": "fax"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_23",
+      "num": 23,
+      "title": "私でよろしければ",
+      "categoryJp": "了解する",
+      "categoryVi": "6. Tiếp nhận & Đồng ý",
+      "context": "ヤンさんと上司が話しています。\nヤンさんは来週何をしますか。\n(登場人物: 上司、ヤン)",
+      "turns": [
+        {
+          "speaker": "上司",
+          "text": "ヤンさん、ちょっと。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい、何でしょうか。"
+        },
+        {
+          "speaker": "上司",
+          "text": "来週の火曜日、フィリピンからお客さんが来るんだけど、アテンド、頼めないかな。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい、私でよろしければ。"
+        },
+        {
+          "speaker": "上司",
+          "text": "ああ、助かるよ。 -f"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "では、詳しいことを教えてください。"
+        },
+        {
+          "speaker": "上司",
+          "text": "うん、山田くんが資料を持っているから、後でコピーをとってもらうよ。 -f"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "ありがとうございます。"
+        }
+      ],
+      "question": "What will Ms.Yan do next week?",
+      "options": [
+        "go to the Philippines",
+        "show a client from the Philippines around",
+        "take copies of references",
+        "gather references on the Philippines"
+      ],
+      "answer": 2,
+      "answer_text": "show a client from the Philippines around",
+      "vocab": [
+        {
+          "jp": "アテンド",
+          "meaning": "attend"
+        },
+        {
+          "jp": "助かる",
+          "meaning": "be a great help"
+        },
+        {
+          "jp": "詳しいこと",
+          "meaning": "details"
+        },
+        {
+          "jp": "資料",
+          "meaning": "documents, references"
+        },
+        {
+          "jp": "コピーをとる",
+          "meaning": "make copies"
+        },
+        {
+          "jp": "案内する",
+          "meaning": "show around"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_24",
+      "num": 24,
+      "title": "すみません",
+      "categoryJp": "断る",
+      "categoryVi": "7. Từ chối Khéo léo",
+      "context": "ヤンさんと上司が話しています。\nヤンさんはどんな仕事を頼まれましたか。\n(登場人物: 上司、ヤン)",
+      "turns": [
+        {
+          "speaker": "上司",
+          "text": "ヤンさん。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。"
+        },
+        {
+          "speaker": "上司",
+          "text": "悪いけど、明日の会議の資料、コピーしてくれる？"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。"
+        },
+        {
+          "speaker": "上司",
+          "text": "それから、明日は議事録をとってほしいんだけど。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "すみません。明日は大阪出張なんですが。"
+        },
+        {
+          "speaker": "上司",
+          "text": "あ、そうだったね。 じゃあ、議事録は他の人に頼もう。"
+        }
+      ],
+      "question": "What kind of job was Ms.Yan asked to do?",
+      "options": [
+        "making copies of the documents",
+        "taking the minutes of the meeting",
+        "business trip to Osaka"
+      ],
+      "answer": 1,
+      "answer_text": "making copies of the documents",
+      "vocab": [
+        {
+          "jp": "会議",
+          "meaning": "meeting"
+        },
+        {
+          "jp": "資料",
+          "meaning": "documents"
+        },
+        {
+          "jp": "議事録",
+          "meaning": "minutes"
+        },
+        {
+          "jp": "議事録をとる",
+          "meaning": "take the minutes"
+        },
+        {
+          "jp": "出張",
+          "meaning": "business trip"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_25",
+      "num": 25,
+      "title": "実は",
+      "categoryJp": "断る",
+      "categoryVi": "7. Từ chối Khéo léo",
+      "context": "ヤンさんが上司と話しています。\nヤンさんはいつ会社を出ますか。\n(登場人物: 上司、ヤン)",
+      "turns": [
+        {
+          "speaker": "上司",
+          "text": "ヤンさん、もう帰りますか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。何でしょうか。"
+        },
+        {
+          "speaker": "上司",
+          "text": "さっきアメリカからファックスが届いたんで、ちょっと内容を確認してほしいんだけど。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "今からですか。"
+        },
+        {
+          "speaker": "上司",
+          "text": "何かある？"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "実は、人と会うことになっていまして……。6時半ごろまでなら大丈夫ですが。"
+        },
+        {
+          "speaker": "上司",
+          "text": "そうか。 じゃあ、それまで、ということで。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。すみません。"
+        }
+      ],
+      "question": "When will Ms.Yan leave the office?",
+      "options": [
+        "immediately",
+        "after she receives the fax",
+        "around six thirty"
+      ],
+      "answer": 3,
+      "answer_text": "around six thirty",
+      "vocab": [
+        {
+          "jp": "上司",
+          "meaning": "superior"
+        },
+        {
+          "jp": "ファックス",
+          "meaning": "fax"
+        },
+        {
+          "jp": "内容",
+          "meaning": "contents, details"
+        },
+        {
+          "jp": "確認",
+          "meaning": "check, confirm"
+        },
+        {
+          "jp": "大丈夫",
+          "meaning": "all right"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_26",
+      "num": 26,
+      "title": "今日はちょっと",
+      "categoryJp": "断る",
+      "categoryVi": "7. Từ chối Khéo léo",
+      "context": "ヤンさんが同じ会社の男の人と話しています。\n男の人はどうしてヤンさんを誘っていますか。\n(登場人物: 同僚、ヤン)",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "ヤンさん、今日、給料日ですね。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "あ、そうですね。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "帰りに一杯どうですか。この間の店で。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "今日はちょっと……。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "冷たいなあ。 一杯ぐらいつきあってくださいよ。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "残念ですが、今日は……。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "そうですか。今日だから誘ったのに。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "すみません。また今度誘ってください。"
+        }
+      ],
+      "question": "Why is he inviting Ms.Yan out?",
+      "options": [
+        "because he wanted to go home with her",
+        "because he wanted to show her a nice restaurant",
+        "because it was payday"
+      ],
+      "answer": 3,
+      "answer_text": "because it was payday",
+      "vocab": [
+        {
+          "jp": "給料日",
+          "meaning": "payday"
+        },
+        {
+          "jp": "冷たい",
+          "meaning": "cold-shoulder"
+        },
+        {
+          "jp": "つきあう",
+          "meaning": "keep company"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_27",
+      "num": 27,
+      "title": "結構です",
+      "categoryJp": "断る",
+      "categoryVi": "7. Từ chối Khéo léo",
+      "context": "ヤンさんがレストランで同じ会社の男の人と話しています。\nヤンさんはどうしてお酒を断わりましたか。\n(登場人物: 同僚、ヤン)",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "ヤンさん、飲んでますか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。十分いただいています。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "じゃあ、もう一杯。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "いえ、もう……。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "そう言わずに。今日はプロジェクト成功のお祝いなんですから。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "たくさんいただきましたから。もう、結構です。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "そう？ じゃあ、お茶にしますか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "すみません。ありがとうございます。"
+        }
+      ],
+      "question": "Why did Ms.Yan decline the drink?",
+      "options": [
+        "because she likes tea",
+        "because she did not think the project was interesting",
+        "because she'd had enough to drink"
+      ],
+      "answer": 3,
+      "answer_text": "because she'd had enough to drink",
+      "vocab": [
+        {
+          "jp": "十分",
+          "meaning": "plenty"
+        },
+        {
+          "jp": "プロジェクト",
+          "meaning": "project"
+        },
+        {
+          "jp": "成功",
+          "meaning": "success"
+        },
+        {
+          "jp": "(お)祝い",
+          "meaning": "celebration (polite form)"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_28",
+      "num": 28,
+      "title": "ゴルフは苦手なんです",
+      "categoryJp": "断る",
+      "categoryVi": "7. Từ chối Khéo léo",
+      "context": "スミスさんが同じ会社の男の人と話しています。\nスミスさんはなぜゴルフに行きませんか。\n(登場人物: 同僚、スミス)",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "スミスさん、今週の土曜日、時間ありますか。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "今週の土曜。 何ですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "ゴルフコンペがあるんです。で、ぜひ、スミスさんにも来てほしいと思って。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "ゴルフは苦手なんですよ。見るのは好きなんですけど。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "そう言わずに、お願いしますよ。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "実は、やったことがないんですよ。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "え？ 本当ですか。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "これから練習しようと思っています。"
+        }
+      ],
+      "question": "Why won't Mr.Smith go to the golf competition?",
+      "options": [
+        "because he doesn't like to watch golf",
+        "because he has never played golf before",
+        "because he has plans to take golf lessons"
+      ],
+      "answer": 2,
+      "answer_text": "because he has never played golf before",
+      "vocab": [
+        {
+          "jp": "コンペ",
+          "meaning": "competition"
+        },
+        {
+          "jp": "予定",
+          "meaning": "plan"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_29",
+      "num": 29,
+      "title": "席はどうしましょうか",
+      "categoryJp": "相談する",
+      "categoryVi": "8. Tham vấn & Báo cáo (ホウレンソウ)",
+      "context": "スミスさんと同じ会社の女の人が会議の席について話しています。\nスミスさんの席はどこになりますか。\n(登場人物: スミス、同僚)",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "今日の会議ですが、席はどうしましょうか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "先方は窓側に座ってもらいましょう。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "で、私は？"
+        },
+        {
+          "speaker": "同僚",
+          "text": "スミスさんは、もちろんドアのそばよ。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "今日の会議は録音するんですよね。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "ええ。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "あの会議室はコンセントが真ん中にあって、はしでは操作ができないんですけど。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "ああ、そうね。 じゃ、スミスさんは真ん中に。"
+        },
+        {
+          "speaker": "[図",
+          "text": "窓側の席 1(左端), 2(中央) / 手前側の席 3(中央), 4(右端・ドアそば)]"
+        }
+      ],
+      "question": "",
+      "options": [],
+      "answer": null,
+      "answer_text": "",
+      "vocab": [
+        {
+          "jp": "会議",
+          "meaning": "meeting"
+        },
+        {
+          "jp": "席",
+          "meaning": "seat, seating arrangement"
+        },
+        {
+          "jp": "〜側",
+          "meaning": "~side"
+        },
+        {
+          "jp": "録音する",
+          "meaning": "record"
+        },
+        {
+          "jp": "会議室",
+          "meaning": "conference room"
+        },
+        {
+          "jp": "コンセント",
+          "meaning": "outlet"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_30",
+      "num": 30,
+      "title": "いかがいたしましょうか",
+      "categoryJp": "相談する",
+      "categoryVi": "8. Tham vấn & Báo cáo (ホウレンソウ)",
+      "context": "ヤンさんと上司が話しています。\nヤンさんは最初に何をしますか。\n(登場人物: ヤン、課長)",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "課長、このレポート、いかがいたしましょうか。"
+        },
+        {
+          "speaker": "課長",
+          "text": "そうだね。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "課員に回覧いたしますか。"
+        },
+        {
+          "speaker": "課長",
+          "text": "いや、その前に部長に見せたほうがいいだろう。 -f"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。"
+        },
+        {
+          "speaker": "課長",
+          "text": "あ、まずコピーを忘れずにとっておいて。"
+        }
+      ],
+      "question": "What will Ms.Yan do first?",
+      "options": [
+        "show the report to other section staff",
+        "show the report to Department Director",
+        "make copies of the report"
+      ],
+      "answer": 3,
+      "answer_text": "make copies of the report",
+      "vocab": [
+        {
+          "jp": "課長",
+          "meaning": "Section Manager"
+        },
+        {
+          "jp": "レポート",
+          "meaning": "report"
+        },
+        {
+          "jp": "課員",
+          "meaning": "section staff"
+        },
+        {
+          "jp": "回覧",
+          "meaning": "circulation"
+        },
+        {
+          "jp": "部長",
+          "meaning": "Department Director"
+        },
+        {
+          "jp": "まず",
+          "meaning": "before that, first of all"
+        }
+      ],
+      "tip": "回覧（かいらん） 【Circulation】 — Documents that should be seen by everyone are labelled kairan (circulation) and are handed round to everybody in order, so that they may read them. A “circulation” has the members' names written on it. When a person has read it, he/she signs or stamps his/her seal below their name and hands the"
+    },
+    {
+      "id": "sc_31",
+      "num": 31,
+      "title": "ご相談したいことがあるんですが",
+      "categoryJp": "相談する",
+      "categoryVi": "8. Tham vấn & Báo cáo (ホウレンソウ)",
+      "context": "ヤンさんが課長に相談しています。\n講師の先生は何人になりますか。\n(登場人物: ヤン、課長)",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "課長、ちょっとご相談したいことがあるんですが、よろしいでしょうか。"
+        },
+        {
+          "speaker": "課長",
+          "text": "はい。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "実は、明日のシンポジウムのことなんですが、講師の林先生が急病だそうです。"
+        },
+        {
+          "speaker": "課長",
+          "text": "え？ 来られないの？"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。どうしましょうか。"
+        },
+        {
+          "speaker": "課長",
+          "text": "今回の講師は2人の予定でしたね。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい。"
+        },
+        {
+          "speaker": "課長",
+          "text": "だったら、今回は1人でいいんじゃないかな。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい、では、そのように進めます。"
+        }
+      ],
+      "question": "How many lecturers will there be?",
+      "options": [
+        "one lecturer",
+        "two lecturers",
+        "three lecturers"
+      ],
+      "answer": 1,
+      "answer_text": "one lecturer",
+      "vocab": [
+        {
+          "jp": "課長",
+          "meaning": "Section Manager"
+        },
+        {
+          "jp": "相談する",
+          "meaning": "consult"
+        },
+        {
+          "jp": "講師",
+          "meaning": "lecturer"
+        },
+        {
+          "jp": "シンポジウム",
+          "meaning": "symposium"
+        },
+        {
+          "jp": "急病",
+          "meaning": "sudden illness"
+        },
+        {
+          "jp": "進める",
+          "meaning": "proceed (with arrangement)"
+        }
+      ],
+      "tip": "あなた — Q : I was told not to say “あなた” when addressing a senior, but I thought “あなた” was the English equivalent of “you”.\nA : “あなた” should not be used to address somebody in business situations. It is recommended that you use titles when talking to your seniors, and family names when talking to your co-workers."
+    },
+    {
+      "id": "sc_32",
+      "num": 32,
+      "title": "休ませていただきたいんですが",
+      "categoryJp": "許可を求める",
+      "categoryVi": "9. Xin phép Cấp trên",
+      "context": "スミスさんが上司と話しています。\nスミスさんは来週の金曜日、どうしますか。\n（話者：スミス、課長）",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "あのう、課長、申し訳ないんですが、来週の金曜日、休ませていただきたいんですが。"
+        },
+        {
+          "speaker": "課長",
+          "text": "どうしたの。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "実は、カナダから知人が来るので、空港まで迎えに行きたいと思いまして。"
+        },
+        {
+          "speaker": "課長",
+          "text": "そうか。 -f 来週の金曜はアメリカからの来客があるから、君にいてほしかったんだけどね。 -f"
+        },
+        {
+          "speaker": "スミス",
+          "text": "そうですか……。"
+        },
+        {
+          "speaker": "課長",
+          "text": "どうしても無理なら、いいよ。 -f"
+        },
+        {
+          "speaker": "スミス",
+          "text": "いえ、わかりました。大丈夫です。"
+        }
+      ],
+      "question": "スミスさんは来週の金曜日、どうしますか。",
+      "options": [
+        "会社を休む",
+        "カナダに出張する",
+        "お客さんを空港に迎えに行く",
+        "会社でお客さんに会う"
+      ],
+      "answer": 4,
+      "answer_text": "会社でお客さんに会う",
+      "vocab": [
+        {
+          "jp": "上司",
+          "meaning": "superior"
+        },
+        {
+          "jp": "課長",
+          "meaning": "Section Manager"
+        },
+        {
+          "jp": "知人",
+          "meaning": "an acquaintance"
+        },
+        {
+          "jp": "来客",
+          "meaning": "visitor"
+        },
+        {
+          "jp": "無理",
+          "meaning": "impossible"
+        },
+        {
+          "jp": "出張",
+          "meaning": "business trip"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_33",
+      "num": 33,
+      "title": "質問してもよろしいでしょうか",
+      "categoryJp": "許可を求める",
+      "categoryVi": "9. Xin phép Cấp trên",
+      "context": "会議でヤンさんが質問しています。\n契約はいつまとまりますか。\n（話者：ヤン、同僚）",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "すみません。質問してもよろしいでしょうか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "はい、どうぞ。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "契約は、年内にまとまるんでしょうか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "年内は難しいと思います。年明け、遅くとも今年度中に、と考えています。"
+        }
+      ],
+      "question": "契約はいつまとまりますか。",
+      "options": [
+        "今年中",
+        "今年度中",
+        "来年度中"
+      ],
+      "answer": 2,
+      "answer_text": "今年度中",
+      "vocab": [
+        {
+          "jp": "契約",
+          "meaning": "contract"
+        },
+        {
+          "jp": "年内",
+          "meaning": "within the year"
+        },
+        {
+          "jp": "まとまる",
+          "meaning": "settle"
+        },
+        {
+          "jp": "年明け",
+          "meaning": "new year"
+        },
+        {
+          "jp": "遅くとも",
+          "meaning": "at latest"
+        },
+        {
+          "jp": "年度",
+          "meaning": "fiscal year"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_34",
+      "num": 34,
+      "title": "使いたいんですけど、よろしいですか",
+      "categoryJp": "許可を求める",
+      "categoryVi": "9. Xin phép Cấp trên",
+      "context": "スミスさんが上司と話しています。\nスミスさんは何を頼んでいますか。\n（話者：スミス、上司）",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "2時から会議室を使いたいんですけど、よろしいですか。"
+        },
+        {
+          "speaker": "上司",
+          "text": "2時？ 部内会議があるんじゃない？"
+        },
+        {
+          "speaker": "スミス",
+          "text": "部内会議は、4時に変更になったので、打ち合わせに使いたいと思いまして。"
+        },
+        {
+          "speaker": "上司",
+          "text": "そうなの。 じゃ、いいですよ。"
+        }
+      ],
+      "question": "スミスさんは何を頼んでいますか。",
+      "options": [
+        "上司に会議に出てほしい",
+        "会議室を使いたい",
+        "会議の時間を変えてほしい"
+      ],
+      "answer": 2,
+      "answer_text": "会議室を使いたい",
+      "vocab": [
+        {
+          "jp": "上司",
+          "meaning": "superior"
+        },
+        {
+          "jp": "会議室",
+          "meaning": "conference room"
+        },
+        {
+          "jp": "部内",
+          "meaning": "intra-department"
+        },
+        {
+          "jp": "会議",
+          "meaning": "meeting"
+        },
+        {
+          "jp": "変更",
+          "meaning": "change"
+        },
+        {
+          "jp": "打ち合わせ",
+          "meaning": "preliminary meeting"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_35",
+      "num": 35,
+      "title": "確か第3会議室でしたよね？",
+      "categoryJp": "確認する",
+      "categoryVi": "10. Xác nhận Thông tin",
+      "context": "ヤンさんが同じ会社の男の人と話しています。\n会議はいつ始まりますか。\n（話者：同僚、ヤン）",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "あ、ヤンさん。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はい？"
+        },
+        {
+          "speaker": "同僚",
+          "text": "例の会議なんですけど、今日午後2時からになりましたんで。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "え？ 会議は明日じゃなかったんですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "そうなんですけど、部長が急に明日出張になってしまって……。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "わかりました。確か、第3会議室でしたよね？"
+        },
+        {
+          "speaker": "同僚",
+          "text": "おそらく。今から確認して、すぐにご連絡します。"
+        }
+      ],
+      "question": "会議はいつ始まりますか。",
+      "options": [
+        "今すぐ",
+        "今日の2時",
+        "今日の3時",
+        "明日の2時"
+      ],
+      "answer": 2,
+      "answer_text": "今日の2時",
+      "vocab": [
+        {
+          "jp": "会議",
+          "meaning": "meeting"
+        },
+        {
+          "jp": "例の",
+          "meaning": "in question"
+        },
+        {
+          "jp": "部長",
+          "meaning": "Department Director"
+        },
+        {
+          "jp": "出張",
+          "meaning": "business trip"
+        },
+        {
+          "jp": "おそらく",
+          "meaning": "probably"
+        },
+        {
+          "jp": "確認",
+          "meaning": "check, confirm"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_36",
+      "num": 36,
+      "title": "というと",
+      "categoryJp": "確認する",
+      "categoryVi": "10. Xác nhận Thông tin",
+      "context": "ヤンさんが同じ会社の男の人と話しています。\nさくら商事はいつまでにホンコンに支社を出しますか。\n（話者：同僚、ヤン）",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "今度、さくら商事さんがホンコンに進出するそうですが、ご存知ですか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "え？ いつですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "今年度内に支社を出すそうですよ。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "というと、来年の3月までということですよね？"
+        },
+        {
+          "speaker": "同僚",
+          "text": "ええ。……早くても来年度中かと思ってたんですけどね。"
+        }
+      ],
+      "question": "さくら商事はいつまでにホンコンに支社を出しますか。",
+      "options": [
+        "今年の3月",
+        "今年の12月",
+        "来年の3月",
+        "来年の12月"
+      ],
+      "answer": 3,
+      "answer_text": "来年の3月",
+      "vocab": [
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "支社",
+          "meaning": "branch (office)"
+        },
+        {
+          "jp": "進出",
+          "meaning": "set up business"
+        },
+        {
+          "jp": "ご存知",
+          "meaning": "know (polite form)"
+        },
+        {
+          "jp": "年度",
+          "meaning": "fiscal year"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_37",
+      "num": 37,
+      "title": "つまり",
+      "categoryJp": "確認する",
+      "categoryVi": "10. Xác nhận Thông tin",
+      "context": "スミスさんが上司と話しています。\nスミスさんは、この後何をしますか。\n（話者：スミス、課長）",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "課長、明日の会議の資料はこれでよろしいでしょうか。"
+        },
+        {
+          "speaker": "課長",
+          "text": "んー。データのこの部分がわかりにくいんじゃないかな。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "と言いますと……。"
+        },
+        {
+          "speaker": "課長",
+          "text": "数字が並んでいるだけじゃ、わかりにくいでしょ？"
+        },
+        {
+          "speaker": "スミス",
+          "text": "つまり、グラフ化するということですね。"
+        },
+        {
+          "speaker": "課長",
+          "text": "そうだね。"
+        }
+      ],
+      "question": "スミスさんは、この後何をしますか。",
+      "options": [
+        "このまま会議に出す",
+        "データをなおす",
+        "グラフを作る"
+      ],
+      "answer": 3,
+      "answer_text": "グラフを作る",
+      "vocab": [
+        {
+          "jp": "上司",
+          "meaning": "superior"
+        },
+        {
+          "jp": "課長",
+          "meaning": "Section Manager"
+        },
+        {
+          "jp": "会議",
+          "meaning": "meeting"
+        },
+        {
+          "jp": "資料",
+          "meaning": "documents"
+        },
+        {
+          "jp": "部分",
+          "meaning": "part of"
+        },
+        {
+          "jp": "グラフ化する",
+          "meaning": "put it in a graph"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_38",
+      "num": 38,
+      "title": "遅れないでくださいね",
+      "categoryJp": "助言する",
+      "categoryVi": "11. Góp ý & Khuyên nhủ",
+      "context": "スミスさんが同じ会社の女の人と話しています。\n女の人はなぜスミスさんのことを心配していますか。\n（話者：同僚、スミス）",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "スミスさん、午後、外出ですよね？"
+        },
+        {
+          "speaker": "スミス",
+          "text": "そう。あさひ物産に行ってきます。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "今日は時間に遅れないでくださいね。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "この間は道が込んでたから……。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "それでも間に合うように、早めに出ないとだめですよ。 この間は日本にまだ慣れてないってことで許されたけど、今日はね……。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はい。"
+        }
+      ],
+      "question": "女の人はなぜスミスさんのことを心配していますか。",
+      "options": [
+        "道が込んでいるから",
+        "日本にまだ慣れていないから",
+        "遅刻したことがあるから"
+      ],
+      "answer": 3,
+      "answer_text": "遅刻したことがあるから",
+      "vocab": [
+        {
+          "jp": "外出",
+          "meaning": "go out"
+        },
+        {
+          "jp": "道が込む",
+          "meaning": "heavy traffic"
+        },
+        {
+          "jp": "物産",
+          "meaning": "a manufacturing trade company"
+        },
+        {
+          "jp": "だめ",
+          "meaning": "not good"
+        },
+        {
+          "jp": "許す",
+          "meaning": "be excused"
+        },
+        {
+          "jp": "遅刻する",
+          "meaning": "be late"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_39",
+      "num": 39,
+      "title": "両手でもらったほうがいいですよ",
+      "categoryJp": "助言する",
+      "categoryVi": "11. Góp ý & Khuyên nhủ",
+      "context": "スミスさんが同じ会社の女の人と話しています。\nスミスさんはこれから、どうしたほうがいいですか。\n（話者：同僚、スミス）",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "スミスさん、さっき、片手で名刺をもらってたでしょう。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "え？ そうですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "あれはよくないですよ。両手でもらったほうがいいですよ。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はあ。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "名刺は、丁寧に扱ってください。その人の顔ですからね。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "すみません。気をつけます。"
+        }
+      ],
+      "question": "スミスさんはこれから、どうしたほうがいいですか。",
+      "options": [
+        "相手の顔を覚える",
+        "名刺を丁寧に出す",
+        "名刺を両手で受け取る"
+      ],
+      "answer": 3,
+      "answer_text": "名刺を両手で受け取る",
+      "vocab": [
+        {
+          "jp": "片手",
+          "meaning": "one hand"
+        },
+        {
+          "jp": "名刺",
+          "meaning": "business card"
+        },
+        {
+          "jp": "両手",
+          "meaning": "both hands"
+        },
+        {
+          "jp": "扱う",
+          "meaning": "handle"
+        },
+        {
+          "jp": "丁寧に",
+          "meaning": "carefully"
+        },
+        {
+          "jp": "受け取る",
+          "meaning": "receive, take"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_40",
+      "num": 40,
+      "title": "来たほうがいいんじゃないかな",
+      "categoryJp": "助言する",
+      "categoryVi": "11. Góp ý & Khuyên nhủ",
+      "context": "ヤンさんが同じ会社の男の人と話しています。\n男の人はヤンさんにどうしたほうがいいと言っていますか。\n（話者：同僚、ヤン）",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "ヤンさん、昨日の忘年会、来なかったんですね。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "ええ。私、あまりお酒は飲めないので。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "でも、たまには飲み会にも来たほうがいいんじゃないかな。 会社の人と仕事を離れてつきあうのも、大切ですよ。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "はあ。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "普段聞けないいろんな話も聞けますしね。悪くないですよ。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "そうですね。すみませんでした。"
+        }
+      ],
+      "question": "男の人はヤンさんにどうしたほうがいいと言っていますか。",
+      "options": [
+        "あまりお酒を飲まない",
+        "飲み会に行く",
+        "少し仕事から離れる"
+      ],
+      "answer": 2,
+      "answer_text": "飲み会に行く",
+      "vocab": [
+        {
+          "jp": "忘年会",
+          "meaning": "end of year party"
+        },
+        {
+          "jp": "飲み会",
+          "meaning": "party"
+        },
+        {
+          "jp": "つきあう",
+          "meaning": "keep company"
+        },
+        {
+          "jp": "普段",
+          "meaning": "usually, ordinarily"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_41",
+      "num": 41,
+      "title": "次回にしたらどうですか",
+      "categoryJp": "助言する",
+      "categoryVi": "11. Góp ý & Khuyên nhủ",
+      "context": "スミスさんが同じ会社の女の人と話しています。\n女の人はどうして明日の会議に出さないほうがいいと言っていますか。\n（話者：同僚、スミス）",
+      "turns": [
+        {
+          "speaker": "同僚",
+          "text": "明日の会議に、この件は出さないほうがいいと思いますよ。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "どうしてですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "まだ十分根回しも終わってないし。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "じゃあ、会議で話し合えばいいじゃないですか。"
+        },
+        {
+          "speaker": "同僚",
+          "text": "事前にみんなの合意を得てからのほうがいいと思いますよ。次回にしたらどうですか。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "そうですか……。"
+        }
+      ],
+      "question": "女の人はどうして明日の会議に出さないほうがいいと言っていますか。",
+      "options": [
+        "話し合う時間がないから",
+        "まだみんなが賛成していないから",
+        "会議で話し合う必要がないから"
+      ],
+      "answer": 2,
+      "answer_text": "まだみんなが賛成していないから",
+      "vocab": [
+        {
+          "jp": "会議",
+          "meaning": "meeting"
+        },
+        {
+          "jp": "件",
+          "meaning": "matter, subject"
+        },
+        {
+          "jp": "根回し",
+          "meaning": "groundwork"
+        },
+        {
+          "jp": "事前",
+          "meaning": "in advance"
+        },
+        {
+          "jp": "合意を得る",
+          "meaning": "get consent"
+        },
+        {
+          "jp": "次回",
+          "meaning": "the next time"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_42",
+      "num": 42,
+      "title": "いつもお世話になっております",
+      "categoryJp": "挨拶する",
+      "categoryVi": "12. Chào hỏi & Xã giao",
+      "context": "ヤンさんが電話をとりました。\nヤンさんはどのようなメモを書きますか。\n（話者：ヤン、取引先）",
+      "turns": [
+        {
+          "speaker": "ヤン",
+          "text": "はい、ABC商事でございます。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "みどり銀行の田中と申しますが。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "いつもお世話になっております。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "いえ、こちらこそ、お世話になっております。あのう、スミスさんはいらっしゃいますか。"
+        },
+        {
+          "speaker": "ヤン",
+          "text": "申し訳ございません。スミスは席をはずしておりますが、戻りましたら、お電話させましょうか。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "では、お願いします。"
+        }
+      ],
+      "question": "ヤンさんはどのようなメモを書きますか。",
+      "options": [
+        "スミスさんへ／みどり銀行の田中様に電話してください。／8/14 ヤン",
+        "スミスさんへ／みどり銀行の田中様からお電話がありました。／8/14 ヤン",
+        "スミスさんへ／みどり銀行の田中様からお電話がありました。またかけるとのことです。／8/14 ヤン"
+      ],
+      "answer": 1,
+      "answer_text": "スミスさんへ／みどり銀行の田中様に電話してください。／8/14 ヤン",
+      "vocab": [
+        {
+          "jp": "商事",
+          "meaning": "a trading company"
+        },
+        {
+          "jp": "こちらこそ",
+          "meaning": "likewise"
+        },
+        {
+          "jp": "戻る",
+          "meaning": "return"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_43",
+      "num": 43,
+      "title": "今日はありがとうございました",
+      "categoryJp": "挨拶する",
+      "categoryVi": "12. Chào hỏi & Xã giao",
+      "context": "スミスさんが取引先の人と話しています。\nスミスさんはどうやって会社にもどりますか。\n（話者：中川、スミス）",
+      "turns": [
+        {
+          "speaker": "中川",
+          "text": "それでは、資料、お待ちしていますので。よろしくお願いします。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はい、早速お送りいたします。今日はありがとうございました。"
+        },
+        {
+          "speaker": "中川",
+          "text": "いえ、こちらこそ。お帰りは、タクシーですか。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "いえ、タクシーで来ましたが、込んでいましたので、帰りは地下鉄にします。"
+        },
+        {
+          "speaker": "中川",
+          "text": "そうですか。歩くには、ちょっと遠いですからね。"
+        },
+        {
+          "speaker": "スミス",
+          "text": "はい。では、失礼します。"
+        },
+        {
+          "speaker": "中川",
+          "text": "失礼します。"
+        }
+      ],
+      "question": "スミスさんはどうやって会社にもどりますか。",
+      "options": [
+        "タクシーで",
+        "地下鉄で",
+        "歩いて"
+      ],
+      "answer": 2,
+      "answer_text": "地下鉄で",
+      "vocab": [
+        {
+          "jp": "取引先",
+          "meaning": "clients"
+        },
+        {
+          "jp": "資料",
+          "meaning": "documents"
+        },
+        {
+          "jp": "早速",
+          "meaning": "as quickly as possible"
+        },
+        {
+          "jp": "お帰り",
+          "meaning": "return, go back (polite form)"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_44",
+      "num": 44,
+      "title": "お世話になりました",
+      "categoryJp": "挨拶する",
+      "categoryVi": "12. Chào hỏi & Xã giao",
+      "context": "スミスさんがオフィスでスピーチしています。\nスミスさんは、この後どうしますか。",
+      "turns": [
+        {
+          "speaker": "スミス",
+          "text": "1年の研修を終え、このたび、カナダ支社に戻ることになりました。"
+        }
+      ],
+      "question": "スミスさんは、この後どうしますか。",
+      "options": [
+        "研修を受ける",
+        "カナダ支社に戻る",
+        "大阪へ出張する"
+      ],
+      "answer": 2,
+      "answer_text": "カナダ支社に戻る",
+      "vocab": [
+        {
+          "jp": "オフィス",
+          "meaning": "office"
+        },
+        {
+          "jp": "スピーチ",
+          "meaning": "speech"
+        },
+        {
+          "jp": "研修",
+          "meaning": "training"
+        },
+        {
+          "jp": "支社",
+          "meaning": "branch (office)"
+        },
+        {
+          "jp": "戻る",
+          "meaning": "return, go back"
+        },
+        {
+          "jp": "本社",
+          "meaning": "head office"
+        }
+      ],
+      "tip": ""
+    },
+    {
+      "id": "sc_45",
+      "num": 45,
+      "title": "お体に気をつけて",
+      "categoryJp": "挨拶する",
+      "categoryVi": "12. Chào hỏi & Xã giao",
+      "context": "女の人がオフィスでスピーチをしています。\nスミスさんはどんな人だと言っていますか。",
+      "turns": [
+        {
+          "speaker": "佐藤",
+          "text": "では、一言ご挨拶させていただきます。"
+        }
+      ],
+      "question": "スミスさんはどんな人だと言っていますか。",
+      "options": [
+        "体が弱い人",
+        "明るい人",
+        "寂しい人"
+      ],
+      "answer": 2,
+      "answer_text": "明るい人",
+      "vocab": [
+        {
+          "jp": "スピーチ",
+          "meaning": "speech"
+        },
+        {
+          "jp": "（ご）挨拶",
+          "meaning": "a few words (polite form)"
+        },
+        {
+          "jp": "し方",
+          "meaning": "way, how to do"
+        },
+        {
+          "jp": "人柄",
+          "meaning": "personality"
+        },
+        {
+          "jp": "メール",
+          "meaning": "e-mail"
+        },
+        {
+          "jp": "連絡をとる",
+          "meaning": "keep in touch"
+        }
+      ],
+      "tip": ""
+    }
+  ],
+  "mannerRules": [
+    {
+      "id": "mr_c1_1",
+      "chapter": 1,
+      "categoryVi": "1. Tác phong Cốt lõi",
+      "title": "ビジネスパーソンに求められるもの",
+      "points": [
+        "ビジネスパーソンに求められる最も大切な要素は「①技能」「②熱意」「③協調性」の3つです。",
+        "仕事に関する知識や技術はビジネスパーソンにとって最も大切な要素です。技術職や専門職はもちろんですが、営業職や販売職、事務職も、その職業に絶対必要な技能がありますから、それを身につけたときは、はじめて一人前のビジネスパーソンとして扱われます。",
+        "熱意がなければモノは売れないし、売れるモノを開発することもできません。仕事をこなす「技能」は大切ですが、その技能を高めるには、熱意がなければ始まりません。まずよい仕事は熱意によって叶うことを頭に入れておきましょう。",
+        "いろいろな個性や能力を持った社員が協力して社業にあたれば、人数の2倍も3倍も成果を上げることができます。ところが、社員の気持ちがバラバラになると、2分の1、3分の1しか成果が上がらないこともしばしばです。"
+      ]
+    },
+    {
+      "id": "mr_c1_2",
+      "chapter": 1,
+      "categoryVi": "1. Tác phong Cốt lõi",
+      "title": "転職のときチェックされるのもこの3つ",
+      "points": [
+        "会社のなかで求められる「①技能」「②熱意」「③協調性」の3つは、そのまま転職を成功させるポイントにもなります。",
+        "例えば、会社が倒産したり、自身がリストラに遭ったりしても、この3つを身につけてさえいれば、どこでも通用する「勝つ!! ビジネスパーソン」として評価されるはずです。"
+      ]
+    },
+    {
+      "id": "mr_c1_3",
+      "chapter": 1,
+      "categoryVi": "1. Tác phong Cốt lõi",
+      "title": "これが、勝つ!! ビジネスパーソン",
+      "points": [
+        "• これが、勝つ!! ビジネスパーソン",
+        "• 高い目標を設定してそこに近づくように努力する。",
+        "• 先輩の話をよく聞いたり、技術をよく見て、自分なりの工夫をする。",
+        "• 向上心を持って、専門書を読んだり、セミナーなどに参加して勉強を欠かさない。"
+      ]
+    },
+    {
+      "id": "mr_c2_1",
+      "chapter": 2,
+      "categoryVi": "2. Ngôn từ & Ứng xử Nội bộ",
+      "title": "人間関係をスムーズにする大切な敬語",
+      "points": [
+        "同僚、先輩、後輩、上司、取引先…。さまざまな人間関係の上に成り立っているのが社会であり、あなたが向き合っているビジネスです。",
+        "敬語は人間関係をスムーズにし、相手を尊敬する気持ちを表すもの。ひいてはあなたの信頼を得ていくための便利なツールです。「使い方がよくわからない」「かえって緊張してしまう」と身構える前に、いろいろなシーンを通じておぼえ、身につけ、使いこなしていくことが、これからのあなたのビジネス活動にとってプラスになるはず。そう前向きにとらえていきましょう。"
+      ]
+    },
+    {
+      "id": "mr_c2_2",
+      "chapter": 2,
+      "categoryVi": "2. Ngôn từ & Ứng xử Nội bộ",
+      "title": "基本は「①尊敬語」「②謙譲語」「③ていねい語」の3種類",
+      "points": [
+        "①尊敬語：相手の行動や状態に敬意を示すときに用います。",
+        "②謙譲語：自分の行動や状態に用います。自分の位置をへりくだった所に置き、相手を高めます。",
+        "③ていねい語：語尾に「です」「ます」をつけたり、慣用的に「お」や「ご」をつけて、言葉や会話全体をていねいに表現します。",
+        "【3種類の敬語の使い分け】"
+      ]
+    },
+    {
+      "id": "mr_c2_3",
+      "chapter": 2,
+      "categoryVi": "2. Ngôn từ & Ứng xử Nội bộ",
+      "title": "ビジネスシーンではこのように使おう(1)",
+      "points": [
+        "• ビジネスシーンではこのように使おう",
+        "色アミは自分の行動に使う謙譲語、色文字は相手の行動に使う尊敬語です。"
+      ]
+    },
+    {
+      "id": "mr_c3_1",
+      "chapter": 3,
+      "categoryVi": "3. Quy trình Công việc & ホウレンソウ",
+      "title": "仕事の進め方を身につけよう",
+      "points": [
+        "【「行動」を「考える」ではさむ習慣を身につけよう】",
+        "上司から仕事の指示を受けたら、あなたはどうしますか？ すぐさま行動にとりかかりベストを尽くす。新人のうちはこれで十分ですが、仕事に少し慣れてきたら、すぐさま行動にとりかかるだけでは「勝つ！ ビジネスパーソン」にはなれません。",
+        "「まず考え、行動し、また考える」。このように、行動の前後に考える習慣を持つことが、仕事ができるようになる早道です。",
+        "【仕事の流れは「PDCA」サイクルで】"
+      ]
+    },
+    {
+      "id": "mr_c3_2",
+      "chapter": 3,
+      "categoryVi": "3. Quy trình Công việc & ホウレンソウ",
+      "title": "仕事の進め方",
+      "points": [
+        "【× 負ける!! 仕事の進め方】",
+        "迅速な行動はビジネスの基本だが、無計画に行動して成功することは少ない。",
+        "計画が練れていないので行動に自信が持てず、ベストが尽くせない。",
+        "行きづまるとすぐにあきらめ、別の方法を選択して、仕事が深まらない。"
+      ]
+    },
+    {
+      "id": "mr_c3_3",
+      "chapter": 3,
+      "categoryVi": "3. Quy trình Công việc & ホウレンソウ",
+      "title": "仕事の組み立て方をおぼえよう",
+      "points": [
+        "【報告と優先度の見極めがポイント】",
+        "「考える」ことは大切ですが、組織の一員としては、それ以上に「報告する」ことが重要になります。",
+        "計画を立てたら仕事の見通しを、行動中には進捗状況を、最後に仕事が終わればその旨を、と小まめに上司に報告します。",
+        "組織では、上司はいつでも自分の部下が今どういう状況にあるか知っていなければなりません。部下を育て、効率的に配置し、利益を上げることが上司の義務であり、部下が会社の利益に反した行動をとっていないかいつも把握していなければならないからです。"
+      ]
+    },
+    {
+      "id": "mr_c4_1",
+      "chapter": 4,
+      "categoryVi": "4. Chuẩn mực Điện thoại",
+      "title": "電話は好きになることから始めよう",
+      "points": [
+        "【電話に出たあなたは会社の代表です】",
+        "会社に入って間もないビジネスパーソンは、社内で電話をかけたり、受けたりする機会の多さにとまどうことも多いでしょう。",
+        "会社にとって、電話は会社と取引先を結ぶ大切なルートであり、その応対は会社の生命線でもあります。会社の電話に出るあなたは「個人」ではありません。",
+        "そこで、まず「電話に出たら会社の代表」という意識を強く持つことが大切です。とはいっても、そんなに恐れることはありません。基本的なマナーをしっかり守れば自然と適切な応対ができるようになります。"
+      ]
+    },
+    {
+      "id": "mr_c4_2",
+      "chapter": 4,
+      "categoryVi": "4. Chuẩn mực Điện thoại",
+      "title": "電話が上手になる社員・下手なままの社員",
+      "points": [
+        "【○ 電話応対が上達する社員】",
+        "・積極的：電話に積極的に出る／電話応対が上手な先輩社員を見習い、参考にする",
+        "・明るい、感じよい：明るい声で、さわやかに応対する／姿勢を正して、ていねいに応対する",
+        "・会社の顔という意識を持つ：電話応対の出来不出来が会社の業績につながるという意識がある／応対の出来は自らのキャリアアップにつながるという意識がある"
+      ]
+    },
+    {
+      "id": "mr_c4_3",
+      "chapter": 4,
+      "categoryVi": "4. Chuẩn mực Điện thoại",
+      "title": "電話での言葉づかいをおぼえよう",
+      "points": [
+        "【身内には敬語を使わない】",
+        "顔が見えない相手と、正しい言葉づかいで電話で話せることは、できるビジネスパーソンの印象を深めます。",
+        "正しい言葉づかいをおぼえて、仕事をスムーズにこなしましょう。",
+        "若いビジネスパーソンにとっては、職場の人たちすべてが年齢も立場も上になります。"
+      ]
+    },
+    {
+      "id": "mr_c5_1",
+      "chapter": 5,
+      "categoryVi": "5. Thăm đối tác, Tiếp khách & Bàn tiệc",
+      "title": "訪問のマナーを身につけよう(1)",
+      "points": [
+        "訪問のマナーを身につけよう(1)",
+        "【訪問は、アポイントとりから】",
+        "簡単なおつかいから、打ち合わせ、営業など、他社を訪れる「訪問」はビジネスパーソンには欠かせない日常的な業務です。いずれの場合も、相手に連絡を入れアポイントメント（予約）をしてから訪問します。",
+        "急なおつかいなどを除いて、訪問はだいたい1週間ぐらい前に連絡を入れるのが普通です。電話で相手の都合を聞き、日時を設定します。このとき、訪問の目的、相手の会社の業務内容、相手の立場などを把握したうえで電話をしましょう。上司や先輩に命じられたからといって、相手のことを何も知らないで電話をすると、先方から何か聞かれても答えることができず、信用を失いかねません。"
+      ]
+    },
+    {
+      "id": "mr_c5_2",
+      "chapter": 5,
+      "categoryVi": "5. Thăm đối tác, Tiếp khách & Bàn tiệc",
+      "title": "1週間前を目安にとる",
+      "points": [
+        "○：来週ご都合のよいとき伺いたいのですが",
+        "注意！まず相手の都合のよい日時を聞き、そのなかから自分の都合のよい時間を選びます。"
+      ]
+    },
+    {
+      "id": "mr_c5_3",
+      "chapter": 5,
+      "categoryVi": "5. Thăm đối tác, Tiếp khách & Bàn tiệc",
+      "title": "訪問の目的、同行者、所要時間を伝える",
+      "points": [
+        "○：××物件につきまして、係長の前田と伺います。30分ぐらいお時間をいただけますでしょうか。",
+        "×：じゃあ、その日に！",
+        "注意！目的、同行者がわかれば、相手も準備がしやすい。所要時間がわかれば前後の予定が組みやすい。"
+      ]
+    },
+    {
+      "id": "mr_c6_1",
+      "chapter": 6,
+      "categoryVi": "6. Văn bản Doanh nghiệp",
+      "title": "ビジネス文書の基本を身につけよう",
+      "points": [
+        "ビジネス文書の基本を身につけよう",
+        "【文書で送るメリット】",
+        "ビジネス文書とは、稟議書や報告書、依頼状、請求状など、ビジネスを進めるうえで作成する書類のことです。",
+        "口で伝えたのでは不正確な情報も、文書なら"
+      ]
+    },
+    {
+      "id": "mr_c6_2",
+      "chapter": 6,
+      "categoryVi": "6. Văn bản Doanh nghiệp",
+      "title": "よい文書、悪い文書",
+      "points": [
+        "○○商事 ○○様　平成○年○月○日",
+        "・「件名」をはっきりと 1文1件が原則",
+        "・資料は詳しい説明は別紙にわける",
+        "・箇条書きでわかりやすく整理"
+      ]
+    },
+    {
+      "id": "mr_c6_3",
+      "chapter": 6,
+      "categoryVi": "6. Văn bản Doanh nghiệp",
+      "title": "社内文書の書き方をおぼえよう",
+      "points": [
+        "社内文書の書き方をおぼえよう",
+        "【社内文書に大切なのは効率】",
+        "ビジネス文書には社内だけで閲覧する社内文書と、取引先や顧客などに出す社外文書の２つがあります。社を代表する社外文書では礼儀や格調が重んじられますが、社内文書で何より大事なのは効率です。",
+        "【社内文書のポイント】"
+      ]
+    },
+    {
+      "id": "mr_c7_1",
+      "chapter": 7,
+      "categoryVi": "7. Nghi thức Hiếu hỉ Công sở",
+      "title": "お祝い事のマナー",
+      "points": [
+        "【足を運ぶのがいちばんのお祝い】",
+        "社会人としての経験が浅いと、お祝い事に招かれた場合どうすればいいのか、とまどうことも多いでしょう。お祝いに招かれたときに知っておきたいいくつかのポイントがあります。",
+        "会社関係のお祝いとしては上司や同僚の結婚式、上司の新築披露、取引先の開店・開業祝い、取引先の展覧会、上司の昇進・栄転・転任・転勤・退職の送別会などが考えられます。どの場合でも、招待されたらまず足を運ぶのがいちばんのお祝い。先方の都合もありますから、出席できない場合は、なるべく早く断りの連絡を入れること。そして祝電を打ち、後日お祝いの品を送ったり、持参するなど",
+        "【それぞれのタブーに注意】"
+      ]
+    },
+    {
+      "id": "mr_c7_2",
+      "chapter": 7,
+      "categoryVi": "7. Nghi thức Hiếu hỉ Công sở",
+      "title": "結婚披露宴出席のマナー",
+      "points": [
+        "結婚披露宴出席のマナー",
+        "招待状を受け取ったらなるべく早く、できれば２、３日うちに返事を出しましょう。余白にお祝いの言葉を書き添えますが、やむを得ず欠席の場合は、お祝いの言葉はよりていねいに、お詫びの言葉は簡単に。病気や法事などの理由は縁起が悪いので、具体的に書く必要はありません。予定がはっきりしないときは、すぐ電話で事情を説明し、返事の期限を決めましょう。期日までに決まらなければ欠",
+        "【披露宴のテーブルでのマナー】",
+        "テーブルに初対面の人がいたら会釈し、自己紹介をして静かに話しかけましょう。知り合い同士の大声でのおしゃべりや大笑いはマナー違反。とくに乾杯までと、人のスピーチのときの大声のおしゃべりは控えること。テーブルでは新郎新婦についてなど共通の話題を選び、なごやかな雰囲気づくりを心がけましょう。"
+      ]
+    },
+    {
+      "id": "mr_c7_3",
+      "chapter": 7,
+      "categoryVi": "7. Nghi thức Hiếu hỉ Công sở",
+      "title": "出席のはがき",
+      "points": [
+        "御出席（「御」と「御欠席」を二重線で消し、「出席」を丸で囲む）",
+        "このたびはご結婚おめでとうございます。ご招待いただきありがとうございます。喜んで出席させていただきます。",
+        "御住所　東京都杉並区東町1-2-3",
+        "（「御」と「御芳」を二重線で消す）"
+      ]
+    }
+  ]
+}

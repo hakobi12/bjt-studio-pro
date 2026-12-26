@@ -38,8 +38,23 @@ function buildCorpus(loaded) {
         bookId: entry.id, bookTitle, route: 'dokkai', label: `${sec.name} — Câu ${q.id}`,
         text: `${q.passage || ''}\n${q.question}\n${(q.options || []).join(' ')}\n${q.explanation || ''}`
       })));
+    } else if (entry.id === '16_workplace_manner') {
+      (data.scenes || []).forEach(sc => items.push({
+        bookId: entry.id, bookTitle, route: 'knowledge', params: { tab: 'manner', mode: 'scenes' },
+        label: `Tình huống #${sc.num}: ${sc.title}`,
+        text: `${sc.context}\n${(sc.turns || []).map(t => t.text).join('\n')}\n${sc.question || ''}`
+      }));
+      (data.mannerRules || []).forEach(r => items.push({
+        bookId: entry.id, bookTitle, route: 'knowledge', params: { tab: 'manner', mode: 'rules' },
+        label: `Tác phong: ${r.title}`,
+        text: (r.points || []).join(' ')
+      }));
+    } else if (entry.id === '14_jp_expression_500' && Array.isArray(data.sections)) {
+      data.sections.forEach(sec => items.push({ bookId: entry.id, bookTitle, route: 'knowledge', params: { tab: 'expressions' }, label: sec.title, text: sec.content }));
+    } else if (entry.id === '13_business_jp_handbook' && Array.isArray(data.sections)) {
+      data.sections.forEach(sec => items.push({ bookId: entry.id, bookTitle, route: 'knowledge', params: { tab: 'email' }, label: sec.title, text: sec.content }));
     } else if (Array.isArray(data.sections)) {
-      data.sections.forEach(sec => items.push({ bookId: entry.id, bookTitle, route: 'library', secId: sec.section_id, label: sec.title, text: sec.content }));
+      data.sections.forEach(sec => items.push({ bookId: entry.id, bookTitle, route: 'knowledge', params: { tab: 'keigo' }, label: sec.title, text: sec.content }));
     } else if (Array.isArray(data.documents)) {
       data.documents.forEach(doc => (doc.sections || []).forEach(sec => items.push({
         bookId: entry.id, bookTitle, route: 'listening', secId: sec.section_id, label: `${doc.filename} — ${sec.title}`, text: sec.content
@@ -58,8 +73,12 @@ export function initOmniSearch(manifest, navigate) {
     { cmd: '> srs', desc: 'Vào mục Ôn câu sai hôm nay', run: () => navigate('mistakes', { tab: 'srs' }) },
     { cmd: '> bookmarks', desc: 'Mở Bookmark của tôi (Danh sách & Flashcard)', run: () => navigate('bookmarks') },
     { cmd: '> listening', desc: 'Mở Phòng Nghe & Shadowing (334 bài)', run: () => navigate('listening') },
-    { cmd: '> dokkai', desc: 'Mở Đọc hiểu Quyển Vàng (90 câu)', run: () => navigate('dokkai') },
-    { cmd: '> refs', desc: 'Xem Thư viện 15 đầu sách tham khảo', run: () => navigate('references') },
+    { cmd: '> manner', desc: 'Mở Tác phong & 45 Tình huống Công sở', run: () => navigate('knowledge', { tab: 'manner' }) },
+    { cmd: '> dokkai', desc: 'Mở Đọc hiểu Thương mại (90 câu)', run: () => navigate('dokkai') },
+    { cmd: '> obsidian', desc: 'Đổi màu: Executive Obsidian & Gold', run: () => { store.setPalette('obsidian'); showToast('Đã đổi sang Obsidian & Gold'); } },
+    { cmd: '> iris', desc: 'Đổi màu: Midnight Iris', run: () => { store.setPalette('iris'); showToast('Đã đổi sang Midnight Iris'); } },
+    { cmd: '> kyoto', desc: 'Đổi màu: Kyoto Pine & Bronze', run: () => { store.setPalette('kyoto'); showToast('Đã đổi sang Kyoto Pine & Bronze'); } },
+    { cmd: '> royal', desc: 'Đổi màu: Royal Crisp Blue', run: () => { store.setPalette('royal'); showToast('Đã đổi sang Royal Crisp Blue'); } },
     { cmd: '> dark', desc: 'Bật giao diện Tối (Charcoal Ink)', run: () => { store.setTheme('dark'); showToast('Đã chuyển Dark Mode.'); } },
     { cmd: '> light', desc: 'Bật giao diện Sáng (Washi Paper)', run: () => { store.setTheme('light'); showToast('Đã chuyển Light Mode.'); } },
     { cmd: '> focus', desc: 'Thu gọn / Mở rộng Sidebar (Focus Mode)', run: () => store.toggleSidebarCollapsed() },
@@ -73,7 +92,7 @@ export function initOmniSearch(manifest, navigate) {
     <div style="max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;overflow:hidden">
       <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border)">
         <span style="color:var(--indigo);display:grid;place-items:center">${ICONS.search}</span>
-        <input id="omni-input" type="search" placeholder="Tìm xuyên 15 sách hoặc gõ '>' chạy lệnh (> exam, > srs, > dark, > backup)..." style="flex:1;border:none;background:transparent;font-size:14.5px;outline:none">
+        <input id="omni-input" type="search" placeholder="Tìm nhanh toàn bộ học liệu hoặc gõ '>' chạy lệnh (> exam, > manner, > obsidian, > dark)..." style="flex:1;border:none;background:transparent;font-size:14.5px;outline:none">
         <button class="btn btn-sm btn-ghost" id="omni-close">ESC</button>
       </div>
       <div id="omni-results" style="max-height:62vh;overflow-y:auto;padding:12px 16px"></div>
@@ -110,7 +129,7 @@ export function initOmniSearch(manifest, navigate) {
     }
 
     if (!cachedCorpus || q.length < 2) {
-      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">Nhập từ khóa tiếng Nhật (≥ 2 ký tự) để tìm xuyên 15 sách, hoặc gõ <code>&gt;</code> để mở lệnh nhanh.</div>`;
+      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">Nhập từ khóa tiếng Nhật (≥ 2 ký tự) để tìm trong toàn bộ học liệu, hoặc gõ <code>&gt;</code> để mở lệnh nhanh.</div>`;
       return;
     }
     const qLow = q.toLowerCase();
@@ -143,7 +162,7 @@ export function initOmniSearch(manifest, navigate) {
       btn.addEventListener('click', () => {
         const h = hits[Number(btn.dataset.hit)];
         close();
-        navigate(h.route, { bookId: h.bookId, secId: h.secId, bankId: h.bankId, search: q });
+        navigate(h.route, { ...(h.params || {}), bookId: h.bookId, secId: h.secId, bankId: h.bankId, search: q });
       });
     });
   }
@@ -153,18 +172,22 @@ export function initOmniSearch(manifest, navigate) {
     input.value = prefill;
     input.focus();
     if (!cachedCorpus && !prefill.startsWith('>')) {
-      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)">Đang nạp chỉ mục 15 đầu sách &amp; kho đề...</div>`;
-      const [loaded, q07, q09, q11] = await Promise.all([
+      resultsEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)">Đang nạp chỉ mục toàn bộ học liệu &amp; kho đề...</div>`;
+      const [loaded, q05, q07, q09, q11, q15] = await Promise.all([
         loadAllBooksForSearch(manifest),
+        loadQuizById(manifest, '05_keigo_drills_quiz'),
         loadQuizById(manifest, '07_keigo_1min_quiz'),
         loadQuizById(manifest, '09_mock_quiz'),
-        loadQuizById(manifest, '11_practice_quiz')
+        loadQuizById(manifest, '11_practice_quiz'),
+        loadQuizById(manifest, '15_workplace_scenes_quiz')
       ]);
       const base = buildCorpus(loaded);
       for (const [bankId, title, qObj] of [
-        ['07_keigo_1min_quiz', 'Kính ngữ thực chiến NG/OK (62 câu)', q07],
-        ['09_mock_quiz', 'Đề chính thức BJT (99 câu)', q09],
-        ['11_practice_quiz', 'Đề trải nghiệm BJT (83 câu)', q11]
+        ['05_keigo_drills_quiz', 'Bài tập Chia & Chọn Kính ngữ (95 câu)', q05],
+        ['07_keigo_1min_quiz', 'Phản xạ Kính ngữ Đối chiếu (62 câu)', q07],
+        ['09_mock_quiz', 'Đề Mô phỏng Chuẩn BJT (99 câu)', q09],
+        ['11_practice_quiz', 'Đề Tổng hợp Kèm Audio (83 câu)', q11],
+        ['15_workplace_scenes_quiz', 'Tình huống Giao tiếp Công sở (39 câu)', q15]
       ]) {
         (qObj?.questions || []).forEach((q, idx) => base.push({
           bankId, bookId: q.book_id, bookTitle: title, route: 'practice',
