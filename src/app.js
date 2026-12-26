@@ -1,10 +1,12 @@
-// BJT Studio Pro — Commercial-Clean Executive Router (v37)
-// 4 Luxury Themes • 5 Collapsed Parents • Pure Interactive Modules (Zero Raw Book Library)
+// BJT Studio Pro — Commercial v38 Router
+// Porcelain & Deep Teal • Be Vietnam Pro • 7 Pro Games • Placement • AI Coach • Gmail Auth • VietQR • Landing
 import { ICONS } from './core/icons.js';
 import { store, renderSkeleton, showToast, setFocusTheater } from './core/store.js';
 import { loadAllDatasets } from './core/dataLoader.js';
 import { stopAudio } from './core/audioPlayer.js';
 import { initOmniSearch } from './core/omniSearch.js';
+import { initAuth, openAuthModal } from './core/auth.js';
+import { openUpgradeModal } from './core/paywall.js';
 import { renderDashboard } from './views/dashboard.js';
 import { renderDokkai } from './views/dokkai.js';
 import { renderPhone } from './views/phone.js';
@@ -17,6 +19,9 @@ import { renderPractice } from './views/practice.js';
 import { renderRoadmap } from './views/roadmap.js';
 import { renderKnowledge } from './views/knowledge.js';
 import { renderQuest } from './views/quest.js';
+import { renderPlacement } from './views/placement.js';
+import { renderAiCoach } from './views/aiCoach.js';
+import { renderLanding } from './views/landing.js';
 
 let appData = null;
 let activeRoute = 'dashboard';
@@ -46,7 +51,8 @@ const NAV_GROUPS = [
         icon: 'zap',
         children: [
           { id: 'qh_map', label: 'Lộ trình 12 Màn', route: 'quest', params: { subMode: 'map' }, key: 'map' },
-          { id: 'qh_mg', label: '4 Mini-game Phản xạ', route: 'quest', params: { subMode: 'minigames' }, key: 'minigames' }
+          { id: 'qh_mg', label: '7 Game Mô phỏng Pro', route: 'quest', params: { subMode: 'minigames' }, key: 'minigames' },
+          { id: 'qh_pl', label: 'Test Đầu Vào (10p)', route: 'placement', params: {}, key: 'placement' }
         ]
       },
       {
@@ -58,7 +64,8 @@ const NAV_GROUPS = [
           { id: 'kn_phone', label: 'Đối ứng Điện thoại', route: 'knowledge', params: { tab: 'phone' }, key: 'phone' },
           { id: 'kn_email', label: 'Email & Văn bản', route: 'knowledge', params: { tab: 'email' }, key: 'email' },
           { id: 'kn_manner', label: 'Tác phong & Tình huống', route: 'knowledge', params: { tab: 'manner' }, key: 'manner' },
-          { id: 'kn_expr', label: 'Biểu đạt J1+', route: 'knowledge', params: { tab: 'expressions' }, key: 'expressions' }
+          { id: 'kn_expr', label: 'Biểu đạt J1+', route: 'knowledge', params: { tab: 'expressions' }, key: 'expressions' },
+          { id: 'kn_ai', label: 'AI Sửa Email & PV', route: 'ai-coach', params: {}, key: 'ai-coach' }
         ]
       },
       {
@@ -89,11 +96,12 @@ const NAV_GROUPS = [
 
 function applyPreferences() {
   const st = store.getState();
-  const palette = ['obsidian', 'iris', 'kyoto', 'royal'].includes(st.palette) ? st.palette : 'obsidian';
+  const palette = ['porcelain', 'obsidian', 'iris', 'kyoto', 'royal'].includes(st.palette) ? st.palette : 'porcelain';
   document.documentElement.setAttribute('data-theme', st.theme || 'light');
   document.documentElement.setAttribute('data-palette', palette);
   document.documentElement.style.setProperty('--font-scale', String(st.fontScale || 1));
   document.body.classList.toggle('sidebar-collapsed', Boolean(st.sidebarCollapsed));
+
   const themeBtn = document.getElementById('theme-toggle-btn');
   if (themeBtn) themeBtn.innerHTML = st.theme === 'dark' ? ICONS.sun : ICONS.moon;
   const fv = document.getElementById('font-scale-val');
@@ -101,6 +109,24 @@ function applyPreferences() {
   document.querySelectorAll('[data-set-palette]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.setPalette === palette);
   });
+
+  // Update topbar Pro & Gmail Auth buttons dynamically
+  const proBtn = document.getElementById('topbar-pricing-btn');
+  if (proBtn) {
+    const isPro = store.isPro();
+    proBtn.innerHTML = isPro
+      ? `${ICONS.crown} <span class="hide-mobile">PRO</span>`
+      : `${ICONS.crown} <span class="hide-mobile">Bảng giá &amp; Pro</span>`;
+    proBtn.classList.toggle('btn-ocher', !isPro);
+    proBtn.classList.toggle('btn-matcha', isPro);
+  }
+  const authBtn = document.getElementById('topbar-auth-btn');
+  if (authBtn) {
+    const u = st.userProfile;
+    authBtn.innerHTML = u
+      ? `${ICONS.userCheck} <span class="hide-mobile">${u.name.split(' ')[0]}</span>`
+      : `${ICONS.user} <span class="hide-mobile">Gmail</span>`;
+  }
 }
 
 function closeDrawer() {
@@ -126,8 +152,8 @@ function renderSidebar() {
 
   const isNavActive = (n) => {
     if (n.id === 'dashboard') return ['dashboard', 'roadmap'].includes(activeRoute);
-    if (n.id === 'quest') return activeRoute === 'quest';
-    if (n.id === 'knowledge') return ['knowledge', 'keigo', 'phone', 'email', 'manner'].includes(activeRoute);
+    if (n.id === 'quest') return ['quest', 'placement'].includes(activeRoute);
+    if (n.id === 'knowledge') return ['knowledge', 'keigo', 'phone', 'email', 'manner', 'ai-coach'].includes(activeRoute);
     if (n.id === 'practice') return ['practice', 'listening', 'dokkai', 'exam'].includes(activeRoute);
     if (n.id === 'mistakes') return ['mistakes', 'bookmarks'].includes(activeRoute);
     return activeRoute === n.id;
@@ -135,9 +161,11 @@ function renderSidebar() {
 
   const isChildActive = (parentId, child) => {
     if (parentId === 'quest') {
+      if (child.key === 'placement') return activeRoute === 'placement';
       return activeRoute === 'quest' && (activeParams?.subMode || lastQuestSub) === child.key;
     }
     if (parentId === 'knowledge') {
+      if (child.key === 'ai-coach') return activeRoute === 'ai-coach';
       return activeRoute === 'knowledge' && (activeParams?.tab || lastKnowledgeTab) === child.key;
     }
     if (parentId === 'practice') {
@@ -202,19 +230,14 @@ function renderSidebar() {
     btn.addEventListener('click', () => {
       const n = itemLookup[btn.dataset.navId];
       if (!n) return;
-      if (n.id === 'quest') {
-        navigate('quest', { subMode: lastQuestSub });
-      } else if (n.id === 'knowledge') {
-        navigate('knowledge', { tab: lastKnowledgeTab });
-      } else if (n.id === 'practice') {
+      if (n.id === 'quest') navigate('quest', { subMode: lastQuestSub });
+      else if (n.id === 'knowledge') navigate('knowledge', { tab: lastKnowledgeTab });
+      else if (n.id === 'practice') {
         if (lastPracticeChild === 'shadowing') navigate('listening');
         else if (lastPracticeChild === 'exam') navigate('exam');
         else navigate('practice', { skill: lastPracticeChild });
-      } else if (n.id === 'mistakes') {
-        navigate('mistakes', { tab: 'srs' });
-      } else {
-        navigate(n.route || n.id, n.params || {});
-      }
+      } else if (n.id === 'mistakes') navigate('mistakes', { tab: 'srs' });
+      else navigate(n.route || n.id, n.params || {});
       closeDrawer();
     });
   });
@@ -237,9 +260,9 @@ function renderSidebar() {
   });
 
   const mobileTabs = [
-    { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', match: ['dashboard', 'roadmap'] },
-    { id: 'quest', label: 'Qua màn', icon: 'zap', match: ['quest'] },
-    { id: 'knowledge', label: 'Cẩm nang', icon: 'layers', match: ['knowledge', 'keigo', 'phone', 'email', 'manner'] },
+    { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', match: ['dashboard', 'roadmap', 'landing'] },
+    { id: 'quest', label: 'Qua màn', icon: 'zap', match: ['quest', 'placement'] },
+    { id: 'knowledge', label: 'Cẩm nang', icon: 'layers', match: ['knowledge', 'keigo', 'phone', 'email', 'manner', 'ai-coach'] },
     { id: 'practice', label: 'Luyện đề', icon: 'check', match: ['practice', 'dokkai', 'listening', 'exam'] },
     { id: 'mistakes', label: 'Sổ tay', icon: 'bookmark', match: ['mistakes', 'bookmarks'] }
   ];
@@ -264,7 +287,6 @@ export function navigate(route, params = {}) {
 
   const p = { ...(params || {}) };
 
-  // Redirect legacy book-library routes cleanly to interactive studios
   if (route === 'references') {
     route = 'mistakes';
     p.tab = 'srs';
@@ -285,7 +307,7 @@ export function navigate(route, params = {}) {
     store.setLastSession({
       route: 'quest',
       params: p,
-      title: sub === 'minigames' ? '4 Mini-game Phản xạ' : 'Lộ trình 12 Màn học (3 phút)',
+      title: sub === 'minigames' ? '7 Game Mô phỏng Pro' : 'Lộ trình 12 Màn học (3 phút)',
       subtitle: 'Học qua màn & Game'
     });
   } else if (['knowledge', 'keigo', 'phone', 'email', 'manner', 'expressions'].includes(route)) {
@@ -336,7 +358,7 @@ export function navigate(route, params = {}) {
   renderSidebar();
 
   const stage = document.getElementById('stage');
-  stage.className = ['exam', 'quest', 'knowledge', 'phone', 'keigo', 'email', 'manner', 'listening', 'dokkai', 'practice', 'roadmap'].includes(route) ? 'stage wide' : 'stage';
+  stage.className = ['exam', 'quest', 'knowledge', 'phone', 'keigo', 'email', 'manner', 'listening', 'dokkai', 'practice', 'roadmap', 'ai-coach', 'landing', 'placement'].includes(route) ? 'stage wide' : 'stage';
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   switch (route) {
@@ -349,6 +371,9 @@ export function navigate(route, params = {}) {
     case 'bookmarks': activeCleanup = renderMistakes(stage, appData, navigate, { ...p, tab: 'bookmarks' }); break;
     case 'exam': activeCleanup = renderExam(stage, appData, p); break;
     case 'mistakes': activeCleanup = renderMistakes(stage, appData, navigate, p); break;
+    case 'placement': activeCleanup = renderPlacement(stage, appData, navigate); break;
+    case 'ai-coach': activeCleanup = renderAiCoach(stage, appData, navigate); break;
+    case 'landing': renderLanding(stage, appData, navigate); break;
     default: renderDashboard(stage, appData, navigate, (q) => omni?.open(q || '')); break;
   }
 }
@@ -358,10 +383,15 @@ async function init() {
 
   document.getElementById('menu-btn').innerHTML = ICONS.menu;
   document.getElementById('sidebar-collapse-btn').innerHTML = ICONS.sidebar;
-  document.getElementById('omni-open-btn').innerHTML = `${ICONS.search} <span class="hide-mobile">Tìm kiếm (Ctrl+K)</span>`;
+  document.getElementById('omni-open-btn').innerHTML = `${ICONS.search} <span class="hide-mobile">Tìm kiếm</span>`;
   document.getElementById('settings-toggle-btn').innerHTML = ICONS.settings;
   document.getElementById('pop-export-backup').innerHTML = `${ICONS.download} Xuất sao lưu (.json)`;
   document.getElementById('pop-import-backup').innerHTML = `${ICONS.upload} Khôi phục từ file`;
+
+  document.getElementById('topbar-pricing-btn')?.addEventListener('click', () => navigate('landing'));
+  document.getElementById('topbar-auth-btn')?.addEventListener('click', () => {
+    openAuthModal({ onUpgrade: () => openUpgradeModal() });
+  });
 
   document.getElementById('menu-btn').addEventListener('click', () => {
     document.getElementById('sidebar').classList.toggle('open');
@@ -384,6 +414,7 @@ async function init() {
       store.setPalette(btn.dataset.setPalette);
       applyPreferences();
       const labels = {
+        porcelain: 'Apple Porcelain & Deep Teal',
         obsidian: 'Executive Obsidian & Gold',
         iris: 'Midnight Iris',
         kyoto: 'Kyoto Pine & Bronze',
@@ -439,17 +470,31 @@ async function init() {
     navigate(activeRoute);
   });
 
-  store.subscribe(() => renderSidebar());
+  store.subscribe(() => {
+    applyPreferences();
+    renderSidebar();
+  });
 
   const stage = document.getElementById('stage');
   stage.innerHTML = renderSkeleton(4);
   appData = await loadAllDatasets();
   omni = initOmniSearch(appData.manifest, navigate);
   document.getElementById('omni-open-btn')?.addEventListener('click', () => omni.open());
+
+  initAuth(() => {
+    applyPreferences();
+    if (activeRoute === 'dashboard') renderDashboard(stage, appData, navigate, (q) => omni?.open(q || ''));
+  });
+
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
-  navigate('dashboard');
+
+  const startRoute = window.location.hash === '#landing' ? 'landing'
+    : window.location.hash === '#placement' ? 'placement'
+    : window.location.hash === '#ai-coach' ? 'ai-coach'
+    : 'dashboard';
+  navigate(startRoute);
 }
 
 init();

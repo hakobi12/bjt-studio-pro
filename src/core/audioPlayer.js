@@ -81,26 +81,29 @@ function speakFallbackWebSpeech(clean, dock) {
   window.speechSynthesis.speak(utter);
 }
 
-export async function speakJapanese(text, label = '日本語音声') {
+export async function speakJapanese(text, voiceOrLabel = '日本語音声') {
   unlockTtsAudio();
   stopAudio();
   const clean = (text || '').replace(/＿+/g, '、').replace(/\[p\.\d+\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 420);
   if (!clean) return;
 
+  const isVoiceOverride = voiceOrLabel === 'male' || voiceOrLabel === 'female';
+  const activeVoice = isVoiceOverride ? voiceOrLabel : voiceGender;
+  const label = isVoiceOverride ? '日本語音声' : voiceOrLabel;
+
   const dock = ensureDock();
   dock.classList.remove('hidden');
   dock.querySelector('#audio-dock-title').textContent = label;
-  dock.querySelector('#audio-dock-mode').textContent = `Native JP (${voiceGender === 'male' ? 'Keita' : 'Nanami'})`;
+  dock.querySelector('#audio-dock-mode').textContent = `Native JP (${activeVoice === 'male' ? 'Keita' : 'Nanami'})`;
 
-  const cacheKey = `${voiceGender}:${clean}`;
+  const cacheKey = `${activeVoice}:${clean}`;
   try {
     let cached = ttsBlobCache.get(cacheKey);
     if (!cached) {
-      // Use Vercel Serverless /api/tts (works on hoc-bjt.vercel.app; falls back cleanly on GitHub Pages/local)
       const apiBase = window.location.hostname.includes('vercel.app')
         ? ''
         : 'https://hoc-bjt.vercel.app';
-      const url = `${apiBase}/api/tts?q=${encodeURIComponent(clean)}&lang=ja&voice=${voiceGender}`;
+      const url = `${apiBase}/api/tts?q=${encodeURIComponent(clean)}&lang=ja&voice=${activeVoice}`;
       const res = await fetch(url);
       if (!res.ok || !res.headers.get('content-type')?.includes('audio')) {
         throw new Error(`HTTP ${res.status}`);
@@ -116,15 +119,19 @@ export async function speakJapanese(text, label = '日本語音声') {
       cached = { blobUrl, engine };
       ttsBlobCache.set(cacheKey, cached);
     }
-    const voiceLabel = voiceGender === 'male' ? 'Keita' : 'Nanami';
+    const voiceLabel = activeVoice === 'male' ? 'Keita' : 'Nanami';
     dock.querySelector('#audio-dock-mode').textContent = cached.engine === 'edge-neural'
       ? `Edge Neural JP (${voiceLabel})`
       : `JP Voice (${voiceLabel})`;
     currentAudio.src = cached.blobUrl;
     currentAudio.playbackRate = playbackRate;
-    currentAudio.onended = () => dock.classList.add('hidden');
-    currentAudio.onerror = () => speakFallbackWebSpeech(clean, dock);
-    await currentAudio.play();
+    await new Promise((resolve) => {
+      const done = () => { dock.classList.add('hidden'); resolve(); };
+      currentAudio.onended = done;
+      currentAudio.onpause = () => resolve();
+      currentAudio.onerror = () => { speakFallbackWebSpeech(clean, dock); resolve(); };
+      currentAudio.play().catch(() => { speakFallbackWebSpeech(clean, dock); resolve(); });
+    });
   } catch {
     speakFallbackWebSpeech(clean, dock);
   }

@@ -4,6 +4,7 @@ import { loadQuizById } from '../core/dataLoader.js';
 import { store, renderSkeleton, showToast, setFocusTheater } from '../core/store.js';
 import { reflowJapanese } from '../core/formatJp.js';
 import { bindLightboxImages } from '../core/lightbox.js';
+import { requirePro } from '../core/paywall.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -316,7 +317,10 @@ export function renderExam(container, data, params = {}) {
         const mins = Math.max(5, Math.round(cnt * 1.5));
         startExam(src, cnt, mins, `Tự chọn (${cnt} câu / ${mins}p)`);
       });
-      container.querySelector('#start-combined').addEventListener('click', () => startExam('combined_80', 80, 120, 'BJT Full CBT (80 câu / 120p)'));
+      container.querySelector('#start-combined').addEventListener('click', () => {
+        if (!requirePro('Thi thử CBT Full 80 câu / 120 phút')) return;
+        startExam('combined_80', 80, 120, 'BJT Full CBT (80 câu / 120p)');
+      });
       container.querySelector('#start-11').addEventListener('click', () => startExam('11_practice', 83, 120, 'Đề Tổng hợp BJT (83 câu / 120p)'));
       container.querySelector('#start-sprint').addEventListener('click', () => startExam('04_dokkai', 15, 20, 'Daily Dokkai Sprint (15 câu / 20p)'));
       container.querySelector('#start-01').addEventListener('click', () => startExam('01_phone', 30, 20, '電話応対 Drill (30 câu / 20p)'));

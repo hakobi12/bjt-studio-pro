@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light" data-palette="obsidian">
+<html lang="vi" data-theme="light" data-palette="porcelain">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#18181B">
+  <meta name="theme-color" content="#0F766E">
   <link rel="manifest" href="manifest.webmanifest">
   <title>BJT Studio Pro — Luyện thi BJT (J1–J1+)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles/tokens.css">
   <link rel="stylesheet" href="src/styles/layout.css">
   <link rel="stylesheet" href="src/styles/components.css">
@@ -27,7 +27,9 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="btn btn-sm" id="omni-open-btn" title="Tra cứu xuyên 15 sách (Ctrl+K)"></button>
+      <button class="btn btn-sm" id="topbar-pricing-btn" title="Bảng giá &amp; Nâng cấp Gói Pro"></button>
+      <button class="btn btn-sm" id="topbar-auth-btn" title="Đăng nhập Gmail &amp; Đồng bộ Cloud"></button>
+      <button class="btn btn-sm" id="omni-open-btn" title="Tra cứu nhanh (Ctrl+K)"></button>
       <button class="btn btn-icon" id="theme-toggle-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối"></button>
       <div class="settings-wrap">
         <button class="btn btn-icon" id="settings-toggle-btn" title="Cài đặt & Sao lưu" aria-label="Cài đặt & Sao lưu"></button>
@@ -35,6 +37,10 @@
           <div class="settings-section">
             <div class="settings-label">Bộ màu giao diện</div>
             <div class="palette-picker" role="group" aria-label="Chọn bộ màu giao diện">
+              <button class="palette-opt" data-set-palette="porcelain" title="Apple Porcelain &amp; Deep Teal">
+                <span class="palette-swatch" style="background:linear-gradient(135deg,#F0FDFA 50%,#0F766E 50%)"></span>
+                <span>Porcelain</span>
+              </button>
               <button class="palette-opt" data-set-palette="obsidian" title="Executive Obsidian &amp; Gold">
                 <span class="palette-swatch" style="background:linear-gradient(135deg,#09090B 55%,#EAB308 55%)"></span>
                 <span>Obsidian</span>

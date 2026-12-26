@@ -155,6 +155,9 @@ export function renderDashboard(container, data, navigate, openSearch) {
           <button class="dash-hero-btn-primary" id="dash-play-quest">
             ${ICONS.zap} Bắt đầu học ngay →
           </button>
+          <button class="dash-hero-btn-ghost" id="dash-placement-cta">
+            ${ICONS.target} ${st.placementResult ? `Đánh giá: ~${st.placementResult.score}đ (${st.placementResult.band})` : 'Test đầu vào 10p'}
+          </button>
           <button class="dash-hero-btn-ghost" id="dash-secondary-cta">
             ${esc(secondaryCta.label)}
           </button>
@@ -164,8 +167,8 @@ export function renderDashboard(container, data, navigate, openSearch) {
       <div class="dash-hero-glass-ring" title="Mục tiêu hôm nay: ${todayXp} / ${dailyGoal} XP">
         <div class="dash-ring-wrap">
           <svg viewBox="0 0 72 72" width="72" height="72">
-            <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="5.5"/>
-            <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="${todayXp >= dailyGoal ? '#6EE7B7' : '#FFFFFF'}" stroke-width="5.5"
+            <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="var(--hero-ring-track, rgba(15,118,110,0.16))" stroke-width="5.5"/>
+            <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="${todayXp >= dailyGoal ? '#059669' : 'var(--hero-ring-stroke, #0F766E)'}" stroke-width="5.5"
               stroke-dasharray="${ringC}" stroke-dashoffset="${ringOffset}" stroke-linecap="round" transform="rotate(-90 36 36)"/>
           </svg>
           <div class="dash-ring-center">
@@ -185,17 +188,17 @@ export function renderDashboard(container, data, navigate, openSearch) {
       <button class="dash-bento-card" id="bento-minigames">
         <span class="dash-bento-icon tone-ocher">${ICONS.zap}</span>
         <div class="dash-bento-body">
-          <strong>Phản xạ 2 phút</strong>
-          <span>4 Mini-game Kính ngữ, Điện thoại &amp; Email</span>
+          <strong>7 Game Mô phỏng Pro</strong>
+          <span>Đàm phán, Biểu đồ SVG, Nói qua Mic &amp; Blitz</span>
         </div>
         <span class="dash-bento-arrow">→</span>
       </button>
 
-      <button class="dash-bento-card" id="bento-weakspot">
-        <span class="dash-bento-icon tone-indigo">${ICONS.check}</span>
+      <button class="dash-bento-card" id="bento-aicoach">
+        <span class="dash-bento-icon tone-indigo">${ICONS.sparkle}</span>
         <div class="dash-bento-body">
-          <strong>Vá điểm yếu: ${esc(radar.weakest.label)}</strong>
-          <span>10 câu trắc nghiệm chọn lọc theo năng lực</span>
+          <strong>AI Sửa Email &amp; Phỏng vấn</strong>
+          <span>Chấm điểm lịch sự &amp; viết lại chuẩn J1+</span>
         </div>
         <span class="dash-bento-arrow">→</span>
       </button>
@@ -306,7 +309,9 @@ export function renderDashboard(container, data, navigate, openSearch) {
     else navigate('quest', { subMode: 'minigames' });
   });
 
+  container.querySelector('#dash-placement-cta')?.addEventListener('click', () => navigate('placement'));
   container.querySelector('#bento-minigames')?.addEventListener('click', () => navigate('quest', { subMode: 'minigames' }));
+  container.querySelector('#bento-aicoach')?.addEventListener('click', () => navigate('ai-coach'));
   container.querySelector('#bento-weakspot')?.addEventListener('click', () => navigate('practice', { skill: radar.weakest.skill, limit: 10 }));
   container.querySelector('#bento-shadowing')?.addEventListener('click', () => navigate('listening'));
   container.querySelector('#dash-open-map')?.addEventListener('click', () => navigate('quest', { subMode: 'map' }));

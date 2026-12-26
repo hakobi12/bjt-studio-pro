@@ -6,6 +6,7 @@ import { speakJapanese } from '../core/audioPlayer.js';
 import { playCorrectSfx, playWrongSfx, playLevelClearSfx } from '../core/sfx.js';
 import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
 import { renderMinigames } from './minigames.js';
+import { requirePro } from '../core/paywall.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -345,7 +346,7 @@ export function renderQuest(container, data, navigate, opts = {}) {
       <div class="compact-control-bar" style="margin-bottom:14px">
         <div class="submode-group">
           <button class="submode-btn ${subMode === 'map' ? 'active' : ''}" data-qsub="map">${ICONS.compass} Bản đồ 12 Màn</button>
-          <button class="submode-btn ${subMode === 'minigames' ? 'active' : ''}" data-qsub="minigames">${ICONS.zap} 4 Mini-game Phản xạ</button>
+          <button class="submode-btn ${subMode === 'minigames' ? 'active' : ''}" data-qsub="minigames">${ICONS.zap} 7 Game Phản xạ</button>
         </div>
       </div>
     `;
@@ -425,11 +426,12 @@ export function renderQuest(container, data, navigate, opts = {}) {
                   const p = prog[lv.id];
                   const isDone = Boolean(p && p.stars > 0);
                   const isNext = sum.nextLevel.id === lv.id;
+                  const isLocked = lv.num > 3 && !store.isPro();
                   return `
-                    <button class="quest-node-card ${isDone ? 'is-done' : ''} ${isNext ? 'is-next' : ''}" data-start-lv="${lv.id}">
+                    <button class="quest-node-card ${isDone ? 'is-done' : ''} ${isNext ? 'is-next' : ''} ${isLocked ? 'is-locked-pro' : ''}" data-start-lv="${lv.id}">
                       <div class="quest-node-top">
-                        <span class="quest-lv-badge">Màn ${lv.num}</span>
-                        <div class="quest-stars-row">${renderStarsHtml(p?.stars || 0, 3)}</div>
+                        <span class="quest-lv-badge">Màn ${lv.num} ${isLocked ? '• PRO' : ''}</span>
+                        <div class="quest-stars-row">${isLocked ? ICONS.lock : renderStarsHtml(p?.stars || 0, 3)}</div>
                       </div>
                       <div class="quest-node-title">${esc(lv.title)}</div>
                       <div class="quest-node-desc">${esc(lv.desc)}</div>
@@ -455,7 +457,11 @@ export function renderQuest(container, data, navigate, opts = {}) {
     });
     container.querySelector('#quest-play-next')?.addEventListener('click', () => startLevel(sum.nextLevel.id));
     container.querySelectorAll('[data-start-lv]').forEach(btn => {
-      btn.addEventListener('click', () => startLevel(btn.dataset.startLv));
+      btn.addEventListener('click', () => {
+        const lv = QUEST_LEVELS.find(l => l.id === btn.dataset.startLv);
+        if (lv && lv.num > 3 && !requirePro(`Màn ${lv.num}: ${lv.title}`)) return;
+        startLevel(btn.dataset.startLv);
+      });
     });
   }
 

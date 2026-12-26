@@ -3,8 +3,9 @@ const STORAGE_KEY = 'bjt_studio_pro_v1';
 const BACKUP_SCHEMA = 'bjt_studio_backup_v2';
 const DAY_MS = 86400000;
 
-const VALID_PALETTES = ['obsidian', 'iris', 'kyoto', 'royal'];
+const VALID_PALETTES = ['porcelain', 'obsidian', 'iris', 'kyoto', 'royal'];
 const PALETTE_META_COLOR = {
+  porcelain: '#0F766E',
   obsidian: '#18181B',
   iris: '#312E81',
   kyoto: '#064E3B',
@@ -13,11 +14,16 @@ const PALETTE_META_COLOR = {
 
 const defaultState = {
   theme: 'light',
-  palette: 'obsidian',
+  palette: 'porcelain',
   fontScale: 1,
   sidebarCollapsed: false,
   examDate: '',            // 'YYYY-MM-DD'
   targetScore: 600,        // 530 (J1) - 800 (J1+)
+  planTier: 'free',        // 'free' | 'pro' (synced from Supabase subscriptions)
+  ownerPreviewTier: null,  // null | 'free' | 'pro' (local preview toggle for owner QA)
+  aiTrialsUsed: 0,         // Free tier gets 2 AI Coach trials
+  placementResult: null,   // { score, band, weakestLabel, weakestSkill, accuracy, takenAt }
+  userProfile: null,       // { id, email, name, avatarUrl }
   dokkaiAnswers: {},       // { [qKey]: { selected, correct, timestamp, pillar } }
   flaggedQuestions: {},    // { [qKey]: true }
   mistakeBank: {},         // { [qKey]: { ..., nextReviewAt, interval, easeFactor, reps } }
@@ -31,11 +37,14 @@ const defaultState = {
   soundEnabled: true,      // Subtle Web Audio ping on correct/wrong
   gameTimerEnabled: true,  // Countdown timer toggle in Phone Sim & 60s Blitz
   questProgress: {},       // { [levelId]: { stars: 1..3, bestPct: 0..100, completedAt } }
-  minigameStats: {         // Personal best scores across 4 interactive mini-games
+  minigameStats: {         // Personal best scores across 7 interactive mini-games
     blitzBest: 0,
     phoneBest: 0,
     mannerBest: 0,
-    emailBest: 0
+    emailBest: 0,
+    roleplayBest: 0,
+    chartBest: 0,
+    voiceBest: 0
   },
   activityLog: {},         // { 'YYYY-MM-DD': count }
   pillarStats: {
@@ -98,6 +107,20 @@ function mapPillarKey(pillar = '') {
 
 let state = loadState();
 const listeners = new Set();
+let cloudSyncHook = null;
+let cloudSyncTimer = null;
+
+export function registerCloudSync(fn) {
+  cloudSyncHook = typeof fn === 'function' ? fn : null;
+}
+
+function scheduleCloudPush() {
+  if (!cloudSyncHook || !state.userProfile?.id) return;
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(() => {
+    try { cloudSyncHook(state); } catch {}
+  }, 1500);
+}
 
 function loadState() {
   try {
@@ -129,6 +152,7 @@ function saveState() {
     console.warn('Could not persist BJT Studio state:', err);
   }
   listeners.forEach(fn => fn(state));
+  scheduleCloudPush();
 }
 
 export const store = {
@@ -157,12 +181,67 @@ export const store = {
   },
 
   setPalette(palette) {
-    state.palette = VALID_PALETTES.includes(palette) ? palette : 'obsidian';
+    state.palette = VALID_PALETTES.includes(palette) ? palette : 'porcelain';
     document.documentElement.setAttribute('data-palette', state.palette);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', PALETTE_META_COLOR[state.palette] || '#18181B');
+    if (meta) meta.setAttribute('content', PALETTE_META_COLOR[state.palette] || '#0F766E');
     saveState();
     return state.palette;
+  },
+
+  isPro() {
+    if (state.ownerPreviewTier === 'pro') return true;
+    if (state.ownerPreviewTier === 'free') return false;
+    return state.planTier === 'pro';
+  },
+
+  setPlanTier(tier) {
+    state.planTier = tier === 'pro' ? 'pro' : 'free';
+    saveState();
+    return state.planTier;
+  },
+
+  setOwnerPreviewTier(tier) {
+    state.ownerPreviewTier = tier === 'pro' || tier === 'free' ? tier : null;
+    saveState();
+    return state.ownerPreviewTier;
+  },
+
+  setUserProfile(profile) {
+    state.userProfile = profile || null;
+    saveState();
+  },
+
+  setPlacementResult(result) {
+    state.placementResult = result ? { ...result, takenAt: Date.now() } : null;
+    saveState();
+  },
+
+  consumeAiTrial() {
+    state.aiTrialsUsed = (state.aiTrialsUsed || 0) + 1;
+    saveState();
+    return state.aiTrialsUsed;
+  },
+
+  mergeCloudState(remoteData) {
+    if (!remoteData || typeof remoteData !== 'object') return;
+    const mergedXp = Math.max(state.xp || 0, remoteData.xp || 0);
+    state = {
+      ...state,
+      ...remoteData,
+      xp: mergedXp,
+      userProfile: state.userProfile,
+      planTier: state.planTier,
+      ownerPreviewTier: state.ownerPreviewTier,
+      dokkaiAnswers: { ...(remoteData.dokkaiAnswers || {}), ...(state.dokkaiAnswers || {}) },
+      mistakeBank: { ...(remoteData.mistakeBank || {}), ...(state.mistakeBank || {}) },
+      bookmarks: { ...(remoteData.bookmarks || {}), ...(state.bookmarks || {}) },
+      questProgress: { ...(remoteData.questProgress || {}), ...(state.questProgress || {}) },
+      minigameStats: { ...(remoteData.minigameStats || {}), ...(state.minigameStats || {}) },
+      activityLog: { ...(remoteData.activityLog || {}), ...(state.activityLog || {}) }
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    listeners.forEach(fn => fn(state));
   },
 
   setFontScale(scale) {
@@ -451,7 +530,7 @@ export const store = {
       ...candidate,
       pillarStats: { ...structuredClone(defaultState.pillarStats), ...(candidate.pillarStats || {}) },
       theme: candidate.theme === 'dark' ? 'dark' : 'light',
-      palette: VALID_PALETTES.includes(candidate.palette) ? candidate.palette : 'obsidian',
+      palette: VALID_PALETTES.includes(candidate.palette) ? candidate.palette : 'porcelain',
       fontScale: typeof candidate.fontScale === 'number' ? Math.max(0.85, Math.min(1.3, candidate.fontScale)) : 1,
       sidebarCollapsed: Boolean(candidate.sidebarCollapsed)
     };

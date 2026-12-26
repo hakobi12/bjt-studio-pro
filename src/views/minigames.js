@@ -9,6 +9,7 @@ import { store, showToast, setFocusTheater } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { loadBookByEntry, loadQuizById } from '../core/dataLoader.js';
 import { playCorrectSfx, playWrongSfx, playLevelClearSfx } from '../core/sfx.js';
+import { FLAGSHIP_CATALOG, launchExecRoleplay, launchChartBriefing, launchVoiceDuel } from './flagshipGames.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -366,10 +367,12 @@ export function renderMinigames(container, data, navigate, opts = {}) {
   let activeGame = opts.gameId || null;
   let activeTimer = null;
   let activeKeyHandler = null;
+  let flagshipCleanup = null;
 
   function clearRuntime() {
     if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
     if (activeKeyHandler) { window.removeEventListener('keydown', activeKeyHandler); activeKeyHandler = null; }
+    if (typeof flagshipCleanup === 'function') { flagshipCleanup(); flagshipCleanup = null; }
   }
 
   function renderHub() {
@@ -378,16 +381,16 @@ export function renderMinigames(container, data, navigate, opts = {}) {
     const st = store.getState();
     const stats = st.minigameStats || {};
     container.innerHTML = `
-      <div class="card quest-hero-banner" style="margin-bottom:16px">
+      <div class="card quest-hero-banner" style="margin-bottom:18px">
         <div class="quest-hero-main">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <span class="pill pill-indigo">4 Mini-game Phản xạ</span>
+            <span class="pill pill-indigo">7 Game Tương tác Pro</span>
             <span class="pill pill-ocher tabular">${ICONS.zap} ${st.xp || 0} XP</span>
             <span class="pill pill-matcha tabular">Hôm nay: ${store.getTodayXp()} / 50 XP</span>
           </div>
-          <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:22px">Phòng chơi Phản xạ Công sở Nhật</h2>
-          <p style="margin:0;color:var(--ink-2);font-size:13.5px">
-            Chơi 1–2 phút mỗi lượt với giao diện tương tác trực quan. Đồng hồ tự tạm dừng mỗi khi hiện giải thích để anh đọc kỹ không bị vội.
+          <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">Phòng Game Mô phỏng Thực chiến BJT</h2>
+          <p style="margin:0;color:var(--ink-2);font-size:14px">
+            3 Game mô phỏng cao cấp (Đàm phán rẽ nhánh • Biểu đồ SVG Part 2 • Luyện nói qua Mic) &amp; 4 Mini-game phản xạ tốc độ.
           </p>
         </div>
         <div class="quest-hero-actions">
@@ -402,6 +405,31 @@ export function renderMinigames(container, data, navigate, opts = {}) {
         </div>
       </div>
 
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:var(--ink)">1. 3 Game Mô phỏng Thực chiến (Flagship)</h3>
+        <span class="pill pill-matcha">MỚI</span>
+      </div>
+      <div class="mg-flagship-grid" style="margin-bottom:22px">
+        ${FLAGSHIP_CATALOG.map(g => {
+          const best = stats[g.statKey] || 0;
+          return `
+            <button class="card mg-hub-card mg-accent-${g.accent}" data-launch-mg="${g.id}">
+              <div class="mg-hub-top">
+                <span class="mg-hub-icon mg-icon-${g.accent}">${ICONS[g.icon] || ICONS.zap}</span>
+                <span class="pill pill-indigo">${esc(g.badge)}</span>
+              </div>
+              <h3 class="mg-hub-title">${esc(g.title)}</h3>
+              <p class="mg-hub-desc">${esc(g.desc)}</p>
+              <div class="mg-hub-foot">
+                <span>${best > 0 ? `Kỷ lục: <strong>${best} ${g.unit}</strong>` : 'Trải nghiệm mới'}</span>
+                <span class="quest-node-cta">Vào chơi →</span>
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:16px;font-weight:800;color:var(--ink)">2. 4 Mini-game Phản xạ Tốc độ (2 phút)</h3>
       <div class="mg-hub-grid">
         ${MINIGAME_CATALOG.map(g => {
           const best = stats[g.statKey] || 0;
@@ -1148,12 +1176,13 @@ export function renderMinigames(container, data, navigate, opts = {}) {
 
   function launchGame(id) {
     activeGame = id;
-    if (['keigo_blitz', 'phone_sim', 'manner_svg', 'email_redpen'].includes(id)) {
-      setFocusTheater(true);
-    } else {
-      setFocusTheater(false);
-    }
-    if (id === 'keigo_blitz') launchKeigoBlitz();
+    const allIds = ['keigo_blitz', 'phone_sim', 'manner_svg', 'email_redpen', 'exec_roleplay', 'chart_briefing', 'voice_duel'];
+    setFocusTheater(allIds.includes(id));
+    const exitToHub = () => { activeGame = null; renderHub(); };
+    if (id === 'exec_roleplay') { clearRuntime(); flagshipCleanup = launchExecRoleplay(container, exitToHub); }
+    else if (id === 'chart_briefing') { clearRuntime(); flagshipCleanup = launchChartBriefing(container, exitToHub); }
+    else if (id === 'voice_duel') { clearRuntime(); flagshipCleanup = launchVoiceDuel(container, exitToHub); }
+    else if (id === 'keigo_blitz') launchKeigoBlitz();
     else if (id === 'phone_sim') launchPhoneSim();
     else if (id === 'manner_svg') launchMannerSvg();
     else if (id === 'email_redpen') launchEmailRedpen();
