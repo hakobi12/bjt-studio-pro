@@ -121,24 +121,24 @@ export function renderLanding(container, _data, navigate) {
               <h3 style="margin:4px 0;font-size:22px">Free</h3>
               <div class="lp-price-num">0đ<span> / mãi mãi</span></div>
               <ul class="pw-list" style="margin:16px 0">
-                <li>${ICONS.check} Test đầu vào 10 phút &amp; ước lượng điểm</li>
-                <li>${ICONS.check} Lộ trình Màn 1–3 &amp; 4 Mini-game cơ bản</li>
-                <li>${ICONS.check} Luyện đề ngắn 3–15 câu mỗi lượt</li>
-                <li>${ICONS.check} 2 lượt dùng thử AI Sửa Email</li>
+                <li>${ICONS.check} <span>Test đầu vào 10 phút &amp; ước lượng điểm</span></li>
+                <li>${ICONS.check} <span>Lộ trình Màn 1–3 &amp; 4 Mini-game cơ bản</span></li>
+                <li>${ICONS.check} <span>Luyện đề ngắn 3–15 câu mỗi lượt</span></li>
+                <li>${ICONS.check} <span>2 lượt dùng thử AI Sửa Email</span></li>
               </ul>
               <button class="btn" style="width:100%" id="lp-plan-free">Bắt đầu học miễn phí</button>
             </div>
 
             <div class="card lp-price-card is-featured">
-              <span class="pill pill-indigo" style="position:absolute;top:-12px;right:20px">PHỔ BIẾN NHẤT</span>
+              <span class="pill pill-indigo" style="position:absolute;top:-12px;right:20px;background:var(--surface);border-color:var(--indigo)">PHỔ BIẾN NHẤT</span>
               <div class="stat-label" style="color:var(--indigo)">Chinh phục J1–J1+</div>
               <h3 style="margin:4px 0;font-size:22px">Pro 6 Tháng</h3>
               <div class="lp-price-num">499.000đ<span> / 6 tháng (~83k/tháng)</span></div>
               <ul class="pw-list" style="margin:16px 0">
-                <li>${ICONS.check} <strong>Đủ 12 Màn học</strong> &amp; <strong>7 Game Flagship Pro</strong></li>
-                <li>${ICONS.check} <strong>631 câu hỏi</strong> giải thích tiếng Việt 100%</li>
-                <li>${ICONS.check} <strong>AI Sửa Email &amp; Phỏng vấn không giới hạn</strong></li>
-                <li>${ICONS.check} Thi thử <strong>CBT 80 câu</strong> &amp; Đồng bộ Gmail</li>
+                <li>${ICONS.check} <span><strong>Đủ 12 Màn học</strong> &amp; <strong>7 Game Flagship Pro</strong></span></li>
+                <li>${ICONS.check} <span><strong>631 câu hỏi</strong> giải thích tiếng Việt 100%</span></li>
+                <li>${ICONS.check} <span><strong>AI Sửa Email &amp; Phỏng vấn không giới hạn</strong></span></li>
+                <li>${ICONS.check} <span>Thi thử <strong>CBT 80 câu</strong> &amp; Đồng bộ Gmail</span></li>
               </ul>
               <button class="btn btn-primary" style="width:100%;padding:12px" id="lp-plan-pro">${ICONS.crown} Nâng cấp Pro (Quét VietQR)</button>
             </div>
@@ -148,10 +148,10 @@ export function renderLanding(container, _data, navigate) {
               <h3 style="margin:4px 0;font-size:22px">Doanh nghiệp (B2B)</h3>
               <div class="lp-price-num">Liên hệ<span> / gói 10+ học viên</span></div>
               <ul class="pw-list" style="margin:16px 0">
-                <li>${ICONS.check} Cấp tài khoản hàng loạt cho team IT/BrSE</li>
-                <li>${ICONS.check} Báo cáo tiến độ &amp; điểm BJT theo phòng ban</li>
-                <li>${ICONS.check} Tùy biến bộ tình huống Email / Họp riêng</li>
-                <li>${ICONS.check} Hóa đơn VAT &amp; hỗ trợ trực tiếp 1-1</li>
+                <li>${ICONS.check} <span>Cấp tài khoản hàng loạt cho team IT/BrSE</span></li>
+                <li>${ICONS.check} <span>Báo cáo tiến độ &amp; điểm BJT theo phòng ban</span></li>
+                <li>${ICONS.check} <span>Tùy biến bộ tình huống Email / Họp riêng</span></li>
+                <li>${ICONS.check} <span>Hóa đơn VAT &amp; hỗ trợ trực tiếp 1-1</span></li>
               </ul>
               <button class="btn" style="width:100%" id="lp-plan-b2b">Liên hệ tư vấn B2B</button>
             </div>

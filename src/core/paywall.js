@@ -73,11 +73,11 @@ export async function openUpgradeModal(reasonText = '') {
         <div class="pw-benefits">
           <div style="font-weight:700;font-size:14px;margin-bottom:10px;color:var(--ink)">Mở khóa trọn bộ quyền lợi VIP:</div>
           <ul class="pw-list">
-            <li>${ICONS.check} Mở khóa đủ <strong>12 Màn học thực chiến</strong> &amp; toàn bộ <strong>7 Game Mô phỏng Pro</strong></li>
-            <li>${ICONS.check} <strong>631 câu hỏi</strong> kèm <strong>100% giải thích tiếng Việt</strong> gãy gọn</li>
-            <li>${ICONS.check} Không giới hạn <strong>AI Sửa Email &amp; Phỏng vấn Công sở J1+</strong></li>
-            <li>${ICONS.check} Thi thử <strong>CBT 80 câu / 120 phút</strong> chuẩn phòng thi thật</li>
-            <li>${ICONS.check} Đồng bộ tiến độ tự động qua <strong>Gmail</strong> trên mọi thiết bị</li>
+            <li>${ICONS.check} <span>Mở khóa đủ <strong>12 Màn học thực chiến</strong> &amp; toàn bộ <strong>7 Game Mô phỏng Pro</strong></span></li>
+            <li>${ICONS.check} <span><strong>631 câu hỏi</strong> kèm <strong>100% giải thích tiếng Việt</strong> gãy gọn</span></li>
+            <li>${ICONS.check} <span>Không giới hạn <strong>AI Sửa Email &amp; Phỏng vấn Công sở J1+</strong></span></li>
+            <li>${ICONS.check} <span>Thi thử <strong>CBT 80 câu / 120 phút</strong> chuẩn phòng thi thật</span></li>
+            <li>${ICONS.check} <span>Đồng bộ tiến độ tự động qua <strong>Gmail</strong> trên mọi thiết bị</span></li>
           </ul>
           ${!user ? `
             <div style="margin-top:14px;padding:12px;border-radius:10px;background:var(--ocher-soft);border:1px solid var(--ocher-border);font-size:13px">
