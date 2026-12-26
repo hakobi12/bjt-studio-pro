@@ -1,6 +1,6 @@
 // Duolingo-Style 3-Minute Micro-Lesson Map & Player (12 Levels • 3 Interactive Mechanics • XP & Stars • Zero Heart Lockout)
 import { ICONS } from '../core/icons.js';
-import { store, showToast } from '../core/store.js';
+import { store, showToast, setFocusTheater } from '../core/store.js';
 import { loadQuizById } from '../core/dataLoader.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { playCorrectSfx, playWrongSfx, playLevelClearSfx } from '../core/sfx.js';
@@ -366,6 +366,7 @@ export function renderQuest(container, data, navigate, opts = {}) {
   function draw() {
     if (activeLevel) {
       clearMg();
+      setFocusTheater(true);
       drawPlayer();
     } else if (subMode === 'minigames') {
       clearMg();
@@ -376,6 +377,7 @@ export function renderQuest(container, data, navigate, opts = {}) {
       initialGameId = null;
     } else {
       clearMg();
+      setFocusTheater(false);
       drawMap();
     }
   }
@@ -674,5 +676,8 @@ export function renderQuest(container, data, navigate, opts = {}) {
     draw();
   }
 
-  return () => clearMg();
+  return () => {
+    clearMg();
+    setFocusTheater(false);
+  };
 }

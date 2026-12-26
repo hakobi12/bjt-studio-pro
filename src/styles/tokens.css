@@ -1,87 +1,87 @@
 /* ==========================================================================
-   BJT Studio Pro — Washi Editorial 2.5 Pro Design System
-   Warm Rice Paper • Deep Indigo Hero • Subtle Tactile Elevation • 8pt Grid
+   BJT Studio Pro — Modern Cool Crisp Design System (v36)
+   Snow-Slate Canvas • Pure White Surfaces • Royal Indigo Hero • Plus Jakarta Sans
    ========================================================================== */
 
 :root,
 [data-theme="light"] {
-  --bg: #F7F5F0;
-  --bg-sidebar: #F2EFE8;
-  --bg-subtle: #EFECE4;
+  --bg: #F8FAFC;
+  --bg-sidebar: #FFFFFF;
+  --bg-subtle: #F1F5F9;
   --surface: #FFFFFF;
-  --surface-elevated: #FFFDF9;
-  --ink: #1A1816;
-  --ink-2: #44403C;
-  --muted: #756E66;
+  --surface-elevated: #FFFFFF;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --muted: #64748B;
 
-  --indigo: #1E3A5F;
-  --indigo-deep: #152A47;
-  --indigo-soft: rgba(30, 58, 95, 0.08);
-  --indigo-border: rgba(30, 58, 95, 0.24);
+  --indigo: #2563EB;
+  --indigo-deep: #1E40AF;
+  --indigo-soft: rgba(37, 99, 235, 0.08);
+  --indigo-border: rgba(37, 99, 235, 0.22);
 
-  --vermilion: #B83822;
-  --vermilion-soft: rgba(184, 56, 34, 0.09);
-  --vermilion-border: rgba(184, 56, 34, 0.28);
+  --vermilion: #DC2626;
+  --vermilion-soft: rgba(220, 38, 38, 0.08);
+  --vermilion-border: rgba(220, 38, 38, 0.24);
 
-  --matcha: #2D6A4F;
-  --matcha-soft: rgba(45, 106, 79, 0.1);
-  --matcha-border: rgba(45, 106, 79, 0.28);
+  --matcha: #059669;
+  --matcha-soft: rgba(5, 150, 105, 0.09);
+  --matcha-border: rgba(5, 150, 105, 0.25);
 
-  --ocher: #B07D2B;
-  --ocher-soft: rgba(176, 125, 43, 0.12);
-  --ocher-border: rgba(176, 125, 43, 0.34);
+  --ocher: #D97706;
+  --ocher-soft: rgba(217, 119, 6, 0.10);
+  --ocher-border: rgba(217, 119, 6, 0.28);
   --gold: var(--ocher);
   --gold-soft: var(--ocher-soft);
 
-  --border: #E4DEC9;
-  --border-strong: #CEC5B0;
-  --skeleton-base: #EAE4D8;
-  --skeleton-shine: #F7F4EC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --skeleton-base: #E2E8F0;
+  --skeleton-shine: #F1F5F9;
 
-  --shadow-card: 0 1px 2px rgba(26, 24, 22, 0.04), 0 4px 12px rgba(26, 24, 22, 0.03);
-  --shadow-hover: 0 4px 16px rgba(30, 58, 95, 0.09), 0 1px 3px rgba(26, 24, 22, 0.05);
-  --shadow-hero: 0 10px 28px rgba(21, 42, 71, 0.18);
-  --topbar-bg: rgba(255, 253, 249, 0.88);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+  --shadow-hover: 0 10px 26px rgba(37, 99, 235, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-hero: 0 16px 38px rgba(30, 64, 175, 0.20);
+  --topbar-bg: rgba(255, 255, 255, 0.90);
 }
 
 [data-theme="dark"] {
-  --bg: #121110;
-  --bg-sidebar: #171614;
-  --bg-subtle: #1D1B18;
-  --surface: #1B1917;
-  --surface-elevated: #23201D;
-  --ink: #F4F0E8;
-  --ink-2: #D6D0C4;
-  --muted: #9E978F;
+  --bg: #0B0F19;
+  --bg-sidebar: #0F172A;
+  --bg-subtle: #1E293B;
+  --surface: #131C2E;
+  --surface-elevated: #1A253A;
+  --ink: #F8FAFC;
+  --ink-2: #CBD5E1;
+  --muted: #94A3B8;
 
-  --indigo: #78A9E2;
-  --indigo-deep: #162B47;
-  --indigo-soft: rgba(120, 169, 226, 0.13);
-  --indigo-border: rgba(120, 169, 226, 0.32);
+  --indigo: #60A5FA;
+  --indigo-deep: #1E3A8A;
+  --indigo-soft: rgba(96, 165, 250, 0.14);
+  --indigo-border: rgba(96, 165, 250, 0.34);
 
-  --vermilion: #E56A53;
-  --vermilion-soft: rgba(229, 106, 83, 0.15);
-  --vermilion-border: rgba(229, 106, 83, 0.34);
+  --vermilion: #F87171;
+  --vermilion-soft: rgba(248, 113, 113, 0.15);
+  --vermilion-border: rgba(248, 113, 113, 0.34);
 
-  --matcha: #57BD8F;
-  --matcha-soft: rgba(87, 189, 143, 0.14);
-  --matcha-border: rgba(87, 189, 143, 0.34);
+  --matcha: #34D399;
+  --matcha-soft: rgba(52, 211, 153, 0.14);
+  --matcha-border: rgba(52, 211, 153, 0.34);
 
-  --ocher: #E0AE4E;
-  --ocher-soft: rgba(224, 174, 78, 0.15);
-  --ocher-border: rgba(224, 174, 78, 0.36);
+  --ocher: #FBBF24;
+  --ocher-soft: rgba(251, 191, 36, 0.15);
+  --ocher-border: rgba(251, 191, 36, 0.36);
   --gold: var(--ocher);
   --gold-soft: var(--ocher-soft);
 
-  --border: #2C2924;
-  --border-strong: #413C35;
-  --skeleton-base: #23201C;
-  --skeleton-shine: #2D2924;
+  --border: #1E293B;
+  --border-strong: #334155;
+  --skeleton-base: #1E293B;
+  --skeleton-shine: #283548;
 
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.22);
-  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.42);
-  --shadow-hero: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --topbar-bg: rgba(23, 22, 20, 0.88);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.34), 0 4px 14px rgba(0, 0, 0, 0.24);
+  --shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.45);
+  --shadow-hero: 0 16px 38px rgba(0, 0, 0, 0.50);
+  --topbar-bg: rgba(15, 23, 42, 0.90);
 }
 
 :root {
@@ -96,9 +96,11 @@
   --text-secondary: var(--ink-2);
   --text-muted: var(--muted);
 
-  --font-serif: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
-  --font-sans: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
-  --font-jp: 'Shippori Mincho', 'Noto Serif JP', 'Noto Sans JP', serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', sans-serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+  --font-jp: 'Noto Sans JP', 'Inter', sans-serif;
+  --font-jp-formal: 'Noto Serif JP', 'Noto Sans JP', serif;
   --font-jp-ui: 'Noto Sans JP', 'Inter', sans-serif;
   --font-scale: 1;
 
@@ -109,12 +111,12 @@
   --sp-5: 32px;
   --sp-6: 48px;
 
-  --radius-sm: 7px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
   --topbar-h: 58px;
-  --sidebar-w: 244px;
+  --sidebar-w: 248px;
   --sidebar-collapsed-w: 64px;
   --bottom-nav-h: 60px;
 }

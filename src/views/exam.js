@@ -1,7 +1,7 @@
 // Pearson VUE CBT Mock Exam Engine — Multi-Book Bank + CBT Real Mode + Strike-through + Time Telemetry
 import { ICONS } from '../core/icons.js';
 import { loadQuizById } from '../core/dataLoader.js';
-import { store, renderSkeleton, showToast } from '../core/store.js';
+import { store, renderSkeleton, showToast, setFocusTheater } from '../core/store.js';
 import { reflowJapanese } from '../core/formatJp.js';
 import { bindLightboxImages } from '../core/lightbox.js';
 
@@ -214,6 +214,7 @@ export function renderExam(container, data, params = {}) {
   }
 
   function draw(pillarBreakdown = null, slowDokkai = []) {
+    setFocusTheater(phase === 'running');
     if (phase === 'setup') {
       container.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
@@ -336,6 +337,7 @@ export function renderExam(container, data, params = {}) {
             </span>
             <button class="btn btn-sm" id="exam-drawer-btn">Bảng câu (${answeredCount}/${examQs.length})</button>
             <button class="btn btn-sm btn-vermilion" id="exam-submit-btn">Nộp bài</button>
+            <button class="btn btn-sm btn-ghost" id="exam-abort-btn" title="Thoát phòng thi">${ICONS.x} Thoát</button>
           </div>
         </div>
 
@@ -456,6 +458,13 @@ export function renderExam(container, data, params = {}) {
       });
       container.querySelector('#exam-submit-btn').addEventListener('click', () => {
         if (confirm(`Nộp bài ngay? (Đã làm ${answeredCount}/${examQs.length} câu)`)) submitExam();
+      });
+      container.querySelector('#exam-abort-btn')?.addEventListener('click', () => {
+        if (confirm('Thoát khỏi phòng thi? Kết quả lượt này sẽ không được lưu.')) {
+          stopTimer();
+          phase = 'setup';
+          draw();
+        }
       });
       container.querySelectorAll('[data-jump]').forEach(b => {
         b.addEventListener('click', () => { currentIndex = Number(b.dataset.jump); drawerOpen = false; draw(); });
@@ -586,6 +595,7 @@ export function renderExam(container, data, params = {}) {
 
   return () => {
     stopTimer();
+    setFocusTheater(false);
     document.removeEventListener('keydown', onKey);
   };
 }

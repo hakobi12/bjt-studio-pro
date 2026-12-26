@@ -89,7 +89,8 @@ export function renderReferences(container, data, navigate) {
 
     container.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-        <h1 class="page-title" style="font-size:20px;margin:0">Tra cứu sách gốc (${books.length} đầu sách • ${totalAudio} bài nghe)</h1>
+        <h1 class="page-title" style="font-size:22px;margin:0">Tủ 15 sách gốc (${totalAudio} bài nghe)</h1>
+        <button class="btn btn-sm" id="refs-back-mistakes">${ICONS.arrowLeft} Về Sổ tay ôn tập</button>
       </div>
 
       <div class="tab-bar" style="margin-bottom:16px">
@@ -123,6 +124,7 @@ export function renderReferences(container, data, navigate) {
       ` : ''}
     `;
 
+    container.querySelector('#refs-back-mistakes')?.addEventListener('click', () => navigate?.('mistakes', { tab: 'srs' }));
     container.querySelectorAll('[data-cat]').forEach(btn => {
       btn.addEventListener('click', () => { activeCat = btn.dataset.cat; draw(); });
     });

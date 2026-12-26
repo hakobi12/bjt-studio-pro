@@ -182,6 +182,7 @@ export function renderPractice(container, data, params = {}, navigate) {
               ${esc(g.label)} (${g.totalBadge})
             </button>
           `).join('')}
+          <button class="tab-btn" data-skill="exam">${ICONS.exam} Thi thử CBT</button>
         </div>
 
         <div class="practice-filter-bar" style="margin-bottom:10px">
@@ -375,6 +376,10 @@ export function renderPractice(container, data, params = {}, navigate) {
         const nextSkill = btn.dataset.skill;
         if (nextSkill === 'shadowing') {
           if (navigate) navigate('listening');
+          return;
+        }
+        if (nextSkill === 'exam') {
+          if (navigate) navigate('exam');
           return;
         }
         if (navigate) {

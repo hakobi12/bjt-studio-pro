@@ -449,6 +449,10 @@ export const store = {
   }
 };
 
+export function setFocusTheater(active) {
+  document.body.classList.toggle('focus-theater', Boolean(active));
+}
+
 export function renderSkeleton(cards = 3) {
   return `
     <div style="display:flex;flex-direction:column;gap:16px">

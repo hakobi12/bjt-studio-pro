@@ -1,6 +1,7 @@
-// BJT Studio Pro — Washi Editorial 2.5 Router (Vietnamese-First, 6-Item Sidebar, Settings Popover, Breadcrumb)
+// BJT Studio Pro — Modern Crisp Studio Router (v36)
+// 5 Collapsed-by-Default Parents • Single Accordion • Focus Theater Support
 import { ICONS } from './core/icons.js';
-import { store, renderSkeleton, showToast } from './core/store.js';
+import { store, renderSkeleton, showToast, setFocusTheater } from './core/store.js';
 import { loadAllDatasets } from './core/dataLoader.js';
 import { stopAudio } from './core/audioPlayer.js';
 import { initOmniSearch } from './core/omniSearch.js';
@@ -16,59 +17,72 @@ import { renderListening } from './views/listening.js';
 import { renderLibrary } from './views/library.js';
 import { renderPractice } from './views/practice.js';
 import { renderRoadmap } from './views/roadmap.js';
-import { renderBookmarks } from './views/bookmarks.js';
 import { renderKnowledge } from './views/knowledge.js';
+import { renderQuest } from './views/quest.js';
 
 let appData = null;
 let activeRoute = 'dashboard';
 let activeParams = {};
 let activeCleanup = null;
 let omni = null;
-let openGroups = (() => {
-  try {
-    const saved = JSON.parse(localStorage.getItem('bjt_open_groups') || 'null');
-    if (saved && typeof saved === 'object') {
-      return { knowledge: saved.knowledge !== false, practice: saved.practice !== false };
-    }
-  } catch {}
-  return { knowledge: true, practice: true };
+
+// Single active accordion ID — ALL 5 parents collapsed by default on load!
+let openGroupId = null;
+
+let lastQuestSub = localStorage.getItem('bjt_last_quest_sub') || 'map';
+let lastKnowledgeTab = (() => {
+  const saved = localStorage.getItem('bjt_last_kn_tab');
+  return ['keigo', 'phone', 'email', 'expressions'].includes(saved) ? saved : 'keigo';
 })();
-function saveOpenGroups() {
-  try { localStorage.setItem('bjt_open_groups', JSON.stringify(openGroups)); } catch {}
-}
-let lastKnowledgeTab = localStorage.getItem('bjt_last_kn_tab') || 'quest';
 let lastPracticeChild = localStorage.getItem('bjt_last_pr_child') || 'reading';
 
+// Exactly 5 clean top-level parent items; small chevron button toggles children one group at a time
 const NAV_GROUPS = [
   {
-    title: 'Học tập trọng tâm',
+    title: 'Điều hướng chính',
     items: [
       { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard' },
       {
+        id: 'quest',
+        label: 'Học qua màn & Game',
+        icon: 'zap',
+        children: [
+          { id: 'qh_map', label: 'Lộ trình 12 Màn', route: 'quest', params: { subMode: 'map' }, key: 'map' },
+          { id: 'qh_mg', label: '4 Mini-game Phản xạ', route: 'quest', params: { subMode: 'minigames' }, key: 'minigames' }
+        ]
+      },
+      {
         id: 'knowledge',
-        label: 'Kiến thức thực chiến',
+        label: 'Cẩm nang Công sở',
         icon: 'layers',
         children: [
-          { id: 'kn_quest', label: 'Học qua màn (12 Màn)', icon: 'zap', route: 'knowledge', params: { tab: 'quest' }, key: 'quest' },
-          { id: 'kn_keigo', label: 'Kính ngữ Công sở', icon: 'keigo', route: 'knowledge', params: { tab: 'keigo' }, key: 'keigo' },
-          { id: 'kn_phone', label: 'Đối ứng Điện thoại', icon: 'phone', route: 'knowledge', params: { tab: 'phone' }, key: 'phone' },
-          { id: 'kn_email', label: 'Email & Văn bản', icon: 'mail', route: 'knowledge', params: { tab: 'email' }, key: 'email' },
-          { id: 'kn_expr', label: 'Biểu đạt J1+', icon: 'layers', route: 'knowledge', params: { tab: 'expressions' }, key: 'expressions' }
+          { id: 'kn_keigo', label: 'Kính ngữ Công sở', route: 'knowledge', params: { tab: 'keigo' }, key: 'keigo' },
+          { id: 'kn_phone', label: 'Đối ứng Điện thoại', route: 'knowledge', params: { tab: 'phone' }, key: 'phone' },
+          { id: 'kn_email', label: 'Email & Văn bản', route: 'knowledge', params: { tab: 'email' }, key: 'email' },
+          { id: 'kn_expr', label: 'Biểu đạt J1+', route: 'knowledge', params: { tab: 'expressions' }, key: 'expressions' }
         ]
       },
       {
         id: 'practice',
-        label: 'Luyện đề & Nghe',
+        label: 'Luyện đề & Thi thử',
         icon: 'check',
         children: [
-          { id: 'pr_reading', label: 'Đọc hiểu (90)', icon: 'dokkai', route: 'practice', params: { skill: 'reading' }, key: 'reading' },
-          { id: 'pr_mix', label: 'Nghe & Đề tổng hợp', icon: 'audio', route: 'practice', params: { skill: 'listening_mix' }, key: 'listening_mix' },
-          { id: 'pr_phone', label: 'Kính ngữ & Điện thoại', icon: 'phone', route: 'practice', params: { skill: 'phone' }, key: 'phone' },
-          { id: 'pr_shadow', label: 'Shadowing (334)', icon: 'audio', route: 'listening', params: {}, key: 'shadowing' }
+          { id: 'pr_reading', label: 'Đọc hiểu (90)', route: 'practice', params: { skill: 'reading' }, key: 'reading' },
+          { id: 'pr_mix', label: 'Nghe & Đề tổng hợp', route: 'practice', params: { skill: 'listening_mix' }, key: 'listening_mix' },
+          { id: 'pr_shadow', label: 'Shadowing (334 bài)', route: 'listening', params: {}, key: 'shadowing' },
+          { id: 'pr_exam', label: 'Thi thử CBT', route: 'exam', params: {}, key: 'exam' }
         ]
       },
-      { id: 'exam', label: 'Thi thử CBT', icon: 'exam' },
-      { id: 'mistakes', label: 'Sổ tay của tôi', icon: 'bookmark' }
+      {
+        id: 'mistakes',
+        label: 'Sổ tay & 15 Sách',
+        icon: 'bookmark',
+        children: [
+          { id: 'nb_srs', label: 'Ôn thẻ đến hạn', route: 'mistakes', params: { tab: 'srs' }, key: 'srs' },
+          { id: 'nb_saved', label: 'Câu sai & Đã lưu', route: 'mistakes', params: { tab: 'mistakes' }, key: 'saved' },
+          { id: 'nb_refs', label: 'Tủ 15 sách gốc', route: 'references', params: {}, key: 'refs' }
+        ]
+      }
     ]
   }
 ];
@@ -104,30 +118,37 @@ function closeSettingsPopover() {
 
 function renderSidebar() {
   const dueCount = store.getDueSrsItems().length;
-  const bmCount = Object.keys(store.getState().bookmarks || {}).length;
-  const totalBooks = appData?.manifest?.datasets?.length || 15;
 
   const badgeFor = (n) => {
     if (n.id === 'mistakes' && dueCount > 0) return `<span class="nav-badge danger">${dueCount}</span>`;
-    if (n.id === 'mistakes' && bmCount > 0) return `<span class="nav-badge">${bmCount}</span>`;
     return '';
   };
 
   const isNavActive = (n) => {
     if (n.id === 'dashboard') return ['dashboard', 'roadmap'].includes(activeRoute);
+    if (n.id === 'quest') return activeRoute === 'quest';
     if (n.id === 'knowledge') return ['knowledge', 'keigo', 'phone', 'email'].includes(activeRoute);
-    if (n.id === 'practice') return ['practice', 'listening', 'dokkai'].includes(activeRoute);
-    if (n.id === 'mistakes') return ['mistakes', 'bookmarks'].includes(activeRoute);
+    if (n.id === 'practice') return ['practice', 'listening', 'dokkai', 'exam'].includes(activeRoute);
+    if (n.id === 'mistakes') return ['mistakes', 'bookmarks', 'references', 'library'].includes(activeRoute);
     return activeRoute === n.id;
   };
 
   const isChildActive = (parentId, child) => {
+    if (parentId === 'quest') {
+      return activeRoute === 'quest' && (activeParams?.subMode || lastQuestSub) === child.key;
+    }
     if (parentId === 'knowledge') {
       return activeRoute === 'knowledge' && (activeParams?.tab || lastKnowledgeTab) === child.key;
     }
     if (parentId === 'practice') {
       if (child.key === 'shadowing') return activeRoute === 'listening';
+      if (child.key === 'exam') return activeRoute === 'exam';
       return activeRoute === 'practice' && (activeParams?.skill || lastPracticeChild) === child.key;
+    }
+    if (parentId === 'mistakes') {
+      if (child.key === 'refs') return ['references', 'library'].includes(activeRoute);
+      if (child.key === 'srs') return activeRoute === 'mistakes' && (activeParams?.tab || 'srs') === 'srs';
+      if (child.key === 'saved') return ['bookmarks'].includes(activeRoute) || (activeRoute === 'mistakes' && ['mistakes', 'bookmarks'].includes(activeParams?.tab));
     }
     return false;
   };
@@ -139,7 +160,6 @@ function renderSidebar() {
     (n.children || []).forEach(c => { childLookup[c.id] = c; });
   }));
 
-  const isRefsActive = ['references', 'library'].includes(activeRoute);
   const sb = document.getElementById('sidebar');
   sb.innerHTML = NAV_GROUPS.map(g => `
     <div class="nav-group">
@@ -147,17 +167,17 @@ function renderSidebar() {
       <div class="nav-list">
         ${g.items.map(n => {
           const hasKids = Array.isArray(n.children) && n.children.length > 0;
-          const isOpen = hasKids && Boolean(openGroups[n.id]);
+          const isOpen = hasKids && openGroupId === n.id;
           const isAct = isNavActive(n);
           return `
             <div class="nav-acc-wrap ${isOpen ? 'open' : ''}">
               <div class="nav-parent-row ${isAct ? 'active' : ''}">
                 <button class="nav-item ${isAct ? 'active' : ''} ${hasKids ? 'nav-parent' : ''}" data-nav-id="${n.id}" title="${n.label}">
                   <span class="nav-item-main">${ICONS[n.icon]} <span class="nav-label">${n.label}</span></span>
-                  ${hasKids ? '' : badgeFor(n)}
+                  ${badgeFor(n)}
                 </button>
                 ${hasKids ? `
-                  <button class="nav-chevron-btn" data-toggle-group="${n.id}" aria-expanded="${isOpen}" title="${isOpen ? 'Thu gọn nhóm' : 'Mở rộng nhóm'}">
+                  <button class="nav-chevron-btn" data-toggle-group="${n.id}" aria-expanded="${isOpen}" title="${isOpen ? 'Thu gọn mục con' : 'Xem mục con'}">
                     <span class="nav-chevron">${ICONS.chevron}</span>
                   </button>
                 ` : ''}
@@ -177,30 +197,23 @@ function renderSidebar() {
         }).join('')}
       </div>
     </div>
-  `).join('') + `
-    <div class="nav-group" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border)">
-      <div class="nav-list">
-        <button class="nav-item ${isRefsActive ? 'active' : ''}" id="sb-open-refs" title="Tra cứu sách gốc (${totalBooks} cuốn)" style="opacity:0.85;font-size:12.5px">
-          <span class="nav-item-main">${ICONS.book} <span class="nav-label">Tra cứu sách gốc</span></span>
-          <span class="nav-badge">${totalBooks}</span>
-        </button>
-      </div>
-    </div>
-  `;
+  `).join('');
 
+  // Clicking parent label navigates directly WITHOUT forcing the accordion tree open
   sb.querySelectorAll('[data-nav-id]').forEach(btn => {
     btn.addEventListener('click', () => {
       const n = itemLookup[btn.dataset.navId];
       if (!n) return;
-      if (n.id === 'knowledge') {
-        openGroups.knowledge = true;
-        saveOpenGroups();
+      if (n.id === 'quest') {
+        navigate('quest', { subMode: lastQuestSub });
+      } else if (n.id === 'knowledge') {
         navigate('knowledge', { tab: lastKnowledgeTab });
       } else if (n.id === 'practice') {
-        openGroups.practice = true;
-        saveOpenGroups();
         if (lastPracticeChild === 'shadowing') navigate('listening');
+        else if (lastPracticeChild === 'exam') navigate('exam');
         else navigate('practice', { skill: lastPracticeChild });
+      } else if (n.id === 'mistakes') {
+        navigate('mistakes', { tab: 'srs' });
       } else {
         navigate(n.route || n.id, n.params || {});
       }
@@ -208,12 +221,12 @@ function renderSidebar() {
     });
   });
 
+  // Small chevron toggle beside parent: expands this group and auto-closes any other group
   sb.querySelectorAll('[data-toggle-group]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const gid = btn.dataset.toggleGroup;
-      openGroups[gid] = !openGroups[gid];
-      saveOpenGroups();
+      openGroupId = (openGroupId === gid) ? null : gid;
       renderSidebar();
     });
   });
@@ -226,18 +239,13 @@ function renderSidebar() {
     });
   });
 
-  sb.querySelector('#sb-open-refs')?.addEventListener('click', () => {
-    navigate('references');
-    closeDrawer();
-  });
-
-  // Mobile 5-Tab Bottom Navigation (< 768px) — exact match to 5 core pillars
+  // Mobile 5-Tab Bottom Navigation (< 768px) — exact match to 5 parent pillars
   const mobileTabs = [
-    { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', match: ['dashboard', 'roadmap', 'references', 'library'] },
-    { id: 'knowledge', label: 'Kiến thức', icon: 'layers', match: ['knowledge', 'keigo', 'phone', 'email'] },
-    { id: 'practice', label: 'Luyện đề', icon: 'check', match: ['practice', 'dokkai', 'listening'] },
-    { id: 'exam', label: 'Thi thử', icon: 'exam', match: ['exam'] },
-    { id: 'mistakes', label: 'Sổ tay', icon: 'bookmark', match: ['mistakes', 'bookmarks'] }
+    { id: 'dashboard', label: 'Hôm nay', icon: 'dashboard', match: ['dashboard', 'roadmap'] },
+    { id: 'quest', label: 'Qua màn', icon: 'zap', match: ['quest'] },
+    { id: 'knowledge', label: 'Cẩm nang', icon: 'layers', match: ['knowledge', 'keigo', 'phone', 'email'] },
+    { id: 'practice', label: 'Luyện đề', icon: 'check', match: ['practice', 'dokkai', 'listening', 'exam'] },
+    { id: 'mistakes', label: 'Sổ tay', icon: 'bookmark', match: ['mistakes', 'bookmarks', 'references', 'library'] }
   ];
   const bn = document.getElementById('bottom-nav');
   bn.innerHTML = mobileTabs.map(t => `
@@ -260,7 +268,7 @@ function attachBookBreadcrumb(stage, route, params) {
   nav.className = 'breadcrumb';
   nav.setAttribute('aria-label', 'Đường dẫn thư viện');
   nav.innerHTML = `
-    <button class="breadcrumb-btn" id="bc-back-refs">${ICONS.arrowLeft} Thư viện 15 sách</button>
+    <button class="breadcrumb-btn" id="bc-back-refs">${ICONS.arrowLeft} Tủ 15 sách gốc</button>
     <span class="breadcrumb-sep">/</span>
     <span class="breadcrumb-cur">${label}</span>
   `;
@@ -273,58 +281,69 @@ export function navigate(route, params = {}) {
     activeCleanup();
     activeCleanup = null;
   }
+  setFocusTheater(false);
   stopAudio();
   closeSettingsPopover();
 
-  // Normalize parent-child tree & remember last-visited child + lastSession
   const p = { ...(params || {}) };
-  if (['knowledge', 'quest', 'keigo', 'phone', 'email', 'expressions'].includes(route)) {
-    const tab = route === 'knowledge' ? (p.tab || lastKnowledgeTab) : route;
+
+  // Backwards compatibility: promote legacy knowledge?tab=quest to top-level 'quest'
+  if (route === 'quest' || (route === 'knowledge' && p.tab === 'quest')) {
+    route = 'quest';
+    const sub = p.subMode === 'minigames' || p.gameId ? 'minigames' : 'map';
+    lastQuestSub = sub;
+    try { localStorage.setItem('bjt_last_quest_sub', sub); } catch {}
+    p.subMode = sub;
+    delete p.tab;
+    store.setLastSession({
+      route: 'quest',
+      params: p,
+      title: sub === 'minigames' ? '4 Mini-game Phản xạ' : 'Lộ trình 12 Màn học (3 phút)',
+      subtitle: 'Học qua màn & Game'
+    });
+  } else if (['knowledge', 'keigo', 'phone', 'email', 'expressions'].includes(route)) {
+    const rawTab = route === 'knowledge' ? (p.tab || lastKnowledgeTab) : route;
+    const tab = ['keigo', 'phone', 'email', 'expressions'].includes(rawTab) ? rawTab : 'keigo';
     lastKnowledgeTab = tab;
     try { localStorage.setItem('bjt_last_kn_tab', tab); } catch {}
-    openGroups.knowledge = true;
-    saveOpenGroups();
     route = 'knowledge';
     p.tab = tab;
     const knLabel = {
-      quest: 'Học qua màn 3 phút (12 Màn)',
       keigo: 'Kính ngữ Công sở',
       phone: 'Đối ứng Điện thoại (35 bài)',
       email: 'Email & Văn bản thương mại',
       expressions: 'Biểu đạt J1+ (Sách #14)'
-    }[tab] || 'Kiến thức thực chiến';
-    store.setLastSession({ route: 'knowledge', params: p, title: knLabel, subtitle: 'Kiến thức thực chiến' });
+    }[tab] || 'Cẩm nang Công sở';
+    store.setLastSession({ route: 'knowledge', params: p, title: knLabel, subtitle: 'Cẩm nang Công sở' });
   } else if (route === 'listening') {
     lastPracticeChild = 'shadowing';
     try { localStorage.setItem('bjt_last_pr_child', 'shadowing'); } catch {}
-    openGroups.practice = true;
-    saveOpenGroups();
-    store.setLastSession({ route: 'listening', params: p, title: 'Phòng Nghe & Shadowing (334 bài)', subtitle: 'Luyện đề & Nghe' });
+    store.setLastSession({ route: 'listening', params: p, title: 'Phòng Nghe & Shadowing (334 bài)', subtitle: 'Luyện đề & Thi thử' });
   } else if (route === 'practice') {
     const inferredSkill = p.skill || (
       p.bankId === '04_dokkai_yellow' ? 'reading'
       : ['09_mock_quiz', '11_practice_quiz', '10_choukai_visual'].includes(p.bankId) ? 'listening_mix'
       : ['07_keigo_1min_quiz', '01_phone_quiz'].includes(p.bankId) ? 'phone'
-      : (lastPracticeChild === 'shadowing' ? 'reading' : lastPracticeChild)
+      : (['shadowing', 'exam'].includes(lastPracticeChild) ? 'reading' : lastPracticeChild)
     );
     lastPracticeChild = inferredSkill;
     try { localStorage.setItem('bjt_last_pr_child', inferredSkill); } catch {}
-    openGroups.practice = true;
-    saveOpenGroups();
     p.skill = inferredSkill;
     const prLabel = {
       reading: 'Đọc hiểu Quyển Vàng (90 câu)',
       listening_mix: 'Nghe & Đề tổng hợp (309 bài)',
       phone: 'Kính ngữ & Điện thoại (225 câu)'
-    }[inferredSkill] || 'Luyện đề & Nghe';
-    store.setLastSession({ route: 'practice', params: p, title: prLabel, subtitle: 'Luyện đề & Nghe' });
+    }[inferredSkill] || 'Luyện đề & Thi thử';
+    store.setLastSession({ route: 'practice', params: p, title: prLabel, subtitle: 'Luyện đề & Thi thử' });
   } else if (route === 'exam') {
-    store.setLastSession({ route: 'exam', params: p, title: 'Thi thử CBT Pearson VUE', subtitle: 'Luyện thi bấm giờ' });
+    lastPracticeChild = 'exam';
+    try { localStorage.setItem('bjt_last_pr_child', 'exam'); } catch {}
+    store.setLastSession({ route: 'exam', params: p, title: 'Thi thử CBT Pearson VUE', subtitle: 'Luyện đề & Thi thử' });
   } else if (route === 'dokkai') {
-    store.setLastSession({ route: 'dokkai', params: p, title: 'Đọc hiểu Quyển Vàng (Part 3)', subtitle: 'Luyện đề & Nghe' });
+    store.setLastSession({ route: 'dokkai', params: p, title: 'Đọc hiểu Quyển Vàng (Part 3)', subtitle: 'Luyện đề & Thi thử' });
   } else if (route === 'library' && p.bookId) {
     const found = appData?.manifest?.datasets?.find(b => b.id === p.bookId);
-    store.setLastSession({ route: 'library', params: p, title: found ? found.title : 'Đọc sách tham khảo', subtitle: 'Tra cứu sách gốc' });
+    store.setLastSession({ route: 'library', params: p, title: found ? found.title : 'Đọc sách tham khảo', subtitle: 'Sổ tay & 15 Sách' });
   }
 
   activeRoute = route;
@@ -332,10 +351,11 @@ export function navigate(route, params = {}) {
   renderSidebar();
 
   const stage = document.getElementById('stage');
-  stage.className = ['exam', 'knowledge', 'phone', 'keigo', 'email', 'listening', 'library', 'references', 'dokkai', 'practice', 'roadmap'].includes(route) ? 'stage wide' : 'stage';
+  stage.className = ['exam', 'quest', 'knowledge', 'phone', 'keigo', 'email', 'listening', 'library', 'references', 'dokkai', 'practice', 'roadmap'].includes(route) ? 'stage wide' : 'stage';
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   switch (route) {
+    case 'quest': activeCleanup = renderQuest(stage, appData, navigate, p); break;
     case 'knowledge': activeCleanup = renderKnowledge(stage, appData, navigate, p); break;
     case 'practice': renderPractice(stage, appData, p, navigate); break;
     case 'references': renderReferences(stage, appData, navigate); break;

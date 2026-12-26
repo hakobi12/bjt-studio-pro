@@ -5,7 +5,7 @@
 // 4) Pro Mail Client Red-Pen Proofreader (with Vermilion Hanko approval stamp)
 
 import { ICONS } from '../core/icons.js';
-import { store, showToast } from '../core/store.js';
+import { store, showToast, setFocusTheater } from '../core/store.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { loadBookByEntry, loadQuizById } from '../core/dataLoader.js';
 import { playCorrectSfx, playWrongSfx, playLevelClearSfx } from '../core/sfx.js';
@@ -374,6 +374,7 @@ export function renderMinigames(container, data, navigate, opts = {}) {
 
   function renderHub() {
     clearRuntime();
+    setFocusTheater(false);
     const st = store.getState();
     const stats = st.minigameStats || {};
     container.innerHTML = `
@@ -1147,6 +1148,11 @@ export function renderMinigames(container, data, navigate, opts = {}) {
 
   function launchGame(id) {
     activeGame = id;
+    if (['keigo_blitz', 'phone_sim', 'manner_svg', 'email_redpen'].includes(id)) {
+      setFocusTheater(true);
+    } else {
+      setFocusTheater(false);
+    }
     if (id === 'keigo_blitz') launchKeigoBlitz();
     else if (id === 'phone_sim') launchPhoneSim();
     else if (id === 'manner_svg') launchMannerSvg();
@@ -1157,5 +1163,8 @@ export function renderMinigames(container, data, navigate, opts = {}) {
   if (activeGame) launchGame(activeGame);
   else renderHub();
 
-  return () => clearRuntime();
+  return () => {
+    clearRuntime();
+    setFocusTheater(false);
+  };
 }

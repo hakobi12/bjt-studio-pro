@@ -16,11 +16,12 @@
 
 .page-title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 23px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   color: var(--ink);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .page-desc {
@@ -118,12 +119,12 @@
   font-size: 12px;
 }
 
-/* Tactile Editorial Cards & Grids */
+/* Tactile Modern Cards & Grids */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: var(--sp-3);
+  padding: 20px;
   box-shadow: var(--shadow-card);
 }
 
@@ -3588,4 +3589,334 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
 @media (max-width: 720px) {
   .mg-split-actions { grid-template-columns: 1fr; }
   .mg-stage-card { padding: 18px 14px; }
+}
+
+
+/* ==========================================================================
+   MODERN CRISP STUDIO (v36): Royal Indigo Hero • 3-Card Bento • Clean Drawer
+   ========================================================================== */
+.dash-hero-modern {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 32px 34px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-hero);
+}
+.dash-hero-modern::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+.dash-hero-left {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1;
+}
+.dash-hero-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+  margin-bottom: 8px;
+  letter-spacing: 0.01em;
+}
+.dash-hero-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+.dash-hero-sub {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 58ch;
+  line-height: 1.55;
+}
+.dash-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dash-hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #FFFFFF;
+  color: #1E3A8A;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.dash-hero-btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+}
+.dash-hero-btn-primary svg {
+  width: 16px;
+  height: 16px;
+}
+.dash-hero-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10.5px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  transition: background 0.14s ease;
+}
+.dash-hero-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.dash-hero-glass-ring {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+.dash-ring-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+}
+.dash-ring-center {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  color: #FFFFFF;
+}
+.dash-ring-center strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+.dash-ring-center span {
+  font-size: 11px;
+  opacity: 0.78;
+}
+.dash-ring-caption {
+  text-align: center;
+  line-height: 1.3;
+}
+.dash-ring-caption strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.dash-ring-caption span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* 3-Column Quick Action Bento Trio */
+.dash-bento-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.dash-bento-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.dash-bento-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo-border);
+  box-shadow: var(--shadow-hover);
+}
+.dash-bento-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.dash-bento-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.dash-bento-icon.tone-ocher { background: var(--ocher-soft); color: var(--ocher); }
+.dash-bento-icon.tone-indigo { background: var(--indigo-soft); color: var(--indigo); }
+.dash-bento-icon.tone-matcha { background: var(--matcha-soft); color: var(--matcha); }
+.dash-bento-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.dash-bento-body strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.dash-bento-body span {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.dash-bento-arrow {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.dash-bento-card:hover .dash-bento-arrow {
+  color: var(--indigo);
+  transform: translateX(3px);
+}
+
+/* Compact 12-Level Journey Strip */
+.dash-journey-strip {
+  margin-bottom: 18px;
+}
+.dash-journey-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.dash-journey-title {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.dash-journey-stats {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dash-journey-stats strong {
+  color: var(--indigo);
+}
+
+/* Collapsible Bottom Analytics Drawer */
+.dash-details-drawer {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+.dash-details-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.dash-details-summary::-webkit-details-marker { display: none; }
+.dash-details-summary:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+.dash-details-chev {
+  display: inline-flex;
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+.dash-details-chev svg { width: 16px; height: 16px; }
+.dash-details-drawer[open] .dash-details-chev {
+  transform: rotate(180deg);
+  color: var(--indigo);
+}
+.dash-details-body {
+  padding: 4px 20px 20px;
+  border-top: 1px solid var(--border);
+}
+.dash-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+/* Dark Mode adjustments for crisp contrast */
+[data-theme="dark"] .dash-hero-modern {
+  background: linear-gradient(135deg, #172554 0%, #1E3A8A 60%, #1D4ED8 100%);
+}
+[data-theme="dark"] .dash-hero-btn-primary {
+  color: #1E3A8A;
+}
+
+@media (max-width: 860px) {
+  .dash-hero-modern {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 22px;
+    gap: 20px;
+  }
+  .dash-hero-glass-ring {
+    flex-direction: row;
+    padding: 12px 16px;
+    gap: 14px;
+  }
+  .dash-ring-caption {
+    text-align: left;
+  }
+  .dash-bento-trio,
+  .dash-details-grid {
+    grid-template-columns: 1fr;
+  }
 }
