@@ -171,8 +171,8 @@ export async function openUpgradeModal(reasonText = '', initialPlan = 'pro_6m') 
 
             <!-- Coupon / Affiliate Box -->
             <div class="pw-coupon-box">
-              <label for="pw-coupon-inp" style="font-size:12px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px;margin-bottom:6px">
-                ${ICONS.tag} Mã giảm giá / Ưu đãi đối tác
+              <label for="pw-coupon-inp" class="pw-coupon-label">
+                ${ICONS.tag} <span>Mã giảm giá / Ưu đãi đối tác</span>
               </label>
               <div style="display:flex;gap:6px">
                 <input id="pw-coupon-inp" class="search-input mono" placeholder="VD: KHAITRUONG (-20%)" value="${esc(appliedCoupon?.code || '')}" style="text-transform:uppercase;min-width:0;padding:7px 10px">
@@ -188,7 +188,7 @@ export async function openUpgradeModal(reasonText = '', initialPlan = 'pro_6m') 
 
             <div style="margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
               <span>Cần tư vấn / xuất VAT B2B?</span>
-              <a href="${esc(zaloHref)}" target="_blank" rel="noopener" style="font-weight:700;display:inline-flex;align-items:center;gap:4px">${ICONS.chat} Zalo ${esc(cfg.supportZalo)}</a>
+              <a class="pw-zalo-link" href="${esc(zaloHref)}" target="_blank" rel="noopener">${ICONS.chat} <span>Zalo ${esc(cfg.supportZalo)}</span></a>
             </div>
           </div>
 
@@ -225,7 +225,7 @@ export async function openUpgradeModal(reasonText = '', initialPlan = 'pro_6m') 
               </div>
             ` : `
               <div style="padding:20px 16px;border-radius:14px;border:1.5px dashed var(--border-strong);background:var(--bg-subtle);text-align:center;width:100%">
-                <div style="color:var(--indigo);margin-bottom:6px">${ICONS.chat}</div>
+                <div class="pw-qr-icon">${ICONS.chat}</div>
                 <div style="font-weight:700;font-size:15px;margin-bottom:6px;color:var(--ink)">Kích hoạt nhanh qua Zalo Admin</div>
                 <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.5">
                   Mã đơn: <strong class="mono" style="color:var(--indigo)">${orderCode}</strong><br>

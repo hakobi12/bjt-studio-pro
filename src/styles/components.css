@@ -4269,11 +4269,11 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
 .lp-title {
   margin: 0 auto 14px;
   font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: clamp(28px, 3.8vw, 40px);
   font-weight: var(--weight-display, 700);
   letter-spacing: var(--tracking-display, -0.03em);
-  line-height: 1.18;
-  max-width: 22ch;
+  line-height: 1.2;
+  max-width: 28ch;
 }
 .lp-title span {
   color: var(--hero-accent-span, var(--indigo));
@@ -4451,6 +4451,47 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
   border-radius: 11px;
   border: 1px dashed var(--border-strong);
   background: var(--bg-subtle);
+}
+.pw-coupon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.pw-coupon-label svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.pw-zalo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pw-zalo-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.pw-qr-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  border-radius: 14px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  border: 1px solid var(--indigo-border);
+}
+.pw-qr-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .lp-b2b-banner {

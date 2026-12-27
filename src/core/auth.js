@@ -292,7 +292,7 @@ export async function openAuthModal({ onUpgrade, onNavigate } = {}) {
         <!-- Strictly Admin-Only Controls (Hidden from all non-admin visitors) -->
         <div class="card" style="padding:14px;background:var(--indigo-soft);border-color:var(--indigo-border);margin-bottom:10px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-            <strong style="font-size:12.5px;color:var(--indigo)">${ICONS.shield} Khu vực Admin (${esc(user?.email || 'localhost')})</strong>
+            <strong class="pw-coupon-label" style="margin:0;color:var(--indigo)">${ICONS.shield} <span>Khu vực Admin (${esc(user?.email || 'localhost')})</span></strong>
             <span class="pill ${isPro ? 'pill-matcha' : 'pill-ocher'}">Xem: ${isPro ? 'PRO' : 'FREE'}</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px">
