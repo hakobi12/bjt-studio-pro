@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091122"/>
+      <stop offset="55%" stop-color="#101E38"/>
+      <stop offset="100%" stop-color="#172B4D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="rgba(148,163,184,0.18)"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g transform="translate(88 86)">
+    <rect width="84" height="84" rx="22" fill="#0B1324" stroke="rgba(52,211,153,0.45)" stroke-width="2"/>
+    <text x="42" y="53" text-anchor="middle" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="700">J1+</text>
+    <text x="108" y="42" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="30" font-weight="700">BJT Studio Pro</text>
+    <text x="108" y="72" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="20">Nền tảng Luyện thi Tiếng Nhật Thương mại (J1–J1+)</text>
+  </g>
+  <text x="88" y="290" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.5">Chinh phục BJT 530–800 điểm</text>
+  <text x="88" y="362" fill="#34D399" font-family="system-ui, sans-serif" font-size="54" font-weight="700" letter-spacing="-1">nhanh như chơi game mỗi ngày</text>
+  <text x="88" y="430" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="24">631 câu hỏi giải thích tiếng Việt 100%  •  334 Audio bản xứ  •  7 Game Pro  •  AI Sửa Email</text>
+  <g transform="translate(88 486)">
+    <rect width="340" height="66" rx="14" fill="#10B981"/>
+    <text x="170" y="42" text-anchor="middle" fill="#022C22" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Test đầu vào miễn phí →</text>
+    <rect x="368" width="276" height="66" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <text x="506" y="42" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600">hoc-bjt.vercel.app</text>
+  </g>
+</svg>

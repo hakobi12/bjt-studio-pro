@@ -174,7 +174,7 @@ export function renderDashboard(container, data, navigate, openSearch) {
             ${ICONS.zap} Bắt đầu học ngay →
           </button>
           <button class="dash-hero-btn-ghost" id="dash-placement-cta">
-            ${ICONS.target} ${st.placementResult ? `Đánh giá: ~${st.placementResult.score}đ (${st.placementResult.band})` : 'Test đầu vào 10p'}
+            ${ICONS.target} ${st.placementResult ? `Đánh giá: ~${st.placementResult.score}đ (${st.placementResult.band})` : 'Test đầu vào BJT'}
           </button>
           <button class="dash-hero-btn-ghost" id="dash-secondary-cta">
             ${esc(secondaryCta.label)}

@@ -1,5 +1,5 @@
--- BJT Studio Pro — Supabase Schema (Auth + Cloud Progress Sync + VietQR Subscriptions)
--- Run this SQL once in Supabase Dashboard -> SQL Editor
+-- BJT Studio Pro — Supabase Schema v42 (Auth + Cloud Progress Sync + Multi-Plan VietQR + Coupons & Affiliate)
+-- Run this SQL once in Supabase Dashboard -> SQL Editor (idempotent: safe to re-run anytime)
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
@@ -30,10 +30,28 @@ create table if not exists public.payment_orders (
   email text,
   plan text not null default 'pro_6m',
   amount_vnd integer not null default 499000,
+  coupon_code text,
+  discount_vnd integer not null default 0,
   status text not null default 'pending' check (status in ('pending', 'paid', 'expired')),
   gateway_ref text,
   created_at timestamptz not null default now(),
   paid_at timestamptz
+);
+
+-- Safe idempotent upgrades for existing databases
+alter table public.payment_orders add column if not exists coupon_code text;
+alter table public.payment_orders add column if not exists discount_vnd integer not null default 0;
+
+create table if not exists public.coupons (
+  code text primary key,
+  discount_percent integer not null default 0 check (discount_percent between 0 and 90),
+  discount_vnd integer not null default 0 check (discount_vnd >= 0),
+  affiliate_name text default '',
+  max_uses integer not null default 1000,
+  used_count integer not null default 0,
+  active boolean not null default true,
+  expires_at timestamptz,
+  created_at timestamptz not null default now()
 );
 
 -- Enable Row Level Security (RLS)
@@ -41,6 +59,7 @@ alter table public.profiles enable row level security;
 alter table public.user_progress enable row level security;
 alter table public.subscriptions enable row level security;
 alter table public.payment_orders enable row level security;
+alter table public.coupons enable row level security;
 
 -- Profiles: users read/update only their own row
 drop policy if exists "profiles_self_select" on public.profiles;
@@ -55,16 +74,27 @@ drop policy if exists "progress_self_all" on public.user_progress;
 create policy "progress_self_all" on public.user_progress
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
--- Subscriptions: users can ONLY read their own tier (writes come strictly from service_role webhook!)
+-- Subscriptions: users can ONLY read their own tier (writes come strictly from service_role webhook/admin!)
 drop policy if exists "subs_self_select" on public.subscriptions;
 create policy "subs_self_select" on public.subscriptions for select using (auth.uid() = user_id);
 
--- Payment orders: users can read/create their own pending orders (status=paid written strictly by webhook!)
+-- Payment orders: users can read/create their own pending orders (status=paid written strictly by webhook/admin!)
 drop policy if exists "orders_self_select" on public.payment_orders;
 create policy "orders_self_select" on public.payment_orders for select using (auth.uid() = user_id);
 drop policy if exists "orders_self_insert" on public.payment_orders;
 create policy "orders_self_insert" on public.payment_orders
   for insert with check (auth.uid() = user_id and status = 'pending');
+
+-- Coupons: server-only via /api/coupon & /api/admin (no direct anon table dump)
+drop policy if exists "coupons_no_public" on public.coupons;
+
+-- Seed default launch coupons (safe to re-run)
+insert into public.coupons (code, discount_percent, discount_vnd, affiliate_name, max_uses, active)
+values
+  ('KHAITRUONG', 20, 0, 'Chiến dịch Ra mắt', 500, true),
+  ('SENPAI15', 15, 0, 'Cộng đồng BrSE / Senpai', 1000, true),
+  ('BJT50K', 0, 50000, 'Ưu đãi Thành viên mới', 1000, true)
+on conflict (code) do nothing;
 
 -- Auto-create profile & free subscription row on Google/Email sign-up
 create or replace function public.handle_new_user()

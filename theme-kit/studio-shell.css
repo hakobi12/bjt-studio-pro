@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Studio Theme Kit v1.0 — Reusable Inset Floating Shell & Tactile Components
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--st-bg-shell);
+  color: var(--st-ink);
+  font-family: var(--st-font-sans);
+  font-size: 14.5px;
+  line-height: 1.62;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.st-mono { font-family: var(--st-font-mono); font-variant-numeric: tabular-nums; }
+.st-topbar {
+  position: sticky; top: 0; z-index: 40; height: 58px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 18px; background: var(--st-bg-shell);
+}
+.st-workspace { display: flex; min-height: calc(100vh - 58px); }
+.st-sidebar { width: 240px; flex-shrink: 0; padding: 12px 12px 40px 14px; display: flex; flex-direction: column; gap: 6px; }
+.st-canvas {
+  flex: 1; min-width: 0; padding: 28px 32px 64px;
+  background: var(--st-bg-canvas); border: 1px solid var(--st-border);
+  border-radius: var(--st-radius-canvas); margin: 2px 16px 20px 0;
+  box-shadow: var(--st-inner-highlight), var(--st-shadow-canvas);
+}
+
+.st-nav-item {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px; border: 1px solid transparent;
+  background: transparent; color: var(--st-ink-2); font-size: 13.8px; font-weight: 500; cursor: pointer;
+}
+.st-nav-item.active {
+  background: var(--st-surface); color: var(--st-accent); border-color: var(--st-border);
+  box-shadow: var(--st-inner-highlight), var(--st-shadow-card); font-weight: 600;
+}
+
+.st-hero {
+  position: relative; overflow: hidden; padding: 34px 36px; border-radius: var(--st-radius-lg);
+  background: var(--st-hero-grad); color: var(--st-hero-ink); border: 1px solid var(--st-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 38px rgba(0, 0, 0, 0.22);
+  margin-bottom: 20px;
+}
+.st-hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(var(--st-hero-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.st-hero h1 {
+  position: relative; z-index: 1; margin: 0 0 10px;
+  font-family: var(--st-font-display); font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: var(--st-weight-display); letter-spacing: var(--st-tracking-display); line-height: 1.18;
+}
+.st-hero p { position: relative; z-index: 1; margin: 0 0 22px; color: var(--st-hero-sub); max-width: 58ch; }
+
+.st-btn, .st-btn-primary {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.st-btn { background: var(--st-surface); border: 1px solid var(--st-border-strong); color: var(--st-ink); }
+.st-btn-primary {
+  border: none; background: var(--st-cta-bg); color: var(--st-cta-ink); font-weight: 700;
+  box-shadow: 0 3px 0 var(--st-cta-lip); transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.st-btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--st-cta-lip); }
+
+.st-bento-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.st-card {
+  background: var(--st-surface); border: 1px solid var(--st-border); border-radius: 16px;
+  padding: 18px; box-shadow: var(--st-inner-highlight), var(--st-shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.st-card:hover { transform: translateY(-2px); border-color: var(--st-accent); box-shadow: var(--st-inner-highlight), var(--st-shadow-hover); }
+
+.st-theme-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+.st-theme-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px;
+  border-radius: 10px; border: 1px solid var(--st-border); background: var(--st-surface);
+  color: var(--st-ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.st-theme-btn.active { border-color: var(--st-accent); background: var(--st-accent-soft); color: var(--st-ink); }
+.st-swatch { width: 18px; height: 18px; border-radius: 6px; border: 1px solid rgba(128,128,128,0.28); }
+
+@media (max-width: 767px) {
+  .st-sidebar { display: none; }
+  .st-canvas { margin: 0; border-radius: 0; border-left: none; border-right: none; padding: 18px 14px 48px; }
+  .st-bento-grid { grid-template-columns: 1fr; }
+}

@@ -18,8 +18,9 @@ const defaultState = {
   sidebarCollapsed: false,
   examDate: '',            // 'YYYY-MM-DD'
   targetScore: 600,        // 530 (J1) - 800 (J1+)
-  planTier: 'free',        // 'free' | 'pro' (synced from Supabase subscriptions)
-  ownerPreviewTier: null,  // null | 'free' | 'pro' (local preview toggle for owner QA)
+  planTier: 'free',        // 'free' | 'pro' | 'b2b' (synced from Supabase subscriptions)
+  ownerPreviewTier: null,  // null | 'free' | 'pro' (strictly honored ONLY when isAdminSession === true)
+  isAdminSession: false,   // set by auth.js after verifying Gmail admin or localhost dev
   aiTrialsUsed: 0,         // Free tier gets 2 AI Coach trials
   placementResult: null,   // { score, band, weakestLabel, weakestSkill, accuracy, takenAt }
   userProfile: null,       // { id, email, name, avatarUrl }
@@ -200,18 +201,31 @@ export const store = {
   },
 
   isPro() {
-    if (state.ownerPreviewTier === 'pro') return true;
-    if (state.ownerPreviewTier === 'free') return false;
-    return state.planTier === 'pro';
+    const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+    if (state.isAdminSession || isLocal) {
+      if (state.ownerPreviewTier === 'pro') return true;
+      if (state.ownerPreviewTier === 'free') return false;
+    }
+    return state.planTier === 'pro' || state.planTier === 'b2b';
+  },
+
+  setAdminSession(isAdmin) {
+    state.isAdminSession = Boolean(isAdmin);
+    if (!state.isAdminSession) {
+      state.ownerPreviewTier = null;
+    }
+    saveState();
   },
 
   setPlanTier(tier) {
-    state.planTier = tier === 'pro' ? 'pro' : 'free';
+    state.planTier = (tier === 'pro' || tier === 'b2b') ? tier : 'free';
     saveState();
     return state.planTier;
   },
 
   setOwnerPreviewTier(tier) {
+    const isLocal = typeof window !== 'undefined' && ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+    if (!state.isAdminSession && !isLocal) return null;
     state.ownerPreviewTier = tier === 'pro' || tier === 'free' ? tier : null;
     saveState();
     return state.ownerPreviewTier;
@@ -224,6 +238,15 @@ export const store = {
 
   setPlacementResult(result) {
     state.placementResult = result ? { ...result, takenAt: Date.now() } : null;
+    saveState();
+  },
+
+  recordPillarHit(pillar, isCorrect) {
+    const pk = mapPillarKey(pillar);
+    if (!state.pillarStats) state.pillarStats = {};
+    if (!state.pillarStats[pk]) state.pillarStats[pk] = { correct: 0, total: 0 };
+    state.pillarStats[pk].total += 1;
+    if (isCorrect) state.pillarStats[pk].correct += 1;
     saveState();
   },
 

@@ -22,6 +22,7 @@ import { renderQuest } from './views/quest.js';
 import { renderPlacement } from './views/placement.js';
 import { renderAiCoach } from './views/aiCoach.js';
 import { renderLanding } from './views/landing.js';
+import { renderAdmin } from './views/admin.js';
 
 let appData = null;
 let activeRoute = 'dashboard';
@@ -52,7 +53,7 @@ const NAV_GROUPS = [
         children: [
           { id: 'qh_map', label: 'Lộ trình 12 Màn', route: 'quest', params: { subMode: 'map' }, key: 'map' },
           { id: 'qh_mg', label: '7 Game Mô phỏng Pro', route: 'quest', params: { subMode: 'minigames' }, key: 'minigames' },
-          { id: 'qh_pl', label: 'Test Đầu Vào (10p)', route: 'placement', params: {}, key: 'placement' }
+          { id: 'qh_pl', label: 'Test Đầu Vào BJT', route: 'placement', params: {}, key: 'placement' }
         ]
       },
       {
@@ -368,7 +369,7 @@ export function navigate(route, params = {}) {
   renderSidebar();
 
   const stage = document.getElementById('stage');
-  stage.className = ['exam', 'quest', 'knowledge', 'phone', 'keigo', 'email', 'manner', 'listening', 'dokkai', 'practice', 'roadmap', 'ai-coach', 'landing', 'placement'].includes(route) ? 'stage wide' : 'stage';
+  stage.className = ['exam', 'quest', 'knowledge', 'phone', 'keigo', 'email', 'manner', 'listening', 'dokkai', 'practice', 'roadmap', 'ai-coach', 'landing', 'placement', 'admin'].includes(route) ? 'stage wide' : 'stage';
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   switch (route) {
@@ -384,6 +385,7 @@ export function navigate(route, params = {}) {
     case 'placement': activeCleanup = renderPlacement(stage, appData, navigate); break;
     case 'ai-coach': activeCleanup = renderAiCoach(stage, appData, navigate); break;
     case 'landing': renderLanding(stage, appData, navigate); break;
+    case 'admin': renderAdmin(stage, appData, navigate); break;
     default: renderDashboard(stage, appData, navigate, (q) => omni?.open(q || '')); break;
   }
 }
@@ -400,7 +402,7 @@ async function init() {
 
   document.getElementById('topbar-pricing-btn')?.addEventListener('click', () => navigate('landing'));
   document.getElementById('topbar-auth-btn')?.addEventListener('click', () => {
-    openAuthModal({ onUpgrade: () => openUpgradeModal() });
+    openAuthModal({ onUpgrade: () => openUpgradeModal(), onNavigate: navigate });
   });
 
   document.getElementById('menu-btn').addEventListener('click', () => {
@@ -499,7 +501,7 @@ async function init() {
   initAuth(() => {
     applyPreferences();
     if (activeRoute === 'dashboard') renderDashboard(stage, appData, navigate, (q) => omni?.open(q || ''));
-  });
+  }, navigate);
 
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -508,6 +510,7 @@ async function init() {
   const startRoute = window.location.hash === '#landing' ? 'landing'
     : window.location.hash === '#placement' ? 'placement'
     : window.location.hash === '#ai-coach' ? 'ai-coach'
+    : window.location.hash === '#admin' ? 'admin'
     : 'dashboard';
   navigate(startRoute);
 }

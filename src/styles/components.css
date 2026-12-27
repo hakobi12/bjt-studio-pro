@@ -4387,3 +4387,144 @@ body.sidebar-collapsed .nav-level-tag { display: none; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==========================================================================
+   v42 COMMERCIAL GO-LIVE: 3-Plan Tabs • Coupon Box • B2B Banner • Diagnostic
+   ========================================================================== */
+.pw-plan-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pw-plan-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  text-align: center;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+.pw-plan-tab:hover {
+  border-color: var(--indigo-border);
+  background: var(--surface);
+}
+.pw-plan-tab.active {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--indigo-border);
+}
+.pw-plan-tab strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pw-plan-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+.pw-plan-tab small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.pw-plan-badge {
+  position: absolute;
+  top: -8px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--indigo);
+  color: var(--btn-primary-ink, #fff);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.pw-coupon-box {
+  margin-top: 14px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.lp-b2b-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, var(--matcha-soft), var(--surface));
+  border-color: var(--matcha-border);
+}
+.lp-footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+.lp-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lp-footer strong { color: var(--ink); }
+
+.pl-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pl-mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  text-align: left;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+.pl-mode-card:hover {
+  border-color: var(--indigo-border);
+  background: var(--surface);
+}
+.pl-mode-card.active {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  box-shadow: 0 0 0 1px var(--indigo-border);
+}
+.pl-mode-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pl-mode-card strong {
+  font-size: 15px;
+  color: var(--ink);
+}
+.pl-mode-card p {
+  margin: 0;
+  font-size: 12.8px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .pw-plan-tabs,
+  .pl-mode-grid {
+    grid-template-columns: 1fr;
+  }
+}

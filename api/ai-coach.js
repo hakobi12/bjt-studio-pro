@@ -156,31 +156,68 @@ async function callGemini(mode, text, context, promptQuestion) {
   return { engine: 'gemini-2.5-flash', ...parsed };
 }
 
+// Lightweight per-IP rate limiter to protect GEMINI_API_KEY bills against burst spam
+const rateBuckets = new Map();
+function checkRateLimit(ip, maxHits = 15, windowMs = 10 * 60 * 1000) {
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip) || { count: 0, resetAt: now + windowMs };
+  if (now > bucket.resetAt) {
+    bucket.count = 0;
+    bucket.resetAt = now + windowMs;
+  }
+  bucket.count += 1;
+  rateBuckets.set(ip, bucket);
+  if (rateBuckets.size > 2000) rateBuckets.clear();
+  return bucket.count <= maxHits;
+}
+
+const dailyAnonGemini = new Map();
+function allowAnonGemini(ip, maxPerDay = 3) {
+  const day = new Date().toISOString().slice(0, 10);
+  const key = `${ip}:${day}`;
+  const used = dailyAnonGemini.get(key) || 0;
+  if (used >= maxPerDay) return false;
+  dailyAnonGemini.set(key, used + 1);
+  if (dailyAnonGemini.size > 2000) dailyAnonGemini.clear();
+  return true;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   if (req.method === 'OPTIONS') { res.status(204).end(); return; }
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
 
+  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'local').split(',')[0].trim();
+  if (!checkRateLimit(ip, 15, 10 * 60 * 1000)) {
+    res.status(429).json({ error: 'Bạn gửi yêu cầu quá nhanh. Vui lòng chờ vài phút rồi thử lại.' });
+    return;
+  }
+
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const mode = body.mode === 'interview' ? 'interview' : 'email';
-  const text = String(body.text || '').trim();
-  const context = String(body.context || '').trim();
-  const promptQuestion = String(body.promptQuestion || '').trim();
+  const text = String(body.text || '').trim().slice(0, 3500);
+  const context = String(body.context || '').trim().slice(0, 200);
+  const promptQuestion = String(body.promptQuestion || '').trim().slice(0, 300);
 
   if (text.length < 4) {
     res.status(400).json({ error: 'Vui lòng nhập nội dung tiếng Nhật (tối thiểu 4 ký tự).' });
     return;
   }
 
-  try {
-    const aiRes = await callGemini(mode, text, context, promptQuestion);
-    if (aiRes) {
-      res.status(200).json(aiRes);
-      return;
-    }
-  } catch {}
+  const hasBearer = String(req.headers.authorization || '').startsWith('Bearer ');
+  const canUseGemini = Boolean(process.env.GEMINI_API_KEY) && (hasBearer || allowAnonGemini(ip, 3));
+
+  if (canUseGemini) {
+    try {
+      const aiRes = await callGemini(mode, text, context, promptQuestion);
+      if (aiRes) {
+        res.status(200).json(aiRes);
+        return;
+      }
+    } catch {}
+  }
 
   const fallback = mode === 'interview'
     ? analyzeInterviewDeterministic(text, promptQuestion)

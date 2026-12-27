@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-palette="brilliant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starter Template — Studio Theme Kit v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./studio-tokens.css">
+  <link rel="stylesheet" href="./studio-shell.css">
+</head>
+<body>
+  <header class="st-topbar">
+    <strong style="font-family:var(--st-font-display);font-size:16px">Tên Sản Phẩm Mới</strong>
+    <div id="theme-mount"></div>
+  </header>
+
+  <div class="st-workspace">
+    <aside class="st-sidebar">
+      <button class="st-nav-item active">Tổng quan</button>
+      <button class="st-nav-item">Học tập / Công việc</button>
+      <button class="st-nav-item">Báo cáo &amp; Gói Pro</button>
+    </aside>
+
+    <main class="st-canvas">
+      <section class="st-hero">
+        <h1>Khung giao diện 3 Theme dùng lại cho mọi sản phẩm</h1>
+        <p>Copy thư mục <code>theme-kit/</code> vào bất kỳ web app mới nào (EdTech, SaaS, CRM, Blog chuyên gia...) là có ngay 3 phong cách Brilliant × Executive, Linear Midnight và Ginza Editorial.</p>
+        <button class="st-btn-primary">Bắt đầu ngay →</button>
+      </section>
+
+      <section class="st-bento-grid">
+        <div class="st-card"><strong>Thẻ Bento 01</strong><p style="color:var(--st-muted);margin:6px 0 0">Dùng biến <code>--st-surface</code> &amp; <code>--st-inner-highlight</code>.</p></div>
+        <div class="st-card"><strong>Thẻ Bento 02</strong><p style="color:var(--st-muted);margin:6px 0 0">Số liệu dùng class <span class="st-mono">st-mono (99.4%)</span>.</p></div>
+        <div class="st-card"><strong>Thẻ Bento 03</strong><p style="color:var(--st-muted);margin:6px 0 0">Hỗ trợ tiếng Việt &amp; tiếng Nhật chuẩn dấu 100%.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { createStudioTheme } from './theme-engine.js';
+    const engine = createStudioTheme({ storageKey: 'my_new_product_theme_v1', defaultPalette: 'brilliant' });
+    engine.mountPicker(document.getElementById('theme-mount'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Studio Theme Kit v1.0 — Standalone 3-Theme Designer Tokens
+   Reusable across ANY Web App, SaaS Dashboard, EdTech, or PWA Product.
+   Themes:
+     1. brilliant (Default): Executive Light + Linear Midnight Dark
+     2. linear:              Dark-First Tech Obsidian + Titanium Light
+     3. ginza:               Editorial Washi Cream (Lora Serif) + Urushi Dark
+   ========================================================================== */
+
+:root {
+  /* 3-Tier Typography Stack (Full Vietnamese + Japanese + Mono support) */
+  --st-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --st-font-sans: 'Inter', 'IBM Plex Sans JP', system-ui, -apple-system, sans-serif;
+  --st-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --st-font-editorial: 'Lora', 'Shippori Mincho', Georgia, serif;
+  --st-weight-display: 700;
+  --st-tracking-display: -0.028em;
+
+  --st-radius-sm: 9px;
+  --st-radius-md: 14px;
+  --st-radius-lg: 20px;
+  --st-radius-canvas: 22px;
+
+  /* Default: 1A. Brilliant × Executive (Light) */
+  --st-bg-shell: #F2F1EC;
+  --st-bg-canvas: #FFFFFF;
+  --st-bg-subtle: #F4F5F8;
+  --st-surface: #FFFFFF;
+  --st-surface-elevated: #FFFFFF;
+  --st-ink: #0B1120;
+  --st-ink-2: #334155;
+  --st-muted: #5B6678;
+  --st-border: #E5E7EC;
+  --st-border-strong: #CDD3DD;
+  --st-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --st-accent: #1D4ED8;
+  --st-accent-lip: #1E3A8A;
+  --st-accent-soft: rgba(29, 78, 216, 0.085);
+  --st-accent-ink: #FFFFFF;
+  --st-success: #059669;
+  --st-warning: #B45309;
+  --st-danger: #DC2626;
+  --st-hero-grad: linear-gradient(135deg, #091122 0%, #101E38 55%, #172B4D 100%);
+  --st-hero-dot: rgba(148, 163, 184, 0.16);
+  --st-hero-glow: rgba(16, 185, 129, 0.26);
+  --st-hero-ink: #F8FAFC;
+  --st-hero-sub: #CBD5E1;
+  --st-cta-bg: #10B981;
+  --st-cta-lip: #047857;
+  --st-cta-ink: #022C22;
+  --st-shadow-canvas: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 32px rgba(15, 23, 42, 0.05);
+  --st-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 3px 10px rgba(15, 23, 42, 0.025);
+  --st-shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* 1B. Brilliant Dark (Linear Craft) */
+[data-theme="dark"][data-palette="brilliant"],
+[data-theme="dark"][data-palette="linear"] {
+  --st-bg-shell: #06070B;
+  --st-bg-canvas: #0C0E16;
+  --st-bg-subtle: #161926;
+  --st-surface: #121521;
+  --st-surface-elevated: #181C2B;
+  --st-ink: #F4F5F9;
+  --st-ink-2: #C3CADB;
+  --st-muted: #8691AA;
+  --st-border: rgba(255, 255, 255, 0.085);
+  --st-border-strong: rgba(255, 255, 255, 0.16);
+  --st-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --st-accent: #7C85F3;
+  --st-accent-lip: #4338CA;
+  --st-accent-soft: rgba(124, 133, 243, 0.14);
+  --st-accent-ink: #FFFFFF;
+  --st-success: #34D399;
+  --st-warning: #FBBF24;
+  --st-danger: #FB7185;
+  --st-hero-grad: radial-gradient(120% 145% at 88% -10%, rgba(99, 102, 241, 0.30) 0%, rgba(56, 189, 248, 0.11) 42%, rgba(18, 21, 33, 0.99) 100%);
+  --st-hero-dot: rgba(148, 163, 184, 0.10);
+  --st-hero-glow: rgba(56, 189, 248, 0.25);
+  --st-cta-bg: #6366F1;
+  --st-cta-lip: #4338CA;
+  --st-cta-ink: #FFFFFF;
+  --st-shadow-canvas: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 50px rgba(0, 0, 0, 0.56);
+  --st-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.38);
+  --st-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.58);
+}
+
+/* 2B. Linear Titanium Light */
+[data-theme="light"][data-palette="linear"] {
+  --st-bg-shell: #EEF0F5;
+  --st-bg-canvas: #F9FAFC;
+  --st-bg-subtle: #EFF1F6;
+  --st-accent: #4F46E5;
+  --st-accent-lip: #3730A3;
+  --st-accent-soft: rgba(79, 70, 229, 0.085);
+  --st-cta-bg: #6366F1;
+  --st-cta-lip: #4338CA;
+  --st-cta-ink: #FFFFFF;
+}
+
+/* 3A. Ginza Editorial Luxury (Light) */
+[data-theme="light"][data-palette="ginza"] {
+  --st-font-display: var(--st-font-editorial);
+  --st-weight-display: 600;
+  --st-tracking-display: -0.015em;
+  --st-bg-shell: #ECE6DA;
+  --st-bg-canvas: #FAF7F0;
+  --st-bg-subtle: #F2EDE2;
+  --st-surface: #FFFDF9;
+  --st-surface-elevated: #FFFDF9;
+  --st-ink: #171513;
+  --st-ink-2: #3B352F;
+  --st-muted: #6C635A;
+  --st-border: #E4DDD0;
+  --st-border-strong: #D0C5B4;
+  --st-accent: #A62B23;
+  --st-accent-lip: #7E1D17;
+  --st-accent-soft: rgba(166, 43, 35, 0.085);
+  --st-accent-ink: #FFFDF9;
+  --st-hero-grad: linear-gradient(135deg, #191714 0%, #26221D 58%, #312B24 100%);
+  --st-hero-dot: rgba(226, 176, 85, 0.14);
+  --st-hero-glow: rgba(197, 48, 39, 0.26);
+  --st-hero-ink: #FAF6EE;
+  --st-hero-sub: #D8D0C3;
+  --st-cta-bg: #C53027;
+  --st-cta-lip: #8A1B15;
+  --st-cta-ink: #FFFDF9;
+}
+
+/* 3B. Ginza Urushi Lacquer Dark */
+[data-theme="dark"][data-palette="ginza"] {
+  --st-font-display: var(--st-font-editorial);
+  --st-weight-display: 600;
+  --st-tracking-display: -0.015em;
+  --st-bg-shell: #100F0D;
+  --st-bg-canvas: #171512;
+  --st-bg-subtle: #25211C;
+  --st-surface: #201D18;
+  --st-surface-elevated: #28241E;
+  --st-ink: #F5EFE4;
+  --st-ink-2: #CFC6B7;
+  --st-muted: #9B9183;
+  --st-border: rgba(245, 239, 228, 0.09);
+  --st-border-strong: rgba(245, 239, 228, 0.16);
+  --st-inner-highlight: inset 0 1px 0 rgba(245, 239, 228, 0.07);
+  --st-accent: #E2B055;
+  --st-accent-lip: #8E641E;
+  --st-accent-soft: rgba(226, 176, 85, 0.14);
+  --st-accent-ink: #171410;
+  --st-hero-grad: radial-gradient(110% 140% at 90% 0%, rgba(197, 48, 39, 0.24) 0%, rgba(226, 176, 85, 0.10) 42%, rgba(32, 29, 24, 0.99) 100%);
+  --st-hero-dot: rgba(226, 176, 85, 0.11);
+  --st-hero-glow: rgba(226, 176, 85, 0.22);
+  --st-cta-bg: #E2B055;
+  --st-cta-lip: #A67926;
+  --st-cta-ink: #1A150E;
+}
