@@ -10,8 +10,8 @@
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', 'IBM Plex Sans JP', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-editorial: 'Newsreader', 'Shippori Mincho', Georgia, serif;
-  --font-serif: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+  --font-editorial: 'Lora', 'Shippori Mincho', Georgia, serif;
+  --font-serif: 'Shippori Mincho', 'Lora', Georgia, serif;
   --font-jp: 'IBM Plex Sans JP', 'Inter', sans-serif;
   --font-jp-formal: 'Shippori Mincho', 'IBM Plex Sans JP', serif;
   --font-jp-ui: 'IBM Plex Sans JP', 'Inter', sans-serif;

@@ -556,7 +556,49 @@ body.focus-theater .stage.wide {
   .topbar {
     background: var(--surface-elevated);
     border-bottom: 1px solid var(--border);
-    padding: 0 12px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .topbar-left {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    gap: 6px;
+  }
+
+  .topbar-actions {
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  .brand-title {
+    font-size: 13.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions .btn-icon,
+  .topbar-actions .btn-sm {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  #topbar-palette-btn {
+    display: none;
+  }
+
+  .hanko {
+    width: 30px;
+    height: 30px;
+    font-size: 10.5px;
+  }
+
+  .menu-btn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
   }
 
   .stage-wrap {
@@ -623,10 +665,24 @@ body.focus-theater .stage.wide {
   min-width: 0;
 }
 .palette-opt-meta strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.25;
+}
+.palette-def-badge {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: var(--matcha-soft);
+  color: var(--matcha);
+  border: 1px solid var(--matcha-border);
+  letter-spacing: 0.03em;
 }
 .palette-opt-meta small {
   font-size: 11px;
