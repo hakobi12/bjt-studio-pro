@@ -98,7 +98,7 @@ module.exports = async function handler(req, res) {
       } catch {}
 
       const expiresAt = new Date(baseTime + days * 86400000).toISOString();
-      await fetch(`${supabaseUrl}/rest/v1/subscriptions`, {
+      await fetch(`${supabaseUrl}/rest/v1/subscriptions?on_conflict=user_id`, {
         method: 'POST',
         headers: { ...hdr, Prefer: 'resolution=merge-duplicates' },
         body: JSON.stringify({

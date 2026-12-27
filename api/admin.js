@@ -119,7 +119,7 @@ module.exports = async function handler(req, res) {
         const tier = plan === 'free' ? 'free' : (plan === 'b2b' ? 'b2b' : 'pro');
         const expiresAt = tier === 'free' ? null : new Date(Date.now() + days * 86400000).toISOString();
 
-        await fetch(`${supabaseUrl}/rest/v1/subscriptions`, {
+        await fetch(`${supabaseUrl}/rest/v1/subscriptions?on_conflict=user_id`, {
           method: 'POST',
           headers: { ...hdr, Prefer: 'resolution=merge-duplicates' },
           body: JSON.stringify({
@@ -174,7 +174,7 @@ module.exports = async function handler(req, res) {
         });
         if (order.user_id) {
           const days = PLAN_DAYS[order.plan] || 180;
-          await fetch(`${supabaseUrl}/rest/v1/subscriptions`, {
+          await fetch(`${supabaseUrl}/rest/v1/subscriptions?on_conflict=user_id`, {
             method: 'POST',
             headers: { ...hdr, Prefer: 'resolution=merge-duplicates' },
             body: JSON.stringify({

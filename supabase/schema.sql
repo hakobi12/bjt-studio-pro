@@ -42,6 +42,9 @@ create table if not exists public.payment_orders (
 alter table public.payment_orders add column if not exists coupon_code text;
 alter table public.payment_orders add column if not exists discount_vnd integer not null default 0;
 
+create index if not exists idx_payment_orders_user_id on public.payment_orders (user_id);
+create index if not exists idx_payment_orders_status_created on public.payment_orders (status, created_at desc);
+
 create table if not exists public.coupons (
   code text primary key,
   discount_percent integer not null default 0 check (discount_percent between 0 and 90),
@@ -63,27 +66,27 @@ alter table public.coupons enable row level security;
 
 -- Profiles: users read/update only their own row
 drop policy if exists "profiles_self_select" on public.profiles;
-create policy "profiles_self_select" on public.profiles for select using (auth.uid() = id);
+create policy "profiles_self_select" on public.profiles for select to authenticated using ((select auth.uid()) = id);
 drop policy if exists "profiles_self_upsert" on public.profiles;
-create policy "profiles_self_upsert" on public.profiles for insert with check (auth.uid() = id);
+create policy "profiles_self_upsert" on public.profiles for insert to authenticated with check ((select auth.uid()) = id);
 drop policy if exists "profiles_self_update" on public.profiles;
-create policy "profiles_self_update" on public.profiles for update using (auth.uid() = id);
+create policy "profiles_self_update" on public.profiles for update to authenticated using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
 
 -- Progress: users read/write only their own cloud sync payload
 drop policy if exists "progress_self_all" on public.user_progress;
 create policy "progress_self_all" on public.user_progress
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 
 -- Subscriptions: users can ONLY read their own tier (writes come strictly from service_role webhook/admin!)
 drop policy if exists "subs_self_select" on public.subscriptions;
-create policy "subs_self_select" on public.subscriptions for select using (auth.uid() = user_id);
+create policy "subs_self_select" on public.subscriptions for select to authenticated using ((select auth.uid()) = user_id);
 
 -- Payment orders: users can read/create their own pending orders (status=paid written strictly by webhook/admin!)
 drop policy if exists "orders_self_select" on public.payment_orders;
-create policy "orders_self_select" on public.payment_orders for select using (auth.uid() = user_id);
+create policy "orders_self_select" on public.payment_orders for select to authenticated using ((select auth.uid()) = user_id);
 drop policy if exists "orders_self_insert" on public.payment_orders;
 create policy "orders_self_insert" on public.payment_orders
-  for insert with check (auth.uid() = user_id and status = 'pending');
+  for insert to authenticated with check ((select auth.uid()) = user_id and status = 'pending');
 
 -- Coupons: server-only via /api/coupon & /api/admin (no direct anon table dump)
 drop policy if exists "coupons_no_public" on public.coupons;
@@ -120,6 +123,8 @@ begin
   return new;
 end;
 $$;
+
+revoke all on function public.handle_new_user() from public;
 
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
