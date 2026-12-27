@@ -1,16 +1,23 @@
 /* ==========================================================================
-   BJT Studio Pro — 5 Executive Theme Palettes + Be Vietnam Pro Typography (v38)
-   Default: Apple Porcelain & Deep Teal (Airy Light Hero, Ultra-Crisp Focus)
+   BJT Studio Pro — 3-Theme Designer System & 3-Tier Typography (v40)
+   1. brilliant (Default): Brilliant × Tokyo Executive (Light) + Linear Dark
+   2. linear:              Linear Midnight Studio (Dark-First + Titanium Light)
+   3. ginza:               Ginza Editorial Luxury (Washi Cream + Urushi Dark)
    ========================================================================== */
 
 :root {
-  --font-display: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif;
-  --font-sans: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
-  --font-jp: 'Noto Sans JP', 'Be Vietnam Pro', sans-serif;
-  --font-jp-formal: 'Noto Serif JP', 'Noto Sans JP', serif;
-  --font-jp-ui: 'Noto Sans JP', 'Be Vietnam Pro', sans-serif;
+  /* 3-Tier Master Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'IBM Plex Sans JP', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-editorial: 'Newsreader', 'Shippori Mincho', Georgia, serif;
+  --font-serif: 'Shippori Mincho', 'Newsreader', Georgia, serif;
+  --font-jp: 'IBM Plex Sans JP', 'Inter', sans-serif;
+  --font-jp-formal: 'Shippori Mincho', 'IBM Plex Sans JP', serif;
+  --font-jp-ui: 'IBM Plex Sans JP', 'Inter', sans-serif;
   --font-scale: 1;
+  --weight-display: 700;
+  --tracking-display: -0.028em;
 
   --sp-1: 4px;
   --sp-2: 8px;
@@ -19,29 +26,38 @@
   --sp-5: 32px;
   --sp-6: 48px;
 
-  --radius-sm: 8px;
+  --radius-sm: 9px;
   --radius-md: 14px;
   --radius-lg: 20px;
+  --radius-canvas: 22px;
 
-  --topbar-h: 60px;
-  --sidebar-w: 252px;
+  --topbar-h: 58px;
+  --sidebar-w: 248px;
   --sidebar-collapsed-w: 64px;
   --bottom-nav-h: 62px;
 
-  /* Default = Apple Porcelain & Deep Teal (Light) */
-  --bg: #F2F4F7;
-  --bg-sidebar: #FFFFFF;
-  --bg-subtle: #EAEEF3;
+  /* ========================================================================
+     1A. BRILLIANT × TOKYO EXECUTIVE — LIGHT (DEFAULT)
+     Warm Alabaster shell + Floating Pure Canvas + Deep Tokyo Navy Hero
+     ======================================================================== */
+  --bg-shell: #F2F1EC;
+  --bg-canvas: #FFFFFF;
+  --bg: #FFFFFF;
+  --bg-sidebar: transparent;
+  --bg-subtle: #F4F5F8;
   --surface: #FFFFFF;
   --surface-elevated: #FFFFFF;
-  --ink: #0F172A;
-  --ink-2: #334155;
-  --muted: #475569;
+  --nav-active-bg: #FFFFFF;
 
-  --indigo: #0F766E;
-  --indigo-deep: #115E59;
-  --indigo-soft: rgba(15, 118, 110, 0.09);
-  --indigo-border: rgba(15, 118, 110, 0.25);
+  --ink: #0B1120;
+  --ink-2: #334155;
+  --muted: #5B6678;
+
+  --indigo: #1D4ED8;
+  --indigo-deep: #1E3A8A;
+  --indigo-lip: #1E3A8A;
+  --indigo-soft: rgba(29, 78, 216, 0.085);
+  --indigo-border: rgba(29, 78, 216, 0.24);
   --btn-primary-ink: #FFFFFF;
 
   --vermilion: #DC2626;
@@ -58,37 +74,45 @@
   --gold: var(--ocher);
   --gold-soft: var(--ocher-soft);
 
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --skeleton-base: #E2E8F0;
-  --skeleton-shine: #F1F5F9;
+  --border: #E5E7EC;
+  --border-strong: #CDD3DD;
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --skeleton-base: #ECEEF2;
+  --skeleton-shine: #F6F7FA;
 
-  /* Airy Light Porcelain Hero Tokens */
-  --hero-grad: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 55%, #ECFDF5 100%);
-  --hero-glow: rgba(20, 184, 166, 0.16);
-  --hero-border: #99F6E4;
-  --hero-ink: #0F172A;
-  --hero-sub-ink: #334155;
-  --hero-kicker-ink: #0F766E;
-  --hero-cta-bg: #0F766E;
-  --hero-cta-ink: #FFFFFF;
-  --hero-ghost-bg: #FFFFFF;
-  --hero-ghost-ink: #0F172A;
-  --hero-ghost-border: #CBD5E1;
-  --hero-ring-bg: rgba(15, 118, 110, 0.06);
-  --hero-ring-border: rgba(15, 118, 110, 0.20);
-  --hero-ring-track: rgba(15, 118, 110, 0.16);
-  --hero-ring-stroke: #0F766E;
-  --hero-ring-ink: #0F172A;
-  --hero-ring-sub: #475569;
+  /* Deep Tokyo Navy Architectural Hero + Tactile Emerald CTA */
+  --hero-grad: linear-gradient(135deg, #091122 0%, #101E38 55%, #172B4D 100%);
+  --hero-grid-dot: rgba(148, 163, 184, 0.16);
+  --hero-glow: rgba(16, 185, 129, 0.26);
+  --hero-border: rgba(15, 23, 42, 0.14);
+  --hero-ink: #F8FAFC;
+  --hero-sub-ink: #CBD5E1;
+  --hero-kicker-bg: rgba(52, 211, 153, 0.14);
+  --hero-kicker-border: rgba(52, 211, 153, 0.30);
+  --hero-kicker-ink: #6EE7B7;
+  --hero-cta-bg: #10B981;
+  --hero-cta-lip: #047857;
+  --hero-cta-ink: #022C22;
+  --hero-cta-glow: rgba(16, 185, 129, 0.34);
+  --hero-ghost-bg: rgba(255, 255, 255, 0.08);
+  --hero-ghost-ink: #F1F5F9;
+  --hero-ghost-border: rgba(255, 255, 255, 0.20);
+  --hero-ring-bg: rgba(255, 255, 255, 0.06);
+  --hero-ring-border: rgba(255, 255, 255, 0.14);
+  --hero-ring-track: rgba(255, 255, 255, 0.15);
+  --hero-ring-stroke: #34D399;
+  --hero-ring-ink: #FFFFFF;
+  --hero-ring-sub: #94A3B8;
+  --hero-accent-span: #34D399;
 
-  --hanko-bg: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
-  --hanko-ink: #FFFFFF;
+  --hanko-bg: linear-gradient(135deg, #0B1324 0%, #1E293B 100%);
+  --hanko-ink: #34D399;
 
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-  --shadow-hover: 0 8px 22px rgba(15, 118, 110, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-hero: 0 10px 28px rgba(15, 118, 110, 0.09);
-  --topbar-bg: rgba(255, 255, 255, 0.92);
+  --shadow-canvas: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 32px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 3px 10px rgba(15, 23, 42, 0.025);
+  --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-hero: 0 16px 38px rgba(9, 17, 34, 0.20);
+  --topbar-bg: rgba(242, 241, 236, 0.86);
 
   /* Legacy alias bindings */
   --accent-indigo: var(--indigo);
@@ -103,261 +127,371 @@
   --text-muted: var(--muted);
 }
 
-/* ---------- 0. APPLE PORCELAIN & DEEP TEAL (DARK) ---------- */
-[data-theme="dark"][data-palette="porcelain"],
+/* ========================================================================
+   1B. BRILLIANT × TOKYO — DARK MODE (Linear Midnight Craft)
+   Triggered when toggling Moon while on default "brilliant" theme
+   ======================================================================== */
+[data-theme="dark"][data-palette="brilliant"],
 [data-theme="dark"]:not([data-palette]) {
-  --bg: #0B1215;
-  --bg-sidebar: #101A1E;
-  --bg-subtle: #1A2B32;
-  --surface: #132025;
-  --surface-elevated: #182930;
-  --ink: #F1F5F9;
-  --ink-2: #CBD5E1;
-  --muted: #94A3B8;
-  --border: #213740;
-  --border-strong: #2E4B57;
-  --skeleton-base: #1A2B32;
-  --skeleton-shine: #243A43;
+  --bg-shell: #07080D;
+  --bg-canvas: #0E1018;
+  --bg: #0E1018;
+  --bg-sidebar: transparent;
+  --bg-subtle: #181C2B;
+  --surface: #141724;
+  --surface-elevated: #1A1E2E;
+  --nav-active-bg: #181C2B;
 
-  --indigo: #2DD4BF;
-  --indigo-deep: #14B8A6;
-  --indigo-soft: rgba(45, 212, 191, 0.13);
-  --indigo-border: rgba(45, 212, 191, 0.32);
-  --btn-primary-ink: #042F2E;
+  --ink: #F3F4F8;
+  --ink-2: #C8CFE0;
+  --muted: #8E98AF;
+
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --skeleton-base: #181C2B;
+  --skeleton-shine: #23283B;
+
+  --indigo: #818CF8;
+  --indigo-deep: #6366F1;
+  --indigo-lip: #4338CA;
+  --indigo-soft: rgba(129, 140, 248, 0.14);
+  --indigo-border: rgba(129, 140, 248, 0.34);
+  --btn-primary-ink: #0A0B14;
 
   --matcha: #34D399;
   --matcha-soft: rgba(52, 211, 153, 0.14);
+  --matcha-border: rgba(52, 211, 153, 0.30);
   --ocher: #FBBF24;
-  --ocher-soft: rgba(251, 191, 36, 0.15);
+  --ocher-soft: rgba(251, 191, 36, 0.14);
+  --ocher-border: rgba(251, 191, 36, 0.30);
   --vermilion: #F87171;
-  --vermilion-soft: rgba(248, 113, 113, 0.15);
+  --vermilion-soft: rgba(248, 113, 113, 0.14);
+  --vermilion-border: rgba(248, 113, 113, 0.30);
 
-  --hero-grad: linear-gradient(135deg, #0F292A 0%, #132226 100%);
-  --hero-glow: rgba(45, 212, 191, 0.18);
-  --hero-border: rgba(45, 212, 191, 0.28);
+  --hero-grad: radial-gradient(115% 150% at 92% 0%, rgba(99, 102, 241, 0.28) 0%, rgba(16, 185, 129, 0.09) 40%, rgba(20, 23, 36, 0.98) 100%);
+  --hero-grid-dot: rgba(255, 255, 255, 0.075);
+  --hero-glow: rgba(99, 102, 241, 0.28);
+  --hero-border: rgba(255, 255, 255, 0.12);
   --hero-ink: #F8FAFC;
   --hero-sub-ink: #CBD5E1;
-  --hero-kicker-ink: #5EEAD4;
-  --hero-cta-bg: #2DD4BF;
-  --hero-cta-ink: #042F2E;
-  --hero-ghost-bg: rgba(255, 255, 255, 0.08);
-  --hero-ghost-ink: #F8FAFC;
-  --hero-ghost-border: rgba(255, 255, 255, 0.22);
-  --hero-ring-bg: rgba(255, 255, 255, 0.06);
-  --hero-ring-border: rgba(255, 255, 255, 0.15);
-  --hero-ring-track: rgba(255, 255, 255, 0.18);
-  --hero-ring-stroke: #2DD4BF;
-  --hero-ring-ink: #F8FAFC;
-  --hero-ring-sub: #CBD5E1;
-  --hanko-bg: linear-gradient(135deg, #14B8A6 0%, #2DD4BF 100%);
-  --hanko-ink: #042F2E;
-
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36), 0 4px 14px rgba(0, 0, 0, 0.24);
-  --shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.45);
-  --shadow-hero: 0 16px 38px rgba(0, 0, 0, 0.45);
-  --topbar-bg: rgba(16, 26, 30, 0.90);
-}
-
-/* Dark-hero shared defaults for obsidian / iris / kyoto / royal */
-[data-palette="obsidian"],
-[data-palette="iris"],
-[data-palette="kyoto"],
-[data-palette="royal"] {
-  --hero-ink: #FFFFFF;
-  --hero-sub-ink: rgba(255, 255, 255, 0.86);
-  --hero-kicker-ink: rgba(255, 255, 255, 0.84);
-  --hero-ghost-bg: rgba(255, 255, 255, 0.12);
-  --hero-ghost-ink: #FFFFFF;
-  --hero-ghost-border: rgba(255, 255, 255, 0.34);
-  --hero-ring-bg: rgba(255, 255, 255, 0.13);
-  --hero-ring-border: rgba(255, 255, 255, 0.22);
-  --hero-ring-track: rgba(255, 255, 255, 0.22);
-  --hero-ring-stroke: #FFFFFF;
+  --hero-kicker-bg: rgba(129, 140, 248, 0.16);
+  --hero-kicker-border: rgba(129, 140, 248, 0.34);
+  --hero-kicker-ink: #A5B4FC;
+  --hero-cta-bg: #6366F1;
+  --hero-cta-lip: #4338CA;
+  --hero-cta-ink: #FFFFFF;
+  --hero-cta-glow: rgba(99, 102, 241, 0.38);
+  --hero-ghost-bg: rgba(255, 255, 255, 0.06);
+  --hero-ghost-ink: #E2E8F0;
+  --hero-ghost-border: rgba(255, 255, 255, 0.14);
+  --hero-ring-bg: rgba(255, 255, 255, 0.05);
+  --hero-ring-border: rgba(255, 255, 255, 0.12);
+  --hero-ring-track: rgba(255, 255, 255, 0.12);
+  --hero-ring-stroke: #38BDF8;
   --hero-ring-ink: #FFFFFF;
-  --hero-ring-sub: rgba(255, 255, 255, 0.78);
-}
+  --hero-ring-sub: #94A3B8;
+  --hero-accent-span: #818CF8;
 
-/* ---------- 1. EXECUTIVE OBSIDIAN & GOLD ---------- */
-[data-theme="light"][data-palette="obsidian"] {
-  --bg: #FAFAFA;
-  --bg-subtle: #F4F4F5;
-  --ink: #09090B;
-  --ink-2: #27272A;
-  --muted: #52525B;
-  --border: #E4E4E7;
-  --border-strong: #D4D4D8;
-  --indigo: #18181B;
-  --indigo-deep: #09090B;
-  --indigo-soft: rgba(24, 24, 27, 0.07);
-  --indigo-border: rgba(24, 24, 27, 0.22);
-  --ocher: #B78727;
-  --ocher-soft: rgba(183, 135, 39, 0.12);
-  --matcha: #0D9488;
-  --matcha-soft: rgba(13, 148, 136, 0.10);
-  --hero-grad: linear-gradient(135deg, #09090B 0%, #18181B 54%, #27272A 100%);
-  --hero-glow: rgba(212, 175, 55, 0.22);
-  --hero-border: rgba(212, 175, 55, 0.36);
-  --hero-cta-bg: linear-gradient(135deg, #EAB308 0%, #CA8A04 100%);
-  --hero-cta-ink: #09090B;
-  --hanko-bg: linear-gradient(135deg, #09090B 0%, #27272A 100%);
-  --hanko-ink: #FACC15;
-}
-
-[data-theme="dark"][data-palette="obsidian"] {
-  --bg: #09090B;
-  --bg-sidebar: #111114;
-  --bg-subtle: #1C1C21;
-  --surface: #141418;
-  --surface-elevated: #1C1C22;
-  --ink: #FAFAFA;
-  --ink-2: #D4D4D8;
-  --muted: #A1A1AA;
-  --border: #27272A;
-  --border-strong: #3F3F46;
-  --indigo: #EAB308;
-  --indigo-deep: #CA8A04;
-  --indigo-soft: rgba(234, 179, 8, 0.13);
-  --indigo-border: rgba(234, 179, 8, 0.34);
-  --btn-primary-ink: #09090B;
-  --matcha: #2DD4BF;
-  --ocher: #FACC15;
-  --vermilion: #F87171;
-  --hero-grad: linear-gradient(135deg, #111114 0%, #1C1917 55%, #27221D 100%);
-  --hero-glow: rgba(234, 179, 8, 0.22);
-  --hero-border: rgba(234, 179, 8, 0.34);
-  --hero-cta-bg: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
-  --hero-cta-ink: #09090B;
-  --hanko-bg: linear-gradient(135deg, #EAB308 0%, #CA8A04 100%);
-  --hanko-ink: #09090B;
-  --topbar-bg: rgba(17, 17, 20, 0.90);
-}
-
-/* ---------- 2. MIDNIGHT IRIS ---------- */
-[data-theme="light"][data-palette="iris"] {
-  --bg: #F9FAFB;
-  --bg-subtle: #F3F4F6;
-  --border: #E5E7EB;
-  --border-strong: #D1D5DB;
-  --indigo: #4338CA;
-  --indigo-deep: #312E81;
-  --indigo-soft: rgba(67, 56, 202, 0.08);
-  --indigo-border: rgba(67, 56, 202, 0.24);
-  --hero-grad: linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
-  --hero-glow: rgba(129, 140, 248, 0.24);
-  --hero-border: rgba(129, 140, 248, 0.28);
-  --hero-cta-bg: #FFFFFF;
-  --hero-cta-ink: #1E1B4B;
-  --hanko-bg: linear-gradient(135deg, #1E1B4B 0%, #4338CA 100%);
-  --hanko-ink: #FFFFFF;
-}
-
-[data-theme="dark"][data-palette="iris"] {
-  --bg: #090D16;
-  --bg-sidebar: #0E1322;
-  --bg-subtle: #1C2540;
-  --surface: #131A2E;
-  --surface-elevated: #1A233D;
-  --ink: #F8FAFC;
-  --ink-2: #CBD5E1;
-  --muted: #94A3B8;
-  --border: #1E293B;
-  --border-strong: #334155;
-  --indigo: #818CF8;
-  --indigo-deep: #4F46E5;
-  --indigo-soft: rgba(129, 140, 248, 0.14);
-  --btn-primary-ink: #090D16;
-  --hero-grad: linear-gradient(135deg, #0F172A 0%, #1E1B4B 55%, #312E81 100%);
-  --hero-glow: rgba(129, 140, 248, 0.28);
-  --hero-border: rgba(129, 140, 248, 0.32);
-  --hero-cta-bg: #FFFFFF;
-  --hero-cta-ink: #1E1B4B;
   --hanko-bg: linear-gradient(135deg, #4F46E5 0%, #818CF8 100%);
-  --hanko-ink: #090D16;
-  --topbar-bg: rgba(14, 19, 34, 0.90);
-}
-
-/* ---------- 3. KYOTO PINE & BRONZE ---------- */
-[data-theme="light"][data-palette="kyoto"] {
-  --bg: #FAFAF9;
-  --bg-subtle: #F5F5F4;
-  --border: #E7E5E4;
-  --border-strong: #D6D3D1;
-  --indigo: #065F46;
-  --indigo-deep: #064E3B;
-  --indigo-soft: rgba(6, 95, 70, 0.08);
-  --indigo-border: rgba(6, 95, 70, 0.24);
-  --hero-grad: linear-gradient(135deg, #042F2E 0%, #064E3B 55%, #065F46 100%);
-  --hero-glow: rgba(217, 119, 6, 0.22);
-  --hero-border: rgba(16, 185, 129, 0.28);
-  --hero-cta-bg: #FFFFFF;
-  --hero-cta-ink: #064E3B;
-  --hanko-bg: linear-gradient(135deg, #042F2E 0%, #065F46 100%);
-  --hanko-ink: #FCD34D;
-}
-
-[data-theme="dark"][data-palette="kyoto"] {
-  --bg: #09110F;
-  --bg-sidebar: #0D1916;
-  --bg-subtle: #192E28;
-  --surface: #12211D;
-  --surface-elevated: #172B26;
-  --ink: #F5F5F4;
-  --ink-2: #D6D3D1;
-  --muted: #A8A29E;
-  --border: #1F3831;
-  --border-strong: #2E5248;
-  --indigo: #34D399;
-  --btn-primary-ink: #06281E;
-  --hero-grad: linear-gradient(135deg, #042F2E 0%, #064E3B 55%, #047857 100%);
-  --hero-glow: rgba(245, 158, 11, 0.22);
-  --hero-border: rgba(52, 211, 153, 0.32);
-  --hero-cta-bg: #FFFFFF;
-  --hero-cta-ink: #064E3B;
-  --hanko-bg: linear-gradient(135deg, #059669 0%, #34D399 100%);
-  --hanko-ink: #06281E;
-  --topbar-bg: rgba(13, 25, 22, 0.90);
-}
-
-/* ---------- 4. ROYAL CRISP BLUE ---------- */
-[data-theme="light"][data-palette="royal"] {
-  --bg: #F8FAFC;
-  --bg-subtle: #F1F5F9;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --indigo: #2563EB;
-  --indigo-deep: #1E40AF;
-  --indigo-soft: rgba(37, 99, 235, 0.08);
-  --indigo-border: rgba(37, 99, 235, 0.22);
-  --hero-grad: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
-  --hero-glow: rgba(255, 255, 255, 0.18);
-  --hero-border: transparent;
-  --hero-cta-bg: #FFFFFF;
-  --hero-cta-ink: #1E3A8A;
-  --hanko-bg: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
   --hanko-ink: #FFFFFF;
+
+  --shadow-canvas: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 18px 46px rgba(0, 0, 0, 0.48);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.34);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.52);
+  --shadow-hero: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --topbar-bg: rgba(7, 8, 13, 0.85);
 }
 
-[data-theme="dark"][data-palette="royal"] {
-  --bg: #0B0F19;
-  --bg-sidebar: #0F172A;
-  --bg-subtle: #1E293B;
-  --surface: #131C2E;
-  --surface-elevated: #1A253A;
-  --ink: #F8FAFC;
-  --ink-2: #CBD5E1;
-  --muted: #94A3B8;
-  --border: #1E293B;
-  --border-strong: #334155;
-  --indigo: #60A5FA;
-  --btn-primary-ink: #0B0F19;
-  --hero-grad: linear-gradient(135deg, #172554 0%, #1E3A8A 60%, #1D4ED8 100%);
-  --hero-glow: rgba(96, 165, 250, 0.22);
-  --hero-border: rgba(96, 165, 250, 0.28);
-  --hero-cta-bg: #FFFFFF;
-  --hero-cta-ink: #1E3A8A;
-  --hanko-bg: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
-  --hanko-ink: #0B0F19;
-  --topbar-bg: rgba(15, 23, 42, 0.90);
+/* ========================================================================
+   2A. LINEAR MIDNIGHT STUDIO — DARK (PRIMARY FOR "linear")
+   Void Obsidian + Glass Specular Top Edge + Linear Violet & Electric Cyan
+   ======================================================================== */
+[data-theme="dark"][data-palette="linear"] {
+  --bg-shell: #06070B;
+  --bg-canvas: #0C0E16;
+  --bg: #0C0E16;
+  --bg-sidebar: transparent;
+  --bg-subtle: #161926;
+  --surface: #121521;
+  --surface-elevated: #181C2B;
+  --nav-active-bg: #171B2B;
+
+  --ink: #F4F5F9;
+  --ink-2: #C3CADB;
+  --muted: #8691AA;
+
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --skeleton-base: #161926;
+  --skeleton-shine: #212638;
+
+  --indigo: #7C85F3;
+  --indigo-deep: #5E6AD2;
+  --indigo-lip: #4338CA;
+  --indigo-soft: rgba(124, 133, 243, 0.14);
+  --indigo-border: rgba(124, 133, 243, 0.36);
+  --btn-primary-ink: #08090F;
+
+  --matcha: #34D399;
+  --matcha-soft: rgba(52, 211, 153, 0.14);
+  --matcha-border: rgba(52, 211, 153, 0.30);
+  --ocher: #FBBF24;
+  --ocher-soft: rgba(251, 191, 36, 0.14);
+  --ocher-border: rgba(251, 191, 36, 0.30);
+  --vermilion: #FB7185;
+  --vermilion-soft: rgba(251, 113, 133, 0.14);
+  --vermilion-border: rgba(251, 113, 133, 0.30);
+
+  --hero-grad: radial-gradient(120% 145% at 88% -10%, rgba(99, 102, 241, 0.30) 0%, rgba(56, 189, 248, 0.11) 42%, rgba(18, 21, 33, 0.99) 100%);
+  --hero-grid-dot: rgba(148, 163, 184, 0.10);
+  --hero-glow: rgba(56, 189, 248, 0.25);
+  --hero-border: rgba(124, 133, 243, 0.26);
+  --hero-ink: #FFFFFF;
+  --hero-sub-ink: #CBD5E1;
+  --hero-kicker-bg: rgba(56, 189, 248, 0.14);
+  --hero-kicker-border: rgba(56, 189, 248, 0.32);
+  --hero-kicker-ink: #7DD3FC;
+  --hero-cta-bg: #6366F1;
+  --hero-cta-lip: #4338CA;
+  --hero-cta-ink: #FFFFFF;
+  --hero-cta-glow: rgba(99, 102, 241, 0.44);
+  --hero-ghost-bg: rgba(255, 255, 255, 0.06);
+  --hero-ghost-ink: #E2E8F0;
+  --hero-ghost-border: rgba(255, 255, 255, 0.14);
+  --hero-ring-bg: rgba(255, 255, 255, 0.05);
+  --hero-ring-border: rgba(255, 255, 255, 0.12);
+  --hero-ring-track: rgba(255, 255, 255, 0.12);
+  --hero-ring-stroke: #38BDF8;
+  --hero-ring-ink: #FFFFFF;
+  --hero-ring-sub: #94A3B8;
+  --hero-accent-span: #7DD3FC;
+
+  --hanko-bg: linear-gradient(135deg, #5E6AD2 0%, #38BDF8 100%);
+  --hanko-ink: #FFFFFF;
+
+  --shadow-canvas: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 50px rgba(0, 0, 0, 0.56);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.38);
+  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.58);
+  --shadow-hero: 0 22px 54px rgba(0, 0, 0, 0.62);
+  --topbar-bg: rgba(6, 7, 11, 0.86);
+}
+
+/* ========================================================================
+   2B. LINEAR MIDNIGHT — TITANIUM LIGHT VARIANT
+   ======================================================================== */
+[data-theme="light"][data-palette="linear"] {
+  --bg-shell: #EEF0F5;
+  --bg-canvas: #F9FAFC;
+  --bg: #F9FAFC;
+  --bg-subtle: #EFF1F6;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --nav-active-bg: #FFFFFF;
+
+  --ink: #0B0D14;
+  --ink-2: #343A4A;
+  --muted: #5F6779;
+
+  --border: #E2E6EE;
+  --border-strong: #CBD1DD;
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --indigo: #4F46E5;
+  --indigo-deep: #3730A3;
+  --indigo-lip: #3730A3;
+  --indigo-soft: rgba(79, 70, 229, 0.085);
+  --indigo-border: rgba(79, 70, 229, 0.24);
+  --btn-primary-ink: #FFFFFF;
+
+  --hero-grad: radial-gradient(120% 145% at 88% -10%, rgba(99, 102, 241, 0.36) 0%, rgba(11, 13, 20, 0.98) 58%, #090A10 100%);
+  --hero-grid-dot: rgba(255, 255, 255, 0.09);
+  --hero-glow: rgba(99, 102, 241, 0.28);
+  --hero-border: rgba(15, 23, 42, 0.18);
+  --hero-ink: #FFFFFF;
+  --hero-sub-ink: #CBD5E1;
+  --hero-kicker-bg: rgba(129, 140, 248, 0.18);
+  --hero-kicker-border: rgba(129, 140, 248, 0.36);
+  --hero-kicker-ink: #C7D2FE;
+  --hero-cta-bg: #6366F1;
+  --hero-cta-lip: #4338CA;
+  --hero-cta-ink: #FFFFFF;
+  --hero-cta-glow: rgba(99, 102, 241, 0.38);
+  --hero-ghost-bg: rgba(255, 255, 255, 0.08);
+  --hero-ghost-ink: #F1F5F9;
+  --hero-ghost-border: rgba(255, 255, 255, 0.20);
+  --hero-ring-bg: rgba(255, 255, 255, 0.06);
+  --hero-ring-border: rgba(255, 255, 255, 0.14);
+  --hero-ring-track: rgba(255, 255, 255, 0.16);
+  --hero-ring-stroke: #818CF8;
+  --hero-ring-ink: #FFFFFF;
+  --hero-ring-sub: #94A3B8;
+  --hero-accent-span: #818CF8;
+
+  --hanko-bg: linear-gradient(135deg, #0B0D14 0%, #3730A3 100%);
+  --hanko-ink: #C7D2FE;
+
+  --shadow-canvas: 0 1px 3px rgba(11, 13, 20, 0.05), 0 8px 30px rgba(11, 13, 20, 0.06);
+  --topbar-bg: rgba(238, 240, 245, 0.86);
+}
+
+/* ========================================================================
+   3A. GINZA EDITORIAL LUXURY — LIGHT (PRIMARY FOR "ginza")
+   Warm Washi Linen + Ivory Paper + Sumi Ink + Vermilion Hanko + Serif Display
+   ======================================================================== */
+[data-theme="light"][data-palette="ginza"] {
+  --font-display: var(--font-editorial);
+  --weight-display: 600;
+  --tracking-display: -0.015em;
+
+  --bg-shell: #ECE6DA;
+  --bg-canvas: #FAF7F0;
+  --bg: #FAF7F0;
+  --bg-sidebar: transparent;
+  --bg-subtle: #F2EDE2;
+  --surface: #FFFDF9;
+  --surface-elevated: #FFFDF9;
+  --nav-active-bg: #FFFDF9;
+
+  --ink: #171513;
+  --ink-2: #3B352F;
+  --muted: #6C635A;
+
+  --border: #E4DDD0;
+  --border-strong: #D0C5B4;
+  --inner-highlight: inset 0 1px 0 rgba(255, 253, 249, 0.9);
+  --skeleton-base: #ECE5D8;
+  --skeleton-shine: #F5F0E6;
+
+  --indigo: #A62B23;
+  --indigo-deep: #7E1D17;
+  --indigo-lip: #7E1D17;
+  --indigo-soft: rgba(166, 43, 35, 0.085);
+  --indigo-border: rgba(166, 43, 35, 0.26);
+  --btn-primary-ink: #FFFDF9;
+
+  --vermilion: #C53027;
+  --vermilion-soft: rgba(197, 48, 39, 0.09);
+  --vermilion-border: rgba(197, 48, 39, 0.26);
+
+  --matcha: #2D6A4F;
+  --matcha-soft: rgba(45, 106, 79, 0.10);
+  --matcha-border: rgba(45, 106, 79, 0.26);
+
+  --ocher: #9A6715;
+  --ocher-soft: rgba(154, 103, 21, 0.11);
+  --ocher-border: rgba(154, 103, 21, 0.28);
+
+  --hero-grad: linear-gradient(135deg, #191714 0%, #26221D 58%, #312B24 100%);
+  --hero-grid-dot: rgba(226, 176, 85, 0.14);
+  --hero-glow: rgba(197, 48, 39, 0.26);
+  --hero-border: rgba(154, 103, 21, 0.26);
+  --hero-ink: #FAF6EE;
+  --hero-sub-ink: #D8D0C3;
+  --hero-kicker-bg: rgba(226, 176, 85, 0.14);
+  --hero-kicker-border: rgba(226, 176, 85, 0.34);
+  --hero-kicker-ink: #F2CE82;
+  --hero-cta-bg: #C53027;
+  --hero-cta-lip: #8A1B15;
+  --hero-cta-ink: #FFFDF9;
+  --hero-cta-glow: rgba(197, 48, 39, 0.36);
+  --hero-ghost-bg: rgba(250, 246, 238, 0.08);
+  --hero-ghost-ink: #FAF6EE;
+  --hero-ghost-border: rgba(250, 246, 238, 0.22);
+  --hero-ring-bg: rgba(250, 246, 238, 0.06);
+  --hero-ring-border: rgba(226, 176, 85, 0.24);
+  --hero-ring-track: rgba(250, 246, 238, 0.16);
+  --hero-ring-stroke: #E2B055;
+  --hero-ring-ink: #FAF6EE;
+  --hero-ring-sub: #C8BFB0;
+  --hero-accent-span: #E2B055;
+
+  --hanko-bg: linear-gradient(135deg, #C53027 0%, #9E241C 100%);
+  --hanko-ink: #FFFDF9;
+
+  --shadow-canvas: 0 1px 2px rgba(23, 21, 19, 0.04), 0 10px 34px rgba(23, 21, 19, 0.06);
+  --shadow-card: 0 1px 2px rgba(23, 21, 19, 0.04), 0 3px 10px rgba(23, 21, 19, 0.03);
+  --shadow-hover: 0 8px 22px rgba(23, 21, 19, 0.09);
+  --shadow-hero: 0 16px 38px rgba(23, 21, 19, 0.24);
+  --topbar-bg: rgba(236, 230, 218, 0.88);
+}
+
+/* ========================================================================
+   3B. GINZA EDITORIAL — KYOTO URUSHI LACQUER DARK VARIANT
+   ======================================================================== */
+[data-theme="dark"][data-palette="ginza"] {
+  --font-display: var(--font-editorial);
+  --weight-display: 600;
+  --tracking-display: -0.015em;
+
+  --bg-shell: #100F0D;
+  --bg-canvas: #171512;
+  --bg: #171512;
+  --bg-subtle: #25211C;
+  --surface: #201D18;
+  --surface-elevated: #28241E;
+  --nav-active-bg: #26221C;
+
+  --ink: #F5EFE4;
+  --ink-2: #CFC6B7;
+  --muted: #9B9183;
+
+  --border: rgba(245, 239, 228, 0.09);
+  --border-strong: rgba(245, 239, 228, 0.16);
+  --inner-highlight: inset 0 1px 0 rgba(245, 239, 228, 0.07);
+  --skeleton-base: #25211C;
+  --skeleton-shine: #312C25;
+
+  --indigo: #E2B055;
+  --indigo-deep: #B8862E;
+  --indigo-lip: #8E641E;
+  --indigo-soft: rgba(226, 176, 85, 0.14);
+  --indigo-border: rgba(226, 176, 85, 0.34);
+  --btn-primary-ink: #171410;
+
+  --vermilion: #EF594E;
+  --vermilion-soft: rgba(239, 89, 78, 0.14);
+  --vermilion-border: rgba(239, 89, 78, 0.30);
+  --matcha: #52B788;
+  --matcha-soft: rgba(82, 183, 136, 0.14);
+  --matcha-border: rgba(82, 183, 136, 0.30);
+  --ocher: #E2B055;
+  --ocher-soft: rgba(226, 176, 85, 0.15);
+  --ocher-border: rgba(226, 176, 85, 0.32);
+
+  --hero-grad: radial-gradient(110% 140% at 90% 0%, rgba(197, 48, 39, 0.24) 0%, rgba(226, 176, 85, 0.10) 42%, rgba(32, 29, 24, 0.99) 100%);
+  --hero-grid-dot: rgba(226, 176, 85, 0.11);
+  --hero-glow: rgba(226, 176, 85, 0.22);
+  --hero-border: rgba(226, 176, 85, 0.24);
+  --hero-ink: #FAF5EB;
+  --hero-sub-ink: #D4CBBC;
+  --hero-kicker-bg: rgba(226, 176, 85, 0.14);
+  --hero-kicker-border: rgba(226, 176, 85, 0.32);
+  --hero-kicker-ink: #F2CE82;
+  --hero-cta-bg: #E2B055;
+  --hero-cta-lip: #A67926;
+  --hero-cta-ink: #1A150E;
+  --hero-cta-glow: rgba(226, 176, 85, 0.30);
+  --hero-ghost-bg: rgba(250, 245, 235, 0.06);
+  --hero-ghost-ink: #F5EFE4;
+  --hero-ghost-border: rgba(250, 245, 235, 0.16);
+  --hero-ring-bg: rgba(250, 245, 235, 0.05);
+  --hero-ring-border: rgba(226, 176, 85, 0.22);
+  --hero-ring-track: rgba(250, 245, 235, 0.14);
+  --hero-ring-stroke: #E2B055;
+  --hero-ring-ink: #FAF5EB;
+  --hero-ring-sub: #B5AB9B;
+  --hero-accent-span: #E2B055;
+
+  --hanko-bg: linear-gradient(135deg, #C53027 0%, #EF594E 100%);
+  --hanko-ink: #FFFDF9;
+
+  --shadow-canvas: 0 0 0 1px rgba(245, 239, 228, 0.04), 0 18px 46px rgba(0, 0, 0, 0.50);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.36);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.54);
+  --shadow-hero: 0 20px 50px rgba(0, 0, 0, 0.58);
+  --topbar-bg: rgba(16, 15, 13, 0.88);
 }
 
 *, *::before, *::after {
@@ -373,15 +507,17 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background: var(--bg-shell);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14.5px;
+  line-height: 1.62;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 ::-webkit-scrollbar {
@@ -396,3 +532,4 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 a { color: var(--indigo); text-decoration: none; }
 .tabular { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }

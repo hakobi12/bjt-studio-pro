@@ -142,14 +142,32 @@ export function renderDashboard(container, data, navigate, openSearch) {
       ? { id: 'resume', label: `Học tiếp: ${lastSes.title.length > 26 ? lastSes.title.slice(0, 26) + '…' : lastSes.title}` }
       : { id: 'minigames', label: 'Chơi 4 Mini-game' };
 
+  const SHORT_TITLES = {
+    lv01: 'Chào & Danh thiếp',
+    lv02: 'Từ đệm & Cảm ơn',
+    lv03: 'Phân biệt ウチ・ソト',
+    lv04: 'Nhấc máy 5 giây',
+    lv05: 'Báo vắng & Gọi lại',
+    lv06: 'Hẹn lịch & Sự cố',
+    lv07: 'Mở đầu Email',
+    lv08: 'Kết thư & Xin lỗi',
+    lv09: 'Tiếp khách Thượng tọa',
+    lv10: 'Bẫy Ngữ pháp BJT',
+    lv11: 'Sắc thái Công sở',
+    lv12: 'Tổng hợp J1+'
+  };
+
+  const waveHeights = [10, 18, 26, 14, 30, 22, 16, 28, 20, 12, 24, 14];
+  const waveSvg = `<svg class="bento-wave-svg" viewBox="0 0 92 34" width="92" height="34" aria-hidden="true">${waveHeights.map((h, i) => `<rect x="${i * 7.6 + 1}" y="${(34 - h) / 2}" width="4" height="${h}" rx="2"/>`).join('')}</svg>`;
+
   container.innerHTML = `
-    <!-- BLOCK 1: Royal Indigo Hero Card (Single Clear Starting Point) -->
+    <!-- BLOCK 1: Architectural Hero Stage + Telemetry Pod -->
     <section class="dash-hero-modern">
       <div class="dash-hero-left">
-        <div class="dash-hero-kicker">
-          ${getGreeting()} • Chuỗi ${heatmap.streak} ngày học${daysLeft !== null ? ` • Còn ${daysLeft} ngày thi` : ''}
+        <div class="dash-hero-kicker mono">
+          ${getGreeting().toUpperCase()} • CHUỖI ${heatmap.streak} NGÀY${daysLeft !== null ? ` • CÒN ${daysLeft} NGÀY THI` : ''}
         </div>
-        <h1 class="dash-hero-title">Màn ${qSum.nextLevel.num}: ${esc(qSum.nextLevel.title)}</h1>
+        <h1 class="dash-hero-title">Màn ${String(qSum.nextLevel.num).padStart(2, '0')}: ${esc(qSum.nextLevel.title)}</h1>
         <p class="dash-hero-sub">${esc(qSum.nextLevel.desc)} — 6 bước tương tác (~3 phút).</p>
         <div class="dash-hero-actions">
           <button class="dash-hero-btn-primary" id="dash-play-quest">
@@ -167,72 +185,109 @@ export function renderDashboard(container, data, navigate, openSearch) {
       <div class="dash-hero-glass-ring" title="Mục tiêu hôm nay: ${todayXp} / ${dailyGoal} XP">
         <div class="dash-ring-wrap">
           <svg viewBox="0 0 72 72" width="72" height="72">
-            <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="var(--hero-ring-track, rgba(15,118,110,0.16))" stroke-width="5.5"/>
-            <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="${todayXp >= dailyGoal ? '#059669' : 'var(--hero-ring-stroke, #0F766E)'}" stroke-width="5.5"
+            <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="var(--hero-ring-track)" stroke-width="5.5"/>
+            <circle cx="36" cy="36" r="${ringR}" fill="none" stroke="${todayXp >= dailyGoal ? '#34D399' : 'var(--hero-ring-stroke)'}" stroke-width="5.5"
               stroke-dasharray="${ringC}" stroke-dashoffset="${ringOffset}" stroke-linecap="round" transform="rotate(-90 36 36)"/>
           </svg>
           <div class="dash-ring-center">
-            <strong class="tabular">${todayXp}</strong>
-            <span>/${dailyGoal}</span>
+            <strong class="mono">${todayXp}</strong>
+            <span class="mono">/${dailyGoal}</span>
           </div>
         </div>
         <div class="dash-ring-caption">
           <strong>${todayXp >= dailyGoal ? 'Đạt mục tiêu!' : 'XP hôm nay'}</strong>
-          <span>Tổng ${qSum.xp} XP</span>
+          <span class="mono">Tổng ${qSum.xp} XP</span>
+          <span class="dash-band-chip mono">${radar.estBand} • ~${radar.estScore}đ</span>
         </div>
       </div>
     </section>
 
-    <!-- BLOCK 2: 3-Column Quick Action Bento Trio -->
+    <!-- BLOCK 2: 3 Visual Bento Cards with Live Mini-Previews -->
     <section class="dash-bento-trio">
       <button class="dash-bento-card" id="bento-minigames">
-        <span class="dash-bento-icon tone-ocher">${ICONS.zap}</span>
+        <div class="dash-bento-preview tone-ocher">
+          <div class="bento-trust-pill mono">
+            <span class="bento-trust-dot"></span> TRUST 88%
+          </div>
+          <svg class="bento-bars-svg" viewBox="0 0 46 28" width="46" height="28" aria-hidden="true">
+            <rect x="2" y="14" width="9" height="14" rx="2.5" opacity="0.45"/>
+            <rect x="16" y="8" width="9" height="20" rx="2.5" opacity="0.72"/>
+            <rect x="30" y="2" width="9" height="26" rx="2.5"/>
+          </svg>
+        </div>
         <div class="dash-bento-body">
           <strong>7 Game Mô phỏng Pro</strong>
-          <span>Đàm phán, Biểu đồ SVG, Nói qua Mic &amp; Blitz</span>
+          <span>Đàm phán Tokyo, Biểu đồ SVG, Nói qua Mic &amp; Blitz</span>
         </div>
-        <span class="dash-bento-arrow">→</span>
+        <div class="dash-bento-foot">
+          <span class="mono">Mở phòng game</span>
+          <span class="dash-bento-arrow">→</span>
+        </div>
       </button>
 
       <button class="dash-bento-card" id="bento-aicoach">
-        <span class="dash-bento-icon tone-indigo">${ICONS.sparkle}</span>
+        <div class="dash-bento-preview tone-indigo">
+          <div class="bento-diff-stack">
+            <span class="bento-diff-del">× ご苦労様</span>
+            <span class="bento-diff-add">✓ お疲れ様</span>
+          </div>
+          <span class="bento-score-pill mono">96đ</span>
+        </div>
         <div class="dash-bento-body">
           <strong>AI Sửa Email &amp; Phỏng vấn</strong>
-          <span>Chấm điểm lịch sự &amp; viết lại chuẩn J1+</span>
+          <span>Chấm điểm lịch sự &amp; viết lại chuẩn J1+ tức thì</span>
         </div>
-        <span class="dash-bento-arrow">→</span>
+        <div class="dash-bento-foot">
+          <span class="mono">Vào AI Coach</span>
+          <span class="dash-bento-arrow">→</span>
+        </div>
       </button>
 
       <button class="dash-bento-card" id="bento-shadowing">
-        <span class="dash-bento-icon tone-matcha">${ICONS.audio}</span>
+        <div class="dash-bento-preview tone-matcha">
+          ${waveSvg}
+          <span class="bento-wave-pill mono">${totalAudio} TRACKS</span>
+        </div>
         <div class="dash-bento-body">
           <strong>Nghe Shadowing</strong>
-          <span>${totalAudio} bài hội thoại &amp; biểu đồ BJT bản xứ</span>
+          <span>Hội thoại &amp; biểu đồ BJT bản xứ có ghi âm đối chiếu</span>
         </div>
-        <span class="dash-bento-arrow">→</span>
+        <div class="dash-bento-foot">
+          <span class="mono">Mở phòng nghe</span>
+          <span class="dash-bento-arrow">→</span>
+        </div>
       </button>
     </section>
 
-    <!-- BLOCK 3: Compact 12-Level Journey & Estimated Band Strip -->
+    <!-- BLOCK 3: Connected 12-Node Skill Milestone Track -->
     <section class="card dash-journey-strip">
       <div class="dash-journey-head">
         <div class="dash-journey-meta">
           <h2 class="dash-journey-title">Lộ trình 12 Màn thực chiến</h2>
-          <span class="dash-journey-stats tabular">
+          <span class="dash-journey-stats mono">
             ${qSum.cleared}/12 màn • ${qSum.totalStars}/${qSum.maxStars} Sao • Ước lượng <strong>${radar.estBand} (~${radar.estScore}đ)</strong>
           </span>
         </div>
         <button class="btn btn-sm" id="dash-open-map">Xem bản đồ →</button>
       </div>
-      <div class="dash-quest-dots">
+      <div class="dash-milestone-grid">
         ${QUEST_LEVELS.map(lv => {
           const p = prog[lv.id];
           const isDone = Boolean(p && p.stars > 0);
           const isNext = qSum.nextLevel.id === lv.id;
+          const shortLbl = SHORT_TITLES[lv.id] || lv.title;
           return `
-            <button class="dash-lv-dot ${isDone ? 'done' : ''} ${isNext ? 'next' : ''}" data-lv="${lv.id}" title="Màn ${lv.num}: ${esc(lv.title)}">
-              <span class="tabular">${lv.num}</span>
-              ${isDone ? `<small>${'★'.repeat(p.stars)}</small>` : `<small>${isNext ? 'Tiếp' : ''}</small>`}
+            <button class="dash-ms-node ${isDone ? 'done' : ''} ${isNext ? 'next' : ''}" data-lv="${lv.id}" title="Màn ${lv.num}: ${esc(lv.title)}">
+              <div class="dash-ms-top">
+                <span class="dash-ms-num mono">${String(lv.num).padStart(2, '0')}</span>
+                ${isDone
+                  ? `<span class="dash-ms-stars">${'★'.repeat(p.stars)}</span>`
+                  : isNext
+                    ? `<span class="dash-ms-badge mono">TIẾP</span>`
+                    : `<span class="dash-ms-dot"></span>`
+                }
+              </div>
+              <span class="dash-ms-title">${esc(shortLbl)}</span>
             </button>
           `;
         }).join('')}

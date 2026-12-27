@@ -75,16 +75,14 @@ export function initOmniSearch(manifest, navigate) {
     { cmd: '> listening', desc: 'Mở Phòng Nghe & Shadowing (334 bài)', run: () => navigate('listening') },
     { cmd: '> manner', desc: 'Mở Tác phong & 45 Tình huống Công sở', run: () => navigate('knowledge', { tab: 'manner' }) },
     { cmd: '> dokkai', desc: 'Mở Đọc hiểu Thương mại (90 câu)', run: () => navigate('dokkai') },
-    { cmd: '> porcelain', desc: 'Đổi màu: Apple Porcelain & Deep Teal', run: () => { store.setPalette('porcelain'); showToast('Đã đổi sang Porcelain & Deep Teal'); } },
-    { cmd: '> obsidian', desc: 'Đổi màu: Executive Obsidian & Gold', run: () => { store.setPalette('obsidian'); showToast('Đã đổi sang Obsidian & Gold'); } },
+    { cmd: '> brilliant', desc: 'Đổi theme: Brilliant × Tokyo Executive (Mặc định)', run: () => { store.setPalette('brilliant'); showToast('Đã đổi theme: Brilliant × Tokyo Executive'); } },
+    { cmd: '> linear', desc: 'Đổi theme: Linear Midnight Studio (Tối công nghệ)', run: () => { store.setPalette('linear'); showToast('Đã đổi theme: Linear Midnight Studio'); } },
+    { cmd: '> ginza', desc: 'Đổi theme: Ginza Editorial Luxury (Tạp chí Nhật)', run: () => { store.setPalette('ginza'); showToast('Đã đổi theme: Ginza Editorial Luxury'); } },
     { cmd: '> placement', desc: 'Làm Bài Test Đầu Vào 10 Phút', run: () => navigate('placement') },
     { cmd: '> ai', desc: 'Mở VIP AI Sửa Email & Phỏng vấn', run: () => navigate('ai-coach') },
     { cmd: '> landing', desc: 'Mở Trang Giới thiệu & Bảng giá Pro', run: () => navigate('landing') },
-    { cmd: '> iris', desc: 'Đổi màu: Midnight Iris', run: () => { store.setPalette('iris'); showToast('Đã đổi sang Midnight Iris'); } },
-    { cmd: '> kyoto', desc: 'Đổi màu: Kyoto Pine & Bronze', run: () => { store.setPalette('kyoto'); showToast('Đã đổi sang Kyoto Pine & Bronze'); } },
-    { cmd: '> royal', desc: 'Đổi màu: Royal Crisp Blue', run: () => { store.setPalette('royal'); showToast('Đã đổi sang Royal Crisp Blue'); } },
-    { cmd: '> dark', desc: 'Bật giao diện Tối (Charcoal Ink)', run: () => { store.setTheme('dark'); showToast('Đã chuyển Dark Mode.'); } },
-    { cmd: '> light', desc: 'Bật giao diện Sáng (Washi Paper)', run: () => { store.setTheme('light'); showToast('Đã chuyển Light Mode.'); } },
+    { cmd: '> dark', desc: 'Bật giao diện Tối', run: () => { store.setTheme('dark'); showToast('Đã chuyển Dark Mode.'); } },
+    { cmd: '> light', desc: 'Bật giao diện Sáng', run: () => { store.setTheme('light'); showToast('Đã chuyển Light Mode.'); } },
     { cmd: '> focus', desc: 'Thu gọn / Mở rộng Sidebar (Focus Mode)', run: () => store.toggleSidebarCollapsed() },
     { cmd: '> backup', desc: 'Xuất file Backup JSON tiến độ học', run: () => store.exportBackupJson() }
   ];
@@ -96,7 +94,7 @@ export function initOmniSearch(manifest, navigate) {
     <div style="max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;overflow:hidden">
       <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border)">
         <span style="color:var(--indigo);display:grid;place-items:center">${ICONS.search}</span>
-        <input id="omni-input" type="search" placeholder="Tìm nhanh toàn bộ học liệu hoặc gõ '>' chạy lệnh (> exam, > manner, > obsidian, > dark)..." style="flex:1;border:none;background:transparent;font-size:14.5px;outline:none">
+        <input id="omni-input" type="search" placeholder="Tìm nhanh học liệu hoặc gõ '>' chạy lệnh (> brilliant, > linear, > ginza, > exam)..." style="flex:1;border:none;background:transparent;font-size:14.5px;outline:none">
         <button class="btn btn-sm btn-ghost" id="omni-close">ESC</button>
       </div>
       <div id="omni-results" style="max-height:62vh;overflow-y:auto;padding:12px 16px"></div>

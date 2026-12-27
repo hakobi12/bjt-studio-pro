@@ -96,7 +96,7 @@ const NAV_GROUPS = [
 
 function applyPreferences() {
   const st = store.getState();
-  const palette = ['porcelain', 'obsidian', 'iris', 'kyoto', 'royal'].includes(st.palette) ? st.palette : 'porcelain';
+  const palette = ['brilliant', 'linear', 'ginza'].includes(st.palette) ? st.palette : 'brilliant';
   document.documentElement.setAttribute('data-theme', st.theme || 'light');
   document.documentElement.setAttribute('data-palette', palette);
   document.documentElement.style.setProperty('--font-scale', String(st.fontScale || 1));
@@ -109,6 +109,16 @@ function applyPreferences() {
   document.querySelectorAll('[data-set-palette]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.setPalette === palette);
   });
+
+  const palMeta = {
+    brilliant: { label: 'Brilliant', swatch: 'linear-gradient(135deg,#0B1324 52%,#10B981 52%)' },
+    linear: { label: 'Linear', swatch: 'linear-gradient(135deg,#08090E 52%,#6366F1 52%)' },
+    ginza: { label: 'Ginza', swatch: 'linear-gradient(135deg,#FAF7F0 52%,#C53027 52%)' }
+  }[palette];
+  const palDot = document.getElementById('topbar-palette-dot');
+  const palLbl = document.getElementById('topbar-palette-label');
+  if (palDot && palMeta) palDot.style.background = palMeta.swatch;
+  if (palLbl && palMeta) palLbl.textContent = palMeta.label;
 
   // Update topbar Pro & Gmail Auth buttons dynamically
   const proBtn = document.getElementById('topbar-pricing-btn');
@@ -414,27 +424,32 @@ async function init() {
       store.setPalette(btn.dataset.setPalette);
       applyPreferences();
       const labels = {
-        porcelain: 'Apple Porcelain & Deep Teal',
-        obsidian: 'Executive Obsidian & Gold',
-        iris: 'Midnight Iris',
-        kyoto: 'Kyoto Pine & Bronze',
-        royal: 'Royal Crisp Blue'
+        brilliant: 'Brilliant × Tokyo Executive',
+        linear: 'Linear Midnight Studio',
+        ginza: 'Ginza Editorial Luxury'
       };
-      showToast(`Đã đổi bộ màu: ${labels[btn.dataset.setPalette] || btn.dataset.setPalette}`);
+      showToast(`Đã đổi theme: ${labels[btn.dataset.setPalette] || btn.dataset.setPalette}`);
+      closeSettingsPopover();
     });
   });
 
-  document.getElementById('settings-toggle-btn').addEventListener('click', (e) => {
+  const togglePopover = (e) => {
     e.stopPropagation();
     const pop = document.getElementById('settings-popover');
     const willOpen = !pop.classList.contains('open');
     pop.classList.toggle('open', willOpen);
     pop.setAttribute('aria-hidden', String(!willOpen));
-  });
+  };
+
+  document.getElementById('topbar-palette-btn')?.addEventListener('click', togglePopover);
+  document.getElementById('settings-toggle-btn').addEventListener('click', togglePopover);
 
   document.addEventListener('click', (e) => {
     const wrap = document.querySelector('.settings-wrap');
-    if (wrap && !wrap.contains(e.target)) closeSettingsPopover();
+    const pBtn = document.getElementById('topbar-palette-btn');
+    if (wrap && !wrap.contains(e.target) && (!pBtn || !pBtn.contains(e.target))) {
+      closeSettingsPopover();
+    }
   });
 
   document.getElementById('font-dec-btn').addEventListener('click', () => {

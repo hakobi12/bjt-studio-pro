@@ -3,18 +3,17 @@ const STORAGE_KEY = 'bjt_studio_pro_v1';
 const BACKUP_SCHEMA = 'bjt_studio_backup_v2';
 const DAY_MS = 86400000;
 
-const VALID_PALETTES = ['porcelain', 'obsidian', 'iris', 'kyoto', 'royal'];
+const VALID_PALETTES = ['brilliant', 'linear', 'ginza'];
 const PALETTE_META_COLOR = {
-  porcelain: '#0F766E',
-  obsidian: '#18181B',
-  iris: '#312E81',
-  kyoto: '#064E3B',
-  royal: '#1E40AF'
+  brilliant: '#0B1324',
+  linear: '#08090E',
+  ginza: '#1C1917'
 };
 
 const defaultState = {
+  themeSchemaVersion: 40,
   theme: 'light',
-  palette: 'porcelain',
+  palette: 'brilliant',
   fontScale: 1,
   sidebarCollapsed: false,
   examDate: '',            // 'YYYY-MM-DD'
@@ -132,6 +131,13 @@ function loadState() {
       ...parsed,
       pillarStats: { ...structuredClone(defaultState.pillarStats), ...(parsed.pillarStats || {}) }
     };
+    // Migrate legacy browsers onto the new v40 3-theme system (Default: Brilliant × Tokyo)
+    if ((merged.themeSchemaVersion || 0) < 40 || !VALID_PALETTES.includes(merged.palette)) {
+      merged.palette = 'brilliant';
+      merged.theme = 'light';
+      merged.themeSchemaVersion = 40;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch {}
+    }
     // Backwards-compatible SRS upgrade for legacy localStorage items
     for (const k of Object.keys(merged.mistakeBank || {})) {
       merged.mistakeBank[k] = ensureSrsFields(merged.mistakeBank[k]);
@@ -181,10 +187,14 @@ export const store = {
   },
 
   setPalette(palette) {
-    state.palette = VALID_PALETTES.includes(palette) ? palette : 'porcelain';
+    state.palette = VALID_PALETTES.includes(palette) ? palette : 'brilliant';
+    state.themeSchemaVersion = 40;
+    // Smart mode sync: Linear is dark-first, Brilliant & Ginza are light-first
+    state.theme = state.palette === 'linear' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-palette', state.palette);
+    document.documentElement.setAttribute('data-theme', state.theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', PALETTE_META_COLOR[state.palette] || '#0F766E');
+    if (meta) meta.setAttribute('content', PALETTE_META_COLOR[state.palette] || '#0B1324');
     saveState();
     return state.palette;
   },
@@ -530,7 +540,8 @@ export const store = {
       ...candidate,
       pillarStats: { ...structuredClone(defaultState.pillarStats), ...(candidate.pillarStats || {}) },
       theme: candidate.theme === 'dark' ? 'dark' : 'light',
-      palette: VALID_PALETTES.includes(candidate.palette) ? candidate.palette : 'porcelain',
+      palette: VALID_PALETTES.includes(candidate.palette) ? candidate.palette : 'brilliant',
+      themeSchemaVersion: 40,
       fontScale: typeof candidate.fontScale === 'number' ? Math.max(0.85, Math.min(1.3, candidate.fontScale)) : 1,
       sidebarCollapsed: Boolean(candidate.sidebarCollapsed)
     };
