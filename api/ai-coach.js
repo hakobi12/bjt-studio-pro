@@ -1,5 +1,5 @@
 // VIP AI Coach Endpoint: Japanese Business Email Proofreader & Interview Evaluator
-// Uses Gemini 2.5 Flash when GEMINI_API_KEY is configured, otherwise runs a rich 35-rule BJT J1+ Linguistic Engine.
+// Uses Gemini 3.5 Flash Lite when GEMINI_API_KEY is configured, otherwise runs a rich 35-rule BJT J1+ Linguistic Engine.
 
 const EMAIL_RULES = [
   { re: /了解(?:しました|いたしました|です)/g, ng: '了解しました / 了解いたしました', ok: '承知いたしました / かしこまりました', penalty: 12, reasonVi: '「了解」không dùng với cấp trên hoặc khách hàng. Chuẩn BJT là 「承知いたしました」.' },
@@ -138,22 +138,31 @@ async function callGemini(mode, text, context, promptQuestion) {
     ? `Bạn là chuyên gia chấm BJT J1+ người Việt–Nhật. Đánh giá câu trả lời phỏng vấn công sở Nhật cho câu hỏi: "${promptQuestion}". Trả về JSON THUẦN đúng schema: {"score":0-100,"band":"J3|J2|J1|J1+","summaryVi":"1 câu nhận xét tiếng Việt","issues":[{"ng":"cụm cần sửa","ok":"cụm chuẩn J1+","reasonVi":"lý do tiếng Việt ngắn gọn"}],"rewriteJp":"bản trả lời mẫu chuẩn J1+ tự nhiên"}.`
     : `Bạn là chuyên gia hiệu đính Email thương mại Nhật Bản chuẩn BJT J1+. Phân tích email người dùng dán vào (ngữ cảnh: "${context || 'Đối tác/Khách hàng'}"). Trả về JSON THUẦN đúng schema: {"score":0-100,"band":"J3|J2|J1|J1+","summaryVi":"1 câu nhận xét tiếng Việt","issues":[{"ng":"cụm sai","ok":"cụm chuẩn J1+","reasonVi":"lý do tiếng Việt ngắn gọn"}],"rewriteJp":"bản email sửa hoàn chỉnh chuẩn J1+"}.`;
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const resp = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: sys }] },
-      contents: [{ role: 'user', parts: [{ text: String(text || '').slice(0, 3000) }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
-    })
-  });
-  if (!resp.ok) return null;
-  const data = await resp.json();
-  const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const parsed = JSON.parse(rawJson);
-  if (typeof parsed?.score !== 'number') return null;
-  return { engine: 'gemini-2.5-flash', ...parsed };
+  const models = [process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-3.5-flash'].filter((v, i, a) => v && a.indexOf(v) === i);
+  for (const model of models) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: [{ role: 'user', parts: [{ text: String(text || '').slice(0, 3000) }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
+        })
+      });
+      if (!resp.ok) continue;
+      const data = await resp.json();
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const textPart = parts.find(p => !p.thought && typeof p.text === 'string') || parts[0];
+      const rawJson = String(textPart?.text || '').replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+      const parsed = JSON.parse(rawJson);
+      if (typeof parsed?.score === 'number') {
+        return { engine: model, ...parsed };
+      }
+    } catch {}
+  }
+  return null;
 }
 
 // Lightweight per-IP rate limiter to protect GEMINI_API_KEY bills against burst spam
