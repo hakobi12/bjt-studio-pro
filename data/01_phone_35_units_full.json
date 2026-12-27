@@ -56,6 +56,10 @@
           "vi": "Phòng Nhân sự",
           "en": "Personnel Department"
         }
+      ],
+      "points_vi": [
+        "Nhấc máy chậm nhất trong vòng 3 hồi chuông.",
+        "Nếu quá 3 hồi chuông, mở đầu ngay bằng 「お待たせいたしました」."
       ]
     },
     {
@@ -112,6 +116,10 @@
           "vi": "Hạn giao hàng / deadline",
           "en": "deadline"
         }
+      ],
+      "points_vi": [
+        "Lặp lại (復唱) nội dung công việc và tên người cần nối máy để xác nhận.",
+        "Khi nghe không rõ, tuyệt đối không cho qua mập mờ mà phải hỏi xác nhận lại."
       ]
     },
     {
@@ -168,6 +176,10 @@
           "vi": "Sắp xếp, chuẩn bị",
           "en": "arrangement"
         }
+      ],
+      "points_vi": [
+        "Tránh nói giọng cộc lốc, thiếu thiện cảm.",
+        "Đừng nói quá nhanh khiến khách khó bắt kịp."
       ]
     },
     {
@@ -234,6 +246,10 @@
           "vi": "Khách hàng quen / đối tác lớn",
           "en": "client"
         }
+      ],
+      "points_vi": [
+        "Nguyên tắc nhấn giữ máy (保留) tối đa chỉ trong vòng 1 phút.",
+        "Xác nhận rõ ai gọi cho ai và về việc gì trước khi chuyển máy."
       ]
     },
     {
@@ -280,6 +296,10 @@
           "vi": "Thúc giục (thanh toán/tiến độ)",
           "en": "pressing"
         }
+      ],
+      "points_vi": [
+        "Để khách tự quyết định chờ hết cuộc gọi kia hay để bên mình gọi lại.",
+        "Chú ý ngữ điệu giọng nói để không gây cảm giác khó chịu hoặc thất lễ."
       ]
     },
     {
@@ -346,6 +366,10 @@
           "vi": "Tiếp khách",
           "en": "meeting with client"
         }
+      ],
+      "points_vi": [
+        "Luôn mở đầu bằng lời xin lỗi trước khi báo đồng nghiệp vắng mặt tại bàn.",
+        "Tùy tình huống (đi vệ sinh, hút thuốc...), không nói thẳng lý do rời chỗ."
       ]
     },
     {
@@ -412,6 +436,10 @@
           "vi": "Tài sản cá nhân",
           "en": "possession"
         }
+      ],
+      "points_vi": [
+        "Quy tắc thép: không tiết lộ số di động cá nhân hoặc lịch trình ngoài văn phòng của đồng nghiệp.",
+        "Đưa ra các phương án (nhắn lại / gọi lại) để khách tự chọn."
       ]
     },
     {
@@ -478,6 +506,10 @@
           "vi": "Khách hàng",
           "en": "customer"
         }
+      ],
+      "points_vi": [
+        "Nhờ khách gọi sang số khác là gây phiền, phải giữ giọng thật lịch sự.",
+        "Xác nhận đúng bộ phận phụ trách để khách không bị đùn đẩy lòng vòng."
       ]
     },
     {
@@ -487,8 +519,7 @@
       "key_sentence": "田中は異動いたしましたので、新しい担当者におつなぎいたします",
       "points": [
         "該当者がいない理由は、相手が名前を言い間違っている、すでに異動したなど",
-        "自分でわからない場合は、先輩",
-        "上司に確認して対応しよう"
+        "自分でわからない場合は、先輩・上司に確認して対応しよう"
       ],
       "practice_questions": "チェック\n語彙・表現\n問題●次の問題の答えとして正しいものを、A 〜 C から 1 つ選んでください。\n1「該当者」の意味\nA あることに関係がある人\nB 当番でその仕事を担当する、または宿直する人\nC 条件、資格などに当てはまる人\n2「鈴木は当社を辞めました」の別の表現\nA 鈴木は退席しました\nB 鈴木は退職しました\nC 鈴木は引退しました\n3 相手が指名する人の名前を間違っていると思われるときの対応\nA 訂正すると失礼に当たるので、何も言わずに似た名前の人に取り次ぐ。\nB 「失礼ですが、○○ではございませんか」と確認する。\nC 間違った相手のほうが悪いので、\n「そのような者はおりません」と言って切る。\nCD\nリスニング\n1 次の 2 人の会話を聞いて、その後に続く言葉として適切なものを、A 〜 C から 1 つ選んで\nください。\nA 「経理に山田という者はおりません。お確かめいただけますか」\nC 「山田でしたら、多分、退職していると思います。私（わたくし）\n、新米なので、\nよくわからないんですが……」\n2 次の 2 人の会話を聞いて、その後に続く言葉として適切でないもの、を A 〜 C から 1 つ選\nんでください。\nA 「恐れ入ります、弊社には松本という者はおりません。営業の松田でよろしい\nでしょうか」\nB 「弊社に松本という者はおりませんが……、ただいま確認いたしますので、\n恐れ入りますが、お名前をいただけますか」\nC 「あいにく松本という者はおりません。記憶違いではございませんか」\nチャレンジ\n1 モノローグ\n（注意）下書きをしないで、1 分以内に話し出し、\n2 分ぐらいで終わりましょう。\n問題●長く連絡を取っていない友人・仕事の関係者を思い出して、その人の名前や、その人が\n当時どういうことをしていたか、などを説明しましょう\nチャレンジ\n2 ロールプレイ\n（注意）ロールケース A をしてください。\nB は日本語話者に頼みましょう。\nCD\n電話を受ける（該当者がいない場合）\nロールケース A\nあなたは ABC 証券で働いています。電話を受けてください。山本係長は 3カ月前に他部署に\n異動しました。仕事は坂田係長が引き継いでいます。\nロールケース B\nあなたは山本商事の村田さんです。ABC 証券に電話をかけて、山本係長に取り次いでもらっ\nてください。\n（ABC 証券には1年ぶりに電話します）\n（B が取り次ぎを頼むところから始めてく\nださい）\nB 「恐れ入ります、山田は退職いたしましたので、新しい担当者におつなぎい\nたします」\nチェック\nUnit 9\n該当者がいないときの対応",
       "answers_and_explanations": "チェック 1 語彙・表現……解答・解説\n1 正解：C\n解説 Aは「関係者」、B は「当直」。\n2 正解：B\n解説 Aの「退席」は、席を立ってその場を退くこと。C の「引退」は、官位、地位から退く、現役から退くこと。\nなお、\n「退社」にも会社を辞めるという意味があるが、通常は仕事が終わって、会社を出ることを指す。\n3 正解：B\n解説\nAは間違って取り次ぐかもしれないのでよくないし、C は不親切である。\nチェック 2 リスニング……解答・解説\n1 正解：B\n解説担当者が変わっている場合は、後任に取り次ぐようにする。Aは不親切。C は「多分」\n「よくわからない」\nなど曖昧でよくない。\n2 正解：A\n解説該当者がいない場合、相手が名前を間違って覚えている場合もある。似たような名前の人がいれば、そ\nの人かどうか確認する。また、自分ではわからなくても先輩たちは何かわかるかもしれないので、B のように相\n手の名前を聞いてから同僚に確認するのもよい方法である。",
@@ -540,6 +571,10 @@
           "vi": "Âm thầm, lặng lẽ",
           "en": "secretly"
         }
+      ],
+      "points_vi": [
+        "Lý do không có người đó: khách nhầm tên, người đó đã chuyển bộ phận hoặc nghỉ việc.",
+        "Nếu không tự nắm rõ, hãy hỏi xác nhận tiền bối hoặc cấp trên để xử lý."
       ]
     },
     {
@@ -586,6 +621,10 @@
           "vi": "Hoảng loạn, mất bình tĩnh",
           "en": "get upset"
         }
+      ],
+      "points_vi": [
+        "Đừng cúp máy lạnh lùng với câu 「違います」.",
+        "Lịch sự hơn khi nói 「こちらは〇〇番ですが…」 để khách tự kiểm tra lại số."
       ]
     },
     {
@@ -622,6 +661,10 @@
           "vi": "Số điện thoại ngoài",
           "en": "external number"
         }
+      ],
+      "points_vi": [
+        "Hỏi xác nhận khung giờ thuận tiện và thông tin liên lạc để gọi lại.",
+        "Chú ý chọn cách xác nhận lịch sự, không gây cảm giác ra lệnh."
       ]
     },
     {
@@ -658,6 +701,10 @@
           "vi": "Khiếu nại của khách hàng",
           "en": "complaint"
         }
+      ],
+      "points_vi": [
+        "Để chắc chắn, hãy hỏi lại tên và số điện thoại của khách.",
+        "Vì phải nhờ khách tự gọi lại nên dùng cách diễn đạt đặc biệt lịch thiệp."
       ]
     },
     {
@@ -714,6 +761,10 @@
           "vi": "Cẩn thận, chỉn chu",
           "en": "punctilious"
         }
+      ],
+      "points_vi": [
+        "Luôn để sẵn giấy ghi chú và bút ngay cạnh điện thoại.",
+        "Khi người phụ trách đi vắng, chủ động hỏi khách có muốn để lại lời nhắn không."
       ]
     },
     {
@@ -760,6 +811,10 @@
           "vi": "Cuối đường / cuối hành lang",
           "en": "end (of the road)"
         }
+      ],
+      "points_vi": [
+        "Ghi và truyền đạt ngắn gọn theo cấu trúc 5W3H (ai, khi nào, ở đâu, việc gì...).",
+        "Kiểm tra cẩn thận kính ngữ khi báo lại nội dung cuộc gọi cho sếp/đồng nghiệp."
       ]
     },
     {
@@ -806,6 +861,10 @@
           "vi": "Cuộn",
           "en": "roll"
         }
+      ],
+      "points_vi": [
+        "Đặc biệt chú ý độ chính xác với các con số và chữ cái tiếng Anh.",
+        "Đọc lặp lại (復唱) vừa giúp khách yên tâm vừa tránh ghi sai."
       ]
     },
     {
@@ -852,6 +911,10 @@
           "vi": "Quản lý sản xuất",
           "en": "production control"
         }
+      ],
+      "points_vi": [
+        "Không tự xưng tên mình trên điện thoại là vi phạm tác phong công sở.",
+        "Hãy chủ động xưng tên trước khi khách phải hỏi."
       ]
     },
     {
@@ -893,6 +956,10 @@
           "vi": "Mã vùng điện thoại",
           "en": "area code"
         }
+      ],
+      "points_vi": [
+        "Đọc số chậm rãi, ngắt từng cụm rõ ràng cho dễ nghe.",
+        "Địa chỉ email rất dễ nghe nhầm trên điện thoại nên cần xác nhận kỹ từng ký tự."
       ]
     },
     {
@@ -944,6 +1011,10 @@
           "vi": "Cuộc họp",
           "en": "meeting"
         }
+      ],
+      "points_vi": [
+        "Nếu để khách chờ quá 30 giây, hãy mở giữ máy để báo tình hình.",
+        "Sau khi giải thích, hỏi khách xem có thể tiếp tục chờ thêm không."
       ]
     },
     {
@@ -980,6 +1051,10 @@
           "vi": "Hiện trạng",
           "en": "current state"
         }
+      ],
+      "points_vi": [
+        "Không tranh cãi \"ai đúng ai sai\" — xin lỗi trước vì đã khiến khách bực mình.",
+        "Thể hiện thái độ lắng nghe và đồng cảm với quan điểm của khách."
       ]
     },
     {
@@ -1031,6 +1106,10 @@
           "vi": "Đính chính, sửa lại",
           "en": "correction"
         }
+      ],
+      "points_vi": [
+        "Khi hẹn gọi lại báo phương án xử lý, phải nêu rõ \"khoảng mấy giờ sẽ gọi\".",
+        "Tuyệt đối tránh giọng điệu kiểu \"việc này không liên quan đến tôi\"."
       ]
     },
     {
@@ -1067,6 +1146,10 @@
           "vi": "Vận chuyển nhanh / chuyển phát",
           "en": "(express) shipping"
         }
+      ],
+      "points_vi": [
+        "Khi mình là người gọi đi, luôn xưng tên công ty và họ tên đầu tiên.",
+        "Ý thức rằng cuộc gọi của mình đang làm gián đoạn công việc của đối phương."
       ]
     },
     {
@@ -1076,10 +1159,7 @@
       "key_sentence": "3月8日の11時でいかがでしょうか？",
       "points": [
         "何の用件で電話をしたか最初に告げること",
-        "最後に、日にち",
-        "曜日",
-        "時間",
-        "場所の 4 つを、もう一度確認しよう"
+        "最後に、日にち・曜日・時間・場所の 4 つを、もう一度確認しよう"
       ],
       "practice_questions": "チェック\n語彙・表現\n問題●次の問題の答えとして正しいものを、A 〜 C から 1 つ選んでください。\n1 方法・準備・日時などを前もって相談しておくこと\nA すり合わせ\nB 打ち合わせ\nC 音あわせ\n2 すでに予定があること\nA 先約が入っている\nB 先約になっている\nC 先約の予定\n3 仕事のアポイントを延期するときに使う表現\nA またいつか\nB また後日\nC また今度\nCD\nリスニング\n問題●次の 2 人の会話を聞いて、その後に続く言葉として適切なものを、A 〜 C から 1 つ選ん\nでください。\nチェック\nA 「では、いつが暇ですか？」\nB 「では、あしたでも大丈夫ですよ」\nC 「では、あしたはいかがでしょうか」\nA 「それでは、近いうちにパンフレットをお届けしたいのですが……」\nB 「それでは、近くにパンフレットをお届けしたいのですが……」\nC 「それでは、近場でパンフレットをお届けしたいのですが……」\nチャレンジ\n1 モノローグ\n（注意）下書きをしないで、1 分以内に話し出し、\n2 分ぐらいで終わりましょう。\n問題●あなたの会社の規則やルール、しきたり（はっきり決まってはないけれどみんながそう\nしていること）について、詳しく説明してください。\n「嫌だな」\n「面倒くさいな」と思うも\nのや、良いことだなと思うものはありますか？\nチャレンジ\n2 ロールプレイ\n（注意）ロールケース A をしてください。\nB は日本語話者に頼みましょう。\nCD\nミーティングのアポイントをとる。\nロールケース A\nあなたは広告会社の社員です。電話で取引先の新商品の広告費のミーティングのアポイントを\n取ってください。急いでいるので、なるべく早いほうがいいです。あなたはあしたの午後は外出\nの予定です。\n（A がアポイントを取るところから始めてください）\nロールケース B\nあなたの会社の新商品のことで、広告会社の人から電話がかかってきました。応対してくださ\nい。今週の予定は、あしたの3 時から5 時まで以外は予定が詰まっています。来週なら今のと\nころ大丈夫です。\nUnit 22\nアポイントをとる",
       "answers_and_explanations": "チェック 1 語彙・表現……解答・解説\n1 正解：B\n解説 Aの「すり合わせ」は、意見などがぴったり合うまで話し合うこと。例）\n「会社の今後の方向性について\nの意見をすり合わせる」など。\n2 正解：A\n解説「先約」は前にしていた約束のこと。\n「先約がある」\n「先約が入っている」というように使う。\n3 正解：B\n解説「また後日」は今日より後の日という意味。この場合、Ｃの「また今度」も意味としては間違いではないが、\n仕事では「後日」を使うほうがよいだろう。\n「また今度」は、よく知っている取引先や、仲の良い社内の人には\n使ってもよい。\nチェック 2 リスニング……解答・解説\n1 正解：C\n解説相手から「今週なら大丈夫」と言われた場合、Ｂのように「あしたでも大丈夫ですよ」と自分の予定を先\nに言ってしまうのではなく、\n「あしたはいかがでしょうか？／いかがですか？」と、\nまず相手の都合を再確認すると、\n礼儀正しい印象になる。\n2 正解：A\nた\n解説「近いうちに」というのは時間的に近いということで、今からあまり時間が経たない間に、という意味。Ｃ\nの「近場」は、場所的に近いこと。例）近場でどこかいいお店はありますか？",
@@ -1131,6 +1211,10 @@
           "vi": "Tục lệ, thông lệ công ty",
           "en": "customary practice"
         }
+      ],
+      "points_vi": [
+        "Nói rõ mục đích cuộc gọi ngay từ đầu.",
+        "Cuối cuộc gọi, nhắc lại xác nhận đủ 4 thông tin: ngày, thứ, giờ và địa điểm."
       ]
     },
     {
@@ -1172,6 +1256,10 @@
           "vi": "Nhà cung cấp dịch vụ (Internet...)",
           "en": "provider"
         }
+      ],
+      "points_vi": [
+        "Nếu có nhiều nội dung cần bàn, hãy gạch đầu dòng sẵn trước mặt.",
+        "Tránh gọi ngay đầu giờ sáng, giờ nghỉ trưa hoặc sát giờ tan ca."
       ]
     },
     {
@@ -1203,6 +1291,10 @@
           "vi": "Thời điểm",
           "en": "point in time"
         }
+      ],
+      "points_vi": [
+        "Xác nhận đối phương đã sẵn sàng giấy bút chưa rồi mới đọc lời nhắn.",
+        "Nhớ hỏi và ghi lại tên người đã nhận lời nhắn giúp mình."
       ]
     },
     {
@@ -1239,6 +1331,10 @@
           "vi": "Sự cố bất ngờ",
           "en": "accident"
         }
+      ],
+      "points_vi": [
+        "Gặp đối phương vắng mặt, phép lịch sự là bên mình chủ động gọi lại.",
+        "Nên báo ước chừng khung giờ mình sẽ gọi lại."
       ]
     },
     {
@@ -1270,6 +1366,10 @@
           "vi": "Phông chữ (font)",
           "en": "font"
         }
+      ],
+      "points_vi": [
+        "Nếu khó nắm lịch rảnh của đối phương, có thể nhờ đối phương gọi lại.",
+        "Nói trước khung giờ mình có mặt tại văn phòng để đối phương dễ sắp xếp."
       ]
     },
     {
@@ -1316,6 +1416,10 @@
           "vi": "Đặt hàng",
           "en": "ordering"
         }
+      ],
+      "points_vi": [
+        "Nếu là việc gấp, hãy trình bày khéo léo để không gây thất lễ.",
+        "Nếu người phụ trách thực sự bận, hỏi xem có ai khác nắm rõ việc đó không."
       ]
     },
     {
@@ -1352,6 +1456,10 @@
           "vi": "Khoản vay, tài trợ vốn",
           "en": "financing"
         }
+      ],
+      "points_vi": [
+        "Khi cần phản hồi, nhớ nêu rõ hạn chót trong lời nhắn ghi âm.",
+        "Đối phương có thể nghe ghi âm vào ngày khác nên phải nói rõ ngày tháng cụ thể."
       ]
     },
     {
@@ -1388,6 +1496,10 @@
           "vi": "Người đã đi làm",
           "en": "working adult"
         }
+      ],
+      "points_vi": [
+        "Tuyệt đối không im lặng cúp máy khi gọi nhầm số.",
+        "Nếu gọi nhầm cùng một số nhiều lần, lịch sự xác nhận lại số điện thoại với đầu dây bên kia."
       ]
     },
     {
@@ -1424,6 +1536,10 @@
           "vi": "Họ tên đầy đủ",
           "en": "full name"
         }
+      ],
+      "points_vi": [
+        "Khi giải thích chữ Kanji bằng ví dụ, tránh dùng các từ mang nghĩa tiêu cực/xấu.",
+        "Thường xuyên trau dồi cách đọc và ghép chữ Kanji công sở."
       ]
     },
     {
@@ -1465,6 +1581,10 @@
           "vi": "Liệt kê dài",
           "en": "enumeration"
         }
+      ],
+      "points_vi": [
+        "Phần quan trọng hoặc dễ nhầm nên nói chậm và nhắc lại 2 lần.",
+        "Kết thúc bằng câu xác nhận 「以上でお間違いはないでしょうか」."
       ]
     },
     {
@@ -1521,6 +1641,10 @@
           "vi": "Khởi động lại (reboot)",
           "en": "rebooting"
         }
+      ],
+      "points_vi": [
+        "Cấm dùng 「は？」「え？」「はい？」 khi nghe không rõ trên điện thoại.",
+        "Đừng đổ lỗi do giọng đối phương nhỏ hay khó nghe."
       ]
     },
     {
@@ -1567,6 +1691,10 @@
           "vi": "Tiền lãi",
           "en": "interest"
         }
+      ],
+      "points_vi": [
+        "Giả vờ hiểu sẽ gây rắc rối lớn về sau — hãy lịch sự hỏi lại.",
+        "Tuy nhiên đừng hỏi đi hỏi lại quá nhiều lần gây khó chịu."
       ]
     },
     {
@@ -1613,6 +1741,10 @@
           "vi": "Trắng trợn, công khai lộ liễu",
           "en": "flat-out"
         }
+      ],
+      "points_vi": [
+        "Luôn lót từ đệm (cushion word) để tránh cách hỏi quá trực diện.",
+        "Lưu ý rằng người càng có chức vụ cao càng hay bỏ qua bước tự xưng tên."
       ]
     },
     {
@@ -1654,6 +1786,10 @@
           "vi": "Cẩu thả, luộm thuộm",
           "en": "crude"
         }
+      ],
+      "points_vi": [
+        "Chờ đối phương cúp máy trước rồi mình mới gác máy.",
+        "Đặt ống nghe xuống nhẹ nhàng, tránh gây tiếng 「ガチャッ」."
       ]
     }
   ]

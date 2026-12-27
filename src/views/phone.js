@@ -268,7 +268,10 @@ export function renderPhone(container, data, navigate, opts = {}) {
                   ${(current.points || []).map((p, idx) => `
                     <div class="phone-point-chip">
                       <span class="point-idx">${idx + 1}</span>
-                      <span style="font-family:var(--font-jp)">${esc(p)}</span>
+                      <div style="display:flex;flex-direction:column;gap:2px">
+                        <span style="font-family:var(--font-jp);font-weight:600">${esc(p)}</span>
+                        ${current.points_vi?.[idx] ? `<span style="font-size:12px;color:var(--indigo);line-height:1.4">${esc(current.points_vi[idx])}</span>` : ''}
+                      </div>
                     </div>
                   `).join('')}
                 </div>

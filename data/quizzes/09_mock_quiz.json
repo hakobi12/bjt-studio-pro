@@ -24,7 +24,7 @@
       ],
       "answer": 3,
       "answer_text": "売り上げを説明しています。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. 自己紹介をしています。\n2. 値段交渉をしています。\n3. 売り上げを説明しています。\n4. 資料を作成しています。",
       "explanation": "【Giải thích】 Từ cảnh nhân vật đang nhìn biểu đồ và nói, có thể thấy đây là tình huống đang giải thích doanh thu.\n\n【Ghi chú gốc】 グラフを見ながら話しているところから、説明している場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q001.webp",
       "tags": [
@@ -49,7 +49,7 @@
       ],
       "answer": 1,
       "answer_text": "上司に報告しています。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. 上司に報告しています。\n2. 会議をしています。\n3. 企画を立てています。\n4. 調査をしています。",
       "explanation": "【Giải thích】 Nhân viên trẻ đang đứng nói chuyện trước bàn làm việc của người trông giống cấp trên lớn tuổi, nên đây là cảnh đang báo cáo với cấp trên.\n\n【Ghi chú gốc】 年配の上司らしい人物のデスクの前で若手社員が立って話をしていることから、報告している場面と判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q002.webp",
       "tags": [
@@ -74,7 +74,7 @@
       ],
       "answer": 1,
       "answer_text": "資料作成を頼んでいます。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. 資料作成を頼んでいます。\n2. 電話を取り次いでいます。\n3. コンピューターを修理しています。\n4. 商談をしています。",
       "explanation": "【Giải thích】 Nhân viên nam đang đưa tài liệu cho nhân viên nữ xem, cho thấy đây là tình huống đang nhờ làm tài liệu.\n\n【Ghi chú gốc】 男性社員が女性社員に書類を見せていることから、資料作成を頼んでいる場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q003.webp",
       "tags": [
@@ -101,7 +101,7 @@
       ],
       "answer": 2,
       "answer_text": "新製品を紹介しています。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. 契約書を確認しています。\n2. 新製品を紹介しています。\n3. プレゼンテーションをしています。\n4. 謝罪をしています。",
       "explanation": "【Giải thích】 Trên bàn có đặt sản phẩm và người đàn ông cầm một chiếc lên nói, nên có thể nhận ra đây là cảnh giới thiệu sản phẩm mới.\n\n【Ghi chú gốc】 デスクの上に製品があり、男性がその1つを手に取って話していることから、新製品紹介の場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q004.webp",
       "tags": [
@@ -126,7 +126,7 @@
       ],
       "answer": 3,
       "answer_text": "取り次ぎを頼んでいます。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. サインをしています。\n2. 電話を借りています。\n3. 取り次ぎを頼んでいます。\n4. 自社の紹介をしています。",
       "explanation": "【Giải thích】 Trên bàn không có giấy tờ gì và người đàn ông khẽ cúi chào người phụ nữ, cho thấy đây là cảnh nhờ chuyển tiếp/kết nối gặp người phụ trách (取り次ぎ).\n\n【Ghi chú gốc】 デスクに上に書類などがなく、男性が女性に軽くおじぎをしているところから、取り次ぎを頼んでいる場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q005.webp",
       "tags": [
@@ -153,7 +153,7 @@
       ],
       "answer": 3,
       "answer_text": "打ち合わせをしています。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. 会議室を探しています。\n2. アポイントをとっています。\n3. 打ち合わせをしています。\n4. 自己紹介をしています。",
       "explanation": "【Giải thích】 Mọi người đều đang vừa nhìn tài liệu vừa trao đổi, nên có thể xác định đây là cảnh đang họp trao đổi công việc (打ち合わせ).\n\n【Ghi chú gốc】 各人が書類を見ながら話していることから、打ち合わせの場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q006.webp",
       "tags": [
@@ -179,7 +179,7 @@
       ],
       "answer": 3,
       "answer_text": "客を案内しています。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. 製品を入荷しています。\n2. コピーをしています。\n3. 客を案内しています。\n4. 質問をしています。",
       "explanation": "【Giải thích】 Người phụ nữ đứng ở cửa phòng chỉ tay về phía ghế sofa ra hiệu mời ngồi, cho thấy đây là cảnh đang hướng dẫn khách.\n\n【Ghi chú gốc】 女性が部屋の入り口でソファを指し、座るよう指示している様子から、客を案内している場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q007.webp",
       "tags": [
@@ -204,7 +204,7 @@
       ],
       "answer": 3,
       "answer_text": "企画会議をしています。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. 乾杯しています。\n2. あいさつをしています。\n3. 企画会議をしています。\n4. クレームをうけています。",
       "explanation": "【Giải thích】 Trên bàn có đặt vài sản phẩm và các nhân viên vừa nhìn tài liệu vừa thảo luận, nên có thể xác định đây là cuộc họp lên kế hoạch (企画会議).\n\n【Ghi chú gốc】 デスクに製品がいくつか置かれ、社員が書類を見ながら話していることから、企画会議の場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q008.webp",
       "tags": [
@@ -230,7 +230,7 @@
       ],
       "answer": 1,
       "answer_text": "グループ面接を行っています。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. グループ面接を行っています。\n2. 会計報告をしています。\n3. 会議をしています。\n4. 上司を紹介しています。",
       "explanation": "【Giải thích】 Chỉ có 3 người bên trái cầm hồ sơ/tài liệu, cho thấy đây là buổi phỏng vấn nhóm.\n\n【Ghi chú gốc】 左手の3人のみが書類を持っていることから、グループ面接をしている場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q009.webp",
       "tags": [
@@ -256,7 +256,7 @@
       ],
       "answer": 1,
       "answer_text": "工場の案内をしています。",
-      "script": "",
+      "script": "【問題】写真または絵の内容を、最も正しく表している文は、どれですか。\n1. 工場の案内をしています。\n2. 工場で上司を紹介しています。\n3. スーパーの商品を説明しています。\n4. スーパーで上司を紹介しています。",
       "explanation": "【Giải thích】 Máy móc xếp thành hàng, một người đội mũ bảo hộ mặc đồ bảo hộ lao động còn người kia đội mũ bảo hộ mặc vest, nên đây là cảnh hướng dẫn tham quan nhà máy.\n\n【Ghi chú gốc】 機械が並び、1人の男性はヘルメットに作業服、もう1人の男性はヘルメットに背広であることから、工場を案内している場面であると判断できる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q010.webp",
       "tags": [
@@ -281,7 +281,7 @@
       ],
       "answer": 3,
       "answer_text": "申し訳ありません。返品はお受けいたしかねます。",
-      "script": "",
+      "script": "【問題】お客様から返品できるかどうか聞かれています。\n何と答えますか。\n1. 申し訳ありません。返品はできません。\n2. 申し訳ありません。返品はしないんです。\n3. 申し訳ありません。返品はお受けいたしかねます。\n4. 申し訳ありません。返品はお受けいたしかねません。",
       "explanation": "【Giải thích】 Vì đang giao tiếp với khách hàng (quan hệ bên ngoài - ソト), cần dùng cách nói trang trọng và mẫu câu cố định 「～かねます」 khi không thể đáp ứng yêu cầu của khách, nên 「返品はお受けいたしかねます」 là đáp án đúng.\n\n【Ghi chú gốc】 客（ソトの関係）への対応なので、フォーマルかつ丁寧な表現を用い、客の依頼、要望に応えられない場合の「～かねます」という定型表現を使っている[3]が正解。「わかりません」、「できません」の場合は「わかりかねます」、「できかねます」となる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q011.webp",
       "tags": [
@@ -308,7 +308,7 @@
       ],
       "answer": 4,
       "answer_text": "ご都合はいつがよろしいでしょうか。",
-      "script": "",
+      "script": "【問題】取引先に電話でアポイントを取っています。\n何と言いますか。\n1. 7月11日に行きたいんですが。\n2. 7月11日にお伺いしましょうか。\n3. ご都合はどうしたらよいでしょうか。\n4. ご都合はいつがよろしいでしょうか。",
       "explanation": "【Giải thích】 Khi hẹn gặp đối tác (quan hệ bên ngoài), cần hỏi lịch thuận tiện của họ bằng 「ご都合はいつがよろしいでしょうか」. Tự ấn định ngày giờ hay dùng 「～たい」 là thiếu lịch sự, còn 「ご都合」 không đi với 「どう」.\n\n【Ghi chú gốc】 取引先（ソトの関係）を訪問する際には相手の都合を聞く[4]が正解。取引先の仕事中に訪問することを考えると、担当者から日時を指定するのは失礼。「行きたい」はソトの関係の人に使うのには丁寧ではない。「ご都合」は「いい・悪い・つく・つかない」が対応する表現であり「どう」は不適切。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q012.webp",
       "tags": [
@@ -335,7 +335,7 @@
       ],
       "answer": 3,
       "answer_text": "お客様、ご清算でしたらあちらのフロントでお願いいたします。",
-      "script": "",
+      "script": "【問題】ホテルでお金の清算の案内をしている場面です。\nどのように言いますか。\n1. お客様、清算だったらフロントでお願いいたします。\n2. お客様、清算でしたらあっちのフロントでお願いいたします。\n3. お客様、ご清算でしたらあちらのフロントでお願いいたします。\n4. お客様、ご清算はフロントです。",
       "explanation": "【Giải thích】 Vì đang hướng dẫn khách hàng (quan hệ bên ngoài) thanh toán, cần dùng cách nói trang trọng với mẫu câu nhờ/hướng dẫn 「～お願いいたします」 cùng các dạng lịch sự 「ご清算」, 「でしたら」, 「あちら」.\n\n【Ghi chú gốc】 客（ソトの関係）への対応なので、フォーマルかつ丁寧な表現を用い、依頼表現の「～お願いいたします」を使っている[3]が正解。「清算」は「ご清算」、「だったら」は「でしたら」、「あっち」は「あちら」になる。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q013.webp",
       "tags": [
@@ -360,7 +360,7 @@
       ],
       "answer": 4,
       "answer_text": "武蔵野商事の田中と申します。広報担当の山田様お願いします。",
-      "script": "",
+      "script": "【問題】取引先となる会社を初めて訪問しています。\n受付で何と言いますか。\n1. 武蔵野商事の田中と申します。山田様お呼びいただけますか。\n2. 田中と申しますが、広報担当者をお願いします。\n3. 田中と申しますが、広報担当の部長様お願いします。\n4. 武蔵野商事の田中と申します。広報担当の山田様お願いします。",
       "explanation": "【Giải thích】 Khi đến công ty đối tác lần đầu, ở quầy lễ tân cần tự xưng theo mẫu 「Tên công ty + の + Họ của mình」 và gọi người cần gặp theo mẫu 「Bộ phận + の + Họ + 様」.\n\n【Ghi chú gốc】 取引先（ソトの関係）で、名乗る際に「会社名＋の＋自分の姓」、訪問相手の呼び方に「部署＋の＋姓＋様」を使っている[4]が正解。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q014.webp",
       "tags": [
@@ -387,7 +387,7 @@
       ],
       "answer": 2,
       "answer_text": "こちらの書類にお名前、ご住所をお願いいたします。",
-      "script": "",
+      "script": "【問題】お客様が携帯電話を買ったあと、手続きをする場面です。\n店員はどのように説明しますか。\n1. こちらの書類に名前、住所をお願いいたします。\n2. こちらの書類にお名前、ご住所をお願いいたします。\n3. こちらの書類にお名前様とご住所をどうぞ。\n4. こちらの書類にお名前、ご住所様をお願いいたします",
       "explanation": "【Giải thích】 Vì đang hướng dẫn khách hàng (quan hệ bên ngoài), cần dùng cách nói lịch sự 「お名前」「ご住所」 và mẫu đề nghị 「～お願いいたします」 (không dùng 「お名前様」 hay 「ご住所様」).\n\n【Ghi chú gốc】 客（ソトの関係）への対応なので、フォーマルかつ丁寧な表現で、依頼表現の「～お願いいたします」を使っている[2]が正解。「名前」は「お名前」、「住所」は「ご住所」となる。「お名前様」、「ご住所様」は不適切。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q015.webp",
       "tags": [
@@ -414,7 +414,7 @@
       ],
       "answer": 2,
       "answer_text": "部長、急ぎの電話が入っておりますが……。",
-      "script": "",
+      "script": "【問題】部長に緊急の電話がかかってきました。部長は取引先の人と打ち合わせ中です。\n何と言って取り次ぎますか。\n1. 部長、山川物産から電話が入っておりますが……。\n2. 部長、急ぎの電話が入っておりますが……。\n3. 部長、問い合わせの電話が入っておりますが……。\n4. 部長、重要な電話をお取り次ぎしたいのですが……。",
       "explanation": "【Giải thích】 Khi có đối tác (bên ngoài) ngồi cùng, không dùng tôn kính ngữ cho cấp trên bên mình (ウチ) và không được nói chi tiết nội dung cuộc gọi. Vì là việc gấp, 「部長、急ぎの電話が入っておりますが……」 là chính xác nhất.\n\n【Ghi chú gốc】 ソトの関係である取引先の人物が同席している場面では、ウチの関係である上司には尊敬語は使わない。また、電話の具体的内容に言及するのは禁物。[2]が正解。「問い合わせの電話」は、打ち合わせ後でも間に合うので、この場合は不適切。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q016.webp",
       "tags": [
@@ -441,7 +441,7 @@
       ],
       "answer": 2,
       "answer_text": "失礼ですが、お名前をちょうだいできますでしょうか。",
-      "script": "",
+      "script": "【問題】受付の女の人が、男の人に名前を聞いています。\n何と聞きますか。\n1. 失礼ですが、お名前をうかがわせていただいてもよろしいですか。\n2. 失礼ですが、お名前をちょうだいできますでしょうか。\n3. 申し訳ありませんが、お名前おっしゃってください。\n4. 大変申し訳ありませんが、お名前は何ですか。",
       "explanation": "【Giải thích】 Khi hỏi tên người mới gặp lần đầu, câu mở đầu chuẩn là 「失礼ですが」 và cách hỏi lịch sự thông dụng là 「お名前をちょうだいできますでしょうか」. 「うかがわせていただいてもよろしいですか」 quá khiêm nhường, còn 「おっしゃってください」 lại mang sắc thái ra lệnh.\n\n【Ghi chú gốc】 初対面の人に名前を聞く場合の言い出しは「失礼ですが」である。決まり文句として使われる[2]が正解。「うかがわせていただいてもよろしいですか」は名前を聞くだけの表現としてはへりくだりすぎる。「おっしゃってください」は尊敬語＋依頼で丁寧ではあるが命令することになってしまう。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q017.webp",
       "tags": [
@@ -468,7 +468,7 @@
       ],
       "answer": 4,
       "answer_text": "部長、課長から伝言を預かりました。",
-      "script": "",
+      "script": "【問題】部長の留守中に課長から伝言がありました。\n女の人は、何と言って伝えますか。\n1. 部長、課長から伝言をもらいました。\n2. 部長、課長からご伝言をいただきました。\n3. 部長、課長からの伝言を聞いてください。\n4. 部長、課長から伝言を預かりました。",
       "explanation": "【Giải thích】 Trong ngữ cảnh trang trọng, động từ đi với 「伝言」 (lời nhắn) là 「預かる」 chứ không phải 「もらう」. Vì đang nói với trưởng phòng (部長), không cần dùng tôn kính ngữ 「ご伝言」 cho trưởng nhóm (課長) có chức vụ thấp hơn.\n\n【Ghi chú gốc】 フォーマルな場面では、「伝言」に対応する動詞は「もらう」ではなく「預かる」になる。話している相手が部長なので、下のランクの課長に対して、尊敬語の「ご伝言」という必要はない。「聞いてください」は部長に対して丁寧さに欠ける。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q018.webp",
       "tags": [
@@ -495,7 +495,7 @@
       ],
       "answer": 1,
       "answer_text": "9時にヤマダ商事の田中社長がおいでになります。",
-      "script": "",
+      "script": "【問題】社長にスケジュールを伝えます。\n何と言って伝えますか。\n1. 9時にヤマダ商事の田中社長がおいでになります。\n2. 9時にヤマダ商事の田中社長さんが来るようです。\n3. 9時にヤマダ商事の社長さんがみえるようです。\n4. 9時にヤマダ商事の田中社長が訪問いたします。",
       "explanation": "【Giải thích】 Với người bên ngoài (ソト) cần dùng tôn kính ngữ (「おいでになります」) và gọi theo mẫu 「Tên công ty + の + Họ + Chức vụ」. Khi báo cáo lịch trình không dùng cách nói phỏng đoán 「～ようです」 hay khiêm nhường ngữ 「訪問いたします」 làm hạ thấp đối phương.\n\n【Ghi chú gốc】 ソトの関係の人物に対しては尊敬表現を使う。また呼び方は「会社名＋の＋相手の姓＋役職名」が一般的。[1]が正解。スケジュール報告では、予測を表す「～ようです」は使わない。「訪問いたします」は謙譲表現でソトの関係の人を低めてしまっているので不適切。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q019.webp",
       "tags": [
@@ -521,7 +521,7 @@
       ],
       "answer": 1,
       "answer_text": "本日は当社の新製品をご紹介いたします。",
-      "script": "",
+      "script": "【問題】取引先で新製品の説明をします。\nどのように始めますか。\n1. 本日は当社の新製品をご紹介いたします。\n2. 本日は当社の新製品を拝見いたします。\n3. 本日は当社の新製品をご紹介いただきます。\n4. 本日は当社の新製品をご覧に入れていただきます。",
       "explanation": "【Giải thích】 Vì đang giới thiệu với đối tác (bên ngoài), phải dùng khiêm nhường ngữ của 「紹介する」 là 「ご紹介いたします」. Các lựa chọn khác dùng sai chủ thể hành động hoặc sai ngữ pháp kính ngữ (biến người nói thành bên nhận ân huệ).\n\n【Ghi chú gốc】 取引先（ソトの関係）に対しての説明であるため、「紹介する」を謙譲で表現している[1]が正解。「拝見いたします」も謙譲表現であるが、これでは自分が新商品を「見る」ことになり、また「ご紹介いただきます」は取引先から新商品を紹介してもらうことになるため不適切。「ご覧に入れる」も「見せる」の謙譲語であり、主語は新製品を説明する写真の人物だが、「～ていただきます」は取引先の人の行動で、逆に写真の人物が恩恵を受ける側になってしまうので文として間違い。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/09_mock/q020.webp",
       "tags": [

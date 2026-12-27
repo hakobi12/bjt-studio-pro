@@ -81,7 +81,7 @@ export function renderPractice(container, data, params = {}, navigate) {
 
   let items = [];
   let partFilter = 'all';
-  let tagFilter = 'all';
+  let tagFilter = params.tag || 'all';
   let statusFilter = 'all'; // all | unanswered | wrong
   let limitCount = 10; // Default 10 questions for compact, focused sessions
   const TAG_LABELS = {
@@ -121,7 +121,8 @@ export function renderPractice(container, data, params = {}, navigate) {
     }
     activeBankId = id;
     partFilter = 'all';
-    tagFilter = 'all';
+    if (!params.keepTag) tagFilter = 'all';
+    params.keepTag = false;
     activeIdx = 0;
     drawerOpen = false;
     container.innerHTML = renderSkeleton(2);
@@ -504,6 +505,7 @@ export function renderPractice(container, data, params = {}, navigate) {
   }
   document.addEventListener('keydown', onKey);
 
+  if (params.tag) params.keepTag = true;
   loadBank(activeBankId);
   return () => document.removeEventListener('keydown', onKey);
 }

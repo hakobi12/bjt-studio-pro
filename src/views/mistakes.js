@@ -55,6 +55,34 @@ export function renderMistakes(container, _data, navigate, params = {}) {
     const bookmarks = Object.values(st.bookmarks).sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0));
     const cur = due[0];
 
+    const TRAP_META = {
+      double_keigo: { label: 'Bẫy Kính ngữ kép', skill: 'phone' },
+      uchi_soto: { label: 'Bẫy ウチ・ソト', skill: 'phone' },
+      sonkei_kenjo: { label: 'Tôn kính / Khiêm nhường', skill: 'reading' },
+      cushion_polite: { label: 'Từ đệm & Từ chối', skill: 'phone' },
+      phone_etiquette: { label: 'Đối ứng Điện thoại', skill: 'phone' },
+      email_doc: { label: 'Email & Văn bản', skill: 'reading' },
+      chart_data: { label: 'Biểu đồ Part 2', skill: 'listening_mix' },
+      listening_scene: { label: 'Nghe tình huống', skill: 'listening_mix' },
+      grammar_vocab: { label: 'Ngữ pháp & Sắc thái', skill: 'reading' }
+    };
+    const trapCounts = {};
+    for (const m of mistakes) {
+      let tags = Array.isArray(m.tags) && m.tags.length ? m.tags : [];
+      if (!tags.length) {
+        const hay = `${m.source || ''} ${m.section || ''} ${m.question || ''} ${m.explanation || ''}`;
+        if (/ウチ|ソト|社内|社外|弊社|貴社/.test(hay)) tags = ['uchi_soto'];
+        else if (/二重敬語|おっしゃられ|ご覧になられ/.test(hay)) tags = ['double_keigo'];
+        else if (/尊敬|謙譲|拝見|伺う/.test(hay)) tags = ['sonkei_kenjo'];
+        else if (/電話|取り次/.test(hay)) tags = ['phone_etiquette'];
+        else if (/メール|宛名/.test(hay)) tags = ['email_doc'];
+        else if (/Part 2|聴読解|グラフ/.test(hay)) tags = ['chart_data'];
+        else tags = ['grammar_vocab'];
+      }
+      tags.forEach(t => { if (TRAP_META[t]) trapCounts[t] = (trapCounts[t] || 0) + 1; });
+    }
+    const topTraps = Object.entries(trapCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+
     container.innerHTML = `
       <div class="page-header">
         <div>
@@ -72,6 +100,20 @@ export function renderMistakes(container, _data, navigate, params = {}) {
         <button class="tab-btn ${tab === 'mistakes' ? 'active' : ''}" data-tab="mistakes">Danh sách câu sai (${mistakes.length})</button>
         <button class="tab-btn ${tab === 'bookmarks' ? 'active' : ''}" data-tab="bookmarks">Mẫu câu đã lưu (${bookmarks.length})</button>
       </div>
+
+      ${topTraps.length ? `
+        <div class="card" style="padding:12px 14px;margin-bottom:14px;background:var(--bg-subtle);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="font-size:12.5px;font-weight:700;color:var(--ink-2)">Bẫy hay sai nhất — Luyện xoáy sâu:</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${topTraps.map(([tag, cnt]) => `
+              <button class="btn btn-sm" data-drill-trap="${tag}" data-drill-skill="${TRAP_META[tag].skill}">
+                <span>${esc(TRAP_META[tag].label)}</span>
+                <span class="pill pill-vermilion mono" style="padding:0 6px;font-size:10.5px">${cnt}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
 
       ${tab === 'srs' ? `
         ${!cur
@@ -201,6 +243,9 @@ export function renderMistakes(container, _data, navigate, params = {}) {
     container.querySelector('#mb-export-bm').addEventListener('click', () => exportBookmarksToAnki(store.getState().bookmarks));
     container.querySelector('#mb-go-practice')?.addEventListener('click', () => navigate?.('practice'));
     container.querySelector('#mb-go-exam')?.addEventListener('click', () => navigate?.('exam'));
+    container.querySelectorAll('[data-drill-trap]').forEach(b => b.addEventListener('click', () => {
+      navigate?.('practice', { skill: b.dataset.drillSkill, tag: b.dataset.drillTrap });
+    }));
     container.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; srsRevealed = false; draw(); }));
     container.querySelector('#srs-reveal-btn')?.addEventListener('click', (e) => { e.stopPropagation(); srsRevealed = true; draw(); });
     container.querySelector('#srs-flip-card')?.addEventListener('click', (e) => {

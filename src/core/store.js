@@ -425,6 +425,8 @@ export const store = {
         source: questionObj.source || questionObj.book_id || 'Đọc hiểu Thương mại',
         section: questionObj.section || questionObj.part || 'Section 1',
         pillar: questionObj.pillar || 'Đọc hiểu (Part 3)',
+        tags: Array.isArray(questionObj.tags) ? questionObj.tags : [],
+        difficulty: questionObj.difficulty || '',
         question: questionObj.question,
         passage: questionObj.passage || '',
         options: questionObj.options,

@@ -73,7 +73,7 @@
       ],
       "answer": 2,
       "answer_text": "名刺を交換しています。",
-      "script": "",
+      "script": "【問題】[Part 1 (聴解) セクション1：描写問題問2] 音声を聞いて正しい答えを選びなさい。\n1. 商品を回収しています。\n2. 名刺を交換しています。\n3. 品物を入荷しています。\n4. 契約書にサインしています。",
       "explanation": "【Giải thích】 Trên tay các nhân vật trong ảnh là danh thiếp, cho thấy họ đang trao đổi danh thiếp chứ không phải thu hồi hàng, nhập hàng hay ký hợp đồng.\n\n【Ghi chú gốc】 写真の人物が手にしているものが名刺であり、名刺を交換している場面であることを特定する。商品回収、品物の入荷、契約書のサインの場面ではない。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/11_practice/q002.webp",
       "tags": [
@@ -98,7 +98,7 @@
       ],
       "answer": 3,
       "answer_text": "社員たちが、会議室で部内会議を開いています。",
-      "script": "",
+      "script": "【問題】[Part 1 (聴解) セクション1：描写問題問3] 音声を聞いて正しい答えを選びなさい。\n1. 社員たちが、社員食堂で食事をしています。\n2. 社員たちが、レストランでパーティーを開いています。\n3. 社員たちが、会議室で部内会議を開いています。\n4. 社員たちが、ビールを販売しています。",
       "explanation": "【Giải thích】 Các nhân viên trong ảnh đang thảo luận trước mẫu sản phẩm và tài liệu, nên đây là cuộc họp nội bộ chứ không phải bữa trưa, tiệc hay bán bia.\n\n【Ghi chú gốc】 写真の社員たちが商品サンプルと資料を前に議論をしていることから、会議の場面と特定する。社員食堂の昼食やパーティーの場面ではない。また、ビールの販売場面でもない。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/11_practice/q003.webp",
       "tags": [
@@ -227,7 +227,7 @@
       ],
       "answer": 3,
       "answer_text": "電話をとりついでいます。",
-      "script": "す。",
+      "script": "【問題】[Part 1 (聴解) セクション1：描写問題問8] 音声を聞いて正しい答えを選びなさい。\n1. 電話をかけています。\n2. 電話を切っています。\n3. 電話をとりついでいます。\n4. 電話を掃除しています。",
       "explanation": "【Giải thích】 Người đàn ông đang đưa ống nghe điện thoại cho người phụ nữ, cho thấy đây là tình huống chuyển máy chứ không phải đang gọi, cúp máy hay dọn dẹp.\n\n【Ghi chú gốc】 男性が女性に受話器を手渡しているため、電話のとりつぎであることがわかる。電話をかけていない。切ってもいない。掃除でもない。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/11_practice/q008.webp",
       "tags": [
@@ -253,7 +253,7 @@
       ],
       "answer": 2,
       "answer_text": "会議室で説明を聞いています。",
-      "script": "",
+      "script": "【問題】[Part 1 (聴解) セクション1：描写問題問9] 音声を聞いて正しい答えを選びなさい。\n1. 喫茶店で商談をしています。\n2. 会議室で説明を聞いています。\n3. 社長室であいさつをしています。\n4. 会議室で契約書にサインしています。",
       "explanation": "【Giải thích】 Mọi người trong phòng họp đều đang xem tài liệu còn người đàn ông đứng trình bày, nên đây là cảnh nghe giải thích trong phòng họp chứ không phải thương lượng, chào hỏi hay ký hợp đồng.\n\n【Ghi chú gốc】 会議で皆が文書を見ていることから、立っている男性が説明をしていることがわかる。商談やあいさつや契約書のサインの場面ではない。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/11_practice/q009.webp",
       "tags": [
@@ -1073,7 +1073,7 @@
       ],
       "answer": 4,
       "answer_text": "家を売りたい人",
-      "script": "",
+      "script": "【問題】[Part 2 (聴読解) セクション1：描写問題問6] 音声を聞いて正しい答えを選びなさい。\n1. 家を貸したい人\n2. 家を買いたい人\n3. 家を借りたい人\n4. 家を売りたい人",
       "explanation": "【Giải thích】 Đọc lướt quảng cáo có các cụm từ như bất động sản (nhà riêng/đất), 「ご売却をお考えの方」 và 「売却希望の方」, cho thấy đối tượng hướng tới là người muốn bán nhà.\n\n【Ghi chú gốc】 設問の音声が聞き取れ、広告を流し読みして、「物件（一戸建・土地）」「ご売却をお考えの方」「売却希望の方」を選択的に読み取ることができれば、④の正解が得られる。広告の中の複数の情報を選択的に読み取り、その情報から全体像を把握しながら、指示を実行する問題。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/11_practice/p049.webp",
       "tags": [
@@ -1226,7 +1226,7 @@
       ],
       "answer": 4,
       "answer_text": "注文の品、３日までに納品できるか返事がほしい",
-      "script": "",
+      "script": "【問題】[Part 2 (聴読解) セクション2：聴読解問題問4] 音声を聞いて正しい答えを選びなさい。\n1. 注文の品、予定通り納品してくださいとのこと。\n2. 注文の品、３日までに納品してくださいとのこと。\n3. 注文の品、３日までに追加の注文をしたいとのこと。\n4. 注文の品、３日までに納品できるか返事がほしい",
       "explanation": "【Giải thích】 Nam đối tác gọi điện đề nghị đẩy sớm lịch, hỏi có thể giao hàng trước ngày mùng 3 tháng sau không và yêu cầu trả lời, khớp với nội dung ghi chú ở lựa chọn ④.\n\n【Ghi chú gốc】 取引先の男の人から、電話がかかってきました。女の人がメモに書くことは、どれですか。電話を受けた女性社員の立場で課題に答える。男性の「予定を…早めて、来月の…３日までに納品していただきたい」「お返事がほしい」という発話を聞き取り、文書情報の「３日までに納品できるか返事がほしい」と照合できれば、正解が④とわかる。話題の展開を追いながら、音声と文字の複数の情報を照合して、手続き的な指示を実行する問題。",
       "image_url": "https://raw.githubusercontent.com/hakobi12/bjt-audio-cdn/main/images/11_practice/p063.webp",
       "tags": [
