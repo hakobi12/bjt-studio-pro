@@ -1,4 +1,12 @@
 // Owner Admin Console API (Server-Verified via Supabase Auth JWT + ADMIN_EMAILS)
+function makeServiceHeaders(serviceKey, extra = {}) {
+  const headers = { apikey: serviceKey, ...extra };
+  if (!String(serviceKey).startsWith('sb_secret_')) {
+    headers.Authorization = `Bearer ${serviceKey}`;
+  }
+  return headers;
+}
+
 const DEFAULT_ADMIN_EMAILS = ['hanguyen1088@gmail.com'];
 const PLAN_DAYS = { pro_1m: 30, pro_6m: 180, pro_12m: 365, b2b: 365 };
 
@@ -50,12 +58,10 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const hdr = {
-    apikey: serviceKey,
-    Authorization: `Bearer ${serviceKey}`,
+  const hdr = makeServiceHeaders(serviceKey, {
     'Content-Type': 'application/json',
     Prefer: 'return=representation'
-  };
+  });
 
   try {
     if (req.method === 'GET') {

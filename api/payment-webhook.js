@@ -44,10 +44,12 @@ module.exports = async function handler(req, res) {
   try {
     const hdr = {
       apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
       'Content-Type': 'application/json',
       Prefer: 'return=representation'
     };
+    if (!String(serviceKey).startsWith('sb_secret_')) {
+      hdr.Authorization = `Bearer ${serviceKey}`;
+    }
 
     const orderResp = await fetch(
       `${supabaseUrl}/rest/v1/payment_orders?order_code=eq.${encodeURIComponent(orderCode)}&select=*`,

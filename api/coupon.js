@@ -48,9 +48,13 @@ module.exports = async function handler(req, res) {
 
   if (supabaseUrl && serviceKey) {
     try {
+      const cHeaders = { apikey: serviceKey };
+      if (!String(serviceKey).startsWith('sb_secret_')) {
+        cHeaders.Authorization = `Bearer ${serviceKey}`;
+      }
       const resp = await fetch(
         `${supabaseUrl}/rest/v1/coupons?code=eq.${encodeURIComponent(code)}&select=*`,
-        { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } }
+        { headers: cHeaders }
       );
       if (resp.ok) {
         const rows = await resp.json();

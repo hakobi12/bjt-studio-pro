@@ -509,6 +509,7 @@ async function init() {
   initAuth(() => {
     applyPreferences();
     if (activeRoute === 'dashboard') renderDashboard(stage, appData, navigate, (q) => omni?.open(q || ''));
+    else if (activeRoute === 'admin') renderAdmin(stage, appData, navigate);
   }, navigate);
 
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {

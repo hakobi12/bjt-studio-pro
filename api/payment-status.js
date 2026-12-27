@@ -15,9 +15,13 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    const pHeaders = { apikey: serviceKey };
+    if (!String(serviceKey).startsWith('sb_secret_')) {
+      pHeaders.Authorization = `Bearer ${serviceKey}`;
+    }
     const resp = await fetch(
       `${supabaseUrl}/rest/v1/payment_orders?order_code=eq.${encodeURIComponent(orderCode)}&select=status,paid_at`,
-      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } }
+      { headers: pHeaders }
     );
     const rows = await resp.json();
     const row = Array.isArray(rows) ? rows[0] : null;

@@ -178,6 +178,9 @@ export async function initAuth(onAuthChanged, navigateFn = null) {
         };
         store.setUserProfile(profile);
         store.setAdminSession(isOwnerAdmin(profile, cfg));
+        if (window.location.search.includes('code=')) {
+          window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+        }
         await syncFromCloud(sb, u);
         trackEvent('login_success', { method: 'google' });
         showToast(`Đã đăng nhập: ${u.email}`);
