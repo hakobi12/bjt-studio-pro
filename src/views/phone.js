@@ -185,7 +185,9 @@ export function renderPhone(container, data, navigate, opts = {}) {
     const isMastered = current && (st.masteredUnits || []).includes(current.unit);
     const unitQs = current ? getUnitQuestions(current.unit) : [];
     const { scenes, tips } = current ? parseChatScenes(current.scripts_roleplay_and_notes, unitQs) : { scenes: [], tips: [] };
-    const vocabItems = current ? parseCleanVocab(current.vocabulary) : [];
+    const vocabItems = current
+      ? (Array.isArray(current.vocab_items) && current.vocab_items.length ? current.vocab_items : parseCleanVocab(current.vocabulary))
+      : [];
 
     container.innerHTML = `
       ${!embedded ? `
@@ -438,14 +440,15 @@ export function renderPhone(container, data, navigate, opts = {}) {
     return `
       <div class="card">
         <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <strong style="font-size:0.95rem">Từ vựng & Cụm từ chuyên môn trong bài</strong>
-          <span style="font-size:0.8rem;color:var(--text-muted)">Đã lọc gọn (bỏ chữ Trung/Hàn gây nhiễu)</span>
+          <strong style="font-size:0.95rem">Từ vựng &amp; Cụm từ chuyên môn trong bài</strong>
+          <span class="pill pill-matcha">Đã dịch Tiếng Việt công sở</span>
         </div>
         <div class="clean-vocab-grid">
           ${vocabItems.map(v => `
             <div class="clean-vocab-card">
               <div>
                 <div class="vocab-jp">${esc(v.jp)}</div>
+                ${v.vi ? `<div style="font-size:13px;font-weight:600;color:var(--indigo);margin-top:2px">${esc(v.vi)}</div>` : ''}
                 <div class="vocab-en">${esc(v.en)}</div>
               </div>
               <button class="btn-tts-inline" data-tts="${esc(v.jp.replace(/（.*）|〜/g, ''))}" title="Nghe từ vựng">${ICONS.audio}</button>
@@ -459,7 +462,7 @@ export function renderPhone(container, data, navigate, opts = {}) {
   function bindEvents(current, unitQs) {
     container.querySelector('#phone-anki-btn')?.addEventListener('click', () => exportPhoneKeySentencesToAnki(units));
     container.querySelector('#phone-launch-sim')?.addEventListener('click', () => {
-      navigate?.('knowledge', { tab: 'quest', subMode: 'minigames', gameId: 'phone_sim' });
+      navigate?.('quest', { subMode: 'minigames', gameId: 'phone_sim' });
     });
     container.querySelector('#phone-cat-select')?.addEventListener('change', e => {
       activeCat = e.target.value;

@@ -2,7 +2,7 @@
 // Porcelain & Deep Teal • Be Vietnam Pro • 7 Pro Games • Placement • AI Coach • Gmail Auth • VietQR • Landing
 import { ICONS } from './core/icons.js';
 import { store, renderSkeleton, showToast, setFocusTheater } from './core/store.js';
-import { loadAllDatasets } from './core/dataLoader.js';
+import { loadInitialShellData, ensureCoreDatasets } from './core/dataLoader.js';
 import { stopAudio } from './core/audioPlayer.js';
 import { initOmniSearch } from './core/omniSearch.js';
 import { initAuth, openAuthModal } from './core/auth.js';
@@ -372,6 +372,15 @@ export function navigate(route, params = {}) {
   stage.className = ['exam', 'quest', 'knowledge', 'phone', 'keigo', 'email', 'manner', 'listening', 'dokkai', 'practice', 'roadmap', 'ai-coach', 'landing', 'placement', 'admin'].includes(route) ? 'stage wide' : 'stage';
   window.scrollTo({ top: 0, behavior: 'instant' });
 
+  const needsCore = ['quest', 'knowledge', 'practice', 'dokkai', 'exam', 'placement', 'phone', 'keigo', 'email', 'manner'].includes(route);
+  if (needsCore && appData && !appData.coreLoaded) {
+    stage.innerHTML = renderSkeleton(3);
+    ensureCoreDatasets(appData).then(() => {
+      if (activeRoute === route) navigate(route, p);
+    });
+    return;
+  }
+
   switch (route) {
     case 'quest': activeCleanup = renderQuest(stage, appData, navigate, p); break;
     case 'knowledge': activeCleanup = renderKnowledge(stage, appData, navigate, p); break;
@@ -493,8 +502,7 @@ async function init() {
   });
 
   const stage = document.getElementById('stage');
-  stage.innerHTML = renderSkeleton(4);
-  appData = await loadAllDatasets();
+  appData = await loadInitialShellData();
   omni = initOmniSearch(appData.manifest, navigate);
   document.getElementById('omni-open-btn')?.addEventListener('click', () => omni.open());
 
@@ -513,6 +521,11 @@ async function init() {
     : window.location.hash === '#admin' ? 'admin'
     : 'dashboard';
   navigate(startRoute);
+
+  // Silently prefetch core datasets in idle time after Dashboard paints (< 0.1s first render)
+  const prefetch = () => ensureCoreDatasets(appData);
+  if ('requestIdleCallback' in window) window.requestIdleCallback(prefetch, { timeout: 1200 });
+  else setTimeout(prefetch, 150);
 }
 
 init();

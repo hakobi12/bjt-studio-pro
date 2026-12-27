@@ -81,8 +81,20 @@ export function renderPractice(container, data, params = {}, navigate) {
 
   let items = [];
   let partFilter = 'all';
+  let tagFilter = 'all';
   let statusFilter = 'all'; // all | unanswered | wrong
   let limitCount = 10; // Default 10 questions for compact, focused sessions
+  const TAG_LABELS = {
+    uchi_soto: 'Bẫy ウチ・ソト',
+    double_keigo: 'Bẫy Kính ngữ kép',
+    sonkei_kenjo: 'Tôn kính / Khiêm nhường',
+    cushion_polite: 'Từ đệm & Từ chối',
+    phone_etiquette: 'Đối ứng Điện thoại',
+    email_doc: 'Email & Văn bản',
+    chart_data: 'Biểu đồ Part 2',
+    listening_scene: 'Nghe tình huống',
+    grammar_vocab: 'Ngữ pháp & Sắc thái'
+  };
   let activeIdx = 0;
   let drawerOpen = false;
   let spotlightOn = false; // Soi mạch văn (tắt mặc định)
@@ -109,6 +121,7 @@ export function renderPractice(container, data, params = {}, navigate) {
     }
     activeBankId = id;
     partFilter = 'all';
+    tagFilter = 'all';
     activeIdx = 0;
     drawerOpen = false;
     container.innerHTML = renderSkeleton(2);
@@ -156,8 +169,13 @@ export function renderPractice(container, data, params = {}, navigate) {
     const st = store.getState();
     const grp = activeGroup();
     const parts = [...new Set(items.map(x => x.part).filter(Boolean))];
+    const tagCounts = {};
+    items.forEach(x => (x.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+    const availableTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a]);
+
     const baseFiltered = items.filter(x => {
       if (partFilter !== 'all' && x.part !== partFilter) return false;
+      if (tagFilter !== 'all' && !(x.tags || []).includes(tagFilter)) return false;
       const k = x.qKey || x.id;
       if (statusFilter === 'unanswered') {
         return x.selfAudio ? !selfChoices[k] : !st.dokkaiAnswers[k];
@@ -207,6 +225,13 @@ export function renderPractice(container, data, params = {}, navigate) {
             </select>
           ` : ''}
 
+          ${availableTags.length > 1 ? `
+            <select class="search-input" id="ph-tag-filter" aria-label="Lọc theo loại bẫy BJT">
+              <option value="all">Mọi loại bẫy</option>
+              ${availableTags.map(t => `<option value="${esc(t)}" ${tagFilter === t ? 'selected' : ''}>${esc(TAG_LABELS[t] || t)} (${tagCounts[t]})</option>`).join('')}
+            </select>
+          ` : ''}
+
           <select class="search-input" id="ph-status-filter" style="flex:0 0 auto;min-width:125px" aria-label="Lọc trạng thái">
             <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>Mọi trạng thái</option>
             <option value="unanswered" ${statusFilter === 'unanswered' ? 'selected' : ''}>Chưa làm</option>
@@ -236,7 +261,9 @@ export function renderPractice(container, data, params = {}, navigate) {
               <article class="card" style="padding:14px 16px">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-                    <span class="pill pill-indigo tabular">Câu ${activeIdx + 1} / ${filtered.length}</span>
+                    <span class="pill pill-indigo mono">Câu ${activeIdx + 1} / ${filtered.length}</span>
+                    ${cur.difficulty ? `<span class="pill mono ${cur.difficulty === 'J1+' ? 'pill-vermilion' : cur.difficulty === 'J1' ? 'pill-ocher' : 'pill-matcha'}">${esc(cur.difficulty)}</span>` : ''}
+                    ${(cur.tags || []).slice(0, 2).map(t => `<span class="pill">${esc(TAG_LABELS[t] || t)}</span>`).join('')}
                     ${cur.part ? `<span class="pill">${esc(cur.part)}</span>` : ''}
                     ${cur.selfAudio ? `<span class="pill pill-ocher">Tự luyện nghe</span>` : ''}
                   </div>
@@ -398,6 +425,7 @@ export function renderPractice(container, data, params = {}, navigate) {
 
     container.querySelector('#ph-bank-select')?.addEventListener('change', e => loadBank(e.target.value));
     container.querySelector('#ph-part-filter')?.addEventListener('change', e => { partFilter = e.target.value; activeIdx = 0; draw(); });
+    container.querySelector('#ph-tag-filter')?.addEventListener('change', e => { tagFilter = e.target.value; activeIdx = 0; draw(); });
     container.querySelector('#ph-status-filter')?.addEventListener('change', e => { statusFilter = e.target.value; activeIdx = 0; draw(); });
     container.querySelector('#ph-limit-select')?.addEventListener('change', e => { limitCount = Number(e.target.value); activeIdx = 0; draw(); });
     container.querySelector('#ph-shuffle-btn')?.addEventListener('click', () => { items = shuffleList(items); activeIdx = 0; showToast('Đã trộn ngẫu nhiên thứ tự câu hỏi.'); draw(); });

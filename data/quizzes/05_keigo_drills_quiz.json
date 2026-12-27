@@ -1,7 +1,7 @@
 {
   "quiz_id": "05_keigo_drills_quiz",
   "book_id": "05_keigo_drills",
-  "title": "Bài tập Chia & Chọn Kính ngữ Thực chiến",
+  "title": "Bài tập Chia & Chọn Kính ngữ (95 câu)",
   "schema_version": "question_bank_v3",
   "total_items": 95,
   "questions": [
@@ -22,7 +22,11 @@
       "answer": 1,
       "answer_text": "おつかれさまでした",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「おつかれさまでした」— chủ đề tình huống: 簡単にあいさつする."
+      "explanation": "Đáp án chuẩn là 1.「おつかれさまでした」— chủ đề tình huống: 簡単にあいさつする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l02_q2",
@@ -41,7 +45,11 @@
       "answer": 2,
       "answer_text": "こられますか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「こられますか」— chủ đề tình huống: 簡単にあいさつする."
+      "explanation": "Đáp án chuẩn là 2.「こられますか」— chủ đề tình huống: 簡単にあいさつする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l02_q3",
@@ -60,7 +68,11 @@
       "answer": 1,
       "answer_text": "よまれましたか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「よまれましたか」— chủ đề tình huống: 簡単にあいさつする."
+      "explanation": "Đáp án chuẩn là 1.「よまれましたか」— chủ đề tình huống: 簡単にあいさつする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l02_q4",
@@ -79,7 +91,11 @@
       "answer": 3,
       "answer_text": "おてつだいしましょうか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「おてつだいしましょうか」— chủ đề tình huống: 簡単にあいさつする."
+      "explanation": "Đáp án chuẩn là 3.「おてつだいしましょうか」— chủ đề tình huống: 簡単にあいさつする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l02_q5",
@@ -98,7 +114,11 @@
       "answer": 3,
       "answer_text": "はなされましたか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「はなされましたか」— chủ đề tình huống: 簡単にあいさつする."
+      "explanation": "Đáp án chuẩn là 3.「はなされましたか」— chủ đề tình huống: 簡単にあいさつする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l03_q1",
@@ -117,7 +137,11 @@
       "answer": 3,
       "answer_text": "おかまいなく",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「おかまいなく」— chủ đề tình huống: 誘う."
+      "explanation": "Đáp án chuẩn là 3.「おかまいなく」— chủ đề tình huống: 誘う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l03_q2",
@@ -136,7 +160,11 @@
       "answer": 1,
       "answer_text": "でかけております",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「でかけております」— chủ đề tình huống: 誘う."
+      "explanation": "Đáp án chuẩn là 1.「でかけております」— chủ đề tình huống: 誘う.",
+      "tags": [
+        "phone_etiquette"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l03_q3",
@@ -155,7 +183,11 @@
       "answer": 2,
       "answer_text": "おわすれなく",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「おわすれなく」— chủ đề tình huống: 誘う."
+      "explanation": "Đáp án chuẩn là 2.「おわすれなく」— chủ đề tình huống: 誘う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l03_q4",
@@ -174,7 +206,11 @@
       "answer": 1,
       "answer_text": "おいでいただきたいと思いまして",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「おいでいただきたいと思いまして」— chủ đề tình huống: 誘う."
+      "explanation": "Đáp án chuẩn là 1.「おいでいただきたいと思いまして」— chủ đề tình huống: 誘う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l03_q5",
@@ -193,7 +229,11 @@
       "answer": 1,
       "answer_text": "おまちしております",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「おまちしております」— chủ đề tình huống: 誘う."
+      "explanation": "Đáp án chuẩn là 1.「おまちしております」— chủ đề tình huống: 誘う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l04_q1",
@@ -212,7 +252,11 @@
       "answer": 2,
       "answer_text": "でして",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「でして」— chủ đề tình huống: 断る."
+      "explanation": "Đáp án chuẩn là 2.「でして」— chủ đề tình huống: 断る.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l04_q3_1",
@@ -231,7 +275,11 @@
       "answer": 1,
       "answer_text": "よかったら",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 1.「よかったら」— chủ đề tình huống: 断る."
+      "explanation": "Đáp án chỗ trống (★) là 1.「よかったら」— chủ đề tình huống: 断る.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l04_q3_2",
@@ -250,7 +298,11 @@
       "answer": 3,
       "answer_text": "あって",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「あって」— chủ đề tình huống: 断る."
+      "explanation": "Đáp án chỗ trống (★) là 3.「あって」— chủ đề tình huống: 断る.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l04_q3_3",
@@ -269,7 +321,11 @@
       "answer": 2,
       "answer_text": "ひまになったら",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「ひまになったら」— chủ đề tình huống: 断る."
+      "explanation": "Đáp án chỗ trống (★) là 2.「ひまになったら」— chủ đề tình huống: 断る.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l04_q4",
@@ -288,7 +344,11 @@
       "answer": 1,
       "answer_text": "もらえない",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「もらえない」— chủ đề tình huống: 断る."
+      "explanation": "Đáp án chuẩn là 1.「もらえない」— chủ đề tình huống: 断る.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l05_q1_1",
@@ -307,7 +367,11 @@
       "answer": 3,
       "answer_text": "あのう、いま、ちょっとよろしいでしょうか",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「あのう、いま、ちょっとよろしいでしょうか」— chủ đề tình huống: お願いする."
+      "explanation": "Đáp án chỗ trống (★) là 3.「あのう、いま、ちょっとよろしいでしょうか」— chủ đề tình huống: お願いする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l05_q1_2",
@@ -326,7 +390,11 @@
       "answer": 2,
       "answer_text": "実は",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「実は」— chủ đề tình huống: お願いする."
+      "explanation": "Đáp án chỗ trống (★) là 2.「実は」— chủ đề tình huống: お願いする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l05_q1_3",
@@ -345,7 +413,11 @@
       "answer": 3,
       "answer_text": "それで",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「それで」— chủ đề tình huống: お願いする."
+      "explanation": "Đáp án chỗ trống (★) là 3.「それで」— chủ đề tình huống: お願いする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l05_q1_4",
@@ -364,7 +436,11 @@
       "answer": 3,
       "answer_text": "いただければと思いまして……",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「いただければと思いまして……」— chủ đề tình huống: お願いする."
+      "explanation": "Đáp án chỗ trống (★) là 3.「いただければと思いまして……」— chủ đề tình huống: お願いする.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l05_q2_1",
@@ -383,7 +459,11 @@
       "answer": 2,
       "answer_text": "あのう、いま、いい",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「あのう、いま、いい」— chủ đề tình huống: お願いする."
+      "explanation": "Đáp án chỗ trống (★) là 2.「あのう、いま、いい」— chủ đề tình huống: お願いする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l05_q2_2",
@@ -402,7 +482,11 @@
       "answer": 1,
       "answer_text": "悪いんだけど、きのうのプリント、貸してくれない",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 1.「悪いんだけど、きのうのプリント、貸してくれない」— chủ đề tình huống: お願いする."
+      "explanation": "Đáp án chỗ trống (★) là 1.「悪いんだけど、きのうのプリント、貸してくれない」— chủ đề tình huống: お願いする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l06_q1",
@@ -421,7 +505,11 @@
       "answer": 2,
       "answer_text": "いったらどうか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「いったらどうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+      "explanation": "Đáp án chuẩn là 2.「いったらどうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l06_q2",
@@ -440,7 +528,11 @@
       "answer": 1,
       "answer_text": "ちょっとよろしいでしょうか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「ちょっとよろしいでしょうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+      "explanation": "Đáp án chuẩn là 1.「ちょっとよろしいでしょうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l06_q3",
@@ -459,7 +551,11 @@
       "answer": 2,
       "answer_text": "いいとおもいます",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「いいとおもいます」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+      "explanation": "Đáp án chuẩn là 2.「いいとおもいます」— chủ đề tình huống: 反対の意見・批判的な意見を言う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l06_q4",
@@ -478,7 +574,11 @@
       "answer": 1,
       "answer_text": "のではないでしょうか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「のではないでしょうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+      "explanation": "Đáp án chuẩn là 1.「のではないでしょうか」— chủ đề tình huống: 反対の意見・批判的な意見を言う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l06_q5",
@@ -497,7 +597,11 @@
       "answer": 1,
       "answer_text": "いいか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「いいか」— chủ đề tình huống: 反対の意見・批判的な意見を言う."
+      "explanation": "Đáp án chuẩn là 1.「いいか」— chủ đề tình huống: 反対の意見・批判的な意見を言う.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l07_q1",
@@ -516,7 +620,11 @@
       "answer": 1,
       "answer_text": "おてつだいいたしましょうか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「おてつだいいたしましょうか」— chủ đề tình huống: 申し出る."
+      "explanation": "Đáp án chuẩn là 1.「おてつだいいたしましょうか」— chủ đề tình huống: 申し出る.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l07_q2",
@@ -535,7 +643,11 @@
       "answer": 2,
       "answer_text": "やすませて",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「やすませて」— chủ đề tình huống: 申し出る."
+      "explanation": "Đáp án chuẩn là 2.「やすませて」— chủ đề tình huống: 申し出る.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l07_q3",
@@ -554,7 +666,11 @@
       "answer": 2,
       "answer_text": "かんがえさせて",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「かんがえさせて」— chủ đề tình huống: 申し出る."
+      "explanation": "Đáp án chuẩn là 2.「かんがえさせて」— chủ đề tình huống: 申し出る.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l07_q4",
@@ -573,7 +689,11 @@
       "answer": 3,
       "answer_text": "つかわせて",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「つかわせて」— chủ đề tình huống: 申し出る."
+      "explanation": "Đáp án chuẩn là 3.「つかわせて」— chủ đề tình huống: 申し出る.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l07_q5",
@@ -592,7 +712,11 @@
       "answer": 1,
       "answer_text": "ごれんらくさせて",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「ごれんらくさせて」— chủ đề tình huống: 申し出る."
+      "explanation": "Đáp án chuẩn là 1.「ごれんらくさせて」— chủ đề tình huống: 申し出る.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l07_q6",
@@ -611,7 +735,11 @@
       "answer": 3,
       "answer_text": "とらせて",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「とらせて」— chủ đề tình huống: 申し出る."
+      "explanation": "Đáp án chuẩn là 3.「とらせて」— chủ đề tình huống: 申し出る.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l08_q1_1",
@@ -630,7 +758,11 @@
       "answer": 2,
       "answer_text": "もうしわけあり",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「もうしわけあり」— chủ đề tình huống: おわびをする."
+      "explanation": "Đáp án chỗ trống (★) là 2.「もうしわけあり」— chủ đề tình huống: おわびをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l08_q1_2",
@@ -649,7 +781,11 @@
       "answer": 1,
       "answer_text": "ききまちがえて",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 1.「ききまちがえて」— chủ đề tình huống: おわびをする."
+      "explanation": "Đáp án chỗ trống (★) là 1.「ききまちがえて」— chủ đề tình huống: おわびをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l08_q2",
@@ -668,7 +804,12 @@
       "answer": 2,
       "answer_text": "うかがえ",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「うかがえ」— chủ đề tình huống: おわびをする."
+      "explanation": "Đáp án chuẩn là 2.「うかがえ」— chủ đề tình huống: おわびをする.",
+      "tags": [
+        "cushion_polite",
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l08_q3_1",
@@ -687,7 +828,11 @@
       "answer": 1,
       "answer_text": "ごめいわく",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 1.「ごめいわく」— chủ đề tình huống: おわびをする."
+      "explanation": "Đáp án chỗ trống (★) là 1.「ごめいわく」— chủ đề tình huống: おわびをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l08_q3_2",
@@ -706,7 +851,11 @@
       "answer": 3,
       "answer_text": "おかけしました",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「おかけしました」— chủ đề tình huống: おわびをする."
+      "explanation": "Đáp án chỗ trống (★) là 3.「おかけしました」— chủ đề tình huống: おわびをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l08_q3_3",
@@ -725,7 +874,11 @@
       "answer": 2,
       "answer_text": "おゆるし",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「おゆるし」— chủ đề tình huống: おわびをする."
+      "explanation": "Đáp án chỗ trống (★) là 2.「おゆるし」— chủ đề tình huống: おわびをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l09_q1",
@@ -744,7 +897,11 @@
       "answer": 2,
       "answer_text": "うけたまわりました",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「うけたまわりました」— chủ đề tình huống: 予約を受ける."
+      "explanation": "Đáp án chuẩn là 2.「うけたまわりました」— chủ đề tình huống: 予約を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l09_q2",
@@ -763,7 +920,11 @@
       "answer": 1,
       "answer_text": "おつかいになれますか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「おつかいになれますか」— chủ đề tình huống: 予約を受ける."
+      "explanation": "Đáp án chuẩn là 1.「おつかいになれますか」— chủ đề tình huống: 予約を受ける.",
+      "tags": [
+        "email_doc"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l09_q3",
@@ -782,7 +943,11 @@
       "answer": 2,
       "answer_text": "おのみになりますか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「おのみになりますか」— chủ đề tình huống: 予約を受ける."
+      "explanation": "Đáp án chuẩn là 2.「おのみになりますか」— chủ đề tình huống: 予約を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l09_q4",
@@ -801,7 +966,11 @@
       "answer": 3,
       "answer_text": "くりかえしていただきます",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「くりかえしていただきます」— chủ đề tình huống: 予約を受ける."
+      "explanation": "Đáp án chuẩn là 3.「くりかえしていただきます」— chủ đề tình huống: 予約を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l10_q1",
@@ -820,7 +989,11 @@
       "answer": 2,
       "answer_text": "おこたえします",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「おこたえします」— chủ đề tình huống: サービスの敬語."
+      "explanation": "Đáp án chuẩn là 2.「おこたえします」— chủ đề tình huống: サービスの敬語.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l10_q2",
@@ -839,7 +1012,11 @@
       "answer": 1,
       "answer_text": "まいります",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「まいります」— chủ đề tình huống: サービスの敬語."
+      "explanation": "Đáp án chuẩn là 1.「まいります」— chủ đề tình huống: サービスの敬語.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l10_q3",
@@ -858,7 +1035,11 @@
       "answer": 2,
       "answer_text": "ごじゅんびいたします",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「ごじゅんびいたします」— chủ đề tình huống: サービスの敬語."
+      "explanation": "Đáp án chuẩn là 2.「ごじゅんびいたします」— chủ đề tình huống: サービスの敬語.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l10_q4",
@@ -877,7 +1058,12 @@
       "answer": 3,
       "answer_text": "おまたせして",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「おまたせして」— chủ đề tình huống: サービスの敬語."
+      "explanation": "Đáp án chuẩn là 3.「おまたせして」— chủ đề tình huống: サービスの敬語.",
+      "tags": [
+        "cushion_polite",
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l10_q5",
@@ -896,7 +1082,11 @@
       "answer": 3,
       "answer_text": "かしこまりました",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「かしこまりました」— chủ đề tình huống: サービスの敬語."
+      "explanation": "Đáp án chuẩn là 3.「かしこまりました」— chủ đề tình huống: サービスの敬語.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l10_q6",
@@ -915,7 +1105,11 @@
       "answer": 1,
       "answer_text": "けんとうさせていただきます",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「けんとうさせていただきます」— chủ đề tình huống: サービスの敬語."
+      "explanation": "Đáp án chuẩn là 1.「けんとうさせていただきます」— chủ đề tình huống: サービスの敬語.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l11_q1",
@@ -934,7 +1128,11 @@
       "answer": 2,
       "answer_text": "おかいしますか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「おかいしますか」— chủ đề tình huống: 相談を受ける."
+      "explanation": "Đáp án chuẩn là 2.「おかいしますか」— chủ đề tình huống: 相談を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l11_q2",
@@ -953,7 +1151,11 @@
       "answer": 1,
       "answer_text": "どこかいいところはないでしょうか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「どこかいいところはないでしょうか」— chủ đề tình huống: 相談を受ける."
+      "explanation": "Đáp án chuẩn là 1.「どこかいいところはないでしょうか」— chủ đề tình huống: 相談を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l11_q3",
@@ -972,7 +1174,11 @@
       "answer": 1,
       "answer_text": "買うなら",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「買うなら」— chủ đề tình huống: 相談を受ける."
+      "explanation": "Đáp án chuẩn là 1.「買うなら」— chủ đề tình huống: 相談を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l11_q4",
@@ -991,7 +1197,11 @@
       "answer": 2,
       "answer_text": "予約されるなら",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「予約されるなら」— chủ đề tình huống: 相談を受ける."
+      "explanation": "Đáp án chuẩn là 2.「予約されるなら」— chủ đề tình huống: 相談を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l11_q5_1",
@@ -1010,7 +1220,11 @@
       "answer": 3,
       "answer_text": "ごぞんじですか",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「ごぞんじですか」— chủ đề tình huống: 相談を受ける."
+      "explanation": "Đáp án chỗ trống (★) là 3.「ごぞんじですか」— chủ đề tình huống: 相談を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l11_q5_2",
@@ -1029,7 +1243,11 @@
       "answer": 3,
       "answer_text": "ぞんじております",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「ぞんじております」— chủ đề tình huống: 相談を受ける."
+      "explanation": "Đáp án chỗ trống (★) là 3.「ぞんじております」— chủ đề tình huống: 相談を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l12_q1",
@@ -1048,7 +1266,11 @@
       "answer": 3,
       "answer_text": "でございます",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「でございます」— chủ đề tình huống: 電話の敬語."
+      "explanation": "Đáp án chuẩn là 3.「でございます」— chủ đề tình huống: 電話の敬語.",
+      "tags": [
+        "phone_etiquette"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l12_q2",
@@ -1067,7 +1289,12 @@
       "answer": 2,
       "answer_text": "おせわさまになって",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「おせわさまになって」— chủ đề tình huống: 電話の敬語."
+      "explanation": "Đáp án chuẩn là 2.「おせわさまになって」— chủ đề tình huống: 電話の敬語.",
+      "tags": [
+        "phone_etiquette",
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l12_q3_1",
@@ -1086,7 +1313,11 @@
       "answer": 2,
       "answer_text": "たなかは",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「たなかは」— chủ đề tình huống: 電話の敬語."
+      "explanation": "Đáp án chỗ trống (★) là 2.「たなかは」— chủ đề tình huống: 電話の敬語.",
+      "tags": [
+        "phone_etiquette"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l12_q3_2",
@@ -1105,7 +1336,11 @@
       "answer": 2,
       "answer_text": "ごようけんをうけたまわりますが……",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「ごようけんをうけたまわりますが……」— chủ đề tình huống: 電話の敬語."
+      "explanation": "Đáp án chỗ trống (★) là 2.「ごようけんをうけたまわりますが……」— chủ đề tình huống: 電話の敬語.",
+      "tags": [
+        "phone_etiquette"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l12_q4",
@@ -1124,7 +1359,11 @@
       "answer": 1,
       "answer_text": "ごでんごんおねがい",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「ごでんごんおねがい」— chủ đề tình huống: 電話の敬語."
+      "explanation": "Đáp án chuẩn là 1.「ごでんごんおねがい」— chủ đề tình huống: 電話の敬語.",
+      "tags": [
+        "phone_etiquette"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l13_q1",
@@ -1143,7 +1382,11 @@
       "answer": 3,
       "answer_text": "おしえております",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「おしえております」— chủ đề tình huống: 正式にあいさつする."
+      "explanation": "Đáp án chuẩn là 3.「おしえております」— chủ đề tình huống: 正式にあいさつする.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l13_q2",
@@ -1162,7 +1405,11 @@
       "answer": 1,
       "answer_text": "たんとうしております",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「たんとうしております」— chủ đề tình huống: 正式にあいさつする."
+      "explanation": "Đáp án chuẩn là 1.「たんとうしております」— chủ đề tình huống: 正式にあいさつする.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l13_q3",
@@ -1181,7 +1428,11 @@
       "answer": 1,
       "answer_text": "ごれんらくいたしました",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「ごれんらくいたしました」— chủ đề tình huống: 正式にあいさつする."
+      "explanation": "Đáp án chuẩn là 1.「ごれんらくいたしました」— chủ đề tình huống: 正式にあいさつする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l13_q4",
@@ -1200,7 +1451,11 @@
       "answer": 3,
       "answer_text": "ごしょうかいにまいりました",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「ごしょうかいにまいりました」— chủ đề tình huống: 正式にあいさつする."
+      "explanation": "Đáp án chuẩn là 3.「ごしょうかいにまいりました」— chủ đề tình huống: 正式にあいさつする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l13_q5",
@@ -1219,7 +1474,11 @@
       "answer": 3,
       "answer_text": "おてつだいにまいりました",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「おてつだいにまいりました」— chủ đề tình huống: 正式にあいさつする."
+      "explanation": "Đáp án chuẩn là 3.「おてつだいにまいりました」— chủ đề tình huống: 正式にあいさつする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l13_q6_1",
@@ -1238,7 +1497,11 @@
       "answer": 3,
       "answer_text": "が",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「が」— chủ đề tình huống: 正式にあいさつする."
+      "explanation": "Đáp án chỗ trống (★) là 3.「が」— chủ đề tình huống: 正式にあいさつする.",
+      "tags": [
+        "email_doc"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l13_q6_2",
@@ -1257,7 +1520,11 @@
       "answer": 3,
       "answer_text": "ごらんください",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「ごらんください」— chủ đề tình huống: 正式にあいさつする."
+      "explanation": "Đáp án chỗ trống (★) là 3.「ごらんください」— chủ đề tình huống: 正式にあいさつする.",
+      "tags": [
+        "email_doc"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l14_q1",
@@ -1276,7 +1543,11 @@
       "answer": 1,
       "answer_text": "ごれんらく",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「ごれんらく」— chủ đề tình huống: スピーチをする."
+      "explanation": "Đáp án chuẩn là 1.「ごれんらく」— chủ đề tình huống: スピーチをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l14_q2",
@@ -1295,7 +1566,11 @@
       "answer": 2,
       "answer_text": "おおしえ",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「おおしえ」— chủ đề tình huống: スピーチをする."
+      "explanation": "Đáp án chuẩn là 2.「おおしえ」— chủ đề tình huống: スピーチをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l14_q3",
@@ -1314,7 +1589,11 @@
       "answer": 1,
       "answer_text": "おせわ",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「おせわ」— chủ đề tình huống: スピーチをする."
+      "explanation": "Đáp án chuẩn là 1.「おせわ」— chủ đề tình huống: スピーチをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l14_q4",
@@ -1333,7 +1612,11 @@
       "answer": 2,
       "answer_text": "おあつまり",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「おあつまり」— chủ đề tình huống: スピーチをする."
+      "explanation": "Đáp án chuẩn là 2.「おあつまり」— chủ đề tình huống: スピーチをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l14_q5",
@@ -1352,7 +1635,11 @@
       "answer": 2,
       "answer_text": "ご利用",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「ご利用」— chủ đề tình huống: スピーチをする."
+      "explanation": "Đáp án chuẩn là 2.「ご利用」— chủ đề tình huống: スピーチをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l14_q6",
@@ -1371,7 +1658,11 @@
       "answer": 1,
       "answer_text": "勤めておりました",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「勤めておりました」— chủ đề tình huống: スピーチをする."
+      "explanation": "Đáp án chuẩn là 1.「勤めておりました」— chủ đề tình huống: スピーチをする.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l15_q1_1",
@@ -1390,7 +1681,11 @@
       "answer": 2,
       "answer_text": "さっそくですが",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「さっそくですが」— chủ đề tình huống: 面接試験を受ける."
+      "explanation": "Đáp án chỗ trống (★) là 2.「さっそくですが」— chủ đề tình huống: 面接試験を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l15_q1_2",
@@ -1409,7 +1704,11 @@
       "answer": 3,
       "answer_text": "させていただきます",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「させていただきます」— chủ đề tình huống: 面接試験を受ける."
+      "explanation": "Đáp án chỗ trống (★) là 3.「させていただきます」— chủ đề tình huống: 面接試験を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l15_q1_3",
@@ -1428,7 +1727,11 @@
       "answer": 3,
       "answer_text": "もうします",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「もうします」— chủ đề tình huống: 面接試験を受ける."
+      "explanation": "Đáp án chỗ trống (★) là 3.「もうします」— chủ đề tình huống: 面接試験を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l15_q2_1",
@@ -1447,7 +1750,11 @@
       "answer": 3,
       "answer_text": "まいりまして",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 3.「まいりまして」— chủ đề tình huống: 面接試験を受ける."
+      "explanation": "Đáp án chỗ trống (★) là 3.「まいりまして」— chủ đề tình huống: 面接試験を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l15_q2_2",
@@ -1466,7 +1773,11 @@
       "answer": 2,
       "answer_text": "に",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「に」— chủ đề tình huống: 面接試験を受ける."
+      "explanation": "Đáp án chỗ trống (★) là 2.「に」— chủ đề tình huống: 面接試験を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l15_q3",
@@ -1485,7 +1796,11 @@
       "answer": 2,
       "answer_text": "を",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「を」— chủ đề tình huống: 面接試験を受ける."
+      "explanation": "Đáp án chuẩn là 2.「を」— chủ đề tình huống: 面接試験を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l15_q4",
@@ -1504,7 +1819,11 @@
       "answer": 1,
       "answer_text": "あり",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「あり」— chủ đề tình huống: 面接試験を受ける."
+      "explanation": "Đáp án chuẩn là 1.「あり」— chủ đề tình huống: 面接試験を受ける.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l16_q1",
@@ -1523,7 +1842,11 @@
       "answer": 1,
       "answer_text": "いかれたんですか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「いかれたんですか」— chủ đề tình huống: 取材する."
+      "explanation": "Đáp án chuẩn là 1.「いかれたんですか」— chủ đề tình huống: 取材する.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l16_q2",
@@ -1542,7 +1865,11 @@
       "answer": 2,
       "answer_text": "めしあがったんですね",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「めしあがったんですね」— chủ đề tình huống: 取材する."
+      "explanation": "Đáp án chuẩn là 2.「めしあがったんですね」— chủ đề tình huống: 取材する.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l16_q3",
@@ -1561,7 +1888,11 @@
       "answer": 2,
       "answer_text": "おあいになったんですか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「おあいになったんですか」— chủ đề tình huống: 取材する."
+      "explanation": "Đáp án chuẩn là 2.「おあいになったんですか」— chủ đề tình huống: 取材する.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l16_q4",
@@ -1580,7 +1911,11 @@
       "answer": 2,
       "answer_text": "かえられたんですか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「かえられたんですか」— chủ đề tình huống: 取材する."
+      "explanation": "Đáp án chuẩn là 2.「かえられたんですか」— chủ đề tình huống: 取材する.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l16_q5",
@@ -1599,7 +1934,13 @@
       "answer": 2,
       "answer_text": "ごらんになったんですね",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「ごらんになったんですね」— chủ đề tình huống: 取材する."
+      "explanation": "Đáp án chuẩn là 2.「ごらんになったんですね」— chủ đề tình huống: 取材する.",
+      "tags": [
+        "phone_etiquette",
+        "cushion_polite",
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l17_q1",
@@ -1618,7 +1959,11 @@
       "answer": 1,
       "answer_text": "ごらんの",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「ごらんの」— chủ đề tình huống: 発表する."
+      "explanation": "Đáp án chuẩn là 1.「ごらんの」— chủ đề tình huống: 発表する.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l17_q2",
@@ -1637,7 +1982,11 @@
       "answer": 3,
       "answer_text": "おさがし",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「おさがし」— chủ đề tình huống: 発表する."
+      "explanation": "Đáp án chuẩn là 3.「おさがし」— chủ đề tình huống: 発表する.",
+      "tags": [
+        "grammar_vocab"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l17_q3",
@@ -1656,7 +2005,12 @@
       "answer": 3,
       "answer_text": "とのことです",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「とのことです」— chủ đề tình huống: 発表する."
+      "explanation": "Đáp án chuẩn là 3.「とのことです」— chủ đề tình huống: 発表する.",
+      "tags": [
+        "phone_etiquette",
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l17_q4",
@@ -1675,7 +2029,11 @@
       "answer": 1,
       "answer_text": "おわかりのように",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「おわかりのように」— chủ đề tình huống: 発表する."
+      "explanation": "Đáp án chuẩn là 1.「おわかりのように」— chủ đề tình huống: 発表する.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l17_q5_1",
@@ -1694,7 +2052,11 @@
       "answer": 2,
       "answer_text": "お使い",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「お使い」— chủ đề tình huống: 発表する."
+      "explanation": "Đáp án chỗ trống (★) là 2.「お使い」— chủ đề tình huống: 発表する.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l17_q5_2",
@@ -1713,7 +2075,11 @@
       "answer": 1,
       "answer_text": "いただける",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 1.「いただける」— chủ đề tình huống: 発表する."
+      "explanation": "Đáp án chỗ trống (★) là 1.「いただける」— chủ đề tình huống: 発表する.",
+      "tags": [
+        "sonkei_kenjo"
+      ],
+      "difficulty": "J1"
     },
     {
       "id": "k05_l18_q2",
@@ -1732,7 +2098,11 @@
       "answer": 2,
       "answer_text": "でいらっしゃいますか",
       "script": "",
-      "explanation": "Đáp án chuẩn là 2.「でいらっしゃいますか」— chủ đề tình huống: メールの敬語."
+      "explanation": "Đáp án chuẩn là 2.「でいらっしゃいますか」— chủ đề tình huống: メールの敬語.",
+      "tags": [
+        "email_doc"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l18_q3",
@@ -1751,7 +2121,11 @@
       "answer": 3,
       "answer_text": "いただきまして",
       "script": "",
-      "explanation": "Đáp án chuẩn là 3.「いただきまして」— chủ đề tình huống: メールの敬語."
+      "explanation": "Đáp án chuẩn là 3.「いただきまして」— chủ đề tình huống: メールの敬語.",
+      "tags": [
+        "email_doc"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l18_q4_1",
@@ -1770,7 +2144,11 @@
       "answer": 1,
       "answer_text": "おかげさまで",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 1.「おかげさまで」— chủ đề tình huống: メールの敬語."
+      "explanation": "Đáp án chỗ trống (★) là 1.「おかげさまで」— chủ đề tình huống: メールの敬語.",
+      "tags": [
+        "email_doc"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l18_q4_2",
@@ -1789,7 +2167,11 @@
       "answer": 2,
       "answer_text": "うかがい",
       "script": "",
-      "explanation": "Đáp án chỗ trống (★) là 2.「うかがい」— chủ đề tình huống: メールの敬語."
+      "explanation": "Đáp án chỗ trống (★) là 2.「うかがい」— chủ đề tình huống: メールの敬語.",
+      "tags": [
+        "email_doc"
+      ],
+      "difficulty": "J2"
     },
     {
       "id": "k05_l18_q5",
@@ -1808,7 +2190,11 @@
       "answer": 1,
       "answer_text": "草々",
       "script": "",
-      "explanation": "Đáp án chuẩn là 1.「草々」— chủ đề tình huống: メールの敬語."
+      "explanation": "Đáp án chuẩn là 1.「草々」— chủ đề tình huống: メールの敬語.",
+      "tags": [
+        "email_doc"
+      ],
+      "difficulty": "J2"
     }
   ]
 }

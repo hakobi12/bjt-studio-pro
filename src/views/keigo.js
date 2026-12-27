@@ -952,14 +952,27 @@ export function renderKeigo(container, data, navigate, opts = {}) {
             return `
               <div class="accordion-item ${isOpen ? 'open' : ''}" data-qno="${q.question_no}">
                 <button class="accordion-header">
-                  <span style="display:flex;align-items:flex-start;gap:10px">
-                    <span class="pill pill-indigo" style="flex-shrink:0">Q${q.question_no}</span>
-                    <span style="font-family:var(--font-jp);line-height:1.55">${esc(reflowJapanese(q.question))}</span>
+                  <span style="display:flex;align-items:flex-start;gap:10px;text-align:left">
+                    <span class="pill pill-indigo mono" style="flex-shrink:0">Q${q.question_no}</span>
+                    <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                      ${q.title_vi ? `<strong style="font-size:13.8px;color:var(--ink);line-height:1.4">${esc(q.title_vi)}</strong>` : ''}
+                      <span style="font-family:var(--font-jp);font-size:12.5px;color:var(--muted);line-height:1.5">${esc(reflowJapanese(q.question))}</span>
+                    </span>
                   </span>
                   <span style="flex-shrink:0;transform:${isOpen ? 'rotate(180deg)' : 'none'};transition:transform 0.15s">${ICONS.chevron}</span>
                 </button>
                 <div class="accordion-body">
-                  <div class="jp-prose" style="font-size:0.9rem">${esc(reflowJapanese(q.explanation))}</div>
+                  ${q.summary_vi ? `
+                    <div style="padding:12px 14px;border-radius:10px;background:var(--indigo-soft);border:1px solid var(--indigo-border);margin-bottom:10px;font-size:13.5px;line-height:1.6">
+                      <div style="font-weight:700;color:var(--indigo);margin-bottom:4px">Tóm tắt thực chiến BJT</div>
+                      <div style="color:var(--ink)">${esc(q.summary_vi)}</div>
+                      ${q.do_dont_vi ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--indigo-border);font-weight:600;color:var(--matcha)">${esc(q.do_dont_vi)}</div>` : ''}
+                    </div>
+                  ` : ''}
+                  <details>
+                    <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted)">Xem giải thích gốc tiếng Nhật</summary>
+                    <div class="jp-prose" style="font-size:0.88rem;margin-top:8px">${esc(reflowJapanese(q.explanation))}</div>
+                  </details>
                 </div>
               </div>
             `;
@@ -984,10 +997,10 @@ export function renderKeigo(container, data, navigate, opts = {}) {
     });
 
     container.querySelector('#keigo-launch-blitz')?.addEventListener('click', () => {
-      navigate?.('knowledge', { tab: 'quest', subMode: 'minigames', gameId: 'keigo_blitz' });
+      navigate?.('quest', { subMode: 'minigames', gameId: 'keigo_blitz' });
     });
     container.querySelector('#keigo-launch-manner')?.addEventListener('click', () => {
-      navigate?.('knowledge', { tab: 'quest', subMode: 'minigames', gameId: 'manner_svg' });
+      navigate?.('quest', { subMode: 'minigames', gameId: 'manner_svg' });
     });
     container.querySelectorAll('[data-verb-idx]').forEach(btn => {
       btn.addEventListener('click', () => { activeVerbIdx = Number(btn.dataset.verbIdx); draw(); });
