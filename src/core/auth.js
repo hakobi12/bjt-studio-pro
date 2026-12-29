@@ -48,9 +48,9 @@ export async function getCommercialConfig() {
     gaMeasurementId: serverCfg.gaMeasurementId || '',
     fbPixelId: serverCfg.fbPixelId || '',
     plans: serverCfg.plans || {
-      pro_1m: { id: 'pro_1m', label: 'Cấp tốc 1 Tháng', shortLabel: '1 Tháng', days: 30, priceVnd: 199000, note: '~199k/tháng' },
-      pro_6m: { id: 'pro_6m', label: 'Tiêu chuẩn 6 Tháng', shortLabel: '6 Tháng', days: 180, priceVnd: price6m, note: `~${Math.round(price6m / 6000)}k/tháng`, featured: true },
-      pro_12m: { id: 'pro_12m', label: 'VIP 1 Năm', shortLabel: '1 Năm', days: 365, priceVnd: 799000, note: '~67k/tháng' }
+      pro_1m: { id: 'pro_1m', label: 'Gói Cấp tốc 30 ngày', shortLabel: '1 Tháng', days: 30, priceVnd: 199000, note: '~199k/tháng' },
+      pro_6m: { id: 'pro_6m', label: 'Gói Chuẩn J1', shortLabel: '6 Tháng', days: 180, priceVnd: price6m, note: `~${Math.round(price6m / 6000)}k/tháng`, featured: true },
+      pro_lifetime: { id: 'pro_lifetime', label: 'Gói J1+ Trọn đời', shortLabel: 'Trọn đời', days: null, priceVnd: 799000, note: 'Thanh toán một lần' }
     },
     vietqr: {
       bankId: serverCfg.vietqr?.bankId || localCfg.bankId || 'MB',
@@ -164,6 +164,7 @@ export async function initAuth(onAuthChanged, navigateFn = null) {
       store.setUserProfile(profile);
       store.setAdminSession(isOwnerAdmin(profile, cfg));
       await syncFromCloud(sb, user);
+      onAuthChanged?.();
     } else {
       store.setAdminSession(isLocalDev());
     }

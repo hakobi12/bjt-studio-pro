@@ -7,7 +7,7 @@ const BUILTIN_COUPONS = {
 
 function getPlanPrice(planId) {
   if (planId === 'pro_1m') return Number(process.env.PRO_PRICE_1M_VND || 199000);
-  if (planId === 'pro_12m') return Number(process.env.PRO_PRICE_12M_VND || 799000);
+  if (planId === 'pro_12m' || planId === 'pro_lifetime') return Number(process.env.PRO_PRICE_12M_VND || 799000);
   return Number(process.env.PRO_PRICE_VND || 499000);
 }
 
@@ -34,7 +34,7 @@ module.exports = async function handler(req, res) {
     : (req.query || {});
 
   const code = String(body.code || '').toUpperCase().trim().replace(/[^A-Z0-9_-]/g, '');
-  const planId = ['pro_1m', 'pro_6m', 'pro_12m'].includes(body.planId) ? body.planId : 'pro_6m';
+  const planId = ['pro_1m', 'pro_6m', 'pro_12m', 'pro_lifetime'].includes(body.planId) ? body.planId : 'pro_6m';
   const baseAmount = getPlanPrice(planId);
 
   if (!code) {

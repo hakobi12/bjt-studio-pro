@@ -8,7 +8,7 @@ function makeServiceHeaders(serviceKey, extra = {}) {
 }
 
 const DEFAULT_ADMIN_EMAILS = ['hanguyen1088@gmail.com'];
-const PLAN_DAYS = { pro_1m: 30, pro_6m: 180, pro_12m: 365, b2b: 365 };
+const { activateOrder, PLAN_DAYS } = require('../server/subscriptions.cjs');
 
 function getAdminEmails() {
   const envAdmins = String(process.env.ADMIN_EMAILS || '')
@@ -107,7 +107,7 @@ module.exports = async function handler(req, res) {
 
       if (action === 'grant_plan') {
         const email = String(body.email || '').trim().toLowerCase();
-        const plan = ['pro_1m', 'pro_6m', 'pro_12m', 'b2b', 'free'].includes(body.plan) ? body.plan : 'pro_6m';
+        const plan = ['pro_1m', 'pro_6m', 'pro_12m', 'pro_lifetime', 'b2b', 'free'].includes(body.plan) ? body.plan : 'pro_6m';
         if (!email) { res.status(400).json({ error: 'Vui lòng nhập email học viên.' }); return; }
 
         const profResp = await fetch(
@@ -123,7 +123,7 @@ module.exports = async function handler(req, res) {
 
         const days = Number(body.days || PLAN_DAYS[plan] || 180);
         const tier = plan === 'free' ? 'free' : (plan === 'b2b' ? 'b2b' : 'pro');
-        const expiresAt = tier === 'free' ? null : new Date(Date.now() + days * 86400000).toISOString();
+        const expiresAt = tier === 'free' || plan === 'pro_lifetime' ? null : new Date(Date.now() + days * 86400000).toISOString();
 
         await fetch(`${supabaseUrl}/rest/v1/subscriptions?on_conflict=user_id`, {
           method: 'POST',
@@ -173,25 +173,17 @@ module.exports = async function handler(req, res) {
         const order = Array.isArray(orders) ? orders[0] : null;
         if (!order) { res.status(404).json({ error: 'Không tìm thấy đơn hàng.' }); return; }
 
-        await fetch(`${supabaseUrl}/rest/v1/payment_orders?order_code=eq.${encodeURIComponent(orderCode)}`, {
+        if (order.status === 'paid') {
+          res.status(200).json({ ok: true, approved: orderCode });
+          return;
+        }
+        await activateOrder(supabaseUrl, hdr, order);
+        const paidResp = await fetch(`${supabaseUrl}/rest/v1/payment_orders?order_code=eq.${encodeURIComponent(orderCode)}`, {
           method: 'PATCH',
           headers: hdr,
           body: JSON.stringify({ status: 'paid', gateway_ref: `ADMIN:${adminUser.email}`, paid_at: new Date().toISOString() })
         });
-        if (order.user_id) {
-          const days = PLAN_DAYS[order.plan] || 180;
-          await fetch(`${supabaseUrl}/rest/v1/subscriptions?on_conflict=user_id`, {
-            method: 'POST',
-            headers: { ...hdr, Prefer: 'resolution=merge-duplicates' },
-            body: JSON.stringify({
-              user_id: order.user_id,
-              tier: order.plan === 'b2b' ? 'b2b' : 'pro',
-              expires_at: new Date(Date.now() + days * 86400000).toISOString(),
-              last_order_code: orderCode,
-              updated_at: new Date().toISOString()
-            })
-          });
-        }
+        if (!paidResp.ok) throw new Error('Could not mark order as paid');
         res.status(200).json({ ok: true, approved: orderCode });
         return;
       }

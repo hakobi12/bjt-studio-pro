@@ -1,0 +1,118 @@
+@import url('/src/styles/tokens.css');
+
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.65 Inter, system-ui, sans-serif;
+}
+[lang="ja"] { font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+main, .guide-tools { width: min(calc(100% - 32px), 680px); margin-inline: auto; }
+main { padding-block: 28px 48px; overflow-wrap: anywhere; }
+.guide-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border);
+}
+[data-theme-toggle] { margin-inline-start: auto; }
+.guide-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 .86rem/1.35 Inter, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.guide-button.primary, .guide-button:hover, .guide-button[aria-pressed="true"] {
+  background: var(--indigo-soft);
+  border-color: var(--indigo);
+}
+.guide-button svg { width: 17px; height: 17px; flex: none; }
+a { color: var(--indigo); text-underline-offset: .21em; }
+:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.25; text-wrap: pretty; }
+h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); letter-spacing: -.035em; margin: 0 0 14px; }
+h2 { font-size: clamp(1.2rem, 4vw, 1.55rem); margin: 32px 0 10px; }
+h3 { font-size: 1rem; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.lede { font-size: 1.08rem; color: var(--ink-2); }
+.guide-note, .guide-plan {
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--indigo);
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.guide-plan { padding-inline-start: 32px; }
+.guide-plan li + li { margin-top: 8px; }
+.table-wrap { overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px; border: 1px solid var(--border); text-align: start; vertical-align: top; }
+thead th { background: var(--bg-subtle); }
+.compact-table { font-size: .9rem; }
+.quiz, .trap-card {
+  margin-block: 8px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.quiz ol { margin: 0 0 8px; padding-inline-start: 24px; }
+summary { cursor: pointer; font-weight: 600; padding-block: 4px; }
+details p, .trap-card p { margin: 6px 0 0; color: var(--ink-2); }
+.trap-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 0; }
+.trap-card dd { margin: 0; }
+.trap-card dt { font-weight: 600; }
+.guide-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.print-group { margin-block: 14px; }
+.email-group ol { padding-inline-start: 28px; }
+.email-group li + li { margin-top: 6px; }
+.email-group small { display: block; color: var(--ink-2); }
+.guide-source { margin-top: 14px; color: var(--ink-2); font-size: .85em; }
+@media (max-width: 480px) {
+  main { padding-top: 20px; }
+  th, td { padding: 5px; }
+  .compact-table { font-size: .8rem; }
+}
+
+@page { size: A4; margin: 12mm; }
+@media print {
+  html, body { color-scheme: light !important; background: #fff !important; color: #151515 !important; }
+  body { font-size: 9pt; line-height: 1.3; }
+  main { width: auto; padding: 0; }
+  .guide-tools, .guide-cta { display: none !important; }
+  * { box-shadow: none !important; }
+  .guide-note, .guide-plan, thead th { background: #fff !important; }
+  th, td, .guide-note { border-color: #888 !important; }
+  a, .guide-source, .email-group small { color: #151515 !important; }
+  .print-page + .print-page { break-before: page; }
+  .print-page h1 { font-size: 16pt; }
+  .print-page h2 { font-size: 12pt; margin: 3mm 0 1.5mm; }
+  .print-page h3 { font-size: 9pt; margin: 0 0 1mm; }
+  .print-page p { margin: 0 0 2mm; }
+  .print-page .guide-note { padding: 1.4mm; margin: 2mm 0; }
+  .print-page .compact-table { font-size: 8.4pt; }
+  .print-page th, .print-page td { padding: .85mm 1mm; }
+  .print-page table, .print-page .print-group { break-inside: avoid; }
+  .print-traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; }
+  .trap-print-table { font-size: 7.8pt; line-height: 1.25; }
+  .trap-print-table table { table-layout: fixed; }
+  .trap-print-table th:first-child { width: 7mm; }
+  .print-page .print-group { margin: 0 0 2.5mm; }
+  .email-group ol { margin: 0; padding-inline-start: 6mm; }
+  .email-group li + li { margin-top: 1.5mm; }
+}

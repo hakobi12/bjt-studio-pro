@@ -13,7 +13,7 @@ module.exports = function handler(req, res) {
 
   const price6m = Number(process.env.PRO_PRICE_VND || 499000);
   const price1m = Number(process.env.PRO_PRICE_1M_VND || 199000);
-  const price12m = Number(process.env.PRO_PRICE_12M_VND || 799000);
+  const priceLifetime = Number(process.env.PRO_PRICE_12M_VND || 799000);
 
   res.status(200).json({
     supabaseUrl: process.env.SUPABASE_URL || '',
@@ -24,9 +24,9 @@ module.exports = function handler(req, res) {
     gaMeasurementId: process.env.GA_MEASUREMENT_ID || '',
     fbPixelId: process.env.FB_PIXEL_ID || '',
     plans: {
-      pro_1m: { id: 'pro_1m', label: 'Cấp tốc 1 Tháng', shortLabel: '1 Tháng', days: 30, priceVnd: price1m, note: '~199k/tháng' },
-      pro_6m: { id: 'pro_6m', label: 'Tiêu chuẩn 6 Tháng', shortLabel: '6 Tháng', days: 180, priceVnd: price6m, note: `~${Math.round(price6m / 6000)}k/tháng`, featured: true },
-      pro_12m: { id: 'pro_12m', label: 'VIP 1 Năm', shortLabel: '1 Năm', days: 365, priceVnd: price12m, note: `~${Math.round(price12m / 12000)}k/tháng` }
+      pro_1m: { id: 'pro_1m', label: 'Gói Cấp tốc 30 ngày', shortLabel: '1 Tháng', days: 30, priceVnd: price1m, note: '~199k/tháng' },
+      pro_6m: { id: 'pro_6m', label: 'Gói Chuẩn J1', shortLabel: '6 Tháng', days: 180, priceVnd: price6m, note: `~${Math.round(price6m / 6000)}k/tháng`, featured: true },
+      pro_lifetime: { id: 'pro_lifetime', label: 'Gói J1+ Trọn đời', shortLabel: 'Trọn đời', days: null, priceVnd: priceLifetime, note: 'Thanh toán một lần' }
     },
     vietqr: {
       bankId: process.env.VIETQR_BANK_ID || 'MB',

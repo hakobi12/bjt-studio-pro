@@ -55,11 +55,11 @@ export function requirePro(featureName = 'tính năng Pro') {
 export async function openUpgradeModal(reasonText = '', initialPlan = 'pro_6m') {
   const cfg = await getCommercialConfig();
   const plansMap = cfg.plans || {
-    pro_1m: { id: 'pro_1m', label: 'Cấp tốc 1 Tháng', shortLabel: '1 Tháng', days: 30, priceVnd: 199000, note: '~199k/tháng' },
-    pro_6m: { id: 'pro_6m', label: 'Tiêu chuẩn 6 Tháng', shortLabel: '6 Tháng', days: 180, priceVnd: 499000, note: '~83k/tháng', featured: true },
-    pro_12m: { id: 'pro_12m', label: 'VIP 1 Năm', shortLabel: '1 Năm', days: 365, priceVnd: 799000, note: '~67k/tháng' }
+    pro_1m: { id: 'pro_1m', label: 'Gói Cấp tốc 30 ngày', shortLabel: '1 Tháng', days: 30, priceVnd: 199000, note: '~199k/tháng' },
+    pro_6m: { id: 'pro_6m', label: 'Gói Chuẩn J1', shortLabel: '6 Tháng', days: 180, priceVnd: 499000, note: '~83k/tháng', featured: true },
+    pro_lifetime: { id: 'pro_lifetime', label: 'Gói J1+ Trọn đời', shortLabel: 'Trọn đời', days: null, priceVnd: 799000, note: 'Thanh toán một lần' }
   };
-  const planList = [plansMap.pro_1m, plansMap.pro_6m, plansMap.pro_12m].filter(Boolean);
+  const planList = [plansMap.pro_1m, plansMap.pro_6m, plansMap.pro_lifetime].filter(Boolean);
 
   let selectedPlanId = plansMap[initialPlan] ? initialPlan : 'pro_6m';
   let appliedCoupon = null; // { code, label, discountVnd, finalAmount }
@@ -302,7 +302,9 @@ export async function openUpgradeModal(reasonText = '', initialPlan = 'pro_6m') 
     overlay.querySelector('#pw-clear-coupon')?.addEventListener('click', () => {
       appliedCoupon = null;
       orderCode = genOrderCode();
+      registerPendingOrder(plan, baseAmount);
       draw();
+      if (!mustLoginFirst && accountNo) startPolling();
     });
 
     overlay.querySelector('#pw-login-step')?.addEventListener('click', async () => {

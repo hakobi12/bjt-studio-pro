@@ -4,7 +4,6 @@
 import { ICONS } from '../core/icons.js';
 import { loadQuizById } from '../core/dataLoader.js';
 import { store, setFocusTheater, renderSkeleton } from '../core/store.js';
-import { openUpgradeModal } from '../core/paywall.js';
 import { trackEvent } from '../core/analytics.js';
 import { reflowJapanese, formatExplanationHtml } from '../core/formatJp.js';
 import { bindLightboxImages } from '../core/lightbox.js';
@@ -302,10 +301,21 @@ export function renderPlacement(container, data, navigate) {
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            ${!isPro ? `<button class="btn btn-primary" id="pl-upgrade-pro">${ICONS.crown} Mở khóa Lộ trình Pro 30 ngày</button>` : `<button class="btn btn-primary" id="pl-go-weak">Vá ngay ${esc(res.weakestLabel)} →</button>`}
+            <button class="btn btn-primary" id="pl-go-weak" ${isPro ? '' : 'hidden'}>Luyện ${esc(res.weakestLabel)} →</button>
             <button class="btn" id="pl-retake">Làm lại test</button>
           </div>
         </div>
+
+        <section class="pl-conversion card" aria-labelledby="pl-conversion-title" ${isPro ? 'hidden' : ''}>
+          <div>
+            <h2 id="pl-conversion-title">Mở khóa lộ trình cá nhân hóa từ ~${res.score} điểm ${res.score < 530 ? '→ 530+ (J1)' : res.score < 600 ? '→ 600+ (J1+)' : 'để củng cố J1+'}</h2>
+            <p>Ưu tiên theo kết quả vừa chấm: <strong>${esc(res.weakestLabel)}</strong>.</p>
+          </div>
+          <div class="conversion-actions">
+            <button class="btn btn-primary" id="pl-upgrade-pro">${ICONS.crown} Xem bảng giá Pro</button>
+            <a class="btn btn-sm" href="/guide/cheat-sheet-keigo-bjt.html" target="_blank" rel="noopener">${ICONS.book} PDF Kính ngữ miễn phí</a>
+          </div>
+        </section>
 
         <div class="grid-2" style="margin-bottom:20px">
           <div class="card" style="background:var(--bg-subtle)">
@@ -364,11 +374,17 @@ export function renderPlacement(container, data, navigate) {
       </div>
     `;
 
-    container.querySelector('#pl-upgrade-pro')?.addEventListener('click', () => openUpgradeModal(`Lộ trình 30 ngày từ ${res.band} (~${res.score}đ) lên ${targetNext}`, 'pro_6m'));
+    container.querySelector('#pl-upgrade-pro')?.addEventListener('click', () => navigate?.('landing', { section: 'pricing' }));
     container.querySelector('#pl-go-weak')?.addEventListener('click', () => navigate?.('practice', { skill: res.weakestSkill, limit: 10 }));
     container.querySelector('#pl-retake')?.addEventListener('click', () => { phase = 'intro'; draw(); });
   }
 
   draw();
-  return () => { stopInlineAudio(); stopTimer(); setFocusTheater(false); };
+  const unsubscribe = store.subscribe(() => {
+    if (phase !== 'result') return;
+    const isPro = store.isPro();
+    container.querySelector('.pl-conversion').hidden = isPro;
+    container.querySelector('#pl-go-weak').hidden = !isPro;
+  });
+  return () => { unsubscribe(); stopInlineAudio(); stopTimer(); setFocusTheater(false); };
 }

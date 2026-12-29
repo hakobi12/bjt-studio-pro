@@ -1,12 +1,7 @@
 // Automated VietQR Webhook Receiver (SePay / Casso compatible) — v42 Multi-Plan & Coupon-Aware
 // Marks matching order_code (e.g. BJTPRO123ABC) as paid, extends Pro/B2B subscription, and tracks coupon uses.
 
-const PLAN_DAYS = {
-  pro_1m: 30,
-  pro_6m: 180,
-  pro_12m: 365,
-  b2b: 365
-};
+const { activateOrder } = require('../server/subscriptions.cjs');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -75,7 +70,8 @@ module.exports = async function handler(req, res) {
       return;
     }
 
-    await fetch(`${supabaseUrl}/rest/v1/payment_orders?order_code=eq.${encodeURIComponent(orderCode)}`, {
+    await activateOrder(supabaseUrl, hdr, order);
+    const paidResp = await fetch(`${supabaseUrl}/rest/v1/payment_orders?order_code=eq.${encodeURIComponent(orderCode)}&status=neq.paid`, {
       method: 'PATCH',
       headers: hdr,
       body: JSON.stringify({
@@ -85,32 +81,10 @@ module.exports = async function handler(req, res) {
       })
     });
 
-    // Activate or stack-extend subscription based on plan duration
-    if (order.user_id) {
-      const days = PLAN_DAYS[order.plan] || 180;
-      let baseTime = Date.now();
-      try {
-        const subResp = await fetch(
-          `${supabaseUrl}/rest/v1/subscriptions?user_id=eq.${encodeURIComponent(order.user_id)}&select=expires_at`,
-          { headers: hdr }
-        );
-        const subs = await subResp.json();
-        const curExp = subs?.[0]?.expires_at ? new Date(subs[0].expires_at).getTime() : 0;
-        if (curExp > baseTime) baseTime = curExp;
-      } catch {}
-
-      const expiresAt = new Date(baseTime + days * 86400000).toISOString();
-      await fetch(`${supabaseUrl}/rest/v1/subscriptions?on_conflict=user_id`, {
-        method: 'POST',
-        headers: { ...hdr, Prefer: 'resolution=merge-duplicates' },
-        body: JSON.stringify({
-          user_id: order.user_id,
-          tier: order.plan === 'b2b' ? 'b2b' : 'pro',
-          expires_at: expiresAt,
-          last_order_code: orderCode,
-          updated_at: new Date().toISOString()
-        })
-      });
+    if (!paidResp.ok) throw new Error('Could not mark order as paid');
+    if (!(await paidResp.json()).length) {
+      res.status(200).json({ ok: true, alreadyPaid: true, orderCode });
+      return;
     }
 
     // Increment coupon usage count for affiliate reconciliation

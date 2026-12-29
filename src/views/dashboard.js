@@ -116,6 +116,21 @@ function renderRadarSvg(pillarStats = {}) {
   };
 }
 
+const WELCOME_DISMISSED = 'bjt_welcome_banner_dismissed_v1';
+let welcomeDismissed = false;
+
+function showWelcomeBanner(state) {
+  try { if (localStorage.getItem(WELCOME_DISMISSED)) return false; } catch {}
+  const hasProgress = state.xp > 0 || state.aiTrialsUsed > 0 || state.placementResult ||
+    state.examHistory?.length || state.masteredUnits?.length ||
+    [state.dokkaiAnswers, state.questProgress, state.mistakeBank, state.bookmarks,
+      state.flaggedQuestions, state.notes].some(entries => Object.keys(entries || {}).length) ||
+    [state.activityLog, state.dailyXpLog, state.minigameStats]
+      .some(entries => Object.values(entries || {}).some(value => value > 0)) ||
+    Object.values(state.pillarStats || {}).some(stats => stats?.total > 0);
+  return !welcomeDismissed && !hasProgress;
+}
+
 export function renderDashboard(container, data, navigate, openSearch) {
   const st = store.getState();
   const dueSrs = store.getDueSrsItems();
@@ -161,6 +176,16 @@ export function renderDashboard(container, data, navigate, openSearch) {
   const waveSvg = `<svg class="bento-wave-svg" viewBox="0 0 92 34" width="92" height="34" aria-hidden="true">${waveHeights.map((h, i) => `<rect x="${i * 7.6 + 1}" y="${(34 - h) / 2}" width="4" height="${h}" rx="2"/>`).join('')}</svg>`;
 
   container.innerHTML = `
+    ${showWelcomeBanner(st) ? `
+      <section class="card dash-welcome" aria-label="Bắt đầu học BJT">
+        <strong>Bạn mới bắt đầu luyện BJT?</strong>
+        <div class="conversion-actions">
+          <button class="btn btn-primary btn-sm" id="dash-welcome-test">${ICONS.target} Làm Test đầu vào 20 phút</button>
+          <button class="btn btn-sm" id="dash-welcome-pro">${ICONS.map} Xem lộ trình &amp; Ưu đãi Pro</button>
+        </div>
+        <button class="btn btn-sm btn-ghost conversion-close" id="dash-welcome-close" aria-label="Ẩn gợi ý">${ICONS.x}</button>
+      </section>
+    ` : ''}
     <!-- BLOCK 1: Architectural Hero Stage + Telemetry Pod -->
     <section class="dash-hero-modern">
       <div class="dash-hero-left">
@@ -364,6 +389,14 @@ export function renderDashboard(container, data, navigate, openSearch) {
     else navigate('quest', { subMode: 'minigames' });
   });
 
+  container.querySelector('#dash-welcome-test')?.addEventListener('click', () => navigate('placement'));
+  container.querySelector('#dash-welcome-pro')?.addEventListener('click', () => navigate('landing'));
+  container.querySelector('#dash-welcome-close')?.addEventListener('click', () => {
+    welcomeDismissed = true;
+    try { localStorage.setItem(WELCOME_DISMISSED, '1'); } catch {}
+    container.querySelector('.dash-welcome').remove();
+    container.querySelector('#dash-play-quest').focus();
+  });
   container.querySelector('#dash-placement-cta')?.addEventListener('click', () => navigate('placement'));
   container.querySelector('#bento-minigames')?.addEventListener('click', () => navigate('quest', { subMode: 'minigames' }));
   container.querySelector('#bento-aicoach')?.addEventListener('click', () => navigate('ai-coach'));

@@ -2,7 +2,60 @@
 import { ICONS } from '../core/icons.js';
 import { speakJapanese } from '../core/audioPlayer.js';
 import { openUpgradeModal } from '../core/paywall.js';
-import { openAuthModal, DEFAULT_SUPPORT_ZALO, DEFAULT_SUPPORT_EMAIL } from '../core/auth.js';
+import { openAuthModal, signInWithGoogle, DEFAULT_SUPPORT_ZALO, DEFAULT_SUPPORT_EMAIL } from '../core/auth.js';
+import { store } from '../core/store.js';
+import { renderRoadmapPreview, renderGallery, bindGallery, focusLandingSection } from './landingPreview.js';
+
+const GUIDE_PATH = '/guide/cheat-sheet-keigo-bjt.html';
+const GUIDE_PENDING = 'bjt_keigo_guide_pending_v1';
+
+export function hasPendingGuide() {
+  try { return localStorage.getItem(GUIDE_PENDING) === '1'; } catch { return false; }
+}
+
+function setPendingGuide(pending) {
+  try {
+    if (pending) localStorage.setItem(GUIDE_PENDING, '1');
+    else localStorage.removeItem(GUIDE_PENDING);
+  } catch {}
+}
+
+function bindGuide(container) {
+  const actions = container.querySelector('#lp-guide-actions');
+  const link = `<a class="btn btn-primary" href="${GUIDE_PATH}" target="_blank" rel="noopener">${ICONS.download} Mở bản in A4 / Lưu PDF</a>`;
+  let signedIn;
+  function update() {
+    const next = Boolean(store.getState().userProfile?.id);
+    if (signedIn === next) return;
+    signedIn = next;
+    actions.innerHTML = signedIn ? link : `<button class="btn btn-primary" type="button">${ICONS.user} Tiếp tục với Gmail để nhận PDF</button>`;
+    const button = actions.querySelector('button');
+    button?.addEventListener('click', async () => {
+      button.disabled = true;
+      setPendingGuide(true);
+      if (await signInWithGoogle().catch(() => false)) return;
+      setPendingGuide(false);
+      if (button.isConnected) {
+        actions.innerHTML = `<p role="status">Chưa thể kết nối Gmail. Bạn vẫn có thể mở bản in miễn phí.</p>${link}`;
+        actions.querySelector('a').focus();
+      }
+    });
+  }
+  update();
+  return update;
+}
+
+const faq = [
+  ['Học phí trả một lần hay tự động gia hạn?', 'Bạn chuyển khoản một lần cho thời hạn đã chọn. Khi gói 30 ngày hoặc 6 tháng hết hạn, bạn có thể chủ động mua tiếp. Gói Trọn đời không có ngày hết hạn.'],
+  ['Có dùng trên điện thoại và học offline được không?', 'Bạn có thể học trên trình duyệt điện thoại. Mở Phòng nghe khi có mạng và lưu trước bộ audio để nghe offline. Đăng nhập, đồng bộ tiến độ, thanh toán và AI Coach cần mạng.'],
+  ['Khác gì so với mua sách giấy ôn thi BJT?', 'Bạn có thể thi thử bấm giờ, luyện nghe theo đoạn, xem giải thích tiếng Việt và ôn lại câu sai theo lịch.'],
+  ['Thanh toán VietQR kích hoạt Pro mất bao lâu?', 'Pro mở tự động khi hệ thống nhận đúng số tiền và mã đơn. Nếu sau 5 phút chưa mở, gửi mã đơn và biên lai cho Zalo hỗ trợ.'],
+  ['Mã KHAITRUONG giảm 20% dùng như thế nào?', 'Chọn gói, nhập KHAITRUONG rồi bấm áp dụng trước khi quét VietQR. Chuyển đúng số tiền đã giảm và giữ nguyên nội dung chuyển khoản.'],
+  ['Bài Test đầu vào 20 phút đánh giá chính xác đến đâu?', 'Bài test dùng 20 câu để ước lượng điểm và tìm nhóm kỹ năng cần ôn trước. Kết quả mang tính định hướng. Điểm BJT chính thức do đơn vị tổ chức kỳ thi cấp.'],
+  ['AI Sửa Email có giới hạn lượt hoặc cần nhập API key không?', 'Gói miễn phí có hai lượt dùng thử AI Coach. Gói Pro không có hạn mức lượt học và hệ thống có thể yêu cầu chờ nếu gửi quá nhanh. Bạn không cần nhập API key.'],
+  ['Doanh nghiệp hoặc trung tâm đăng ký gói B2B thế nào?', 'Gửi số lượng học viên, mục tiêu và lịch đào tạo qua Zalo tư vấn hoặc email trong mục B2B.'],
+  ['Khi cần hỗ trợ thì liên hệ ở đâu?', `Nhắn <a href="https://zalo.me/${DEFAULT_SUPPORT_ZALO}">Zalo ${DEFAULT_SUPPORT_ZALO}</a> hoặc gửi email tới <a href="mailto:${DEFAULT_SUPPORT_EMAIL}">${DEFAULT_SUPPORT_EMAIL}</a>.`]
+];
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -13,7 +66,7 @@ const DEMO_CARDS = [
     scene: 'Chào cấp trên nội bộ buổi sáng',
     phrase: '部長、昨日も遅くまでご苦労様でした！',
     isOk: false,
-    whyVi: 'Sai bẫy kinh điển BJT! 「ご苦労様」 chỉ dùng từ sếp nói xuống nhân viên. Phải nói 「お疲れ様でした」.'
+    whyVi: 'Khi chào cấp trên, 「ご苦労様」 dễ tạo sắc thái từ trên nói xuống. 「お疲れ様でした」 phù hợp hơn.'
   },
   {
     scene: 'Trả lời khách khi nhận yêu cầu qua điện thoại',
@@ -25,11 +78,14 @@ const DEMO_CARDS = [
     scene: 'Hỏi khách hàng đã xem tài liệu gửi chưa',
     phrase: '先ほどお送りした資料は、拝見いたしましたか？',
     isOk: false,
-    whyVi: 'Sai chủ thể kính ngữ! 「拝見する」 là khiêm nhường ngữ (chỉ MÌNH xem). Phải hỏi 「ご覧いただけましたでしょうか」.'
+    whyVi: 'Sai chủ thể kính ngữ! 「拝見する」 là khiêm nhường ngữ (chỉ MÌNH xem). Phải hỏi 「ご覧いただけましたか」.'
   }
 ];
 
-export function renderLanding(container, _data, navigate) {
+export function renderLanding(container, data, navigate, { section } = {}) {
+  const audioCount = data?.manifest?.total_audio_tracks || 334;
+  if (section === 'keigo-guide' && store.getState().userProfile?.id) setPendingGuide(false);
+  let updateGuide;
   let demoIdx = 0;
   let demoPicked = null;
   const zaloHref = `https://zalo.me/${DEFAULT_SUPPORT_ZALO}`;
@@ -45,7 +101,7 @@ export function renderLanding(container, _data, navigate) {
           <span class="pill pill-indigo" style="margin-bottom:14px">${ICONS.sparkle} Nền tảng luyện thi BJT J1–J1+ thực chiến</span>
           <h1 class="lp-title">Làm chủ Tiếng Nhật Công sở &amp;<br>Chinh phục <span>BJT J1–J1+ (530–800đ)</span></h1>
           <p class="lp-sub">
-            Luyện ngắn 5–10 phút mỗi ngày với <strong>7 Game mô phỏng thực chiến</strong>, <strong>631 câu hỏi giải thích tiếng Việt 100%</strong>, <strong>334 audio bản xứ</strong> và <strong>AI Sửa Email chuẩn J1+</strong>.
+            Biết mình đang ở đâu, luyện đúng kỹ năng còn yếu và làm quen nhịp thi CBT qua các tình huống tiếng Nhật công sở.
           </p>
           <div class="lp-cta-row">
             <button class="dash-hero-btn-primary lp-btn-lg" id="lp-test-btn">${ICONS.target} Làm Test Đầu Vào BJT (Miễn phí)</button>
@@ -53,12 +109,15 @@ export function renderLanding(container, _data, navigate) {
             <button class="dash-hero-btn-ghost lp-btn-lg" id="lp-gmail-btn">Đăng nhập Gmail</button>
           </div>
           <div class="lp-stats-strip">
-            <div><strong>631+</strong><span>Câu hỏi giải thích Tiếng Việt</span></div>
-            <div><strong>334</strong><span>Audio hội thoại &amp; biểu đồ</span></div>
-            <div><strong>7</strong><span>Game Mô phỏng &amp; Mic Pro</span></div>
-            <div><strong>100%</strong><span>Đồng bộ Điện thoại ↔ Laptop</span></div>
+            <div><strong>631</strong><span>Câu hỏi chuẩn Việt hóa</span></div>
+            <div><strong>${audioCount}</strong><span>Audio bản xứ</span></div>
+            <div><strong>12</strong><span>Màn thực chiến</span></div>
+            <div><strong>J1+</strong><span>AI Coach</span></div>
           </div>
         </section>
+
+        ${renderRoadmapPreview(audioCount)}
+        ${renderGallery(audioCount)}
 
         <!-- Embedded Playable 3-Card Keigo Demo (No Login Required!) -->
         <section class="lp-section">
@@ -104,22 +163,21 @@ export function renderLanding(container, _data, navigate) {
             <h2>Học nhanh như chơi — chắc chắn như đi thi thật</h2>
           </div>
           <div class="grid-3">
-            <div class="card"><div class="dash-bento-icon tone-indigo" style="margin-bottom:10px">${ICONS.target}</div><h3 style="margin:0 0 6px;font-size:16px">Test Đầu Vào 5 Kỹ Năng BJT</h3><p style="margin:0;font-size:13.5px;color:var(--muted)">Chẩn đoán chuẩn cả Nghe, Nghe-Đọc Biểu đồ, Kính ngữ, Điện thoại &amp; Đọc hiểu — sai số chỉ ±25đ.</p></div>
+            <div class="card"><div class="dash-bento-icon tone-indigo" style="margin-bottom:10px">${ICONS.target}</div><h3 style="margin:0 0 6px;font-size:16px">Test Đầu Vào 5 Kỹ Năng BJT</h3><p style="margin:0;font-size:13.5px;color:var(--muted)">Chẩn đoán chuẩn cả Nghe, Nghe-Đọc Biểu đồ, Kính ngữ, Điện thoại &amp; Đọc hiểu để định hướng lộ trình ôn tập.</p></div>
             <div class="card"><div class="dash-bento-icon tone-matcha" style="margin-bottom:10px">${ICONS.handshake}</div><h3 style="margin:0 0 6px;font-size:16px">7 Game Mô phỏng Độc quyền</h3><p style="margin:0;font-size:13.5px;color:var(--muted)">Đàm phán rẽ nhánh Tokyo, Nghe bấm Biểu đồ SVG Part 2, Luyện nói qua Mic &amp; Soi lỗi Email.</p></div>
             <div class="card"><div class="dash-bento-icon tone-ocher" style="margin-bottom:10px">${ICONS.sparkle}</div><h3 style="margin:0 0 6px;font-size:16px">AI Sửa Email &amp; Phỏng vấn J1+</h3><p style="margin:0;font-size:13.5px;color:var(--muted)">Dán email thật trước khi gửi khách Nhật — AI chấm điểm lịch sự và viết lại chuẩn thương mại.</p></div>
           </div>
         </section>
 
-        <!-- 3-Tier Psychological Pricing Table -->
-        <section class="lp-section">
+        <section class="lp-section" id="pricing" tabindex="-1" aria-labelledby="lp-pricing-title">
           <div class="lp-sec-head">
             <span class="pill pill-ocher">MÃ RA MẮT: KHAITRUONG (-20%) • KÍCH HOẠT TỰ ĐỘNG VIETQR</span>
-            <h2>Chọn gói phù hợp với lịch thi BJT của bạn</h2>
+            <h2 id="lp-pricing-title">Chọn gói phù hợp với lịch thi BJT của bạn</h2>
           </div>
           <div class="lp-pricing-grid">
             <div class="card lp-price-card">
-              <div class="stat-label">Sát ngày thi</div>
-              <h3 style="margin:4px 0;font-size:21px">Cấp tốc 1 Tháng</h3>
+              <div class="stat-label">Chạy nước rút trước kỳ thi</div>
+              <h3 style="margin:4px 0;font-size:21px">Gói Cấp tốc 30 ngày</h3>
               <div class="lp-price-num">199.000đ<span> / 30 ngày</span></div>
               <ul class="pw-list" style="margin:16px 0">
                 <li>${ICONS.check} <span>Mở khóa đủ <strong>12 Màn</strong> &amp; <strong>7 Game Pro</strong></span></li>
@@ -127,34 +185,34 @@ export function renderLanding(container, _data, navigate) {
                 <li>${ICONS.check} <span>Thi thử <strong>CBT 80 câu</strong> bấm giờ chuẩn</span></li>
                 <li>${ICONS.check} <span>AI Sửa Email &amp; Phỏng vấn không giới hạn</span></li>
               </ul>
-              <button class="btn" style="width:100%;margin-top:auto" data-lp-buy="pro_1m">Chọn gói 1 Tháng</button>
+              <button class="btn" style="width:100%;margin-top:auto" data-lp-buy="pro_1m">Chọn gói Cấp tốc</button>
             </div>
 
             <div class="card lp-price-card is-featured">
               <span class="pill pill-indigo mono" style="position:absolute;top:-12px;right:20px;background:var(--surface);border-color:var(--indigo)">PHỔ BIẾN NHẤT</span>
-              <div class="stat-label" style="color:var(--indigo)">Chinh phục J1–J1+</div>
-              <h3 style="margin:4px 0;font-size:21px">Tiêu chuẩn 6 Tháng</h3>
+              <div class="stat-label" style="color:var(--indigo)">Luyện toàn diện để đạt J1</div>
+              <h3 style="margin:4px 0;font-size:21px">Gói Chuẩn J1</h3>
               <div class="lp-price-num">499.000đ<span> / 6 tháng (~83k/tháng)</span></div>
               <ul class="pw-list" style="margin:16px 0">
-                <li>${ICONS.check} <span><strong>Toàn bộ quyền lợi PRO</strong> suốt 180 ngày</span></li>
-                <li>${ICONS.check} <span>Khớp chu kỳ thi lại <strong>3 tháng của Pearson VUE</strong></span></li>
+                <li>${ICONS.check} <span><strong>631 câu và ${audioCount} bài nghe</strong> suốt 6 tháng</span></li>
+                <li>${ICONS.check} <span>Ôn câu sai theo SRS và thi thử <strong>CBT 3 chặng</strong></span></li>
                 <li>${ICONS.check} <span><strong>AI Sửa Email công việc</strong> không giới hạn</span></li>
                 <li>${ICONS.check} <span>Đồng bộ tiến độ Gmail Điện thoại ↔ Laptop</span></li>
               </ul>
-              <button class="btn btn-primary" style="width:100%;padding:12px;margin-top:auto" data-lp-buy="pro_6m">${ICONS.crown} Nâng cấp Pro 6 Tháng</button>
+              <button class="btn btn-primary" style="width:100%;padding:12px;margin-top:auto" data-lp-buy="pro_6m">${ICONS.crown} Chọn gói Chuẩn J1</button>
             </div>
 
             <div class="card lp-price-card">
-              <div class="stat-label">Trọn năm đi làm</div>
-              <h3 style="margin:4px 0;font-size:21px">VIP 1 Năm</h3>
-              <div class="lp-price-num">799.000đ<span> / 12 tháng (~67k/tháng)</span></div>
+              <div class="stat-label">Dùng lâu dài cho thi cử và công việc</div>
+              <h3 style="margin:4px 0;font-size:21px">Gói J1+ Trọn đời</h3>
+              <div class="lp-price-num">799.000đ<span> / trọn đời</span></div>
               <ul class="pw-list" style="margin:16px 0">
-                <li>${ICONS.check} <span>Tiết kiệm <strong>67%</strong> so với gói 1 tháng</span></li>
-                <li>${ICONS.check} <span>Trợ lý <strong>AI Sửa Email gửi khách Nhật</strong> cả năm</span></li>
+                <li>${ICONS.check} <span><strong>Mở vĩnh viễn</strong> toàn bộ quyền lợi Pro</span></li>
+                <li>${ICONS.check} <span>Trợ lý <strong>AI Sửa Email gửi khách Nhật</strong></span></li>
                 <li>${ICONS.check} <span>Cập nhật miễn phí đề thi &amp; tình huống mới</span></li>
                 <li>${ICONS.check} <span>Hỗ trợ ưu tiên trực tiếp qua <strong>Zalo Admin</strong></span></li>
               </ul>
-              <button class="btn" style="width:100%;margin-top:auto" data-lp-buy="pro_12m">Chọn gói VIP 1 Năm</button>
+              <button class="btn" style="width:100%;margin-top:auto" data-lp-buy="pro_lifetime">Chọn gói Trọn đời</button>
             </div>
           </div>
 
@@ -172,6 +230,21 @@ export function renderLanding(container, _data, navigate) {
           </div>
         </section>
 
+        <section class="card lp-guide" id="keigo-guide" tabindex="-1" aria-labelledby="lp-guide-title">
+          <div>
+            <h2 id="lp-guide-title">Bản đồ Kính ngữ BJT &amp; 30 bẫy hay sai nhất</h2>
+            <p>Tặng miễn phí bản in A4 kèm 20 câu mở và kết email công sở Nhật.</p>
+          </div>
+          <div id="lp-guide-actions"></div>
+        </section>
+
+        <section class="lp-section" aria-labelledby="lp-faq-title">
+          <div class="lp-sec-head"><h2 id="lp-faq-title">Câu hỏi thường gặp</h2></div>
+          <div class="lp-faq">
+            ${faq.map(([question, answer]) => `<details><summary>${question}${ICONS.chevron}</summary><p>${answer}</p></details>`).join('')}
+          </div>
+        </section>
+
         <!-- Commercial Trust Footer + Terms & Policy -->
         <footer class="lp-footer">
           <div class="lp-footer-row">
@@ -181,6 +254,12 @@ export function renderLanding(container, _data, navigate) {
             </div>
             <button class="btn btn-sm" id="lp-free-go">← Quay về Màn hình Học</button>
           </div>
+          <nav class="lp-footer-guides" aria-label="Góc kiến thức BJT">
+            <a href="/guide/thi-bjt-la-gi-lo-trinh-j1.html">Thi BJT là gì? Lộ trình J1</a>
+            <a href="/guide/30-bay-kinh-ngu-bjt.html">30 bẫy Kính ngữ BJT</a>
+            <a href="/guide/cau-truc-de-thi-bjt.html">Cấu trúc đề thi BJT</a>
+            <a href="${GUIDE_PATH}">Bản in Kính ngữ A4</a>
+          </nav>
           <details class="dash-details-drawer" style="margin-top:12px">
             <summary class="dash-details-summary" style="padding:10px 14px;font-size:12.5px">
               <span>Điều khoản sử dụng, Bảo mật &amp; Chính sách bảo hành tài khoản</span>
@@ -196,6 +275,8 @@ export function renderLanding(container, _data, navigate) {
       </div>
     `;
 
+    updateGuide = bindGuide(container);
+    bindGallery(container, audioCount);
     container.querySelector('#lp-test-btn')?.addEventListener('click', () => navigate?.('placement'));
     container.querySelector('#lp-try-app')?.addEventListener('click', () => navigate?.('dashboard'));
     container.querySelector('#lp-free-go')?.addEventListener('click', () => navigate?.('dashboard'));
@@ -211,4 +292,6 @@ export function renderLanding(container, _data, navigate) {
   }
 
   draw();
+  focusLandingSection(container, section);
+  return store.subscribe(() => updateGuide());
 }

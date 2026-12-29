@@ -21,7 +21,7 @@ import { renderKnowledge } from './views/knowledge.js';
 import { renderQuest } from './views/quest.js';
 import { renderPlacement } from './views/placement.js';
 import { renderAiCoach } from './views/aiCoach.js';
-import { renderLanding } from './views/landing.js';
+import { renderLanding, hasPendingGuide } from './views/landing.js';
 import { renderAdmin } from './views/admin.js';
 
 let appData = null;
@@ -393,7 +393,7 @@ export function navigate(route, params = {}) {
     case 'mistakes': activeCleanup = renderMistakes(stage, appData, navigate, p); break;
     case 'placement': activeCleanup = renderPlacement(stage, appData, navigate); break;
     case 'ai-coach': activeCleanup = renderAiCoach(stage, appData, navigate); break;
-    case 'landing': renderLanding(stage, appData, navigate); break;
+    case 'landing': activeCleanup = renderLanding(stage, appData, navigate, p); break;
     case 'admin': renderAdmin(stage, appData, navigate); break;
     default: renderDashboard(stage, appData, navigate, (q) => omni?.open(q || '')); break;
   }
@@ -409,7 +409,7 @@ async function init() {
   document.getElementById('pop-export-backup').innerHTML = `${ICONS.download} Xuất sao lưu (.json)`;
   document.getElementById('pop-import-backup').innerHTML = `${ICONS.upload} Khôi phục từ file`;
 
-  document.getElementById('topbar-pricing-btn')?.addEventListener('click', () => navigate('landing'));
+  document.getElementById('topbar-pricing-btn')?.addEventListener('click', () => navigate('landing', { section: 'pricing' }));
   document.getElementById('topbar-auth-btn')?.addEventListener('click', () => {
     openAuthModal({ onUpgrade: () => openUpgradeModal(), onNavigate: navigate });
   });
@@ -508,7 +508,9 @@ async function init() {
 
   initAuth(() => {
     applyPreferences();
-    if (activeRoute === 'dashboard') renderDashboard(stage, appData, navigate, (q) => omni?.open(q || ''));
+    if (store.getState().userProfile?.id && hasPendingGuide()) {
+      navigate('landing', { section: 'keigo-guide' });
+    } else if (activeRoute === 'dashboard') renderDashboard(stage, appData, navigate, (q) => omni?.open(q || ''));
     else if (activeRoute === 'admin') renderAdmin(stage, appData, navigate);
   }, navigate);
 
@@ -516,12 +518,13 @@ async function init() {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
-  const startRoute = window.location.hash === '#landing' ? 'landing'
+  const hash = window.location.hash;
+  const startRoute = ['#landing', '#pricing'].includes(hash) ? 'landing'
     : window.location.hash === '#placement' ? 'placement'
     : window.location.hash === '#ai-coach' ? 'ai-coach'
     : window.location.hash === '#admin' ? 'admin'
     : 'dashboard';
-  navigate(startRoute);
+  navigate(startRoute, hash === '#pricing' ? { section: 'pricing' } : {});
 
   // Silently prefetch core datasets in idle time after Dashboard paints (< 0.1s first render)
   const prefetch = () => ensureCoreDatasets(appData);

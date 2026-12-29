@@ -1,5 +1,5 @@
 // BJT Studio Pro — Service Worker (Network-First for App Shell & JSON + Cache-First for Selective Audio)
-const SHELL_CACHE = 'bjt-shell-v46';
+const SHELL_CACHE = 'bjt-shell-v47';
 const AUDIO_CACHE = 'bjt-audio-v1';
 
 const APP_SHELL = [
@@ -34,8 +34,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Never cache serverless /api/ endpoints in shell cache
-  if (url.pathname.startsWith('/api/')) return;
+  // API endpoints and static guides go directly to the network.
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/guide/')) return;
 
   // Audio tracks & CDN images: check selective cache first, fallback to network
   if (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.m4a') || url.pathname.endsWith('.webp') || url.hostname.includes('bjt-audio-cdn')) {

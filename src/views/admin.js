@@ -150,6 +150,7 @@ export async function renderAdmin(container, _data, navigate) {
               <select id="adm-grant-plan" class="search-input">
                 <option value="pro_1m">Pro 1 Tháng (30 ngày)</option>
                 <option value="pro_6m" selected>Pro 6 Tháng (180 ngày)</option>
+                <option value="pro_lifetime">J1+ Trọn đời</option>
                 <option value="pro_12m">VIP 1 Năm (365 ngày)</option>
                 <option value="b2b">Doanh nghiệp B2B (365 ngày)</option>
                 <option value="free">Hạ về FREE</option>
